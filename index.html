@@ -379,8 +379,6 @@ function home(){
   return `<div class="page"><p class="kicker">한국어학급 · 이주배경학생 · 초등 한국어 첫걸음부터 교과 낱말까지</p>
   <h1 class="h1">놀다 보면 <em>말이 트이는</em> 한국어 게임 여섯 가지</h1>
   <p class="lead">교실에서 모둠으로 하는 보드게임 세트부터, 태블릿으로 혼자서도 이어 하는 심부름·명절 여행·방탈출·낱말 디펜스·탐정까지 한곳에 모았어요. 게임마다 초급부터 고급까지 수준을 고르고, 학생의 말로 된 도움말을 켤 수 있어요.</p>
-  <div class="ctas"><a class="btn solid" href="#guide">처음이라면: 어떤 게임부터? ↓</a><a class="btn" href="#all">게임 고르기</a></div>
-  <ul class="stats"><li><b>6가지</b>게임</li><li><b>보드게임 16종</b>인쇄해서 바로</li><li><b>3단계</b>초급·중급·고급</li><li><b>무료</b>설치·가입 없이</li></ul>
   <div class="shelf" aria-label="게임 상자 선반, 누르면 그 게임 안내로 가요"><div class="row">${G.map(g=>`<a class="spine" href="#game-${g.id}" style="${cv(g)};--h:${g.h}"><span class="no">${g.no}</span><img src="${ic(g)}" alt="" width="46" height="46"><span class="vt">${esc(g.short)}</span><span class="sr">${esc(g.name)}</span></a>`).join('')}</div><div class="board"></div></div>
   <p class="note">추천 순서대로 꽂혀 있어요. 상자를 누르면 그 게임 안내로 가요.</p>
   <nav class="quick" aria-label="바로가기"><a class="qb" href="#passport"><b>🛂 한국어 여권</b><span>여섯 게임 도장 모으기</span></a><a class="qb" href="#guide"><b>🧭 사용 가이드</b><span>우리 반 학생에게 맞는 게임 고르기</span></a><a class="qb" href="#print"><b>🖨️ 인쇄 자료</b><span>게임판·카드·활동지 PDF 40개</span></a><a class="qb" href="#records"><b>📒 학생 기록</b><span>게임별로 학생 기록 한눈에 보기</span></a><a class="qb" href="#story"><b>✏️ 만든 이야기</b><span>이 게임들을 만든 까닭</span></a></nav>
