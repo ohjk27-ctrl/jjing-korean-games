@@ -239,6 +239,9 @@ footer h2{font-size:26px}footer p{margin:8px 0 0;color:var(--soft);font-size:15p
   <h3>도움말 언어</h3><div class="opts" id="oLang" role="group" aria-label="도움말 언어"></div><p class="hint" id="langNote" style="margin-top:8px;font-size:14px"></p>
   <h3>글자 크기</h3><div class="opts" id="oSize" role="group" aria-label="글자 크기"></div>
   <h3>소리 읽기 속도</h3><div class="opts" id="oRate" role="group" aria-label="소리 읽기 속도"></div>
+  <h3>수료증·완주증에 넣을 이름</h3><p class="hint" style="font-size:14px">똘이·누리·달이의 수료증과 완주증 아래쪽에 들어가요. 비워 두면 게임 이름만 나와요.</p>
+  <div class="addf" style="margin-top:8px"><label class="sr" for="cSchool">학교 이름</label><input id="cSchool" maxlength="30" placeholder="학교 이름 (예: ○○초등학교)"></div>
+  <div class="addf" style="margin-top:8px"><label class="sr" for="cTeacher">선생님 이름</label><input id="cTeacher" maxlength="20" placeholder="선생님 이름 (예: 김○○)"></div>
   <h3>소리 점검</h3><div id="sndSet"></div>
   <div class="foot2"><button class="btn solid" type="button" data-close>닫기</button></div>
 </div></div>
@@ -557,7 +560,9 @@ function renderSet(){
   o('oLang',LANGS,'lang');o('oSize',SIZES,'size');o('oRate',RATES,'rate');
   $('langNote').textContent='이 언어를 쓰는 게임: '+SUP[SET.lang]+'. 없는 게임은 원래 설정을 그대로 써요.';
   $('sndSet').innerHTML=sndBox();
+  const c=ST.get('madang.cert',{});$('cSchool').value=c.school||'';$('cTeacher').value=c.teacher||'';
 }
+['cSchool','cTeacher'].forEach(id=>$(id).addEventListener('input',()=>{const c={school:$('cSchool').value.trim(),teacher:$('cTeacher').value.trim()};ST.set('madang.cert',c);ST.set('ksl-four-seasons-cfg',Object.assign(ST.get('ksl-four-seasons-cfg',{}),c))}));
 $('bSet').addEventListener('click',()=>{renderSet();openDlg('dSet')});
 $('dSet').addEventListener('click',e=>{const b=e.target.closest('[data-k]');if(b){SET[b.dataset.k]=b.dataset.v;ST.set('madang.set',SET);renderSet();reloadGame();return}if(e.target.closest('.sndBtn'))sndTest(e.target.closest('.snd'))});
 function renderStu(){const n=CUR(),L=STUS();$('stuList').innerHTML=L.length?L.map(s=>`<span><button type="button" class="nm${s===n?' on':''}" data-pick="${esc(s)}" aria-pressed="${s===n}">${esc(s)}</button><button type="button" class="x" data-del="${esc(s)}" aria-label="${esc(s)} 목록에서 빼기">×</button></span>`).join(''):'<p class="hint">아직 학생이 없어요. 아래에 번호나 별칭을 써서 추가해요.</p>'}

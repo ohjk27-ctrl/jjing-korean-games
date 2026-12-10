@@ -961,7 +961,7 @@ async function certPNG(st,title,story,min){
   c.fillText(`한 번에 맞힌 문제 ${QN-S.miss}/${QN}   ·   말하기 성공 ${spokeN(S)}/${N}   ·   모은 낱말 ${Object.keys(S.words).length}개   ·   ${min}분`,W/2,960);
   c.fillStyle='#232a5a';c.font='34px "Gowun Dodum", sans-serif';c.fillText(dstr(S.end||Date.now()),W/2,1030);
   c.font='30px Jua, sans-serif';c.fillStyle='#e8663f';c.fillText('우리는 함께라서 정말 좋아요!',W/2,1085);
-  c.font='22px "Gowun Dodum", sans-serif';c.fillStyle='#9a9fbf';c.fillText('누리와 학교 방탈출 · 서울영림초등학교 오증교',W/2,1130);
+  c.font='22px "Gowun Dodum", sans-serif';c.fillStyle='#9a9fbf';c.fillText((b=>'누리와 학교 방탈출'+(b?' · '+b:''))((()=>{let b='';try{const m=JSON.parse(localStorage.getItem('madang.cert')||'{}');b=[m.school,m.teacher?m.teacher+' 선생님':''].filter(Boolean).join(' ')}catch(e){}return b})()),W/2,1130);
   return await new Promise(r=>cv.toBlob(r,'image/png'))}
 async function saveCert(btn,st,title,story,min){btn.disabled=true;const old=btn.textContent;btn.textContent='만드는 중…';
   try{const blob=await certPNG(st,title,story,min);const name=`탈출증서_${safeName(S.name)}.png`;

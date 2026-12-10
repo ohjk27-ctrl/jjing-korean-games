@@ -1040,8 +1040,8 @@ function certHTML(){const sv=saved;const solved=META.filter(m=>sv[m.id]).length,
  return `<div class="cert"><div class="ow">${owl(90)}</div><h2>한국어 탐정 자격증</h2><p class="sub">Korean Detective Certificate · 韩语侦探证书</p><div class="nm">${esc(PR.cur)}</div>
  <p style="font-size:18px;margin:8px 0">위 탐정은 한국어로 단서를 찾고 증거로 추리하여<br>사건 <b>${solved}개</b>를 해결하고 별 <b>${stars}개</b>, 황금 돋보기 <b>${gold}개</b>를 모았기에${Object.keys(prof().adv||{}).length?`<br>(그중 <b>${Object.keys(prof().adv).length}개</b>는 고급 수사로 해결)`:''}<br><b style="color:#e5484d">‘${rank}’</b>${saved.M?' 그리고 <b style="color:#1f9d6b">‘졸업 명탐정’</b>':''} 자격을 드립니다.</p>
  <div class="st">${META.map((m,i)=>`<span class="${sv[m.id]?'':'off'}">사건 ${i+1}<br>${sv[m.id]?'★'.repeat(sv[m.id]):'-'}</span>`).join('')}<span class="${sv.M?'':'off'}">졸업<br>${sv.M?'★'.repeat(sv.M):'-'}</span></div>
- <div class="ft"><span>${d.getFullYear()}년 ${d.getMonth()+1}월 ${d.getDate()}일</span><span>똘이 단장 · 담임 선생님 <b></b></span></div>
- <p style="font-size:11px;color:#667085;margin:12px 0 0">똘이의 한국어 탐정단 · 서울영림초등학교 오증교 · 찡쌤의 한국어교실</p></div>`}
+ <div class="ft"><span>${d.getFullYear()}년 ${d.getMonth()+1}월 ${d.getDate()}일</span><span>똘이 단장 · 담임 선생님 ${esc((()=>{try{return JSON.parse(localStorage.getItem('madang.cert')||'{}').teacher||''}catch(e){return ''}})())} <b></b></span></div>
+ <p style="font-size:11px;color:#667085;margin:12px 0 0">똘이의 한국어 탐정단${(b=>b?' · '+esc(b):'')((()=>{let b='';try{const m=JSON.parse(localStorage.getItem('madang.cert')||'{}');b=[m.school,m.teacher?m.teacher+' 선생님':''].filter(Boolean).join(' ')}catch(e){}return b})())}</p></div>`}
 $('#certClose').onclick=()=>{$('#certOv').hidden=true};
 $('#certPrint').onclick=()=>{document.body.classList.add('printing');try{window.print()}catch(e){}setTimeout(()=>document.body.classList.remove('printing'),800);toast('인쇄 창이 열리지 않으면 학생용 주소(배포한 사이트)에서 인쇄하거나 화면을 캡처해 주세요.')};
 let PIN_OK=false,teachOpen=false;

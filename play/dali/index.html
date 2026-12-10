@@ -686,7 +686,7 @@ const go=o=>{cancelAnimationFrame(RAF);clearT();document.body.classList.remove('
 let Tmp={name:'',country:'',level:'beg',help:'zh',tr:'always'};
 const PINK='ksl-four-seasons-pin',CFGK='ksl-four-seasons-cfg';
 let PIN=null;try{PIN=localStorage.getItem(PINK)}catch(e){}
-let CFG={school:'',teacher:''};try{CFG=Object.assign(CFG,JSON.parse(localStorage.getItem(CFGK)||'{}'))}catch(e){}
+let CFG={school:'',teacher:''};try{CFG=Object.assign(CFG,JSON.parse(localStorage.getItem(CFGK)||'{}'))}catch(e){}try{if(!CFG.school&&!CFG.teacher){const m=JSON.parse(localStorage.getItem('madang.cert')||'{}');CFG.school=m.school||'';CFG.teacher=m.teacher||''}}catch(e){}
 const saveCfg=()=>{try{localStorage.setItem(CFGK,JSON.stringify(CFG))}catch(e){}};
 let tUnlock=false,pin={buf:'',mode:'enter',first:'',next:null,msg:''};
 const askPin=(next,mode)=>{if(tUnlock&&!mode){next();return}pin={buf:'',mode:mode||(PIN?'enter':'new'),first:'',next,msg:''};drawPin()};
@@ -772,7 +772,7 @@ const certHTML=d=>{const st=Object.keys(d.done||{}).reduce((a,k)=>a+((d.stars||{
  <div class="pst">${['봄','여름','가을','겨울'].map(x=>`<span>${x} 섬<br>통과</span>`).join('')}</div>
  <p style="margin:1mm 0;font-size:5mm">문화 스티커 ${Object.keys(d.done||{}).length}개 · 별 ${st}개 · 낱말 ${Object.keys(d.dex||{}).length}개</p>
  <div class="pf"><span>${ds}</span><span class="sg">${CFG.school?esc(CFG.school)+' ':''}${CFG.teacher?esc(CFG.teacher)+' 선생님':'선생님'}<b></b></span></div>
- <p class="pcr">달이의 한국 사계절 여행 · 만든 이 서울영림초등학교 오증교 · 유튜브 찡쌤의 한국어교실</p></div>`};
+ <p class="pcr">달이의 한국 사계절 여행</p></div>`};
 let DL=null;try{if(window.claude&&typeof claude.use==='function')claude.use('downloads').then(d=>{DL=d}).catch(()=>{})}catch(e){}
 const inFrame=(()=>{try{return window.self!==window.top}catch(e){return true}})();
 const saveFile=(name,text,okMsg)=>{if(DL){return DL.save({filename:name,data:text}).then(()=>{toast(okMsg);return true}).catch(e=>{const c=e&&e.code;toast(c==='declined'?'저장을 취소했어요':c==='rate_limited'?'잠시 뒤에 다시 눌러 주세요':'여기서는 파일 저장이 안 돼요. ‘글자로 복사’를 써 주세요.');return false})}
@@ -1343,7 +1343,7 @@ const ACT={
  cpShow:()=>{const t=V.cp.text||'';ov.innerHTML=`<div class="ov" role="dialog" aria-label="크게 보기"><div><svg viewBox="0 0 100 100" width="110" height="110" aria-hidden="true"><use href="#i-dal"/></svg><p>${esc(t).replace(/\. /g,'.<br>')}</p><div class="row"><button class="btn" data-a="say" data-v="${esc(t)}">읽어 주기</button><button class="btn ghost" data-a="closeOv">닫기</button></div></div></div>`},
  closeOv:()=>{ov.innerHTML=''},
  cert:()=>{const d=new Date(),ds=`${d.getFullYear()}년 ${d.getMonth()+1}월 ${d.getDate()}일`,st=Object.keys(S.done).reduce((a,k)=>a+(S.stars[k]||1),0);SFX.win();confetti();
-  ov.innerHTML=`<div class="ov" role="dialog" aria-label="완주증"><div class="cert"><svg viewBox="0 0 100 100" width="90" height="90" aria-hidden="true"><use href="#i-dal"/></svg><h2>사계절 여행 완주증</h2><p class="cn">${esc(S.name)}</p><p>위 어린이는 봄·여름·가을·겨울 섬을 모두 여행하며<br>한국의 열두 달 명절을 즐겁게 배웠기에 이 완주증을 드립니다.</p><p class="stars" style="font-size:26px">★ ${st}개</p><p>${ds}</p><small>달이의 한국 사계절 여행 · 서울영림초등학교 오증교</small><div class="row" style="margin-top:14px"><button class="btn mint" data-a="printMe">인쇄하기</button><button class="btn" data-a="say" data-v="${esc(S.name)}, 사계절 여행을 모두 마쳤어요. 축하해요!">축하 듣기</button><button class="btn ghost" data-a="closeOv">닫기</button></div></div></div>`},
+  ov.innerHTML=`<div class="ov" role="dialog" aria-label="완주증"><div class="cert"><svg viewBox="0 0 100 100" width="90" height="90" aria-hidden="true"><use href="#i-dal"/></svg><h2>사계절 여행 완주증</h2><p class="cn">${esc(S.name)}</p><p>위 어린이는 봄·여름·가을·겨울 섬을 모두 여행하며<br>한국의 열두 달 명절을 즐겁게 배웠기에 이 완주증을 드립니다.</p><p class="stars" style="font-size:26px">★ ${st}개</p><p>${ds}</p><small>달이의 한국 사계절 여행${(()=>{const b=[CFG.school,CFG.teacher?CFG.teacher+' 선생님':''].filter(Boolean).join(' ');return b?' · '+esc(b):''})()}</small><div class="row" style="margin-top:14px"><button class="btn mint" data-a="printMe">인쇄하기</button><button class="btn" data-a="say" data-v="${esc(S.name)}, 사계절 여행을 모두 마쳤어요. 축하해요!">축하 듣기</button><button class="btn ghost" data-a="closeOv">닫기</button></div></div></div>`},
  lvl:v=>{S.level=v;save();render()},
  reset:()=>{V.reset=true;render()},resetNo:()=>{V.reset=false;render()},
  resetYes:()=>{const id=P.cur;P.list=P.list.filter(x=>x.id!==id);delete P.data[id];P.cur=null;S=blank();saveP();go({view:'start'})}
