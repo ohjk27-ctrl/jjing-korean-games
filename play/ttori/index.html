@@ -1263,8 +1263,7 @@ function teacherPage(){C=null;try{speechSynthesis.cancel()}catch(e){}stepsEl.inn
    <li>맞히거나 틀릴 때 짧은 효과음이 나요. 조용히 해야 할 때는 맨 위 <b>효과음</b> 단추로 끌 수 있어요.</li>
    <li>수사 도중에 <b>보관함</b>을 누르면 그만둘지 한 번 더 물어요. 그만두면 그 사건은 처음부터 다시 해요.</li>
   </ul>
-  <h4>이 기기의 학생 기록</h4><p class="small tp">학생마다 ‘탐정 이름’을 만들어 쓰면 이름별로 해결한 사건, 별, 저장한 보고서가 따로 남아요. 기록은 이 기기에만 저장되니, 반 전체 기록은 아래 단추로 복사해 모아 주세요.</p>${teachRec(rec)}
-  <p class="small">만든 이: 서울영림초등학교 오증교 · <a href="mailto:ohjk27@gmail.com">ohjk27@gmail.com</a> · 유튜브 <a href="https://youtube.com/@jjingssaem" target="_blank" rel="noopener">찡쌤의 한국어교실</a> (youtube.com/@jjingssaem)</p></div>
+  <h4>이 기기의 학생 기록</h4><p class="small tp">학생마다 ‘탐정 이름’을 만들어 쓰면 이름별로 해결한 사건, 별, 저장한 보고서가 따로 남아요. 기록은 이 기기에만 저장되니, 반 전체 기록은 아래 단추로 복사해 모아 주세요.</p>${teachRec(rec)}</div>
   </section>`;window.scrollTo(0,0)}
 const REC=['D','E','J','F','C','H','I','K','G','B','A','L'];
 let flt=0;
@@ -1292,7 +1291,7 @@ function home(){C=null;lastKey='';try{speechSynthesis.cancel()}catch(e){}stepsEl
   ${P.mine.length?`<h3 class="sub">우리가 만든 사건</h3><div class="mine">${P.mine.map(u=>`<div class="mcard"><b>${esc(u.title)}</b><span class="small">${esc(u.place)} · 만든 탐정 ${esc(u.by)}</span><div class="tools"><button type="button" class="go" data-ucase="${u.id}">풀기</button><button type="button" data-ushare="${u.id}">공유 코드 복사</button><button type="button" data-udel="${u.id}">지우기</button></div></div>`).join('')}</div>`:''}
   <details class="castp"><summary>우리 반 친구들 소개</summary><div class="cgrid"><div>${owl(60)}<span><b>똘이</b>탐정단 단장 부엉이. 똘똘하고 증거를 아주 좋아해요.</span></div>${Object.entries(CAST).map(([n,c])=>`<div>${person(c.p,60)}<span><b>${n}</b>${esc(c.bio)}</span></div>`).join('')}</div></details>
 
-  <p class="credit"><button type="button" class="lnk" id="tOpen2">선생님 공간 (안내·학생 기록)</button><br>만든 이: 서울영림초등학교 오증교 · <a href="mailto:ohjk27@gmail.com">ohjk27@gmail.com</a> · 유튜브 <a href="https://youtube.com/@jjingssaem" target="_blank" rel="noopener">찡쌤의 한국어교실</a></p>`}
+  <p class="credit"><button type="button" class="lnk" id="tOpen2">선생님 공간 (안내·학생 기록)</button></p>`}
 home();
 try{if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{})}catch(e){}
 }
