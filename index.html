@@ -14,7 +14,7 @@
    IDEA: 교실 뒤 나무 선반에 꽂힌 게임 상자 여섯 개. 상자 옆면 색 = 그 게임의 색이 카드·버튼·상세 화면까지 이어져요
    PICTURE: 첫 화면의 나무 선반(누르면 그 게임 안내로), 게임마다 실제 첫 화면 그림
    COLOUR and TYPE: 크림 바탕 + 부드러운 먹색 글자, 라벤더 메뉴, 게임별 파스텔 6색, 연한 나무 선반, 파스텔 노랑 형광펜. Jua 제목 + Gowun Dodum 본문
-   LAYOUT: 다한 KSL 교실처럼 왼쪽 메뉴 + 오른쪽 본문(처음 화면 / 게임 안내 / 게임 하기 화면 / 사용 가이드 / 만든 이야기). 게임은 이 사이트 안에서 열려요 */
+   LAYOUT: 찡쌤의 한국어교실처럼 왼쪽 메뉴 + 오른쪽 본문(처음 화면 / 게임 안내 / 게임 하기 화면 / 사용 가이드 / 만든 이야기). 게임은 이 사이트 안에서 열려요 */
 :root{color-scheme:light dark;--bg:light-dark(#fffaf3,#1c1b24);--ink:light-dark(#3a3550,#f1eef8);--soft:light-dark(#6f6a84,#b9b4c9);--line:light-dark(#efe6f4,#34314a);--panel:light-dark(#fff,#242232);--tint:light-dark(#f7f2fb,#2a2839);--wood:light-dark(#ecd3b2,#8a7258);--wood2:light-dark(#dcbc94,#6e5a45);--side:light-dark(#ece7fb,#2a2740);--side2:light-dark(#ddd5f7,#3a3657);--sidetx:light-dark(#3a3550,#ece8fb);--hl:#ffe49a;--accent:light-dark(#8f7fd6,#b9adf0)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
@@ -340,7 +340,7 @@ const G=[
   facts:[['어떤 게임','몬스터에게 알맞은 낱말을 골라 주는 디펜스 게임'],['대상','1~6학년 국어·수학·사회·과학 교과서 낱말과 학습 도구어 (1~2학년 사회·과학은 통합교과와 연계)'],['단계','① 소리 탑 → ② 뜻 탑 → ③ 문장 탑 → ④ 보스'],['수준','초급 · 중급 · 고급 (초급은 몬스터가 기다려 줘서 시간 부담이 없어요)'],['도움 언어','중국어 · 영어 · 베트남어 · 러시아어 · 몽골어 · 우즈베크어 · 일본어 · 필리핀어'],['선생님','선생님 보고서, 낱말 도감, 학생 바꾸기']],
   learn:[['① 소리 탑','소리를 듣고 같은 낱말 찾기'],['② 뜻 탑','몬스터가 든 뜻을 읽고 낱말 카드 고르기'],['③ 문장 탑','교과서 문장의 빈칸에 들어갈 낱말 찾기'],['④ 보스','문장 세 개를 완성해 큰 몬스터도 친구로']],
   steps:['"누가 할까요?"에서 내 이름을 골라요.','학년과 과목을 골라요.','소리·뜻·문장 탑에서 몬스터에게 낱말을 알려 줘요.','연속으로 맞히면 콤보, 황금 몬스터는 점수 세 배!'],
-  tips:['다음 주 교과 수업에 나올 단원을 미리 골라 예습하면 좋아요.','낱말 자료는 다한 KSL 교실 「교과서 낱말 배움터」와 같아요. 왼쪽 메뉴 「다한 KSL 교실」에서 이어서 복습해요.','기록은 그 기기에만 저장되니 같은 기기를 쓰게 해 주세요.'],
+  tips:['다음 주 교과 수업에 나올 단원을 미리 골라 예습하면 좋아요.','낱말 자료는 찡쌤의 한국어교실 「교과서 낱말 배움터」와 같아요. 왼쪽 메뉴 「찡쌤의 한국어교실」에서 이어서 복습해요.','기록은 그 기기에만 저장되니 같은 기기를 쓰게 해 주세요.'],
   words:'교과서 낱말 디펜스 몬스터 국어 수학 사회 과학 학습 도구어 1학년 2학년 3학년 4학년 5학년 6학년 소리 뜻 문장'}
 ];
 const AREAS=[['all','전체 6'],['class','교실 보드게임'],['school','학교생활'],['life','동네·생활'],['culture','한국 문화'],['study','교과 낱말']];
@@ -361,7 +361,7 @@ let area='all',query='';let VIEW='full';try{VIEW=localStorage.getItem('madang.vi
 function nav(r){
   let h=`<a class="item${r==='home'?' on':''}" href="#home"><span>🏠</span><span>처음 화면</span></a><a class="item${r==='passport'?' on':''}" href="#passport"><span>🛂</span><span>한국어 여권</span></a><div class="grp">한국어 게임 <span class="gn">${G.length}</span></div>`;
   h+=G.map(g=>`<a class="item${r==='game-'+g.id?' on':''}" href="#game-${g.id}" style="${cv(g)}"><img src="${ic(g)}" alt=""><span>${esc(g.name)}</span></a>`).join('');
-  h+=`<div class="grp">함께 보기</div><a class="item" href="${KSL}" target="_blank" rel="noopener"><span>📚</span><span>다한 KSL 교실 ↗</span></a>`;
+  h+=`<div class="grp">함께 보기</div><a class="item" href="${KSL}" target="_blank" rel="noopener"><span>📚</span><span>찡쌤의 한국어교실 ↗</span></a>`;
   $('nav').innerHTML=h;
 }
 function card(g){
@@ -417,8 +417,8 @@ function story(){
   <p>그래서 교실에서 모둠으로 하는 보드게임 세트를 먼저 만들고, 혼자서도 이어서 연습할 수 있는 태블릿 게임을 하나씩 더했어요. 학교생활, 동네 심부름, 학교 사건 추리, 한국의 명절, 교과서 낱말까지, 아이들이 한국어를 처음 만나는 날부터 교과 수업을 따라가기까지의 길을 따라 놓았어요.</p>
   <p>모든 게임은 초급부터 고급까지 수준을 고를 수 있고, 학생의 말로 된 도움말을 켤 수 있어요. 따로 설치하거나 가입하지 않고 바로 열어 쓸 수 있게 가볍게 만들었어요.</p>
   <p>한 게임에 모든 것을 담기보다, 우리 반에 지금 필요한 게임을 골라 쓸 수 있도록 한곳에 모았어요. 쓰시다가 고칠 점이나 필요한 게임이 있으면 메일로 알려 주세요. 현장의 목소리로 계속 고쳐 나갈게요.</p></div>
-  <div class="yt" style="background:#dff1ea;margin-bottom:14px"><div><b style="color:#2f7a5a">📚 다한 KSL 교실</b><p>한글, 학교생활, 교과 낱말, 문화까지 이주배경학생 한국어 학습 프로그램을 모은 짝꿍 사이트예요. 낱말 디펜스는 「교과서 낱말 배움터」와 같은 낱말을 써요.</p></div><a class="btn" href="${KSL}" target="_blank" rel="noopener">다한 KSL 교실 바로가기 ↗</a></div>
-  <div class="yt"><div><b>▶ 찡쌤의 한국어교실</b><p>다문화 교육으로 모두의 꿈을 잇는 유튜브 채널이에요. 교실 이야기와 게임 활용법을 나눠요.</p></div><a class="btn" href="https://www.youtube.com/@jjingssaem" target="_blank" rel="noopener">유튜브 채널 바로가기 ↗</a></div></div>`;
+  <div class="yt" style="background:#dff1ea;margin-bottom:14px"><div><b style="color:#2f7a5a">📚 찡쌤의 한국어교실</b><p>한글, 학교생활, 교과 낱말, 문화까지 이주배경학생 한국어 학습 프로그램을 모은 짝꿍 사이트예요. 낱말 디펜스는 「교과서 낱말 배움터」와 같은 낱말을 써요.</p></div><a class="btn" href="${KSL}" target="_blank" rel="noopener">찡쌤의 한국어교실 바로가기 ↗</a></div>
+  <div class="yt"><div><b>▶ 찡쌤의 한국어교실 유튜브</b><p>다문화 교육으로 모두의 꿈을 잇는 유튜브 채널이에요. 교실 이야기와 게임 활용법을 나눠요.</p></div><a class="btn" href="https://www.youtube.com/@jjingssaem" target="_blank" rel="noopener">유튜브 채널 바로가기 ↗</a></div></div>`;
 }
 function render(){
   let r=(location.hash||'#home').slice(1);
