@@ -1,0 +1,1035 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>귤이의 우리 동네 심부름</title>
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="icon" href="icon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#f7a53a">
+<meta name="apple-mobile-web-app-title" content="귤이 심부름">
+<meta name="application-name" content="귤이 심부름">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Jua&family=Gowun+Dodum&display=swap" rel="stylesheet">
+<style>
+/* VOICE occasion: a children's picture-book game for Korean learners
+   IDEA a hand-drawn neighbourhood board where food friends run the shops
+   PICTURE the town map and each shop interior, drawn large in SVG with thick ink lines
+   COLOUR cream paper, tomato red, mint floor, teal shelves, sunny yellow
+   TYPE Jua display + Gowun Dodum text
+   LAYOUT top bar, scene fills the middle, dialogue tray at the bottom; tray tightens under 600px */
+:root{color-scheme:light;--bg:#fbf3e0;--ink:#2b2622;--red:#e8553b;--teal:#4fa9bd;--yel:#f5c842;--grn:#3f9b5a;--soft:#6b5f55;--paper:#fffaf0}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%;margin:0}
+body{background:var(--bg);color:var(--ink);font:17px/1.45 'Gowun Dodum','Apple SD Gothic Neo','Malgun Gothic','PingFang SC','Microsoft YaHei',sans-serif;overflow:hidden}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,input:focus-visible,[tabindex]:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
+.j{font-family:Jua,'Gowun Dodum',sans-serif;font-weight:400}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.cred a{color:inherit;text-decoration:underline;text-underline-offset:2px}
+#fly{z-index:30}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<symbol id="face" viewBox="0 0 40 24"><g fill="#2b2622"><circle cx="11" cy="8" r="3.4"/><circle cx="29" cy="8" r="3.4"/></g><path d="M15 13q5 6 10 0" fill="none" stroke="#2b2622" stroke-width="2.8" stroke-linecap="round"/><g fill="#f28b8b" opacity=".75"><ellipse cx="4.5" cy="14" rx="4" ry="2.5"/><ellipse cx="35.5" cy="14" rx="4" ry="2.5"/></g></symbol>
+<symbol id="face-q" viewBox="0 0 40 24"><g fill="#2b2622"><circle cx="11" cy="8" r="3"/><circle cx="29" cy="8" r="3"/></g><path d="M13 17q3-3 5 0t5 0 5 0" fill="none" stroke="#2b2622" stroke-width="2.4" stroke-linecap="round"/><path d="M37 1q3 5 0 8q-3-3 0-8z" fill="#7fc8e0" stroke="#2b2622" stroke-width="1"/></symbol>
+<symbol id="face-h" viewBox="0 0 40 24"><path d="M7 9q4-6 8 0M25 9q4-6 8 0" fill="none" stroke="#2b2622" stroke-width="2.8" stroke-linecap="round"/><path d="M13 13q7 10 14 0z" fill="#e8553b" stroke="#2b2622" stroke-width="2.2" stroke-linejoin="round"/><g fill="#f28b8b" opacity=".75"><ellipse cx="4.5" cy="14" rx="4" ry="2.5"/><ellipse cx="35.5" cy="14" rx="4" ry="2.5"/></g></symbol>
+<symbol id="i-milk" viewBox="0 0 100 100"><g stroke="#2b2622" stroke-width="3.5" stroke-linejoin="round"><rect x="44" y="6" width="12" height="9" fill="#fff"/><path d="M30 34 40 15h20l10 19z" fill="#e3eef9"/><rect x="30" y="34" width="40" height="58" rx="3" fill="#fff"/><path d="M30 68h40v14H30z" fill="#5b9bd5"/></g><use href="#face" x="33" y="42" width="34" height="20"/></symbol>
+<symbol id="i-water" viewBox="0 0 100 100"><g stroke="#2b2622" stroke-width="3.5" stroke-linejoin="round"><path d="M43 10h14v8c12 7 15 14 15 24v42q0 8-8 8H36q-8 0-8-8V42c0-10 3-17 15-24z" fill="#c4e8f7"/><rect x="28" y="58" width="44" height="14" fill="#fff"/><rect x="41" y="4" width="18" height="8" rx="2" fill="#4fa9bd"/></g><use href="#face" x="33" y="36" width="34" height="20"/></symbol>
+<symbol id="i-juice" viewBox="0 0 100 100"><g stroke="#2b2622" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round"><path d="M62 22 68 6l10 2" fill="none"/><rect x="28" y="22" width="44" height="70" rx="4" fill="#f8a531"/><circle cx="50" cy="74" r="10" fill="#ffd36b"/></g><use href="#face" x="33" y="34" width="34" height="20"/></symbol>
+<symbol id="i-snack" viewBox="0 0 100 100"><g stroke="#2b2622" stroke-width="3.5" stroke-linejoin="round"><path d="M24 14l7 6 7-6 6 6 6-6 6 6 6-6 7 6 7-6v72l-7-6-7 6-6-6-6 6-6-6-6 6-7-6-7 6z" fill="#e8553b"/><circle cx="50" cy="64" r="12" fill="#f5c842"/></g><use href="#face" x="33" y="30" width="34" height="20"/></symbol>
+<symbol id="i-apple" viewBox="0 0 100 100"><g stroke="#2b2622" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round"><path d="M50 30c0-8 2-14 6-18" fill="none"/><path d="M56 20c6-10 18-10 22-6-6 8-16 10-22 6z" fill="#5fb35b"/><path d="M50 30C32 18 14 30 17 54c3 24 20 38 33 32 13 6 30-8 33-32 3-24-15-36-33-24z" fill="#e8553b"/></g><use href="#face" x="30" y="48" width="40" height="24"/></symbol>
+<symbol id="i-banana" viewBox="0 0 100 100"><g stroke="#2b2622" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round"><path d="M16 36l-4-8" fill="none"/><path d="M14 36c6 34 44 54 74 26 4-4 2-8-2-6-24 14-50 6-62-22-2-4-11-4-10 2z" fill="#f6d047"/></g><use href="#face" x="38" y="54" width="30" height="18"/></symbol>
+<symbol id="i-grape" viewBox="0 0 100 100"><g stroke="#2b2622" stroke-width="3.5"><path d="M52 28V14" fill="none"/><ellipse cx="64" cy="18" rx="10" ry="5" fill="#5fb35b"/><g fill="#8a5bc4"><circle cx="34" cy="40" r="12"/><circle cx="52" cy="40" r="12"/><circle cx="70" cy="40" r="12"/><circle cx="43" cy="58" r="12"/><circle cx="61" cy="58" r="12"/><circle cx="52" cy="76" r="12"/></g></g><use href="#face" x="36" y="44" width="32" height="19"/></symbol>
+<symbol id="i-melon" viewBox="0 0 100 100"><g stroke="#2b2622" stroke-width="3.5" stroke-linejoin="round"><path d="M8 38h84a42 42 0 0 1-84 0z" fill="#3f9b5a"/><path d="M16 38h68a34 34 0 0 1-68 0z" fill="#f2665a"/></g><g fill="#2b2622"><ellipse cx="26" cy="52" rx="2.5" ry="4"/><ellipse cx="74" cy="52" rx="2.5" ry="4"/><ellipse cx="50" cy="66" rx="2.5" ry="4"/></g><use href="#face" x="34" y="40" width="32" height="19"/></symbol>
+<symbol id="i-bread" viewBox="0 0 100 100"><g stroke="#2b2622" stroke-width="3.5" stroke-linejoin="round"><path d="M16 54c-4-26 22-32 34-26 12-6 38 0 34 26v30q0 6-6 6H22q-6 0-6-6z" fill="#e3a560"/></g><rect x="25" y="50" width="50" height="32" rx="8" fill="#f6d9a8"/><use href="#face" x="30" y="54" width="40" height="24"/></symbol>
+<symbol id="i-cake" viewBox="0 0 100 100"><g stroke="#2b2622" stroke-width="3.5" stroke-linejoin="round"><rect x="18" y="46" width="64" height="42" rx="6" fill="#fbd3df"/><ellipse cx="50" cy="46" rx="32" ry="10" fill="#fff"/><path d="M50 20c-8 0-10 10-6 18h12c4-8 2-18-6-18z" fill="#e8553b"/></g><use href="#face" x="31" y="60" width="38" height="22"/></symbol>
+<symbol id="i-donut" viewBox="0 0 100 100"><g stroke="#2b2622" stroke-width="3.5"><path d="M50 14a36 36 0 1 0 .1 0zM50 40a10 10 0 1 0 .1 0z" fill="#e2a05b" fill-rule="evenodd"/><path d="M50 21a29 29 0 1 0 .1 0zM50 37a13 13 0 1 0 .1 0z" fill="#f7a8c4" fill-rule="evenodd"/></g><g stroke-width="3" stroke-linecap="round"><path d="M34 32l5 3" stroke="#4fa9bd"/><path d="M64 30l4-4" stroke="#f5c842"/><path d="M72 46l5 1" stroke="#fff"/></g><use href="#face" x="32" y="62" width="36" height="21"/></symbol>
+<symbol id="i-cookie" viewBox="0 0 100 100"><circle cx="50" cy="52" r="36" fill="#d39a5a" stroke="#2b2622" stroke-width="3.5"/><g fill="#5a3a22"><circle cx="30" cy="38" r="4"/><circle cx="70" cy="36" r="4"/><circle cx="68" cy="74" r="4"/><circle cx="32" cy="72" r="4"/><circle cx="50" cy="26" r="4"/></g><use href="#face" x="30" y="44" width="40" height="24"/></symbol>
+<symbol id="i-pencil" viewBox="0 0 100 100"><g stroke="#2b2622" stroke-width="3.5" stroke-linejoin="round"><rect x="38" y="8" width="24" height="12" rx="3" fill="#f59a9a"/><rect x="38" y="20" width="24" height="56" fill="#f5c842"/><path d="M38 76h24L50 96z" fill="#f3d9b5"/></g><use href="#face" x="39" y="36" width="22" height="13"/></symbol>
+<symbol id="i-note" viewBox="0 0 100 100"><g stroke="#2b2622" stroke-width="3.5" stroke-linejoin="round"><rect x="22" y="10" width="58" height="80" rx="5" fill="#5b9bd5"/><rect x="36" y="22" width="34" height="16" rx="3" fill="#fff"/></g><g fill="#fff" stroke="#2b2622" stroke-width="2"><circle cx="22" cy="24" r="4"/><circle cx="22" cy="44" r="4"/><circle cx="22" cy="64" r="4"/></g><use href="#face" x="34" y="52" width="38" height="22"/></symbol>
+<symbol id="i-eraser" viewBox="0 0 100 100"><g stroke="#2b2622" stroke-width="3.5" stroke-linejoin="round"><rect x="16" y="32" width="68" height="40" rx="8" fill="#fff"/><path d="M42 32h34q8 0 8 8v24q0 8-8 8H42z" fill="#4fa9bd"/></g><use href="#face" x="47" y="42" width="30" height="18"/></symbol>
+<symbol id="i-ruler" viewBox="0 0 100 100"><rect x="8" y="36" width="84" height="28" rx="3" fill="#f5c842" stroke="#2b2622" stroke-width="3.5"/><path d="M18 36v8M26 36v5M34 36v8M42 36v5M58 36v5M66 36v8M74 36v5M82 36v8" stroke="#2b2622" stroke-width="2.5"/><use href="#face" x="36" y="44" width="28" height="17"/></symbol>
+<symbol id="i-pill" viewBox="0 0 100 100"><g stroke="#2b2622" stroke-width="3.5" stroke-linejoin="round"><rect x="34" y="10" width="32" height="18" rx="3" fill="#e8553b"/><rect x="28" y="28" width="44" height="64" rx="7" fill="#fff"/><rect x="28" y="60" width="44" height="20" fill="#4fa9bd"/></g><path d="M47 62h6v5h5v6h-5v5h-6v-5h-5v-6h5z" fill="#fff"/><use href="#face" x="33" y="36" width="34" height="20"/></symbol>
+<symbol id="i-band" viewBox="0 0 100 100"><g transform="rotate(-25 50 50)" stroke="#2b2622" stroke-width="3.5"><rect x="8" y="34" width="84" height="32" rx="16" fill="#f3c9a0"/><rect x="36" y="34" width="28" height="32" fill="#fbe3c8"/></g><use href="#face" x="37" y="40" width="26" height="16"/></symbol>
+<symbol id="i-mask" viewBox="0 0 100 100"><g stroke="#2b2622" stroke-width="3.5" stroke-linejoin="round" fill="none"><path d="M22 36q-14 4-12 16 2 8 12 6M78 36q14 4 12 16-2 8-12 6"/><path d="M22 32q28-10 56 0v28q-28 20-56 0z" fill="#fff"/><path d="M28 62q22 10 44 0" stroke-width="2.5"/></g><use href="#face" x="32" y="36" width="36" height="21"/></symbol>
+<symbol id="i-cream" viewBox="0 0 100 100"><g stroke="#2b2622" stroke-width="3.5" stroke-linejoin="round"><path d="M28 14h44l-8 62H36z" fill="#fff"/><rect x="40" y="76" width="20" height="14" rx="2" fill="#3f9b5a"/><path d="M29 22h42l-1 12H30z" fill="#3f9b5a"/></g><use href="#face" x="35" y="44" width="30" height="18"/></symbol>
+<symbol id="i-bear" viewBox="0 0 100 100"><g stroke="#2b2622" stroke-width="3.5"><circle cx="26" cy="26" r="13" fill="#c98a4b"/><circle cx="74" cy="26" r="13" fill="#c98a4b"/><circle cx="50" cy="52" r="34" fill="#d9a066"/><ellipse cx="50" cy="66" rx="14" ry="10" fill="#f3d2a8"/><path d="M36 88l14-8 14 8-14 6z" fill="#e8553b"/></g><use href="#face" x="30" y="40" width="40" height="24"/></symbol>
+<symbol id="i-ball" viewBox="0 0 100 100"><circle cx="50" cy="52" r="38" fill="#fff" stroke="#2b2622" stroke-width="3.5"/><path d="M14 44q36-16 72 0v-2a38 38 0 0 0-72 0z" fill="#e8553b"/><path d="M15 64q35 14 70 0a38 38 0 0 1-70 0z" fill="#3f7fd6"/><circle cx="50" cy="52" r="38" fill="none" stroke="#2b2622" stroke-width="3.5"/><use href="#face" x="31" y="44" width="38" height="22"/></symbol>
+<symbol id="i-car" viewBox="0 0 100 100"><g stroke="#2b2622" stroke-width="3.5" stroke-linejoin="round"><path d="M30 46l10-18h26l12 18z" fill="#bfe3f5"/><path d="M10 74V54q0-8 8-8h66q8 0 8 8v20z" fill="#e8553b"/><circle cx="30" cy="76" r="10" fill="#2b2622"/><circle cx="72" cy="76" r="10" fill="#2b2622"/></g><use href="#face" x="38" y="52" width="28" height="17"/></symbol>
+<symbol id="i-flower" viewBox="0 0 100 100"><g stroke="#2b2622" stroke-width="3.5"><path d="M50 56v36" fill="none"/><ellipse cx="62" cy="76" rx="12" ry="6" fill="#5fb35b" transform="rotate(-30 62 76)"/><g fill="#f7a8c4"><circle cx="50" cy="18" r="13"/><circle cx="69" cy="32" r="13"/><circle cx="62" cy="54" r="13"/><circle cx="38" cy="54" r="13"/><circle cx="31" cy="32" r="13"/></g><circle cx="50" cy="38" r="15" fill="#f5c842"/></g><use href="#face" x="39" y="32" width="22" height="13"/></symbol>
+<symbol id="i-pot" viewBox="0 0 100 100"><g stroke="#2b2622" stroke-width="3.5" stroke-linejoin="round"><ellipse cx="36" cy="30" rx="12" ry="22" fill="#5fb35b" transform="rotate(-25 36 30)"/><ellipse cx="64" cy="30" rx="12" ry="22" fill="#5fb35b" transform="rotate(25 64 30)"/><ellipse cx="50" cy="24" rx="10" ry="20" fill="#7cc96f"/><path d="M28 58h44l-6 32H34z" fill="#d9774a"/><rect x="24" y="50" width="52" height="10" rx="3" fill="#e8895a"/></g><use href="#face" x="37" y="64" width="26" height="16"/></symbol>
+<symbol id="i-cactus" viewBox="0 0 100 100"><g stroke="#2b2622" stroke-width="3.5" stroke-linejoin="round"><path d="M38 40H26V26M62 34h12V20" fill="none" stroke-width="9" stroke-linecap="round"/><path d="M38 40H26V26M62 34h12V20" fill="none" stroke="#5fb35b" stroke-width="4" stroke-linecap="round"/><rect x="38" y="12" width="24" height="50" rx="12" fill="#5fb35b"/><path d="M28 62h44l-6 28H34z" fill="#d9774a"/></g><use href="#face" x="40" y="28" width="20" height="12"/></symbol>
+<symbol id="i-tulip" viewBox="0 0 100 100"><g stroke="#2b2622" stroke-width="3.5" stroke-linejoin="round"><path d="M50 58v34" fill="none"/><ellipse cx="38" cy="78" rx="12" ry="5" fill="#5fb35b" transform="rotate(30 38 78)"/><path d="M32 18l9 10 9-14 9 14 9-10v22q0 18-18 18t-18-18z" fill="#e8553b"/></g><use href="#face" x="38" y="34" width="24" height="14"/></symbol>
+<symbol id="i-book" viewBox="0 0 100 100"><g stroke="#2b2622" stroke-width="3.5" stroke-linejoin="round"><rect x="20" y="12" width="60" height="78" rx="4" fill="#3f7fd6"/><path d="M32 12v78" fill="none"/><rect x="42" y="22" width="30" height="14" rx="2" fill="#fff"/></g><use href="#face" x="40" y="52" width="32" height="19"/></symbol>
+<symbol id="i-story" viewBox="0 0 100 100"><g stroke="#2b2622" stroke-width="3.5" stroke-linejoin="round"><rect x="20" y="12" width="60" height="78" rx="4" fill="#f5c842"/><path d="M32 12v78" fill="none"/><path d="M56 18l4 9 10 1-7 7 2 10-9-5-9 5 2-10-7-7 10-1z" fill="#fff"/></g><use href="#face" x="40" y="56" width="32" height="19"/></symbol>
+<symbol id="i-comic" viewBox="0 0 100 100"><g stroke="#2b2622" stroke-width="3.5" stroke-linejoin="round"><rect x="20" y="12" width="60" height="78" rx="4" fill="#e8553b"/><path d="M32 12v78" fill="none"/><path d="M42 22h30v16H52l-8 6 2-6h-4z" fill="#fff"/></g><use href="#face" x="40" y="56" width="32" height="19"/></symbol>
+<symbol id="i-dict" viewBox="0 0 100 100"><g stroke="#2b2622" stroke-width="3.5" stroke-linejoin="round"><rect x="24" y="16" width="60" height="76" rx="4" fill="#fff"/><rect x="16" y="10" width="60" height="78" rx="4" fill="#3f9b5a"/><rect x="27" y="20" width="40" height="16" rx="2" fill="#f5c842"/></g><text x="47" y="33" text-anchor="middle" font-family="Jua,sans-serif" font-size="11" fill="#2b2622">가나다</text><use href="#face" x="30" y="50" width="32" height="19"/></symbol>
+<symbol id="i-shirt" viewBox="0 0 100 100"><path d="M30 14 10 28l10 16 10-6v52h40V38l10 6 10-16-20-14q-10 10-20 0z" fill="#3f7fd6" stroke="#2b2622" stroke-width="3.5" stroke-linejoin="round"/><use href="#face" x="36" y="46" width="28" height="17"/></symbol>
+<symbol id="i-dress" viewBox="0 0 100 100"><path d="M38 10h24l-2 18 22 62H18l22-62z" fill="#e8553b" stroke="#2b2622" stroke-width="3.5" stroke-linejoin="round"/><path d="M40 28h20" stroke="#2b2622" stroke-width="3"/><use href="#face" x="37" y="48" width="26" height="15"/></symbol>
+<symbol id="i-pants" viewBox="0 0 100 100"><path d="M26 12h48l6 78H58L50 42l-8 48H20z" fill="#5b7fb0" stroke="#2b2622" stroke-width="3.5" stroke-linejoin="round"/><use href="#face" x="36" y="18" width="28" height="16"/></symbol>
+<symbol id="i-hat" viewBox="0 0 100 100"><g stroke="#2b2622" stroke-width="3.5" stroke-linejoin="round"><path d="M16 68q0-44 34-44t34 44z" fill="#f5c842"/><path d="M50 68h42q-4 12-22 12H50z" fill="#e8553b"/><circle cx="50" cy="24" r="4" fill="#e8553b"/></g><use href="#face" x="34" y="44" width="30" height="18"/></symbol>
+<symbol id="i-soccer" viewBox="0 0 100 100"><circle cx="50" cy="52" r="38" fill="#fff" stroke="#2b2622" stroke-width="3.5"/><g fill="#2b2622"><path d="M50 22l10 7-4 11H44l-4-11z"/><path d="M14 46l8-4 6 8-4 10-8 0q-3-7-2-14z"/><path d="M86 46l-8-4-6 8 4 10 8 0q3-7 2-14z"/></g><use href="#face" x="32" y="56" width="36" height="21"/></symbol>
+<symbol id="i-bball" viewBox="0 0 100 100"><circle cx="50" cy="52" r="38" fill="#f08a3a" stroke="#2b2622" stroke-width="3.5"/><path d="M12 52h76M50 14v76M24 24q18 28 0 56M76 24q-18 28 0 56" fill="none" stroke="#2b2622" stroke-width="2.5"/><use href="#face" x="32" y="54" width="36" height="21"/></symbol>
+<symbol id="i-racket" viewBox="0 0 100 100"><g stroke="#2b2622" stroke-width="3.5"><rect x="45" y="62" width="10" height="32" rx="3" fill="#e8553b"/><ellipse cx="50" cy="36" rx="27" ry="30" fill="#fff"/><path d="M36 14v44M50 8v56M64 14v44M26 24h48M24 38h52M28 52h44" fill="none" stroke-width="1.5" opacity=".5"/></g><use href="#face" x="36" y="30" width="28" height="16"/></symbol>
+<symbol id="i-rope" viewBox="0 0 100 100"><path d="M24 36q26 80 52 0" fill="none" stroke="#2b2622" stroke-width="9" stroke-linecap="round"/><path d="M24 36q26 80 52 0" fill="none" stroke="#3f7fd6" stroke-width="4" stroke-linecap="round"/><g stroke="#2b2622" stroke-width="3.5"><rect x="14" y="8" width="20" height="32" rx="8" fill="#e8553b"/><rect x="66" y="8" width="20" height="32" rx="8" fill="#e8553b"/></g><use href="#face" x="16" y="16" width="16" height="10"/><use href="#face" x="68" y="16" width="16" height="10"/></symbol>
+<symbol id="i-food" viewBox="0 0 100 100"><g stroke="#2b2622" stroke-width="3.5" stroke-linejoin="round"><path d="M24 16h52l4 76H20z" fill="#f5c842"/><circle cx="50" cy="66" r="16" fill="#fff"/><path d="M40 66h20" stroke="#c98a4b" stroke-width="6" stroke-linecap="round"/></g><use href="#face" x="35" y="26" width="30" height="18"/></symbol>
+<symbol id="i-leash" viewBox="0 0 100 100"><circle cx="50" cy="32" r="20" fill="none" stroke="#2b2622" stroke-width="10"/><circle cx="50" cy="32" r="20" fill="none" stroke="#e8553b" stroke-width="5"/><path d="M50 52v14" stroke="#2b2622" stroke-width="4"/><rect x="34" y="66" width="32" height="24" rx="6" fill="#e8553b" stroke="#2b2622" stroke-width="3.5"/><use href="#face" x="38" y="70" width="24" height="14"/></symbol>
+<symbol id="i-bowl" viewBox="0 0 100 100"><g stroke="#2b2622" stroke-width="3.5"><circle cx="50" cy="56" r="36" fill="#c4e8f7"/><ellipse cx="50" cy="22" rx="20" ry="5" fill="#fff"/><path d="M42 40q10-10 20 0-10 10-20 0zM42 40l-8-6v12z" fill="#f08a3a"/></g><use href="#face" x="33" y="62" width="34" height="20"/></symbol>
+<symbol id="i-bone" viewBox="0 0 100 100"><g fill="#fff" stroke="#2b2622" stroke-width="3.5"><circle cx="24" cy="38" r="12"/><circle cx="24" cy="62" r="12"/><circle cx="76" cy="38" r="12"/><circle cx="76" cy="62" r="12"/></g><rect x="22" y="38" width="56" height="24" fill="#fff"/><path d="M30 38h40M30 62h40" stroke="#2b2622" stroke-width="3.5"/><use href="#face" x="37" y="41" width="26" height="15"/></symbol>
+<symbol id="i-ramen" viewBox="0 0 100 100"><g stroke="#2b2622" stroke-width="3.5" stroke-linejoin="round"><rect x="16" y="20" width="68" height="64" rx="6" fill="#e8553b"/><path d="M28 66q5-9 11 0t11 0 11 0 11 0" fill="none" stroke="#fff" stroke-width="4"/></g><use href="#face" x="33" y="32" width="34" height="20"/></symbol>
+<symbol id="i-rice" viewBox="0 0 100 100"><g stroke="#2b2622" stroke-width="3.5" stroke-linejoin="round"><path d="M30 22h40l10 68H20z" fill="#f6efe0"/><rect x="34" y="14" width="32" height="10" rx="3" fill="#3f9b5a"/></g><g fill="#e3d3b0"><ellipse cx="40" cy="72" rx="3" ry="5"/><ellipse cx="50" cy="76" rx="3" ry="5"/><ellipse cx="60" cy="72" rx="3" ry="5"/></g><use href="#face" x="34" y="40" width="32" height="19"/></symbol>
+<symbol id="i-egg" viewBox="0 0 100 100"><g stroke="#2b2622" stroke-width="3.5" stroke-linejoin="round"><ellipse cx="30" cy="44" rx="12" ry="15" fill="#fff6e0"/><ellipse cx="70" cy="44" rx="12" ry="15" fill="#fff6e0"/><ellipse cx="50" cy="38" rx="12" ry="15" fill="#fff6e0"/><path d="M12 52h76l-8 34H20z" fill="#cfd8dc"/></g><use href="#face" x="34" y="60" width="32" height="19"/></symbol>
+<symbol id="i-tissue" viewBox="0 0 100 100"><g stroke="#2b2622" stroke-width="3.5" stroke-linejoin="round"><path d="M38 42q0-24 12-28 12 4 12 28z" fill="#fff"/><rect x="16" y="40" width="68" height="46" rx="6" fill="#7fc8e0"/></g><use href="#face" x="33" y="54" width="34" height="20"/></symbol>
+<symbol id="i-icecream" viewBox="0 0 100 100"><g stroke="#2b2622" stroke-width="3.5" stroke-linejoin="round"><path d="M32 50h36L50 94z" fill="#e3a560"/><circle cx="50" cy="38" r="22" fill="#f7a8c4"/></g><use href="#face" x="37" y="30" width="26" height="15"/></symbol>
+<symbol id="i-onigiri" viewBox="0 0 100 100"><g stroke="#2b2622" stroke-width="3.5" stroke-linejoin="round"><path d="M50 12 86 78q2 8-6 8H20q-8 0-6-8z" fill="#fff"/><rect x="34" y="60" width="32" height="26" fill="#2f4f3a"/></g><use href="#face" x="37" y="40" width="26" height="15"/></symbol>
+<symbol id="i-croissant" viewBox="0 0 100 100"><g stroke="#2b2622" stroke-width="3.5" stroke-linejoin="round"><path d="M10 64Q50 6 90 64Q72 76 50 58Q28 76 10 64z" fill="#e3a560"/><path d="M34 40l6 16M66 40l-6 16" fill="none"/></g><use href="#face" x="38" y="38" width="24" height="14"/></symbol>
+<symbol id="i-muffin" viewBox="0 0 100 100"><g stroke="#2b2622" stroke-width="3.5" stroke-linejoin="round"><path d="M26 56h48l-6 34H32z" fill="#f7a8c4"/><path d="M20 58q2-36 30-36t30 36z" fill="#d39a5a"/></g><use href="#face" x="35" y="36" width="30" height="18"/></symbol>
+<symbol id="i-berry" viewBox="0 0 100 100"><g stroke="#2b2622" stroke-width="3.5" stroke-linejoin="round"><path d="M50 26C26 22 16 46 30 66c8 14 16 24 20 26 4-2 12-12 20-26 14-20 4-44-20-40z" fill="#e8553b"/><path d="M50 28 38 16h10l2-10 2 10h10z" fill="#3f9b5a"/></g><g fill="#ffe37a"><circle cx="34" cy="56" r="2.5"/><circle cx="66" cy="56" r="2.5"/><circle cx="50" cy="80" r="2.5"/></g><use href="#face" x="36" y="42" width="28" height="17"/></symbol>
+<symbol id="i-tang" viewBox="0 0 100 100"><g stroke="#2b2622" stroke-width="3.5"><circle cx="50" cy="56" r="34" fill="#f39a2b"/><path d="M50 22c4-10 16-12 22-8-6 8-14 10-22 8z" fill="#5fb35b"/></g><use href="#face" x="31" y="48" width="38" height="22"/></symbol>
+<symbol id="i-thermo" viewBox="0 0 100 100"><g stroke="#2b2622" stroke-width="3.5"><rect x="38" y="8" width="24" height="70" rx="12" fill="#fff"/><circle cx="50" cy="80" r="13" fill="#e8553b"/><path d="M50 40v34" stroke="#e8553b" stroke-width="6"/></g><use href="#face" x="40" y="18" width="20" height="12"/></symbol>
+<symbol id="i-vitamin" viewBox="0 0 100 100"><g stroke="#2b2622" stroke-width="3.5"><rect x="30" y="14" width="40" height="16" rx="3" fill="#3f9b5a"/><rect x="26" y="28" width="48" height="62" rx="8" fill="#f5c842"/></g><text x="50" y="84" text-anchor="middle" font-family="Jua,sans-serif" font-size="13" fill="#2b2622">VITA</text><use href="#face" x="33" y="44" width="34" height="20"/></symbol>
+<symbol id="i-rose" viewBox="0 0 100 100"><g stroke="#2b2622" stroke-width="3.5" stroke-linejoin="round"><path d="M50 54v38" fill="none"/><ellipse cx="38" cy="74" rx="12" ry="5" fill="#5fb35b" transform="rotate(-30 38 74)"/><path d="M30 22q4 34 20 34t20-34q-10 8-20-4-10 12-20 4z" fill="#e8553b"/></g><use href="#face" x="40" y="34" width="20" height="12"/></symbol>
+<symbol id="i-sunf" viewBox="0 0 100 100"><g stroke="#2b2622" stroke-width="3.5"><path d="M50 60v34" fill="none"/><g fill="#f5c842"><circle cx="50" cy="12" r="10"/><circle cx="74" cy="22" r="10"/><circle cx="82" cy="40" r="10"/><circle cx="74" cy="58" r="10"/><circle cx="26" cy="58" r="10"/><circle cx="18" cy="40" r="10"/><circle cx="26" cy="22" r="10"/></g><circle cx="50" cy="38" r="20" fill="#a8673a"/></g><use href="#face" x="38" y="31" width="24" height="14"/></symbol>
+<symbol id="i-magazine" viewBox="0 0 100 100"><g stroke="#2b2622" stroke-width="3.5" stroke-linejoin="round"><rect x="20" y="12" width="60" height="78" rx="3" fill="#8a5bc4"/><rect x="28" y="20" width="44" height="12" fill="#fff"/><rect x="20" y="76" width="60" height="14" fill="#f5c842"/></g><use href="#face" x="34" y="50" width="32" height="19"/></symbol>
+<symbol id="i-engbook" viewBox="0 0 100 100"><g stroke="#2b2622" stroke-width="3.5" stroke-linejoin="round"><rect x="20" y="12" width="60" height="78" rx="4" fill="#f08a3a"/><path d="M32 12v78" fill="none"/></g><text x="56" y="42" text-anchor="middle" font-family="Jua,sans-serif" font-size="18" fill="#fff">ABC</text><use href="#face" x="40" y="56" width="32" height="19"/></symbol>
+<symbol id="i-socks" viewBox="0 0 100 100"><g stroke="#2b2622" stroke-width="3.5" stroke-linejoin="round"><path d="M30 10h30v46l16 14q8 10-2 18-6 4-14-2L34 70q-6-6-4-14z" fill="#3f7fd6"/><path d="M30 20h30" stroke-width="6" stroke="#fff"/></g><use href="#face" x="32" y="34" width="26" height="15"/></symbol>
+<symbol id="i-scarf" viewBox="0 0 100 100"><g stroke="#2b2622" stroke-width="3.5" stroke-linejoin="round"><path d="M18 26q32-16 64 0v16q-32-16-64 0z" fill="#e8553b"/><path d="M56 34h18v52H56z" fill="#e8553b"/><path d="M56 50h18M56 66h18" stroke="#fff" stroke-width="5"/></g><use href="#face" x="34" y="24" width="28" height="16"/></symbol>
+<symbol id="i-robot" viewBox="0 0 100 100"><g stroke="#2b2622" stroke-width="3.5"><path d="M50 14V4" fill="none"/><circle cx="50" cy="4" r="4" fill="#e8553b"/><rect x="28" y="14" width="44" height="32" rx="6" fill="#bfd3dd"/><rect x="22" y="50" width="56" height="40" rx="6" fill="#a9b8bd"/><circle cx="50" cy="70" r="7" fill="#f5c842"/></g><use href="#face" x="35" y="22" width="30" height="18"/></symbol>
+<symbol id="i-puzzle" viewBox="0 0 100 100"><g stroke="#2b2622" stroke-width="3.5"><rect x="14" y="14" width="36" height="36" fill="#e8553b"/><rect x="50" y="14" width="36" height="36" fill="#3f7fd6"/><rect x="14" y="50" width="36" height="36" fill="#f5c842"/><rect x="50" y="50" width="36" height="36" fill="#3f9b5a"/><circle cx="50" cy="32" r="7" fill="#e8553b"/><circle cx="32" cy="50" r="7" fill="#f5c842"/></g><use href="#face" x="54" y="58" width="28" height="17"/></symbol>
+<symbol id="i-baseball" viewBox="0 0 100 100"><circle cx="50" cy="52" r="38" fill="#fff" stroke="#2b2622" stroke-width="3.5"/><path d="M26 22q12 30 0 60M74 22q-12 30 0 60" fill="none" stroke="#e8553b" stroke-width="3" stroke-dasharray="5 4"/><use href="#face" x="34" y="44" width="32" height="19"/></symbol>
+<symbol id="i-shoes" viewBox="0 0 100 100"><g stroke="#2b2622" stroke-width="3.5" stroke-linejoin="round"><path d="M10 74V44q0-8 8-8h20q6 14 22 18l22 6q10 4 10 14z" fill="#e8553b"/><path d="M10 74h82v10H10z" fill="#fff"/></g><use href="#face" x="22" y="48" width="28" height="17"/></symbol>
+<symbol id="i-scissors" viewBox="0 0 100 100"><g stroke="#2b2622" stroke-width="3.5"><path d="M44 60 78 10M56 60 22 10" stroke-width="7" stroke-linecap="round"/><path d="M44 60 78 10M56 60 22 10" stroke="#cfd8dc" stroke-width="3" stroke-linecap="round"/><circle cx="36" cy="76" r="13" fill="none" stroke="#e8553b" stroke-width="7"/><circle cx="64" cy="76" r="13" fill="none" stroke="#e8553b" stroke-width="7"/></g><use href="#face" x="40" y="46" width="20" height="12"/></symbol>
+<symbol id="i-glue" viewBox="0 0 100 100"><g stroke="#2b2622" stroke-width="3.5"><rect x="34" y="10" width="32" height="20" rx="4" fill="#3f7fd6"/><rect x="32" y="28" width="36" height="62" rx="5" fill="#fff"/><rect x="32" y="58" width="36" height="16" fill="#f5c842"/></g><use href="#face" x="36" y="36" width="28" height="17"/></symbol>
+<symbol id="i-tofu" viewBox="0 0 100 100"><g stroke="#2b2622" stroke-width="3.5" stroke-linejoin="round"><path d="M20 38l14-12h46l-14 12z" fill="#fff"/><path d="M80 26v44l-14 14V38z" fill="#efe6cf"/><rect x="20" y="38" width="46" height="46" fill="#fff8e8"/></g><use href="#face" x="27" y="52" width="32" height="19"/></symbol>
+<symbol id="i-paste" viewBox="0 0 100 100"><g stroke="#2b2622" stroke-width="3.5" stroke-linejoin="round"><path d="M10 34h56l14 8v16l-14 8H10l6-16z" fill="#fff"/><rect x="80" y="40" width="12" height="20" rx="2" fill="#3f7fd6"/><path d="M24 42h34" stroke="#3f7fd6" stroke-width="5"/></g><use href="#face" x="30" y="48" width="26" height="15"/></symbol>
+<symbol id="i-cupnoodle" viewBox="0 0 100 100"><g stroke="#2b2622" stroke-width="3.5" stroke-linejoin="round"><path d="M22 28h56l-7 60H29z" fill="#fff"/><path d="M23.5 40h53l-1.8 16H25.3z" fill="#e8553b"/><ellipse cx="50" cy="28" rx="28" ry="6" fill="#f5c842"/></g><use href="#face" x="37" y="62" width="26" height="15"/></symbol>
+<symbol id="i-choco" viewBox="0 0 100 100"><g stroke="#2b2622" stroke-width="3.5"><rect x="24" y="12" width="52" height="76" rx="4" fill="#7a4a2a"/><path d="M24 30h52M50 12v40" fill="none" stroke-width="2.5"/><rect x="24" y="52" width="52" height="36" fill="#e8553b"/></g><use href="#face" x="36" y="60" width="28" height="17"/></symbol>
+<symbol id="i-sausage" viewBox="0 0 100 100"><g stroke="#2b2622" stroke-width="3.5"><ellipse cx="50" cy="60" rx="38" ry="22" fill="#e3a560"/><rect x="18" y="38" width="64" height="16" rx="8" fill="#d9442f"/></g><use href="#face" x="36" y="62" width="28" height="17"/></symbol>
+<symbol id="i-macaron" viewBox="0 0 100 100"><g stroke="#2b2622" stroke-width="3.5"><ellipse cx="50" cy="70" rx="34" ry="14" fill="#f7a8c4"/><rect x="18" y="52" width="64" height="12" fill="#fff"/><ellipse cx="50" cy="46" rx="34" ry="16" fill="#f7a8c4"/></g><use href="#face" x="37" y="38" width="26" height="15"/></symbol>
+<symbol id="i-peachf" viewBox="0 0 100 100"><g stroke="#2b2622" stroke-width="3.5"><path d="M50 26C28 22 14 40 18 60c4 20 20 30 32 30s28-10 32-30c4-20-10-38-32-34z" fill="#f9b49a"/><path d="M50 28q-6 30 0 60" fill="none" stroke-width="2"/><path d="M52 26c4-10 16-12 22-8-6 8-14 10-22 8z" fill="#5fb35b"/></g><use href="#face" x="54" y="50" width="24" height="14"/></symbol>
+<symbol id="i-kiwi" viewBox="0 0 100 100"><circle cx="50" cy="52" r="38" fill="#a8673a" stroke="#2b2622" stroke-width="3.5"/><circle cx="50" cy="52" r="30" fill="#8cc63f"/><circle cx="50" cy="52" r="8" fill="#f3f0c8"/><use href="#face" x="36" y="60" width="28" height="17"/></symbol>
+<symbol id="i-syrup" viewBox="0 0 100 100"><g stroke="#2b2622" stroke-width="3.5" stroke-linejoin="round"><rect x="38" y="6" width="24" height="14" rx="2" fill="#e8553b"/><path d="M40 20h20v8l10 8v52H30V36l10-8z" fill="#a8673a"/><rect x="30" y="52" width="40" height="22" fill="#fff"/></g><use href="#face" x="38" y="55" width="24" height="14"/></symbol>
+<symbol id="i-sanit" viewBox="0 0 100 100"><g stroke="#2b2622" stroke-width="3.5" stroke-linejoin="round"><path d="M44 30V18h-14" fill="none"/><rect x="40" y="18" width="20" height="14" fill="#fff"/><rect x="28" y="32" width="44" height="58" rx="8" fill="#bfe3f5"/></g><use href="#face" x="33" y="52" width="34" height="20"/></symbol>
+<symbol id="i-seeds" viewBox="0 0 100 100"><g stroke="#2b2622" stroke-width="3.5"><rect x="22" y="12" width="56" height="78" rx="4" fill="#f5c842"/><circle cx="50" cy="36" r="12" fill="#f7a8c4"/><circle cx="50" cy="36" r="5" fill="#f39a2b"/></g><use href="#face" x="35" y="60" width="30" height="18"/></symbol>
+<symbol id="i-lily" viewBox="0 0 100 100"><g stroke="#2b2622" stroke-width="3.5" stroke-linejoin="round"><path d="M50 60v32" fill="none"/><path d="M50 8l8 22 22-6-14 18 16 16-22-2-10 20-10-20-22 2 16-16-14-18 22 6z" fill="#fff"/></g><use href="#face" x="40" y="34" width="20" height="12"/></symbol>
+<symbol id="i-coloring" viewBox="0 0 100 100"><g stroke="#2b2622" stroke-width="3.5"><rect x="20" y="12" width="60" height="78" rx="4" fill="#fff"/><path d="M28 30h44" stroke="#e8553b" stroke-width="6"/><path d="M28 40h44" stroke="#f5c842" stroke-width="6"/><path d="M28 50h44" stroke="#3f9b5a" stroke-width="6"/></g><use href="#face" x="36" y="60" width="30" height="18"/></symbol>
+<symbol id="i-diary" viewBox="0 0 100 100"><g stroke="#2b2622" stroke-width="3.5"><rect x="20" y="12" width="58" height="78" rx="5" fill="#f7a8c4"/><rect x="70" y="40" width="16" height="22" rx="3" fill="#f5c842"/></g><use href="#face" x="30" y="44" width="34" height="20"/></symbol>
+<symbol id="i-gloves" viewBox="0 0 100 100"><g stroke="#2b2622" stroke-width="3.5" stroke-linejoin="round"><path d="M30 90V40q0-24 22-24t22 24v50z" fill="#3f9b5a"/><path d="M30 52q-14-4-14 8t14 12z" fill="#3f9b5a"/><path d="M30 80h44" stroke="#fff" stroke-width="5"/></g><use href="#face" x="37" y="38" width="30" height="18"/></symbol>
+<symbol id="i-umbrella" viewBox="0 0 100 100"><g stroke="#2b2622" stroke-width="3.5" stroke-linejoin="round"><path d="M50 50v34q0 8-8 8t-8-8" fill="none"/><path d="M10 52q0-38 40-38t40 38z" fill="#e8553b"/></g><use href="#face" x="34" y="28" width="32" height="19"/></symbol>
+<symbol id="i-doll" viewBox="0 0 100 100"><g stroke="#2b2622" stroke-width="3.5" stroke-linejoin="round"><path d="M30 90l8-38h24l8 38z" fill="#f7a8c4"/><path d="M26 34q0-24 24-24t24 24v14H26z" fill="#a8673a"/><circle cx="50" cy="34" r="18" fill="#fbe3c8"/></g><use href="#face" x="38" y="30" width="24" height="14"/></symbol>
+<symbol id="i-bubbles" viewBox="0 0 100 100"><g stroke="#2b2622" stroke-width="3"><rect x="18" y="40" width="34" height="50" rx="6" fill="#7fc8e0"/><rect x="26" y="30" width="18" height="12" fill="#f5c842"/><g fill="#e8f6f9" opacity=".9"><circle cx="70" cy="30" r="14"/><circle cx="80" cy="58" r="9"/><circle cx="62" cy="10" r="6"/></g></g><use href="#face" x="22" y="56" width="26" height="15"/></symbol>
+<symbol id="i-whistle" viewBox="0 0 100 100"><g stroke="#2b2622" stroke-width="3.5" stroke-linejoin="round"><path d="M56 40h34v16H64" fill="#f5c842"/><circle cx="40" cy="58" r="26" fill="#f5c842"/><path d="M14 34q-6-14 6-20" fill="none" stroke="#e8553b"/></g><use href="#face" x="27" y="52" width="26" height="15"/></symbol>
+<symbol id="i-wbottle" viewBox="0 0 100 100"><g stroke="#2b2622" stroke-width="3.5"><rect x="38" y="6" width="24" height="14" rx="3" fill="#3f7fd6"/><rect x="30" y="20" width="40" height="72" rx="10" fill="#7fc8e0"/></g><use href="#face" x="35" y="44" width="30" height="18"/></symbol>
+<symbol id="i-cpencil" viewBox="0 0 100 100"><g stroke="#2b2622" stroke-width="3"><path d="M28 50V22l5-10 5 10v28z" fill="#e8553b"/><path d="M45 50V18l5-10 5 10v32z" fill="#3f7fd6"/><path d="M62 50V22l5-10 5 10v28z" fill="#3f9b5a"/><rect x="18" y="46" width="64" height="44" rx="5" fill="#f5c842" stroke-width="3.5"/></g><use href="#face" x="34" y="58" width="32" height="19"/></symbol>
+<symbol id="i-pcase" viewBox="0 0 100 100"><g stroke="#2b2622" stroke-width="3.5"><rect x="10" y="30" width="80" height="44" rx="18" fill="#8a5bc4"/><path d="M20 40h60" stroke="#f5c842" stroke-width="4"/><circle cx="82" cy="40" r="4" fill="#f5c842"/></g><use href="#face" x="35" y="48" width="30" height="18"/></symbol>
+<symbol id="i-laver" viewBox="0 0 100 100"><g stroke="#2b2622" stroke-width="3.5"><rect x="22" y="14" width="56" height="20" fill="#2f4f3a"/><rect x="18" y="30" width="64" height="58" rx="6" fill="#e8553b"/></g><use href="#face" x="34" y="48" width="32" height="19"/></symbol>
+<symbol id="i-salt" viewBox="0 0 100 100"><g stroke="#2b2622" stroke-width="3.5"><path d="M32 30q0-16 18-16t18 16z" fill="#cfd8dc"/><rect x="28" y="30" width="44" height="60" rx="6" fill="#fff"/></g><g fill="#2b2622"><circle cx="44" cy="22" r="2"/><circle cx="56" cy="22" r="2"/></g><use href="#face" x="34" y="50" width="32" height="19"/></symbol>
+<symbol id="i-block" viewBox="0 0 100 100"><g stroke="#2b2622" stroke-width="3.5" stroke-linejoin="round"><rect x="14" y="56" width="36" height="34" fill="#e8553b"/><rect x="50" y="56" width="36" height="34" fill="#3f7fd6"/><rect x="31" y="20" width="38" height="36" fill="#f5c842"/></g><use href="#face" x="36" y="28" width="28" height="17"/></symbol>
+</svg>
+
+<div id="app">
+<style>
+#app{height:100%;display:grid;grid-template-rows:auto minmax(0,1fr) auto}
+.top{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;padding:8px max(16px,2vw);background:var(--red);color:#fff;border-bottom:4px solid var(--ink)}
+.top h1{margin:0 auto 0 0;font-size:24px;line-height:1.1;white-space:nowrap}
+.top h1 small{font-size:15px;margin-left:8px;opacity:.9}
+#sndt{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.tb.home{background:#fff;color:var(--ink)}
+.tb[hidden]{display:none}
+@media(max-width:1200px){.top h1{display:none}.tb.home{margin-right:auto}}
+@media(max-width:1100px){.top h1{font-size:20px}.top h1 small{display:none}.top{gap:6px 8px}.pill{padding:2px 9px;font-size:15px}}
+.pill{display:flex;align-items:center;gap:6px;background:var(--paper);color:var(--ink);border:3px solid var(--ink);border-radius:999px;padding:3px 12px;font-size:16px;white-space:nowrap;min-height:44px}
+.pill>svg{width:24px;height:24px;flex:none}
+button.pill{cursor:pointer;font:inherit}
+#lst{display:flex;gap:8px}
+#lst span{display:flex;align-items:center;gap:2px;opacity:.55}
+#lst span.got{opacity:1;color:var(--grn);font-weight:700}
+#lst svg{width:24px;height:24px}
+.tb{min-height:44px;padding:3px 14px;font-size:16px;background:var(--yel);border:3px solid var(--ink);border-radius:999px;box-shadow:0 3px 0 var(--ink);display:flex;align-items:center;gap:6px;white-space:nowrap}
+.tb svg{width:20px;height:20px}
+.tb[aria-pressed=false]{background:#e8ded0}
+</style>
+<header class="top">
+<button class="tb j home" id="homeb" hidden><svg viewBox="0 0 24 24"><path d="M3 11 12 3l9 8v10h-6v-6H9v6H3z" fill="currentColor"/></svg>처음으로</button>
+<h1 class="j">귤이의 우리 동네 심부름<small id="ttlm">초급 1단계</small></h1>
+<button class="pill" id="lstb"><span class="j">쪽지</span><span id="lst" class="j"></span></button>
+<div class="pill"><svg viewBox="0 0 24 24"><rect x="2" y="6" width="20" height="14" rx="3" fill="#c98a4b" stroke="#2b2622" stroke-width="2"/><rect x="14" y="10" width="8" height="6" rx="2" fill="#f5c842" stroke="#2b2622" stroke-width="2"/></svg><span class="j" id="wtot">5,000원</span></div>
+<div class="pill"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="#e8553b" stroke-width="3"/><circle cx="12" cy="12" r="4" fill="#e8553b"/></svg><span class="j">도장 <span id="stn">0/3</span></span><span id="lst2" class="ls2" aria-label="이번 심부름 별"></span></div>
+<button class="tb j" id="hlp">도움말 中文</button>
+<button class="tb j" id="snd" aria-pressed="true"><svg viewBox="0 0 24 24"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path d="M16 8.5a5 5 0 0 1 0 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span id="sndt">소리 켜짐</span></button>
+</header>
+
+<style>
+.stage{position:relative;overflow:hidden;background:#dff1e6}
+.stage>svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+.stage.map{overflow-x:auto;overflow-y:hidden;-webkit-overflow-scrolling:touch}
+.stage.map>svg{position:static;height:100%;width:auto;max-width:none;aspect-ratio:1560/640;margin:0 auto}
+.bld{cursor:pointer}
+.bld:hover .wallr,.bld:focus .wallr{fill:#fff}
+.bld:focus{outline:none}
+.bld.pulse{animation:pul 1.2s ease-in-out infinite;transform-box:fill-box;transform-origin:50% 100%}
+@keyframes pul{50%{transform:scale(1.035)}}
+.pl{transition:transform .6s ease-in-out}
+.item{cursor:pointer;transform-box:fill-box;transform-origin:50% 100%}
+.item .slot{fill:transparent;stroke:none}
+.pickon .item .slot{stroke:#f5c842;stroke-width:4;stroke-dasharray:10 8}
+.item.sel .slot{stroke:#7be08f;stroke-width:6;stroke-dasharray:none;fill:rgba(255,255,255,.15)}
+.item.bad{animation:shk .45s}
+.item.pop{animation:pop .4s}
+@keyframes shk{20%,60%{transform:translateX(-8px)}40%,80%{transform:translateX(8px)}}
+@keyframes pop{50%{transform:scale(1.12)}}
+.stamp{position:absolute;left:50%;top:46%;width:min(40%,250px);translate:-50% -50%;animation:stp 1.9s ease-out forwards;pointer-events:none}
+@keyframes stp{0%{transform:scale(2.2) rotate(-20deg);opacity:0}25%{transform:scale(1) rotate(-8deg);opacity:1}80%{opacity:1}100%{opacity:0;transform:scale(1) rotate(-8deg)}}
+</style>
+<main class="stage" id="stage"></main>
+
+<style>
+.dlg{display:grid;grid-template-columns:88px minmax(0,1fr);gap:14px;padding:12px max(16px,3vw) 14px;background:var(--paper);border-top:4px solid var(--ink);max-height:min(48vh,360px);overflow:auto}
+.por{width:88px;height:88px;border:3px solid var(--ink);border-radius:50%;background:#fde8cf;overflow:hidden}
+.por svg{width:100%;height:100%;display:block}
+.who{font-size:17px;color:var(--red)}
+.who small{color:var(--soft);margin-left:8px;font:14px 'Gowun Dodum',sans-serif}
+.lr{display:flex;align-items:center;gap:10px}
+.line{margin:0;font-size:clamp(22px,2.8vw,30px);line-height:1.25}
+.tr{margin:2px 0 0;color:var(--soft);font-size:16px}
+.tr:empty{display:none}
+.spk{flex:none;width:48px;height:48px;border:3px solid var(--ink);border-radius:50%;background:var(--yel);display:grid;place-items:center;box-shadow:0 3px 0 var(--ink);padding:0}
+.spk svg{width:24px;height:24px}
+.spk.sm{width:44px;height:44px;background:#fff}
+.trb{flex:none;min-height:44px;padding:4px 12px;border:3px solid var(--ink);border-radius:999px;background:#fff;font-size:16px;box-shadow:0 3px 0 var(--ink);white-space:nowrap}
+.trb[aria-pressed=true]{background:#e3f2f6}
+.trb[hidden]{display:none}
+.lr{flex-wrap:wrap}
+.wv{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:10px;padding:8px;border-radius:12px;background:#fff6e4}
+.wv .bill,.wv .coin{box-shadow:none;display:inline-grid;place-items:center}
+.stars3{display:flex;gap:6px;margin-top:10px}
+.stars3 svg{width:48px;height:48px}
+.sm2{min-height:44px;padding:4px 12px;font-size:16px}
+.hand{animation:tap .9s ease-in-out infinite}
+@keyframes tap{50%{transform:translateY(-14px)}}
+.bld2 .slots{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px;min-height:60px;padding:8px;border:3px dashed #c9b79c;border-radius:12px;background:#fff6e4}
+.slot2{min-width:64px;min-height:44px;padding:4px 12px;border-radius:10px;background:#efe6d6;display:grid;place-items:center;font:22px Jua,sans-serif}
+.slot2.on{background:#fff;border:3px solid var(--ink)}
+.cards{display:flex;flex-wrap:wrap;gap:10px;margin-top:10px;align-items:center}
+.card2{min-height:56px;min-width:64px;padding:6px 16px;font-size:24px;background:#fff1c2;border:3px solid var(--ink);border-radius:12px;box-shadow:0 4px 0 var(--ink)}
+.card2:disabled{opacity:.3}
+.dlg.mini #hint,.dlg.mini #acts,.dlg.mini #tr,.dlg.mini #fb{display:none}
+.rk{font-size:14px;color:var(--soft);white-space:nowrap}
+.fi .rk{display:block}
+.coin.c500{width:56px;height:56px;box-shadow:inset 0 0 0 4px #ececec,inset 0 0 0 6px #9a9a9a,0 3px 0 var(--ink)}
+.coin.c100{outline:2px dashed #8a8a8a;outline-offset:-9px}
+.conf{position:fixed;inset:0;pointer-events:none;z-index:40;overflow:hidden}
+.conf i{position:absolute;top:-20px;width:10px;height:16px;border-radius:2px;animation:fall 2.6s linear forwards}
+@keyframes fall{to{transform:translateY(110vh) rotate(540deg)}}
+@media (prefers-reduced-motion:reduce){.conf{display:none}}
+.nwl{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.nw{display:flex;align-items:center;gap:4px;border:2px solid var(--ink);border-radius:999px;background:#fff;padding:2px 10px 2px 4px;font:16px Jua,sans-serif;min-height:40px}
+.nw svg{width:32px;height:32px}
+.cq{margin:8px 0 0;padding-left:1.4em}.cq li{margin:8px 0;font-size:18px}.cq small{display:block;color:var(--soft);font-size:14px}
+.letter .lt{padding:14px 18px}.letter li{margin:6px 0}.letter small{color:var(--soft)}.sg{text-align:right;font-family:Jua,sans-serif}.cpm{color:var(--grn);min-height:1.4em}
+.ls2{display:inline-flex;gap:1px;margin-left:6px}.ls2 svg{width:16px;height:16px}
+.cat{cursor:pointer}
+.hint{margin:10px 0 0;padding:8px 12px;background:#e3f2f6;border-left:6px solid var(--teal);border-radius:8px;font-size:17px}
+.hint[hidden]{display:none}
+.dlg small{display:block;font:14px/1.35 'Gowun Dodum',sans-serif;color:var(--soft)}
+.fb{margin:8px 0 0;padding:8px 12px;background:#ffe3db;border-left:6px solid var(--red);border-radius:8px;font-size:17px}
+.fb:empty{display:none}
+.chs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:10px;margin-top:12px}
+.ch{display:flex;gap:8px;align-items:center}
+.opt{flex:1;min-height:58px;padding:8px 14px;font-size:22px;text-align:left;background:#fff;border:3px solid var(--ink);border-radius:16px;box-shadow:0 4px 0 var(--ink)}
+.opt:active{translate:0 3px;box-shadow:0 1px 0 var(--ink)}
+.opt.ok{background:#c9f0d2}
+.opt.no{background:#ffd9d0;animation:shk .4s}
+.opt:disabled{cursor:default}
+.nxr{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
+.nx{min-height:56px;padding:8px 22px;font-size:21px;background:var(--red);color:#fff;border:3px solid var(--ink);border-radius:16px;box-shadow:0 4px 0 var(--ink)}
+.dlg .nx small{color:#ffe7df}
+.nx.alt{background:var(--yel);color:var(--ink)}
+.dlg .nx.alt small{color:var(--soft)}
+.pay{margin-top:8px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 16px;align-items:center}
+.pbt{justify-content:flex-end}
+@media(max-width:700px){.pay{grid-template-columns:minmax(0,1fr)}.pbt{justify-content:flex-start}}
+.prow{display:flex;flex-wrap:wrap;gap:4px 18px;align-items:center;font-size:17px}
+.prow small,.wal small,.tray small{display:inline;margin-left:4px}
+.prow b{font:26px Jua,sans-serif;white-space:nowrap}
+.prow b.pr{color:var(--red)}
+.tray{min-height:64px;display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:8px;border:3px dashed #c9b79c;border-radius:14px;background:#fff6e4}
+.tray .empty{color:var(--soft)}
+.wal{display:flex;flex-wrap:wrap;gap:12px 16px;align-items:center}
+.wi{display:flex;align-items:center;gap:4px}
+.cnt{font:20px Jua,sans-serif}
+.bill{width:94px;height:46px;padding:0;border:3px solid var(--ink);border-radius:6px;background:linear-gradient(135deg,#b9d9ee,#7fb2d6);font:18px Jua,sans-serif;display:grid;place-items:center;box-shadow:0 3px 0 var(--ink)}
+.bill span{background:#fff;border-radius:4px;padding:0 5px;font-size:16px}
+.bill.b5000{background:linear-gradient(135deg,#f6c9a0,#e89a5e)}
+.bill.b10000{background:linear-gradient(135deg,#c7e6bd,#7fbf74)}
+.coin{width:52px;height:52px;padding:0;border-radius:50%;border:3px solid var(--ink);background:radial-gradient(circle at 35% 30%,#fff,#bdbdbd);font:18px Jua,sans-serif;box-shadow:0 3px 0 var(--ink)}
+.coin.c100{width:46px;height:46px;font-size:16px}
+.wal button:disabled{opacity:.35;cursor:default}
+.pbt{display:flex;gap:10px;flex-wrap:wrap}
+.sec{min-height:56px;padding:8px 18px;font-size:19px;background:#fff;border:3px solid var(--ink);border-radius:16px;box-shadow:0 4px 0 var(--ink)}
+@media(max-width:600px){.dlg{grid-template-columns:56px minmax(0,1fr);gap:10px}.por{width:56px;height:56px}.top h1{font-size:20px}.opt{font-size:19px}.pill{font-size:14px;padding:2px 8px}}
+</style>
+<section class="dlg" id="dlg" aria-live="polite">
+<div class="por" id="por"></div>
+<div>
+<div class="who j" id="who"></div>
+<div class="lr"><p class="line j" id="line"></p><button class="trb j" id="trb" aria-pressed="false">번역 보기</button><button class="trb j" id="fold" hidden>접기</button><button class="spk" id="spk" aria-label="다시 듣기"><svg viewBox="0 0 24 24"><path d="M4 9h4l5-4v14l-5-4H4z" fill="#2b2622"/><path d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="#2b2622" stroke-width="2" stroke-linecap="round"/></svg></button></div>
+<p class="tr" id="tr"></p>
+<div class="hint" id="hint" hidden></div>
+<div class="fb" id="fb"></div>
+<div id="acts"></div>
+</div>
+</section>
+</div>
+
+<style>
+.ov{position:fixed;inset:0;z-index:20;display:grid;place-items:center;padding:16px;background:rgba(43,38,34,.55);overflow:auto}
+.ov[hidden]{display:none}
+.card{width:min(100%,780px);max-height:100%;overflow:auto;background:var(--paper);border:4px solid var(--ink);border-radius:24px;padding:clamp(16px,3vw,28px);box-shadow:0 8px 0 var(--ink)}
+.hero{height:clamp(110px,22vw,165px)}
+.hero svg{width:100%;height:100%}
+.card h2{font-size:clamp(38px,6vw,54px);margin:4px 0;line-height:1.05;color:var(--red);font-weight:400}
+.card p{margin:4px 0 0}
+.fld{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin:14px 0 0}
+.fld>label,.fld>span{font:20px Jua,sans-serif;min-width:5.5em}
+.card input{font:20px 'Gowun Dodum',sans-serif;padding:8px 14px;border:3px solid var(--ink);border-radius:12px;min-height:50px;width:min(100%,240px);background:#fff}
+.seg{display:flex;flex-wrap:wrap;gap:6px}
+.seg button{min-height:48px;padding:4px 18px;border:3px solid var(--ink);border-radius:999px;background:#fff;font-size:18px}
+.seg button[aria-pressed=true]{background:var(--teal);color:#fff}
+.gob{display:flex;gap:10px}.gob .go{flex:1}
+.lv{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:16px 0}
+.lv>*{border:3px solid var(--ink);border-radius:16px;padding:10px 12px;background:#fff;text-align:left;min-height:64px}
+.lv button[aria-pressed=true]{background:#fff1c2;box-shadow:0 4px 0 var(--ink)}
+.lv button.lk{opacity:.55;background:#f1ece4;cursor:not-allowed}
+.unl{margin:6px 0 0;padding:6px 12px;border-radius:10px;background:#e3f2f6;font-size:15px}
+.vnote{margin:12px 0 0;padding:8px 12px;border-radius:10px;background:#ffe3db;font-size:15px}
+.cert{margin:0 0 14px;padding:22px 20px;border:6px double #c9952f;border-radius:14px;background:#fffdf3;text-align:center}
+.cert p{margin:6px 0}
+.cert .ct{font-size:clamp(34px,6vw,46px);color:#b8402b;letter-spacing:.3em;margin:0}
+.cert .cn{font-size:30px}
+.cert .cs{font-size:24px;color:#c9952f}
+.cert .cd{color:var(--soft);font-size:15px}
+.rh{font-size:24px;font-weight:400;margin:14px 0 0}
+.rh2{margin:14px 0 0;font-size:18px;color:var(--grn)}
+.rc.err{border-color:var(--red);background:#fff4f1}
+.rc .cnt2{color:var(--red)}
+.lv b{font:22px Jua,sans-serif;display:block}
+.lv span{font-size:14px;color:var(--soft)}
+.go{width:100%;min-height:64px;font-size:28px}
+.cred{margin:12px 0 0;font-size:14px;color:var(--soft);text-align:right}
+@media(max-width:560px){.lv{grid-template-columns:1fr}}
+</style>
+<div class="ov" id="ttl">
+<div class="card">
+<div class="hero" id="hero"></div>
+<h2 class="j" id="ttlh">귤이의 우리 동네 심부름</h2>
+<p>엄마가 주는 쪽지를 보고 알맞은 가게를 찾아가요. 한국어로 물건을 사서 집으로 돌아오면 한 곳 클리어! 동네 가게 11곳을 모두 클리어하면 초급 완료예요.</p>
+<div class="fld"><label for="nm">내 이름</label><input id="nm" maxlength="8" placeholder="귤이" autocomplete="off"></div>
+<div class="fld"><span>도움말</span><div class="seg" id="seg"><button data-l="zh" aria-pressed="true">中文</button><button data-l="en" aria-pressed="false">English</button><button data-l="vi" aria-pressed="false">Tiếng Việt</button><button data-l="ru" aria-pressed="false">Русский</button><button data-l="off" aria-pressed="false">끄기</button></div></div>
+<div class="fld"><span>부탁하는 사람</span><div class="seg" id="guard"><button data-gd="mom" aria-pressed="true">엄마</button><button data-gd="dad" aria-pressed="false">아빠</button><button data-gd="gma" aria-pressed="false">할머니</button><button data-gd="gpa" aria-pressed="false">할아버지</button></div></div>
+<div class="fld"><span>목소리</span><div class="seg" id="voice"><button data-v="0" aria-pressed="true">보통</button><button data-v="1" aria-pressed="false">천천히</button></div></div>
+<div class="fld"><span>넘기기</span><div class="seg" id="speed"><button data-f="0" aria-pressed="true">보통</button><button data-f="1" aria-pressed="false">빠르게</button></div></div>
+<div class="fld"><span>오늘 목표</span><div class="seg" id="goal"><button data-g="0" aria-pressed="true">끝까지</button><button data-g="3" aria-pressed="false">3곳</button><button data-g="5" aria-pressed="false">5곳</button></div></div>
+<div class="lv" id="lv">
+<button data-lv="beg" aria-pressed="true"><b>초급</b><span>가게 1곳 · 물건 1~3가지 · 진열대 4칸 · <span id="prog-beg">0/11 완료</span></span></button>
+<button data-lv="mid" aria-pressed="false"><b>중급</b><span>가게 2곳 · 물건 3~5가지 · 진열대 6칸 · <span id="prog-mid">0/11 완료</span></span></button>
+<button data-lv="adv" aria-pressed="false"><b>고급</b><span>가게 3곳 · 물건 4~6가지 · 진열대 8칸 · <span id="prog-adv">0/11 완료</span></span></button>
+</div>
+<div class="gob"><button class="nx j go" id="go">시작하기</button><button class="sec j" id="restart" hidden>처음부터 다시</button></div>
+<p class="vnote" id="vnote" hidden>이 기기에는 한국어 읽어 주기 목소리가 없어서 소리가 나지 않을 수 있어요. 기기 설정에서 한국어 음성(TTS)을 추가해 주세요.</p>
+<p class="cred">만든 사람: 서울영림초등학교 오증교 · <a href="mailto:ohjk27@gmail.com">ohjk27@gmail.com</a><br>유튜브 <a href="https://youtube.com/@jjingssaem" target="_blank" rel="noopener">찡쌤의 한국어교실</a></p>
+</div>
+</div>
+
+<style>
+.fly{padding:0;background:#3fb0e0}
+.fh{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:14px 20px;background:var(--yel);border-bottom:4px solid var(--ink)}
+.fh h2{margin:0;font-size:clamp(30px,5vw,44px)}
+.fh h2 small{display:block;font:15px 'Gowun Dodum',sans-serif;color:var(--soft)}
+.fs{margin:14px;background:#fff;border:3px solid var(--ink);border-radius:16px;overflow:hidden}
+.fs h3{margin:0;padding:6px 14px;background:var(--red);color:#fff;font:22px Jua,sans-serif}
+.fg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;padding:8px}
+.fi{border:0;background:none;display:grid;justify-items:center;gap:2px;padding:6px;border-radius:12px}
+.fi:hover{background:#fff6e4}
+.fi svg{width:68px;height:68px}
+.fi b{font:20px Jua,sans-serif}
+.fi span.got{background:var(--grn)!important}
+.fi span{background:var(--red);color:#fff;font:17px Jua,sans-serif;border-radius:999px;padding:1px 10px;white-space:nowrap}
+.fi small{font-size:13px;color:var(--soft)}
+@media(max-width:520px){.fg{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.rv{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:10px;margin-top:12px}
+.rc{border:3px solid var(--ink);border-radius:14px;background:#fff;padding:10px 12px;display:flex;gap:10px;align-items:center;justify-content:space-between}
+.rc b{font:22px Jua,sans-serif;display:block}
+.rc small{color:var(--soft);font-size:14px;display:block}
+.stamps{display:flex;flex-wrap:wrap;gap:10px;margin:10px 0}
+.stamps.many svg{width:clamp(56px,11vw,72px)}
+.stamps svg{width:clamp(70px,16vw,100px)}
+.rbt{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+.next{margin-top:12px;font-size:15px;color:var(--soft)}
+</style>
+<div class="ov" id="fly" hidden><div class="card fly" id="flyc"></div></div>
+<div class="ov" id="rev" hidden><div class="card" id="revc"></div></div>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const L=(ko,zh,en,vi,ru)=>({ko,zh,en,vi:vi===undefined?en:vi,ru:ru===undefined?en:ru});
+const INK='#2b2622';
+const IT={milk:{ko:'우유',zh:'牛奶',a:'milk',p:1500},water:{ko:'물',zh:'水',a:'water',p:1000},juice:{ko:'주스',zh:'果汁',a:'juice',p:2000},snack:{ko:'과자',zh:'饼干',a:'a snack',p:1500},
+apple:{ko:'사과',zh:'苹果',a:'an apple',p:1000},banana:{ko:'바나나',zh:'香蕉',a:'a banana',p:2000},grape:{ko:'포도',zh:'葡萄',a:'grapes',p:3000},melon:{ko:'수박',zh:'西瓜',a:'a watermelon',p:9000},
+bread:{ko:'빵',zh:'面包',a:'bread',p:2000},cake:{ko:'케이크',zh:'蛋糕',a:'a cake',p:5000},donut:{ko:'도넛',zh:'甜甜圈',a:'a donut',p:1500},cookie:{ko:'쿠키',zh:'曲奇',a:'a cookie',p:1000},
+pill:{ko:'약',zh:'药',a:'medicine',p:3000},band:{ko:'밴드',zh:'创可贴',a:'bandages',p:2000},mask:{ko:'마스크',zh:'口罩',a:'a mask',p:1000},cream:{ko:'연고',zh:'药膏',a:'ointment',p:4000},
+flower:{ko:'꽃',zh:'花',a:'a flower',p:3000},pot:{ko:'화분',zh:'花盆',a:'a plant pot',p:5000},cactus:{ko:'선인장',zh:'仙人掌',a:'a cactus',p:4000},tulip:{ko:'튤립',zh:'郁金香',a:'a tulip',p:2000},
+book:{ko:'책',zh:'书',a:'a book',p:8000},story:{ko:'동화책',zh:'童话书',a:'a storybook',p:9000},comic:{ko:'만화책',zh:'漫画书',a:'a comic book',p:5000},dict:{ko:'사전',zh:'词典',a:'a dictionary',p:9000},
+shirt:{ko:'티셔츠',zh:'T恤',a:'a T-shirt',p:9000},dress:{ko:'원피스',zh:'连衣裙',a:'a dress',p:9000},pants:{ko:'바지',zh:'裤子',a:'pants',p:8000},hat:{ko:'모자',zh:'帽子',a:'a cap',p:5000},
+bear:{ko:'곰 인형',zh:'玩具熊',a:'a teddy bear',p:9000},ball:{ko:'공',zh:'球',a:'a ball',p:3000},car:{ko:'자동차',zh:'玩具车',a:'a toy car',p:5000},block:{ko:'블록',zh:'积木',a:'blocks',p:7000},
+soccer:{ko:'축구공',zh:'足球',a:'a soccer ball',p:9000},bball:{ko:'농구공',zh:'篮球',a:'a basketball',p:9000},racket:{ko:'라켓',zh:'球拍',a:'a racket',p:8000},rope:{ko:'줄넘기',zh:'跳绳',a:'a jump rope',p:3000},
+ramen:{ko:'라면',zh:'方便面',a:'instant noodles',p:1000},rice:{ko:'쌀',zh:'大米',a:'rice',p:9000},egg:{ko:'달걀',zh:'鸡蛋',a:'eggs',p:6000},tissue:{ko:'휴지',zh:'纸巾',a:'tissues',p:3000},
+pencil:{ko:'연필',zh:'铅笔',a:'a pencil',p:500},note:{ko:'공책',zh:'本子',a:'a notebook',p:1000},eraser:{ko:'지우개',zh:'橡皮',a:'an eraser',p:500},ruler:{ko:'자',zh:'尺子',a:'a ruler',p:1000},
+icecream:{ko:'아이스크림',zh:'冰淇淋',a:'an ice cream',p:1500},onigiri:{ko:'삼각김밥',zh:'三角饭团',a:'a rice ball',p:1200},croissant:{ko:'크루아상',zh:'可颂',a:'a croissant',p:2500},muffin:{ko:'머핀',zh:'松饼',a:'a muffin',p:2000},
+berry:{ko:'딸기',zh:'草莓',a:'strawberries',p:6000},tang:{ko:'귤',zh:'橘子',a:'tangerines',p:3000},thermo:{ko:'체온계',zh:'体温计',a:'a thermometer',p:9000},vitamin:{ko:'비타민',zh:'维生素',a:'vitamins',p:7000},
+rose:{ko:'장미',zh:'玫瑰',a:'a rose',p:2500},sunf:{ko:'해바라기',zh:'向日葵',a:'a sunflower',p:3500},magazine:{ko:'잡지',zh:'杂志',a:'a magazine',p:6000},engbook:{ko:'영어책',zh:'英语书',a:'an English book',p:9000},
+socks:{ko:'양말',zh:'袜子',a:'socks',p:2000},scarf:{ko:'목도리',zh:'围巾',a:'a scarf',p:8000},robot:{ko:'로봇',zh:'机器人',a:'a robot',p:9000},puzzle:{ko:'퍼즐',zh:'拼图',a:'a puzzle',p:6000},
+baseball:{ko:'야구공',zh:'棒球',a:'a baseball',p:4000},shoes:{ko:'운동화',zh:'运动鞋',a:'sneakers',p:9000},scissors:{ko:'가위',zh:'剪刀',a:'scissors',p:1500},glue:{ko:'풀',zh:'胶棒',a:'a glue stick',p:700},
+tofu:{ko:'두부',zh:'豆腐',a:'tofu',p:1800},paste:{ko:'치약',zh:'牙膏',a:'toothpaste',p:2500},
+cupnoodle:{ko:'컵라면',zh:'杯面',a:'a cup of noodles',p:1300},choco:{ko:'초콜릿',zh:'巧克力',a:'a chocolate bar',p:1200},sausage:{ko:'소시지빵',zh:'香肠面包',a:'a sausage bun',p:2300},macaron:{ko:'마카롱',zh:'马卡龙',a:'a macaron',p:1800},
+peachf:{ko:'복숭아',zh:'桃子',a:'a peach',p:4000},kiwi:{ko:'키위',zh:'猕猴桃',a:'a kiwi',p:2500},syrup:{ko:'기침약',zh:'止咳药',a:'cough syrup',p:6500},sanit:{ko:'손소독제',zh:'洗手液',a:'hand sanitizer',p:3500},
+seeds:{ko:'씨앗',zh:'种子',a:'seeds',p:1500},lily:{ko:'백합',zh:'百合',a:'a lily',p:4500},coloring:{ko:'색칠북',zh:'涂色书',a:'a coloring book',p:4500},diary:{ko:'일기장',zh:'日记本',a:'a diary',p:3000},
+gloves:{ko:'장갑',zh:'手套',a:'gloves',p:5000},umbrella:{ko:'우산',zh:'雨伞',a:'an umbrella',p:7000},doll:{ko:'인형',zh:'娃娃',a:'a doll',p:8500},bubbles:{ko:'비눗방울',zh:'泡泡水',a:'bubbles',p:2500},
+whistle:{ko:'호루라기',zh:'哨子',a:'a whistle',p:1500},wbottle:{ko:'물병',zh:'水壶',a:'a water bottle',p:4500},cpencil:{ko:'색연필',zh:'彩色铅笔',a:'colored pencils',p:3500},pcase:{ko:'필통',zh:'笔袋',a:'a pencil case',p:4500},
+laver:{ko:'김',zh:'海苔',a:'seaweed',p:3500},salt:{ko:'소금',zh:'盐',a:'salt',p:1500},
+food:{ko:'사료',zh:'宠物粮',a:'pet food',p:7000},leash:{ko:'목줄',zh:'牵引绳',a:'a leash',p:6000},bowl:{ko:'어항',zh:'鱼缸',a:'a fishbowl',p:9000},bone:{ko:'뼈다귀',zh:'骨头玩具',a:'a toy bone',p:2000}};
+const VIRU={milk:['sữa','молоко'],water:['nước','вода'],juice:['nước ép','сок'],snack:['bim bim','чипсы'],apple:['táo','яблоко'],banana:['chuối','бананы'],grape:['nho','виноград'],melon:['dưa hấu','арбуз'],bread:['bánh mì','хлеб'],cake:['bánh kem','торт'],donut:['bánh donut','пончик'],cookie:['bánh quy','печенье'],pill:['thuốc','лекарство'],band:['băng cá nhân','пластырь'],mask:['khẩu trang','маска'],cream:['thuốc mỡ','мазь'],flower:['hoa','цветок'],pot:['chậu cây','цветок в горшке'],cactus:['xương rồng','кактус'],tulip:['hoa tulip','тюльпан'],book:['sách','книга'],story:['truyện cổ tích','книга сказок'],comic:['truyện tranh','комикс'],dict:['từ điển','словарь'],shirt:['áo phông','футболка'],dress:['váy','платье'],pants:['quần','брюки'],hat:['mũ lưỡi trai','кепка'],bear:['gấu bông','плюшевый мишка'],ball:['quả bóng','мяч'],car:['ô tô đồ chơi','игрушечная машинка'],block:['đồ chơi xếp hình','кубики'],soccer:['bóng đá','футбольный мяч'],bball:['bóng rổ','баскетбольный мяч'],racket:['vợt','ракетка'],rope:['dây nhảy','скакалка'],pencil:['bút chì','карандаш'],note:['vở','тетрадь'],eraser:['tẩy','ластик'],ruler:['thước kẻ','линейка'],ramen:['mì gói','лапша рамён'],rice:['gạo','рис'],egg:['trứng','яйца'],tissue:['khăn giấy','салфетки'],food:['thức ăn cho thú cưng','корм'],leash:['dây dắt','поводок'],bowl:['bể cá','аквариум'],bone:['xương đồ chơi','игрушечная косточка'],icecream:['kem','мороженое'],onigiri:['cơm nắm tam giác','онигири'],croissant:['bánh sừng bò','круассан'],muffin:['bánh muffin','маффин'],berry:['dâu tây','клубника'],tang:['quýt','мандарины'],thermo:['nhiệt kế','градусник'],vitamin:['vitamin','витамины'],rose:['hoa hồng','роза'],sunf:['hoa hướng dương','подсолнух'],magazine:['tạp chí','журнал'],engbook:['sách tiếng Anh','книга на английском'],socks:['tất','носки'],scarf:['khăn quàng cổ','шарф'],robot:['rô-bốt','робот'],puzzle:['tranh ghép','пазл'],baseball:['bóng chày','бейсбольный мяч'],shoes:['giày thể thao','кроссовки'],scissors:['kéo','ножницы'],glue:['hồ dán','клей-карандаш'],tofu:['đậu phụ','тофу'],paste:['kem đánh răng','зубная паста'],cupnoodle:['mì ly','лапша в стаканчике'],choco:['sô-cô-la','шоколадка'],sausage:['bánh mì xúc xích','булочка с сосиской'],macaron:['bánh macaron','макарон'],peachf:['đào','персик'],kiwi:['kiwi','киви'],syrup:['thuốc ho','сироп от кашля'],sanit:['nước rửa tay','антисептик'],seeds:['hạt giống','семена'],lily:['hoa loa kèn','лилия'],coloring:['sách tô màu','раскраска'],diary:['nhật ký','дневник'],gloves:['găng tay','перчатки'],umbrella:['ô','зонтик'],doll:['búp bê','кукла'],bubbles:['nước thổi bong bóng','мыльные пузыри'],whistle:['còi','свисток'],wbottle:['bình nước','бутылка для воды'],cpencil:['bút chì màu','цветные карандаши'],pcase:['hộp bút','пенал'],laver:['rong biển','нори'],salt:['muối','соль']};
+Object.keys(VIRU).forEach(k=>{if(IT[k]){IT[k].vi=VIRU[k][0];IT[k].ru=VIRU[k][1]}});
+const SH={
+conv:{name:L('편의점','便利店','Convenience store'),keeper:L('파인애플 아저씨','菠萝叔叔','Mr. Pineapple'),kc:'pine',items:['milk','water','juice','snack'],want:'milk',inn:'#e7f3ea',tile:'#cdeccf',wall:'#f4f4ef',aw:['#3f9b5a','#fff'],dark:'#e8553b',door:'#bfe3ec'},
+bakery:{name:L('빵집','面包店','Bakery'),keeper:L('감자 제빵사','土豆面包师','Baker Potato'),kc:'pot',items:['bread','cake','donut','cookie'],want:'bread',inn:'#fbe4d2',tile:'#f7cfb2',wall:'#f3dcc0',aw:['#e8803b','#f8e3b5'],dark:'#8a4b2a',door:'#8a4b2a'},
+fruit:{name:L('과일 가게','水果店','Fruit shop'),keeper:L('토마토 아주머니','番茄阿姨','Mrs. Tomato'),kc:'tom',items:['apple','banana','grape','melon'],want:'apple',inn:'#fdf3cf',tile:'#f9e08f',wall:'#f4faec',aw:['#f5c842','#fff'],dark:'#2e7a45',door:'#bfe3ec'},
+pharm:{name:L('약국','药店','Pharmacy'),keeper:L('달걀 약사','鸡蛋药剂师','Pharmacist Egg'),kc:'egg',items:['pill','band','mask','cream'],inn:'#dff2ec',tile:'#bfe6da',wall:'#e6f4ef',aw:['#2f9a7e','#fff'],dark:'#2f9a7e',door:'#2f9a7e',cross:1},
+flower:{name:L('꽃집','花店','Flower shop'),keeper:L('무 아주머니','萝卜阿姨','Mrs. Radish'),kc:'radish',items:['flower','pot','cactus','tulip'],inn:'#eef7e6',tile:'#d7ecc4',wall:'#fff6ee',aw:['#f7a8c4','#fff'],dark:'#d9668c',door:'#cde9d6',plants:1},
+book:{name:L('서점','书店','Bookstore'),keeper:L('가지 할아버지','茄子爷爷','Grandpa Eggplant'),kc:'eggp',items:['book','story','comic','dict'],inn:'#f6ead6',tile:'#e8d2ad',wall:'#9a4a30',aw:['#d9b77a','#f3e2bd'],dark:'#5a3a2a',door:'#c9955f',sign:'#5a3a2a',signInk:'#f5c842',win:'#f8e6a8'},
+clothes:{name:L('옷 가게','服装店','Clothing store'),keeper:L('복숭아 언니','桃子姐姐','Miss Peach'),kc:'peach',items:['shirt','dress','pants','hat'],inn:'#fdeee2',tile:'#f6d6bd',wall:'#f1c98f',aw:['#e8553b','#fbe9c9'],dark:'#a8673a',door:'#bfe3ec',plants:1},
+toy:{name:L('장난감 가게','玩具店','Toy store'),keeper:L('딸기 사장님','草莓老板','Boss Strawberry'),kc:'straw',items:['bear','ball','car','block'],inn:'#fdeef0',tile:'#f9cdd6',wall:'#fbf0d6',aw:['#e8553b','#fff','#3f7fd6','#fff'],dark:'#3f7fd6',door:'#7f9cc9',rainbow:1},
+sport:{name:L('스포츠 가게','体育用品店','Sports store'),keeper:L('옥수수 코치','玉米教练','Coach Corn'),kc:'corn',items:['soccer','bball','racket','rope'],inn:'#e6eef9',tile:'#c9d9f0',wall:'#f2a541',aw:['#d94b3b','#f08a6a'],dark:'#b8662a',door:'#3f7fd6',hoop:1,plants:1},
+stat:{name:L('문구점','文具店','Stationery store'),keeper:L('브로콜리 아저씨','西兰花叔叔','Mr. Broccoli'),kc:'broc',items:['pencil','note','eraser','ruler'],inn:'#fdf0c4',tile:'#f9e08f',wall:'#fff9e3',aw:['#e0a91f','#fff'],dark:'#b88710',door:'#bfe3ec'},
+mart:{name:L('마트','超市','Supermarket'),keeper:L('양파 아저씨','洋葱叔叔','Mr. Onion'),kc:'onion',items:['ramen','rice','egg','tissue'],inn:'#e8f0fb',tile:'#cddcf3',wall:'#fff4df',aw:['#2f6fb5','#fff'],dark:'#2f6fb5',door:'#bfe3ec',cart:1}};
+const LIST=['milk','apple','bread'];
+const DEN=[10000,5000,1000,500,100];
+const ALL=['conv','bakery','fruit','pharm','flower','book','clothes','toy','sport','stat','mart'];
+const EXTRA={conv:['icecream','onigiri'],bakery:['croissant','muffin'],fruit:['berry','tang'],pharm:['thermo','vitamin'],flower:['rose','sunf'],book:['magazine','engbook'],clothes:['socks','scarf'],toy:['robot','puzzle'],sport:['baseball','shoes'],stat:['scissors','glue'],mart:['tofu','paste']};
+const EXTRA2={conv:['cupnoodle','choco'],bakery:['sausage','macaron'],fruit:['peachf','kiwi'],pharm:['syrup','sanit'],flower:['seeds','lily'],book:['coloring','diary'],clothes:['gloves','umbrella'],toy:['doll','bubbles'],sport:['whistle','wbottle'],stat:['cpencil','pcase'],mart:['laver','salt']};
+const itemsOf=id=>S.level==='adv'?SH[id].items.concat(EXTRA[id],EXTRA2[id]):S.level==='mid'?SH[id].items.concat(EXTRA[id]):SH[id].items;
+const shopOf=it=>ALL.find(id=>itemsOf(id).includes(it));
+const LV={beg:{name:'초급',sub:'왕복 심부름'},mid:{name:'중급',sub:'가게 2곳 심부름'},adv:{name:'고급',sub:'가게 3곳 심부름'}};
+const UNIT={water:'병',juice:'병',syrup:'병',sanit:'병',book:'권',story:'권',comic:'권',dict:'권',magazine:'권',engbook:'권',note:'권',coloring:'권',diary:'권',socks:'켤레',shoes:'켤레',gloves:'켤레',flower:'송이',rose:'송이',tulip:'송이',lily:'송이',sunf:'송이',pencil:'자루',snack:'봉지',ramen:'봉지',seeds:'봉지',laver:'봉지',salt:'봉지',egg:'판',rice:'봉지',tofu:'모',mask:'장',banana:'송이',grape:'송이',shirt:'벌',dress:'벌',pants:'벌',melon:'통',berry:'팩',tang:'봉지',pill:'상자',vitamin:'통'};
+const ZHU={'개':'个','병':'瓶','권':'本','켤레':'双','송이':'朵','자루':'支','봉지':'袋','판':'盒','마리':'只','모':'块','장':'个','벌':'件','통':'个','팩':'盒','상자':'盒'};
+ const ZHI={banana:'串',grape:'串',tang:'袋',vitamin:'瓶',melon:'个',dress:'条',pants:'条',lily:'枝',rose:'枝',tulip:'枝',sunf:'枝',flower:'枝'};
+ const zhU=it=>ZHI[it]||ZHU[unitOf(it)]||'个';
+const NUM=['','한','두','세','네'];
+const SD=['','일','이','삼','사','오','육','칠','팔','구'];
+function readKo(n){let s='';const man=Math.floor(n/10000);n%=10000;if(man)s+=(man===1?'':readKo(man))+'만 ';[[1000,'천'],[100,'백'],[10,'십']].forEach(([u,w])=>{const d=Math.floor(n/u);n%=u;if(d)s+=(d===1?'':SD[d])+w});if(n)s+=SD[n];return s.trim()}
+const unitOf=it=>UNIT[it]||'개';
+const r100=n=>Math.round(n/100)*100;
+const josa=(w,a,b)=>w+(bat(w)?a:b);
+const roP=w=>{const c=w.charCodeAt(w.length-1);return c>=0xac00&&c<=0xd7a3&&(c-0xac00)%28>0&&(c-0xac00)%28!==8?'으로':'로'};
+const FB_MEAL=L('밥 먹기 전에 하는 말이에요.','这是吃饭前说的话。','People say this before eating.','Câu này nói trước khi ăn cơm.','Так говорят перед едой.');
+const FB_OWNER=L("'어서 오세요'는 가게 주인이 하는 말이에요.",'“어서 오세요”是店主说的话。','The shopkeeper says "어서 오세요".','"어서 오세요" là câu chủ cửa hàng nói.','"어서 오세요" говорит продавец.');
+const FB_NOTPAID=L('아직 계산을 안 했어요.','还没付钱呢。',"You haven't paid yet.",'Con chưa trả tiền.','Ты ещё не заплатил.');
+const FB_KIND=L('친절하게 대답해요.','要友好地回答。','Answer kindly.','Hãy trả lời lịch sự.','Отвечай вежливо.');
+const FB_HAPPY=L('할인해서 싸요. 기쁘게 대답해요.','打折了很便宜。开心地回答吧。',"It's cheaper today. Answer happily.",'Hôm nay rẻ hơn. Hãy trả lời vui vẻ.','Сегодня дешевле. Ответь радостно.');
+const FB_STU=L("학생은 할인을 받을 수 있어요. '네, 초등학생이에요.'라고 해요.",'学生可以打折。说“네, 초등학생이에요.”','Students get a discount. Say "네, 초등학생이에요."','Học sinh được giảm giá. Hãy nói "네, 초등학생이에요."','Школьникам скидка. Скажи "네, 초등학생이에요."');
+const FB_QUIET=L('서점에서는 조용히 말해요.','在书店要小声说话。','Speak quietly in a bookstore.','Ở hiệu sách hãy nói nhỏ.','В книжном магазине говори тихо.');
+const FB_OK=L("들은 말을 알았으면 '네, 알겠어요.'라고 해요.",'听懂了就说“네, 알겠어요.”','If you understood, say "네, 알겠어요."','Nếu hiểu thì hãy nói "네, 알겠어요."','Если понял, скажи "네, 알겠어요."');
+const FB_SICK=L('약국에서는 아픈 사람을 말해요.','在药店要说谁不舒服。','At a pharmacy, say who is sick.','Ở hiệu thuốc hãy nói ai bị ốm.','В аптеке скажи, кто болеет.');
+const FB_CARD=L("카드가 없을 때는 '아니요, 없어요.'라고 해요.",'没有卡的时候说“아니요, 없어요.”',"When you don't have one, say \"아니요, 없어요.\"",'Khi không có thẻ, hãy nói "아니요, 없어요."','Если карты нет, скажи "아니요, 없어요."');
+const WOW=L('와, 감사합니다!','哇，谢谢！','Wow, thank you!','Ôi, cảm ơn ạ!','Ого, спасибо!');
+const GREAT=L('와, 좋아요!','哇，太好了！','Wow, great!','Ôi, tuyệt quá!','Ого, здорово!');
+const OKAY=L('네, 알겠어요.','好的，知道了。','Yes, I understand.','Vâng, con hiểu rồi.','Да, понятно.');
+const EXP=[L('비싸요!','太贵了！',"It's expensive!",'Đắt quá!','Дорого!'),FB_HAPPY];
+const NO_OWNER=[L('어서 오세요.','欢迎光临。','Welcome.','Xin mời vào.','Добро пожаловать.'),FB_OWNER];
+const NO_BYE=[L('안녕히 계세요.','再见。','Goodbye.','Tạm biệt.','До свидания.'),FB_NOTPAID];
+const NO_MEAL=[L('잘 먹겠습니다.','我要开动了。','Thanks for the meal.','Con xin phép ăn ạ.','Приятного мне аппетита.'),FB_MEAL];
+const EAT=(ko,zh,en,vi,ru,k2,z2,e2,v2,r2)=>[L(ko,zh,en,vi,ru),L(k2,z2,e2,v2,r2)];
+const QHINT=L('서점에서는 조용히 말해요.','在书店要小声说话。','Speak quietly in a bookstore.','Ở hiệu sách hãy nói nhỏ.','В книжном магазине говори тихо.');
+const SIT={
+ conv:[
+  {q:L('오늘은 1+1 행사예요! 하나 사면 하나 더 줘요.','今天买一送一！','Buy one, get one free today!','Hôm nay mua một tặng một!','Сегодня акция: купи один — второй в подарок!'),ok:WOW,no:[NO_MEAL,NO_OWNER],bogo:1,why:L('1+1이라 두 개에 한 개 값만 내요.','买一送一，两个只付一个的钱。','Buy one get one: pay for one, get two.','Mua một tặng một: trả tiền một, được hai.','Акция 1+1: платишь за один, получаешь два.')},
+  {q:L('포인트 카드 있어요?','有积分卡吗？','Do you have a points card?','Con có thẻ tích điểm không?','У тебя есть бонусная карта?'),hint:L('나는 포인트 카드가 없어요.','我没有积分卡。',"You don't have a points card.",'Con không có thẻ tích điểm.','У тебя нет бонусной карты.'),ok:L('아니요, 없어요.','没有。',"No, I don't.",'Dạ không, con không có.','Нет, нету.'),no:[[L('네, 있어요.','有。','Yes, I do.','Dạ có.','Да, есть.'),FB_CARD],NO_OWNER]},
+  {q:L('오늘은 모든 물건을 100원씩 할인해요!','今天所有东西每个便宜100韩元！','Everything is 100 won off today!','Hôm nay mọi món đều giảm 100 won!','Сегодня всё на 100 вон дешевле!'),ok:WOW,no:[EXP,NO_OWNER],each:p=>p-100,why:L('하나에 100원씩 할인해요.','每个便宜100韩元。','100 won off each.','Mỗi món giảm 100 won.','Скидка 100 вон за штуку.')},
+  {q:L('밖이 추워요. 따뜻하게 입고 가요!','外面很冷，穿暖和点再走！',"It's cold outside. Dress warmly!",'Ngoài trời lạnh lắm. Mặc ấm vào nhé!','На улице холодно. Одевайся теплее!'),ok:L('네, 감사합니다.','好的，谢谢。','Okay, thank you.','Vâng, cảm ơn ạ.','Хорошо, спасибо.'),no:[[L('더워요!','好热！',"It's hot!",'Nóng quá!','Жарко!'),L('주인이 걱정해 줘요. 고맙다고 대답해요.','店主关心你，要说谢谢。','The shopkeeper cares about you. Say thank you.','Chủ cửa hàng quan tâm con. Hãy cảm ơn.','Продавец заботится о тебе. Скажи спасибо.')],NO_OWNER]}],
+ bakery:[
+  {q:L('빵이 막 나왔어요. 냄새 좋죠?','面包刚出炉。香吧？','The bread just came out. Smells good, right?','Bánh vừa ra lò. Thơm không?','Хлеб только что из печи. Вкусно пахнет, правда?'),ok:L('네, 냄새가 좋아요!','嗯，好香！','Yes, it smells good!','Dạ, thơm quá!','Да, очень вкусно пахнет!'),no:[[L('냄새가 나빠요.','很难闻。','It smells bad.','Mùi khó chịu.','Плохо пахнет.'),FB_KIND],NO_BYE]},
+  {q:L('곧 문을 닫아요. 500원 할인해 줄게요!','快关门了，便宜500韩元！',"We're closing soon. 500 won off!",'Sắp đóng cửa rồi. Giảm cho con 500 won!','Скоро закрываемся. Скидка 500 вон!'),ok:WOW,no:[EXP,NO_OWNER],add:{t:L('마감 할인','打烊优惠','Closing discount','Giảm giá cuối ngày','Скидка перед закрытием'),amt:-500}},
+  {need:['bread','croissant','sausage','cake'],q:L('빵을 잘라 드릴까요?','要帮你切面包吗？','Shall I slice the bread?','Cô cắt bánh cho con nhé?','Нарезать тебе хлеб?'),hint:L('집에 가서 바로 먹을 거예요. 잘라 주면 좋아요.','回家马上就要吃，切好更方便。',"You'll eat it at home right away. Sliced is better.",'Về nhà sẽ ăn ngay. Cắt sẵn thì tiện hơn.','Дома сразу будете есть. Лучше нарезать.'),ok:L('네, 잘라 주세요.','好的，请帮我切。','Yes, please slice it.','Dạ, cô cắt giúp con ạ.','Да, нарежьте, пожалуйста.'),no:[[L('빵 싫어요!','我讨厌面包！','I hate bread!','Con ghét bánh!','Я не люблю хлеб!'),FB_KIND],NO_BYE]},
+  {q:L('오늘은 쿠키를 하나 선물로 줄게요!','今天送你一块曲奇！',"I'll give you a free cookie today!",'Hôm nay cô tặng con một cái bánh quy!','Сегодня дарю тебе печенье!'),ok:WOW,no:[[L('쿠키 싫어요!','我讨厌曲奇！','I hate cookies!','Con ghét bánh quy!','Я не люблю печенье!'),FB_KIND],NO_OWNER]}],
+ fruit:[
+  {q:L('오늘 과일 세일해요! 하나에 500원씩 싸요.','今天水果打折！每个便宜500韩元。','Fruit sale today! 500 won off each.','Hôm nay giảm giá trái cây! Mỗi món rẻ hơn 500 won.','Сегодня скидка на фрукты! Каждый на 500 вон дешевле.'),ok:GREAT,no:[EXP,NO_OWNER],each:p=>p-500,why:L('과일은 하나에 500원씩 할인해요.','水果每个便宜500韩元。','Fruit is 500 won off each.','Trái cây giảm 500 won mỗi món.','Фрукты на 500 вон дешевле за штуку.')},
+  {q:L('이 과일 맛 좀 볼래요?','要尝一尝这个水果吗？','Want to try a taste of this fruit?','Con muốn nếm thử trái cây này không?','Хочешь попробовать этот фрукт?'),ok:L('네, 감사합니다!','好的，谢谢！','Yes, thank you!','Dạ, cảm ơn ạ!','Да, спасибо!'),no:[[L('아니요, 무서워요!','不要，好可怕！',"No, it's scary!",'Không, sợ lắm!','Нет, страшно!'),FB_KIND],NO_OWNER]},
+  {avoid:['banana'],q:L('과일은 냉장고에 넣어 두세요. 알겠죠?','水果要放进冰箱，知道了吗？','Keep the fruit in the fridge, okay?','Hãy cất trái cây vào tủ lạnh nhé. Hiểu chưa?','Храни фрукты в холодильнике, хорошо?'),ok:OKAY,no:[[L('아니요, 몰라요.','不知道。',"No, I don't know.",'Không, con không biết.','Нет, не знаю.'),FB_OK],NO_MEAL]},
+  {q:L('문 닫기 전이라 하나에 300원씩 할인해요!','快关门了，每个便宜300韩元！',"We're closing soon, so 300 won off each!",'Sắp đóng cửa nên mỗi món giảm 300 won!','Скоро закрываемся — скидка 300 вон на каждый!'),ok:GREAT,no:[EXP,NO_OWNER],each:p=>p-300,why:L('하나에 300원씩 할인해요.','每个便宜300韩元。','300 won off each.','Mỗi món giảm 300 won.','Скидка 300 вон за штуку.')}],
+ pharm:[
+  {q:L('누가 아파요?','谁不舒服？','Who is sick?','Ai bị ốm vậy?','Кто заболел?'),ok:L('동생이 아파요.','弟弟/妹妹不舒服。','My little sibling is sick.','Em con bị ốm ạ.','Болеет мой младший брат (сестра).'),no:[[L('배가 고파요.','我饿了。',"I'm hungry.",'Con đói bụng.','Я голоден.'),FB_SICK],[L('기분이 좋아요.','我心情很好。','I feel good.','Con vui lắm.','У меня хорошее настроение.'),FB_SICK]]},
+  {q:L('어린이가 쓸 거예요?','是给小孩用的吗？','Is it for a child?','Là cho trẻ em dùng phải không?','Это для ребёнка?'),ok:L('네, 동생이 쓸 거예요.','是的，给弟弟/妹妹用。',"Yes, it's for my little sibling.",'Dạ, cho em con dùng ạ.','Да, для младшего брата (сестры).'),no:[[L('아니요, 강아지가 먹을 거예요.','不，给小狗吃。',"No, it's for my puppy.",'Không, cho cún ăn ạ.','Нет, для щенка.'),L('약은 사람이 써요. 동생이 쓸 거예요.','药是给人用的。是给弟弟/妹妹用的。',"Medicine is for people. It's for your sibling.",'Thuốc là cho người dùng. Là cho em con.','Лекарства — для людей. Это для младшего брата (сестры).')],NO_BYE]},
+  {need:['pill','syrup','vitamin'],q:L('하루에 세 번, 밥 먹고 드세요. 알겠죠?','一天三次，饭后吃。知道了吗？','Take it three times a day, after meals. Okay?','Ngày ba lần, uống sau khi ăn. Hiểu chưa?','Принимать три раза в день после еды. Понятно?'),ok:OKAY,no:[[L('밥 먹기 전에 먹어요.','饭前吃。','Before meals.','Uống trước khi ăn.','До еды.'),L('밥 먹고 드세요. 다시 들어 보세요.','是饭后吃。再听一遍吧。','After meals. Listen again.','Uống sau khi ăn. Hãy nghe lại.','После еды. Послушай ещё раз.')],[L('약 맛있어요.','药很好吃。','Medicine is tasty.','Thuốc ngon quá.','Лекарство вкусное.'),L('약은 과자가 아니에요.','药不是零食。',"Medicine isn't a snack.",'Thuốc không phải là bánh kẹo.','Лекарство — не сладость.')]]},
+  {q:L('열이 나요?','发烧吗？','Is there a fever?','Có bị sốt không?','Есть температура?'),hint:L('동생은 열은 없고 기침만 해요.','弟弟/妹妹不发烧，只是咳嗽。','Your sibling has no fever, just a cough.','Em con không sốt, chỉ bị ho.','Температуры нет, только кашель.'),ok:L('아니요, 기침만 해요.','没有，只是咳嗽。','No, just a cough.','Dạ không, chỉ bị ho thôi.','Нет, только кашель.'),no:[[L('네, 배가 고파요.','是的，我饿了。',"Yes, I'm hungry.",'Dạ, con đói.','Да, я голоден.'),L("안내를 보세요. '아니요, 기침만 해요.'라고 해요.",'看看提示。说“아니요, 기침만 해요.”','Check the hint. Say "아니요, 기침만 해요."','Hãy xem gợi ý. Nói "아니요, 기침만 해요."','Посмотри подсказку. Скажи "아니요, 기침만 해요."')],NO_OWNER]}],
+ flower:[
+  {q:L('누구 심부름이에요?','是谁让你来买的？','Whose errand is this?','Con đi mua giúp ai vậy?','Кто тебя послал?'),ok:L('엄마 심부름이에요.','是妈妈让我来的。',"It's an errand for my mom.",'Con đi mua giúp mẹ ạ.','Это поручение от мамы.'),no:[[L('강아지 심부름이에요.','是小狗让我来的。','My puppy sent me.','Cún nhờ con đi mua.','Меня послал щенок.'),L('쪽지는 엄마가 주셨어요.','便条是妈妈给的。','Mom gave you the list.','Mẹ đã đưa tờ giấy cho con.','Список — от мамы.')],NO_OWNER]},
+  {q:L('꽃이 예쁘죠?','花很漂亮吧？','The flowers are pretty, right?','Hoa đẹp không?','Красивые цветы, правда?'),ok:L('네, 정말 예뻐요!','是的，真漂亮！','Yes, really pretty!','Dạ, đẹp lắm ạ!','Да, очень красивые!'),no:[[L('아니요, 못생겼어요.','不，很丑。',"No, they're ugly.",'Không, xấu lắm.','Нет, некрасивые.'),FB_KIND],NO_BYE]},
+  {q:L('오늘은 꽃 축제 날이에요! 하나에 500원씩 할인!','今天是花节！每个便宜500韩元！',"It's flower festival day! 500 won off each!",'Hôm nay là lễ hội hoa! Mỗi món giảm 500 won!','Сегодня праздник цветов! Скидка 500 вон на каждый!'),ok:GREAT,no:[EXP,NO_OWNER],each:p=>p-500,why:L('꽃 축제라 하나에 500원씩 할인해요.','花节每个便宜500韩元。','Festival discount: 500 won off each.','Lễ hội hoa: mỗi món giảm 500 won.','Праздничная скидка: 500 вон за штуку.')},
+  {need:['flower','tulip','rose','sunf','lily'],avoid:['cactus','seeds'],q:L('꽃에는 매일 물을 주세요.','每天给花浇水。','Water the flowers every day.','Hãy tưới hoa mỗi ngày nhé.','Поливай цветы каждый день.'),ok:L('네, 매일 줄게요.','好的，我每天浇。',"Okay, I'll water them every day.",'Dạ, con sẽ tưới mỗi ngày.','Хорошо, буду поливать каждый день.'),no:[EAT('꽃을 먹을게요.','我要吃花。',"I'll eat the flowers.",'Con sẽ ăn hoa.','Я съем цветы.','꽃은 먹는 게 아니에요!','花不能吃！',"You don't eat flowers!",'Hoa không phải để ăn!','Цветы не едят!'),NO_BYE]}],
+ book:[
+  {q:L('(작은 목소리로) 책 좋아해요?','（小声）你喜欢书吗？','(Quietly) Do you like books?','(Nói nhỏ) Con thích sách không?','(Тихо) Ты любишь книги?'),hint:QHINT,ok:L('(작은 목소리로) 네, 좋아해요.','（小声）嗯，喜欢。','(Quietly) Yes, I do.','(Nói nhỏ) Dạ, con thích.','(Тихо) Да, люблю.'),no:[[L('(큰 소리로) 네!!!','（大声）是！！！','(Loudly) YES!!!','(Nói to) DẠ!!!','(Громко) ДА!!!'),FB_QUIET],[L('책 싫어요!','我讨厌书！','I hate books!','Con ghét sách!','Я не люблю книги!'),FB_KIND]]},
+  {q:L('(작은 목소리로) 회원 카드 있어요?','（小声）有会员卡吗？','(Quietly) Do you have a membership card?','(Nói nhỏ) Con có thẻ thành viên không?','(Тихо) У тебя есть карта покупателя?'),hint:L('서점에서는 조용히 말해요. 나는 회원 카드가 없어요.','在书店要小声说话。我没有会员卡。',"Speak quietly. You don't have a membership card.",'Hãy nói nhỏ. Con không có thẻ thành viên.','Говори тихо. У тебя нет карты.'),ok:L('(작은 목소리로) 아니요, 없어요.','（小声）没有。',"(Quietly) No, I don't.",'(Nói nhỏ) Dạ không có.','(Тихо) Нет, нету.'),no:[[L('(큰 소리로) 없어요!!!','（大声）没有！！！','(Loudly) NO!!!','(Nói to) KHÔNG CÓ!!!','(Громко) НЕТУ!!!'),FB_QUIET],[L('(작은 목소리로) 네, 있어요.','（小声）有。','(Quietly) Yes, I do.','(Nói nhỏ) Dạ có.','(Тихо) Да, есть.'),FB_CARD]]},
+  {q:L('(작은 목소리로) 저쪽에서 책을 읽어 볼 수 있어요.','（小声）可以在那边看看书。','(Quietly) You can read books over there.','(Nói nhỏ) Con có thể đọc thử sách ở đằng kia.','(Тихо) Там можно почитать книги.'),hint:QHINT,ok:L('(작은 목소리로) 네, 감사합니다.','（小声）好的，谢谢。','(Quietly) Okay, thank you.','(Nói nhỏ) Dạ, cảm ơn ạ.','(Тихо) Хорошо, спасибо.'),no:[[L('(큰 소리로) 감사합니다!!!','（大声）谢谢！！！','(Loudly) THANK YOU!!!','(Nói to) CẢM ƠN!!!','(Громко) СПАСИБО!!!'),FB_QUIET],[L('책을 찢을래요.','我要撕书。',"I'll tear the book.",'Con sẽ xé sách.','Я порву книгу.'),L('책은 소중하게 다뤄요.','要爱护书。','Treat books with care.','Hãy giữ gìn sách cẩn thận.','С книгами нужно обращаться бережно.')]]},
+  {q:L('(작은 목소리로) 오늘은 책 축제라서 500원 할인해요.','（小声）今天是图书节，便宜500韩元。',"(Quietly) It's book festival day, so 500 won off.",'(Nói nhỏ) Hôm nay là lễ hội sách nên giảm 500 won.','(Тихо) Сегодня праздник книги — скидка 500 вон.'),hint:QHINT,ok:L('(작은 목소리로) 와, 감사합니다.','（小声）哇，谢谢。','(Quietly) Wow, thank you.','(Nói nhỏ) Ôi, cảm ơn ạ.','(Тихо) Ого, спасибо.'),no:[[L('(큰 소리로) 와!!!','（大声）哇！！！','(Loudly) WOW!!!','(Nói to) ÔI!!!','(Громко) ОГО!!!'),FB_QUIET],NO_OWNER],add:{t:L('책 축제 할인','图书节优惠','Book festival discount','Giảm giá lễ hội sách','Скидка праздника книги'),amt:-500}}],
+ clothes:[
+  {q:L('겨울 세일이에요! 모두 반값이에요.','冬季打折！全部半价。','Winter sale! Everything is half price.','Giảm giá mùa đông! Tất cả giảm một nửa.','Зимняя распродажа! Всё за полцены.'),ok:L('와, 정말 싸요!','哇，真便宜！',"Wow, that's cheap!",'Ôi, rẻ thật!','Ого, как дёшево!'),no:[[L('추워요.','好冷。',"It's cold.",'Lạnh quá.','Холодно.'),FB_HAPPY],NO_OWNER],each:p=>p/2,why:L('겨울 세일이라 반값이에요.','冬季打折，半价。',"It's a winter sale, so it's half price.",'Giảm giá mùa đông nên còn một nửa giá.','Зимняя распродажа — полцены.')},
+  {q:L('입어 볼래요?','要试穿一下吗？','Would you like to try it on?','Con muốn mặc thử không?','Хочешь примерить?'),hint:L('오늘은 엄마 심부름이라 바빠요.','今天帮妈妈跑腿，很忙。',"You're busy with Mom's errand today.",'Hôm nay con bận đi mua giúp mẹ.','Сегодня ты занят поручением от мамы.'),ok:L('아니요, 괜찮아요.','不用了，谢谢。','No, thank you.','Dạ không, cảm ơn ạ.','Нет, спасибо.'),no:[EAT('네, 먹어 볼게요.','好，我尝一尝。',"Yes, I'll taste it.",'Dạ, con sẽ ăn thử.','Да, попробую на вкус.','옷은 먹는 게 아니에요! 입는 거예요.','衣服不能吃！是穿的。',"You don't eat clothes! You wear them.",'Quần áo không phải để ăn! Là để mặc.','Одежду не едят! Её носят.'),NO_OWNER]},
+  {q:L('크기는 괜찮아요?','大小合适吗？','Is the size okay?','Cỡ có vừa không?','Размер подходит?'),hint:L('엄마가 크기를 정해 주셨어요.','妈妈已经定好大小了。','Mom already chose the size.','Mẹ đã chọn cỡ rồi.','Размер уже выбран мамой.'),ok:L('네, 괜찮아요.','是的，合适。',"Yes, it's fine.",'Dạ, vừa ạ.','Да, подходит.'),no:[[L('아니요, 비싸요.','不，太贵了。',"No, it's expensive.",'Không, đắt quá.','Нет, дорого.'),L("크기를 물었어요. 엄마가 크기를 정해 주셨으니 '네, 괜찮아요.'라고 해요.",'问的是大小。妈妈已经定好了，说“네, 괜찮아요.”','They asked about the size. Mom already chose it, so say "네, 괜찮아요."','Cô hỏi về cỡ. Mẹ đã chọn rồi, hãy nói "네, 괜찮아요."','Спросили про размер. Мама уже выбрала, скажи "네, 괜찮아요."')],NO_OWNER]},
+  {q:L('오늘은 1,000원 할인 쿠폰을 줄게요!','今天给你1000韩元优惠券！',"Here's a 1,000 won coupon for today!",'Hôm nay cô tặng con phiếu giảm 1.000 won!','Вот тебе купон на 1000 вон!'),ok:WOW,no:[EXP,NO_OWNER],add:{t:L('쿠폰 할인','优惠券','Coupon','Phiếu giảm giá','Купон'),amt:-1000}}],
+ toy:[
+  {q:L('선물이에요? 포장해 드릴까요?','是礼物吗？要包起来吗？','Is it a gift? Shall I wrap it?','Là quà à? Cô gói lại cho con nhé?','Это подарок? Упаковать?'),ok:L('네, 포장해 주세요.','好的，请帮我包起来。','Yes, please wrap it.','Dạ, cô gói giúp con ạ.','Да, упакуйте, пожалуйста.'),no:[[L('네, 포장해요.','好，我包。',"Yes, I'll wrap it.",'Dạ, con gói.','Да, я упакую.'),L("주인에게 부탁할 때는 '포장해 주세요.'라고 해요.",'请店主帮忙时说“포장해 주세요.”','To ask the shopkeeper, say "포장해 주세요."','Khi nhờ chủ cửa hàng, hãy nói "포장해 주세요."','Чтобы попросить продавца, скажи "포장해 주세요."')],NO_BYE]},
+  {q:L('이거 정말 인기 많아요. 마음에 들어요?','这个很受欢迎。喜欢吗？','This is really popular. Do you like it?','Món này được ưa chuộng lắm. Con thích không?','Это очень популярно. Тебе нравится?'),ok:L('네, 마음에 들어요!','嗯，我很喜欢！','Yes, I like it!','Dạ, con thích lắm!','Да, нравится!'),no:[[L('아니요, 싫어요!','不，我讨厌！','No, I hate it!','Không, con ghét!','Нет, не нравится!'),FB_KIND],NO_BYE]},
+  {q:L('동생이랑 같이 가지고 놀 거예요?','要和弟弟/妹妹一起玩吗？','Will you play with it together with your sibling?','Con sẽ chơi cùng em à?','Будешь играть вместе с братом или сестрой?'),ok:L('네, 같이 놀 거예요.','是的，一起玩。',"Yes, we'll play together.",'Dạ, con sẽ chơi cùng em.','Да, будем играть вместе.'),no:[EAT('혼자 먹을 거예요.','我要自己吃。',"I'll eat it alone.",'Con sẽ ăn một mình.','Я съем это один.','장난감은 먹는 게 아니에요!','玩具不能吃！',"You don't eat toys!",'Đồ chơi không phải để ăn!','Игрушки не едят!'),NO_BYE]},
+  {q:L('오늘은 우리 가게 생일이에요! 1,000원 할인해 줄게요!','今天是我们店的生日！便宜1000韩元！',"It's our shop's birthday! 1,000 won off!",'Hôm nay là sinh nhật cửa hàng! Giảm 1.000 won!','Сегодня день рождения магазина! Скидка 1000 вон!'),ok:WOW,no:[EXP,NO_OWNER],add:{t:L('가게 생일 할인','店庆优惠','Birthday discount','Giảm giá sinh nhật','Скидка в честь дня рождения'),amt:-1000}}],
+ sport:[
+  {q:L('학생이에요?','你是学生吗？','Are you a student?','Con là học sinh à?','Ты школьник?'),ok:L('네, 초등학생이에요.','是的，我是小学生。',"Yes, I'm an elementary school student.",'Dạ, con là học sinh tiểu học.','Да, я учусь в начальной школе.'),no:[[L('아니요, 선생님이에요.','不，我是老师。',"No, I'm a teacher.",'Không, con là giáo viên.','Нет, я учитель.'),FB_STU],[L('몰라요.','不知道。',"I don't know.",'Con không biết.','Не знаю.'),FB_STU]],add:{t:L('학생 할인','学生优惠','Student discount','Giảm giá học sinh','Скидка для школьников'),amt:-500}},
+  {q:L('운동 좋아해요?','你喜欢运动吗？','Do you like sports?','Con thích thể thao không?','Ты любишь спорт?'),ok:L('네, 좋아해요!','嗯，喜欢！','Yes, I do!','Dạ, con thích!','Да, люблю!'),no:[[L('네, 운동해요.','嗯，我运动。','Yes, I exercise.','Dạ, con tập thể thao.','Да, занимаюсь.'),L("좋아하는지 물었어요. '네, 좋아해요!'라고 대답해요.",'问的是喜不喜欢。回答“네, 좋아해요!”','They asked if you like it. Answer "네, 좋아해요!"','Cô hỏi con có thích không. Hãy trả lời "네, 좋아해요!"','Спросили, любишь ли ты. Ответь "네, 좋아해요!"')],NO_OWNER]},
+  {q:L('오늘은 운동회 세일! 하나에 500원씩 싸요.','今天运动会打折！每个便宜500韩元。','Sports day sale! 500 won off each.','Giảm giá ngày hội thể thao! Mỗi món rẻ hơn 500 won.','Распродажа ко дню спорта! Скидка 500 вон на каждый.'),ok:GREAT,no:[EXP,NO_OWNER],each:p=>p-500,why:L('운동회 세일이라 하나에 500원씩 할인해요.','运动会打折，每个便宜500韩元。','Sports day sale: 500 won off each.','Ngày hội thể thao: mỗi món giảm 500 won.','Ко дню спорта: скидка 500 вон за штуку.')},
+  {q:L('운동할 때는 물을 많이 마셔요. 알겠죠?','运动的时候要多喝水，知道了吗？','Drink lots of water when you exercise, okay?','Khi tập thể thao hãy uống nhiều nước nhé. Hiểu chưa?','Когда занимаешься спортом, пей много воды. Понятно?'),ok:OKAY,no:[[L('아니요, 안 마셔요.','不，我不喝。',"No, I won't.",'Không, con không uống.','Нет, не буду пить.'),FB_OK],NO_MEAL]}],
+ stat:[
+  {q:L('새 학기 세일이에요! 조금 싸요.','新学期打折！便宜一点。',"New semester sale! It's a bit cheaper.",'Giảm giá năm học mới! Rẻ hơn một chút.','Распродажа к новому учебному году! Немного дешевле.'),ok:WOW,no:[EXP,NO_MEAL],each:p=>r100(p*.8),why:L('새 학기 세일이라 조금 싸요.','新学期打折，便宜一点。',"It's a new semester sale, so it's a bit cheaper.",'Giảm giá năm học mới nên rẻ hơn một chút.','Скидка к новому учебному году — немного дешевле.')},
+  {q:L('공부 열심히 해요!','好好学习哦！','Study hard!','Học chăm chỉ nhé!','Учись хорошо!'),ok:L('네, 열심히 할게요!','好的，我会努力的！','Yes, I will!','Dạ, con sẽ cố gắng!','Да, буду стараться!'),no:[[L('아니요, 안 할 거예요.','不，我不学。',"No, I won't.",'Không, con không học đâu.','Нет, не буду.'),L("'네, 열심히 할게요!'라고 대답해 볼까요?",'试着回答“네, 열심히 할게요!”吧。','Try answering "네, 열심히 할게요!".','Hãy thử trả lời "네, 열심히 할게요!".','Попробуй ответить "네, 열심히 할게요!".')],NO_MEAL]},
+  {q:L('이름 스티커를 붙여 줄까요?','要贴上名字贴纸吗？','Shall I put a name sticker on it?','Cô dán nhãn tên cho con nhé?','Наклеить наклейку с именем?'),ok:L('네, 붙여 주세요.','好的，请帮我贴。','Yes, please.','Dạ, cô dán giúp con ạ.','Да, наклейте, пожалуйста.'),no:[[L('네, 붙여요.','好，我贴。',"Yes, I'll stick it.",'Dạ, con dán.','Да, я наклею.'),L("주인에게 부탁할 때는 '붙여 주세요.'라고 해요.",'请店主帮忙时说“붙여 주세요.”','To ask the shopkeeper, say "붙여 주세요."','Khi nhờ chủ cửa hàng, hãy nói "붙여 주세요."','Чтобы попросить продавца, скажи "붙여 주세요."')],NO_BYE]},
+  {q:L('몇 학년이에요?','你几年级？','What grade are you in?','Con học lớp mấy?','В каком ты классе?'),hint:L('나는 3학년이에요.','我三年级。',"You're in 3rd grade.",'Con học lớp 3.','Ты в третьем классе.'),ok:L('3학년이에요.','三年级。',"I'm in 3rd grade.",'Con học lớp 3 ạ.','В третьем классе.'),no:[[L('3살이에요.','我三岁。',"I'm 3 years old.",'Con 3 tuổi.','Мне 3 года.'),L("학년을 물었어요. '3학년이에요.'라고 해요.",'问的是年级。说“3학년이에요.”','They asked your grade. Say "3학년이에요."','Cô hỏi lớp mấy. Hãy nói "3학년이에요."','Спросили про класс. Скажи "3학년이에요."')],[L('3개예요.','三个。','Three pieces.','Ba cái.','Три штуки.'),L("학년을 물었어요. '3학년이에요.'라고 해요.",'问的是年级。说“3학년이에요.”','They asked your grade. Say "3학년이에요."','Cô hỏi lớp mấy. Hãy nói "3학년이에요."','Спросили про класс. Скажи "3학년이에요."')]]}],
+ mart:[
+  {q:L('봉투 필요해요? 봉투는 100원이에요.','需要袋子吗？袋子100韩元。','Do you need a bag? Bags are 100 won.','Con cần túi không? Túi giá 100 won.','Нужен пакет? Пакет стоит 100 вон.'),hint:L('물건을 담을 봉투가 필요해요.','需要装东西的袋子。','You need a bag for your things.','Con cần túi để đựng đồ.','Нужен пакет для покупок.'),ok:L('네, 봉투 주세요.','好的，请给我袋子。','Yes, a bag please.','Dạ, cho con một cái túi.','Да, дайте пакет.'),no:[[L('아니요, 괜찮아요.','不用了。',"No, I'm fine.",'Dạ không cần ạ.','Нет, не нужно.'),L("물건을 담을 봉투가 필요해요. '네, 봉투 주세요.'라고 해요.",'需要装东西的袋子。说“네, 봉투 주세요.”','You need a bag for your things. Say "네, 봉투 주세요."','Con cần túi để đựng đồ. Hãy nói "네, 봉투 주세요."','Нужен пакет. Скажи "네, 봉투 주세요."')],NO_BYE],add:{t:L('봉투','袋子','Bag','Túi','Пакет'),amt:100}},
+  {q:L('영수증 드릴까요?','要收据吗？','Would you like the receipt?','Con lấy hóa đơn không?','Чек нужен?'),hint:L('엄마가 영수증을 받아 오라고 하셨어요.','妈妈让你拿收据回来。','Mom asked you to bring the receipt.','Mẹ dặn con lấy hóa đơn.','Чек нужен маме.'),ok:L('네, 영수증 주세요.','好的，请给我收据。','Yes, the receipt please.','Dạ, cho con hóa đơn.','Да, дайте чек.'),no:[[L('아니요, 버려 주세요.','不用，扔掉吧。','No, throw it away.','Không, bỏ đi ạ.','Нет, выбросьте.'),L('엄마가 영수증을 받아 오라고 하셨어요.','妈妈让你拿收据回来。','Mom asked you to bring the receipt.','Mẹ dặn con lấy hóa đơn.','Чек нужен маме.')],NO_OWNER]},
+  {q:L('오늘은 할인 쿠폰 행사예요! 500원 할인해 줄게요.','今天有优惠券活动！便宜500韩元。','Coupon event today! 500 won off.','Hôm nay có phiếu giảm giá! Giảm cho con 500 won.','Сегодня акция с купонами! Скидка 500 вон.'),ok:WOW,no:[EXP,NO_OWNER],add:{t:L('쿠폰 할인','优惠券','Coupon','Phiếu giảm giá','Купон'),amt:-500}},
+  {q:L('카트가 필요해요?','需要购物车吗？','Do you need a cart?','Con cần xe đẩy không?','Нужна тележка?'),hint:L('물건이 많지 않아요. 바구니면 돼요.','东西不多，用篮子就行。',"You don't have many things. A basket is enough.",'Đồ không nhiều. Giỏ là đủ rồi.','Покупок немного. Хватит корзинки.'),ok:L('아니요, 바구니면 돼요.','不用，篮子就行。','No, a basket is fine.','Dạ không, giỏ là được ạ.','Нет, хватит корзинки.'),no:[[L('네, 카트 주세요.','好，请给我购物车。','Yes, a cart please.','Dạ, cho con xe đẩy.','Да, дайте тележку.'),L("물건이 많지 않아요. '아니요, 바구니면 돼요.'라고 해요.",'东西不多。说“아니요, 바구니면 돼요.”','You don\'t have many things. Say "아니요, 바구니면 돼요."','Đồ không nhiều. Hãy nói "아니요, 바구니면 돼요."','Покупок немного. Скажи "아니요, 바구니면 돼요."')],NO_OWNER]}]};
+const sitOf=id=>SIT[id][(S.round&&S.round.sit[id])||0];
+const qn=it=>(S.round&&S.round.qty[it])||1;
+const qKo=it=>S.level==='beg'?IT[it].ko+' 하나':`${IT[it].ko} ${NUM[qn(it)]} ${unitOf(it)}`;
+const qZh=it=>qn(it)>1?`${qn(it)}${zhU(it)}${IT[it].zh}`:IT[it].zh;
+const qEn=it=>qn(it)>1?`${qn(it)} × ${IT[it].a}`:IT[it].a;
+const qVi=it=>qn(it)>1?`${qn(it)} ${IT[it].vi}`:IT[it].vi;
+const qRu=it=>qn(it)>1?`${IT[it].ru} × ${qn(it)}`:IT[it].ru;
+const itL=it=>L(qKo(it),qZh(it),qEn(it),qVi(it),qRu(it));
+function priceOf(id,items,qty,v){
+ const q=it=>qty[it]||1,ps=items.map(it=>(v.each?v.each(IT[it].p):IT[it].p)*(v.bogo?Math.ceil(q(it)/2):q(it))),a=v.add,T=ps.reduce((x,y)=>x+y,0)+(a?a.amt:0);
+ const nm=it=>S.level==='beg'?IT[it].ko:`${IT[it].ko} ${NUM[q(it)]} ${unitOf(it)}`;
+ const pk=items.map((it,i)=>`${nm(it)} ${won(ps[i])}`),pz=items.map((it,i)=>`${q(it)>1?q(it)+zhU(it):''}${IT[it].zh}${fmt(ps[i])}韩元`),
+  pe=items.map((it,i)=>`${q(it)>1?q(it)+' × ':''}${IT[it].a} ${fmt(ps[i])} won`),pv=items.map((it,i)=>`${q(it)>1?q(it)+' ':''}${IT[it].vi} ${fmt(ps[i])} won`),pr=items.map((it,i)=>`${IT[it].ru}${q(it)>1?' × '+q(it):''} ${fmt(ps[i])} вон`);
+ if(a){const m=Math.abs(a.amt);pk.push(`${a.t.ko} ${won(m)}`);pz.push(`${a.t.zh}${fmt(m)}韩元`);pe.push(`${a.t.en} ${fmt(m)} won`);pv.push(`${a.t.vi} ${fmt(m)} won`);pr.push(`${a.t.ru} ${fmt(m)} вон`)}
+ const w=v.why,many=pk.length>1||items.some(it=>q(it)>1),rd=S.level==='beg'?` (${readKo(T)} 원)`:'';
+ const line=many?L(`${w?w.ko+' ':''}${pk.join(', ')}, 모두 ${won(T)}이에요.${rd}`,`${w?w.zh:''}${pz.join('，')}，一共${fmt(T)}韩元。`,`${w?w.en+' ':''}${pe.join(', ')}. ${fmt(T)} won in total.`,`${w?w.vi+' ':''}${pv.join(', ')}. Tổng cộng ${fmt(T)} won.`,`${w?w.ru+' ':''}${pr.join(', ')}. Всего ${fmt(T)} вон.`)
+  :L(`${w?w.ko+' ':''}${won(T)}이에요.${rd}`,`${w?w.zh:''}${fmt(T)}韩元。`,`${w?w.en+' ':''}It's ${fmt(T)} won.`,`${w?w.vi+' ':''}${fmt(T)} won ạ.`,`${w?w.ru+' ':''}${fmt(T)} вон.`);
+ return {T,line,many};
+}
+const rnd=n=>Math.floor(Math.random()*n);
+function newRound(){
+ const lv=S.level,left=shuf(ALL.filter(id=>!S.cleared.includes(id))),cnt={beg:1,mid:2,adv:3}[lv],rg={beg:[1,3],mid:[3,5],adv:[4,6]}[lv];
+ const shops=left.slice(0,cnt);while(shops.length<cnt)shops.push(shuf(ALL.filter(id=>!shops.includes(id)))[0]);
+ const n=rg[0]+rnd(rg[1]-rg[0]+1),cap=cnt===1?3:4,ks=shops.map(()=>1),items={},qty={},sit={};let rem=n-cnt;
+ while(rem>0){const q=rnd(cnt);if(ks[q]<cap){ks[q]++;rem--}}
+ shops.forEach((id,q)=>{items[id]=shuf(itemsOf(id)).slice(0,ks[q]);{const its=items[id],okS=SIT[id].map((v,k)=>k).filter(k=>{const v=SIT[id][k];return (!v.need||its.some(x=>v.need.includes(x)))&&(!v.avoid||!its.some(x=>v.avoid.includes(x)))});sit[id]=okS[rnd(okS.length)]}items[id].forEach(it=>qty[it]=lv==='beg'?1:1+rnd(IT[it].p>=5000?2:3))});
+ let sold=null,noch=null;
+ if(lv==='adv'){if(Math.random()<.6){const s=shops[rnd(cnt)],it=items[s][rnd(items[s].length)],alts=itemsOf(s).filter(x=>!items[s].includes(x)&&IT[x].p<=IT[it].p);if(alts.length)sold={shop:s,item:it,alt:alts[rnd(alts.length)]}}if(Math.random()<.7)noch=shops[rnd(cnt)]}
+ const T=shops.reduce((a,id)=>a+priceOf(id,items[id],qty,SIT[id][sit[id]]).T,0);
+ let m=Math.ceil(T/1000)*1000;if(m===T||Math.random()<.4)m+=1000;
+ S.round={shops,items,qty,sit,sold,noch,swapped:null,got:[],paid:{},money:m,miss:0};
+ const w={};DEN.forEach(d=>{w[d]=Math.floor(m/d);m%=d});if(lv!=='beg'){if(w[1000]<2&&w[5000]>=1){w[5000]--;w[1000]+=4;w[500]+=1;w[100]+=5}else if(w[1000]>=2){w[1000]-=1;w[500]+=1;w[100]+=5}}S.wallet=w;
+}
+function canExact(price,ex){const cnt=DEN.map(d=>(S.wallet[d]||0)-(ex||[]).filter(x=>x===d).length);const N=price/100;let ok=new Array(N+1).fill(false);ok[0]=true;DEN.forEach((d,i)=>{const u=d/100;for(let k=0;k<cnt[i];k++)for(let v=N;v>=u;v--)if(ok[v-u])ok[v]=true});return ok[N]}
+const rItems=()=>S.round?S.round.shops.flatMap(id=>S.round.items[id]):[];
+function fresh(){S.cleared=[];S.stars={};S.errs={};S.seen=[];S.cats=[];S.at='home';S.pick=false;S.busy=false;S.hideW=false;newRound()}
+const allDone=()=>!!(S.round&&S.round.shops.every(id=>S.round.paid[id]));
+const SKEY=lv=>'errand-ko-v2-'+lv;
+function save(){try{localStorage.setItem(SKEY(S.level),JSON.stringify({cleared:S.cleared,round:S.round,wallet:S.wallet,at:S.at,stars:S.stars,errs:S.errs,seen:S.seen,cats:S.cats}));localStorage.setItem('errand-ko-v2-last',JSON.stringify({level:S.level,name:S.name,lang:S.lang,guard:S.guard,slow:S.slow,fast:S.fast}))}catch(e){}}
+function miss(t){if(S.round)S.round.miss++;if(t){const e=S.errs[t.ko]||(S.errs[t.ko]={t,n:0});e.n++}if(typeof updTop==='function')updTop()}
+function openList(){
+ const R=S.round;if(!R)return;const all=rItems();
+ $('flyc').innerHTML=`<div class="fh"><h2 class="j">${esc(gs('엄마의 쪽지'))}${tla(L('','妈妈的便条',"Mom's list",'Tờ giấy của mẹ','Список от мамы'))?`<small>${esc(gs(tla(L('','妈妈的便条',"Mom's list",'Tờ giấy của mẹ','Список от мамы'))))}</small>`:''}</h2><button class="nx j" id="fcl">닫기</button></div><div class="fs"><h3>${S.cleared.length+1}번째 심부름 · 받은 돈 ${won(R.money)}${R.shops.length>1?' · 가게 '+R.shops.length+'곳':''}</h3><div class="fg">${all.map(it=>{const l=itL(it);return `<button class="fi" data-n="${it}"><svg viewBox="0 0 100 100"><use href="#i-${it}"/></svg><b>${esc(l.ko)}</b>${tla(l)?`<small>${esc(tla(l))}</small>`:''}${R.got.includes(it)?'<span class="got">샀어요</span>':''}</button>`}).join('')}</div></div>`;
+ $('fly').hidden=false;
+}
+const SHVR={conv:[['Cửa hàng tiện lợi','Магазин у дома'],['Chú Dứa','Дядя Ананас']],bakery:[['Tiệm bánh','Пекарня'],['Thợ làm bánh Khoai Tây','Пекарь Картошка']],fruit:[['Cửa hàng trái cây','Фруктовая лавка'],['Cô Cà Chua','Тётя Помидор']],pharm:[['Hiệu thuốc','Аптека'],['Dược sĩ Trứng','Аптекарь Яйцо']],flower:[['Tiệm hoa','Цветочный магазин'],['Cô Củ Cải','Тётя Редиска']],book:[['Hiệu sách','Книжный магазин'],['Ông Cà Tím','Дедушка Баклажан']],clothes:[['Cửa hàng quần áo','Магазин одежды'],['Chị Đào','Девушка Персик']],toy:[['Cửa hàng đồ chơi','Магазин игрушек'],['Bà chủ Dâu Tây','Хозяйка Клубничка']],sport:[['Cửa hàng thể thao','Спортивный магазин'],['Huấn luyện viên Ngô','Тренер Кукуруза']],stat:[['Cửa hàng văn phòng phẩm','Канцелярский магазин'],['Chú Súp Lơ','Дядя Брокколи']],mart:[['Siêu thị','Супермаркет'],['Chú Hành Tây','Дядя Лук']]};
+Object.keys(SHVR).forEach(k=>{if(SH[k]){SH[k].name.vi=SHVR[k][0][0];SH[k].name.ru=SHVR[k][0][1];SH[k].keeper.vi=SHVR[k][1][0];SH[k].keeper.ru=SHVR[k][1][1]}});
+const TOPR=['conv','bakery','fruit','pharm','flower','book'],BOTR=['clothes','toy','sport','stat','mart'];
+const POS={home:[1416,630]};
+TOPR.forEach((id,i)=>POS[id]=[16+i*256+44,288]);BOTR.forEach((id,i)=>POS[id]=[16+i*256+44,630]);
+const NX=L('다음','下一步','Next','Tiếp','Дальше');
+const S={level:'beg',guard:'mom',slow:false,fast:false,seen:[],cats:[],crossed:false,stars:{},errs:{},goal:0,sess:0,hideW:false,name:'귤이',lang:'zh',sound:true,wallet:{},cleared:[],round:null,scene:'title',at:'home',cur:'conv',pick:false,busy:false};
+const SPK='<svg viewBox="0 0 24 24"><path d="M4 9h4l5-4v14l-5-4H4z" fill="#2b2622"/><path d="M16 8.5a5 5 0 0 1 0 7" fill="none" stroke="#2b2622" stroke-width="2" stroke-linecap="round"/></svg>';
+const CHK='<svg viewBox="0 0 24 24" style="width:18px;height:18px"><path d="M4 12l5 5L20 6" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+const esc=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmt=n=>n.toLocaleString('en-US');
+const won=n=>fmt(n)+'원';
+const bat=w=>{const c=w.charCodeAt(w.length-1);return c>=0xac00&&c<=0xd7a3&&(c-0xac00)%28>0};
+const callName=n=>{const c=n.charCodeAt(n.length-1);return c>=0xac00&&c<=0xd7a3?n+(bat(n)?'아':'야'):n};
+const cap=s=>s[0].toUpperCase()+s.slice(1);
+const tla=o=>S.lang==='off'||!o?'':(o[S.lang]||o.en||'');
+const tl=o=>!REVEAL?'':tla(o);
+const lb=o=>esc(gs(o.ko))+(tl(o)?`<small>${esc(gs(tl(o)))}</small>`:'');
+const wsum=()=>DEN.reduce((a,d)=>a+d*(S.wallet[d]||0),0);
+const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const k=Math.floor(Math.random()*(i+1));[a[i],a[k]]=[a[k],a[i]]}return a};
+
+let KV=null;
+const voices=()=>{try{KV=speechSynthesis.getVoices().find(v=>/^ko/i.test(v.lang))||null}catch(e){}};
+try{voices();speechSynthesis.onvoiceschanged=voices}catch(e){}
+function speak(t){if(!S.sound)return;try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(gs(t).replace(/\([^)]*\)/g,'').replace(/○○/g,'').replace(/['"‘’“”]/g,''));u.lang='ko-KR';if(KV)u.voice=KV;u.rate=S.slow?.65:.85;speechSynthesis.speak(u)}catch(e){}}
+
+const CH={mom:{c:'#f39a2b',b:'round',t:'leaf',a:'#f7a8c4'},kid:{c:'#f7a53a',b:'round',t:'leaf'},pine:{c:'#f6c945',b:'oval',t:'crown',a:'#4fa9bd'},tom:{c:'#e8553b',b:'round',t:'stem',a:'#3f9b5a'},pot:{c:'#d9a86c',b:'oval',t:'chef',a:'#fff'},broc:{c:'#6bb35f',b:'oval',t:'broc',a:'#f5c842'},dad:{c:'#f39a2b',b:'round',t:'leaf',a:'#4fa9bd'},gma:{c:'#f7b267',b:'round',t:'leaf',a:'#b48ad8',gl:1},gpa:{c:'#e8963a',b:'oval',t:'leaf',a:'#7f9cc9',gl:1},
+egg:{c:'#fff3d6',b:'oval',t:'none',a:'#bfe6da'},straw:{c:'#f05a6a',b:'round',t:'stem',a:'#f5c842'},radish:{c:'#f4f0ea',b:'oval',t:'leaf',a:'#f7a8c4'},eggp:{c:'#7d4fa8',b:'oval',t:'stem',a:'#f5c842'},peach:{c:'#f9b49a',b:'round',t:'leaf',a:'#e8553b'},corn:{c:'#f5d347',b:'oval',t:'crown',a:'#3f7fd6'},carrot:{c:'#f08a3a',b:'oval',t:'crown',a:'#3f9b5a'},onion:{c:'#c77dba',b:'round',t:'leaf',a:'#e8553b'}};
+function ch(k){
+ const o=CH[k],r=o.b==='round';
+ let s=`<g stroke="${INK}" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"><path d="M22 92 8 114" fill="none"/><circle cx="7" cy="117" r="7" fill="#fff"/><path d="M98 88 112 64" fill="none"/><circle cx="113" cy="59" r="7" fill="#fff"/><rect x="44" y="118" width="12" height="34" fill="#fff"/><rect x="64" y="118" width="12" height="34" fill="#fff"/><path d="M38 158q0-8 18-6v6zM82 158q0-8-18-6v6z" fill="${INK}"/>`;
+ if(o.t==='leaf')s+=`<path d="M60 40V28" fill="none"/><path d="M60 30c6-14 22-16 28-12-6 12-20 16-28 12z" fill="#5fb35b"/>`;
+ if(o.t==='crown')s+=`<path d="M36 34 42 4l9 16 9-22 9 22 9-16 6 30z" fill="#5fb35b"/>`;
+ s+=r?`<circle cx="60" cy="80" r="44" fill="${o.c}"/>`:`<ellipse cx="60" cy="76" rx="40" ry="50" fill="${o.c}"/>`;
+ if(k==='pine')s+=`<path d="M36 52l12 12M54 42l20 20M76 48l8 8M32 84l8 8" stroke="#d9a520" stroke-width="2.5" fill="none"/>`;
+ if(k==='straw')s+=`<g fill="#ffe37a" stroke="none"><circle cx="44" cy="62" r="2.5"/><circle cx="76" cy="60" r="2.5"/><circle cx="36" cy="88" r="2.5"/><circle cx="84" cy="86" r="2.5"/><circle cx="60" cy="52" r="2.5"/></g>`;
+ if(k==='corn')s+=`<g fill="#e0b52a" stroke="none"><circle cx="42" cy="48" r="3"/><circle cx="60" cy="44" r="3"/><circle cx="78" cy="48" r="3"/><circle cx="34" cy="62" r="3"/><circle cx="86" cy="62" r="3"/></g>`;
+ if(k==='pot')s+=`<g fill="#b7864c" stroke="none"><circle cx="40" cy="48" r="3"/><circle cx="82" cy="62" r="3"/><circle cx="34" cy="80" r="2.5"/></g>`;
+ if(o.t==='stem')s+=`<path d="M60 42 44 32h12l4-12 4 12h12z" fill="#3f9b5a"/>`;
+ if(o.t==='chef')s+=`<path d="M38 34h44V22c12-2 10-22-4-18-4-12-28-12-32 0-14-4-16 16-4 18z" fill="#fff"/>`;
+ if(o.t==='broc')s+=`<g fill="#3f8a45"><circle cx="38" cy="32" r="18"/><circle cx="82" cy="32" r="18"/><circle cx="60" cy="20" r="21"/></g>`;
+ if(o.a)s+=`<path d="M36 98h48v16q0 9-9 11H45q-9-2-9-11z" fill="${o.a}"/>`;
+ const fy=(r?66:60)+9;return s+`</g><use href="#face" x="38" y="${r?66:60}" width="44" height="26"/>`+(o.gl?`<g fill="none" stroke="${INK}" stroke-width="2.5"><circle cx="50" cy="${fy}" r="7.5"/><circle cx="70" cy="${fy}" r="7.5"/><path d="M57.5 ${fy}h5"/></g>`:'');
+}
+const por=w=>w==='guide'?'<svg viewBox="0 0 100 100"><rect width="100" height="100" fill="#e3f2f6"/><use href="#i-note" x="12" y="12" width="76" height="76"/></svg>':`<svg viewBox="0 6 120 116"><rect y="6" width="120" height="116" fill="${w==='mom'||w==='me'?'#fde8cf':SH[S.cur].inn}"/>${ch(w==='keeper'?SH[S.cur].kc:w==='me'?'kid':(S.guard||'mom'))}</svg>`;
+
+function plant(x,y){return `<g stroke="${INK}" stroke-width="3"><ellipse cx="${x-8}" cy="${y-18}" rx="8" ry="15" fill="#5fb35b" transform="rotate(-20 ${x-8} ${y-18})"/><ellipse cx="${x+8}" cy="${y-18}" rx="8" ry="15" fill="#5fb35b" transform="rotate(20 ${x+8} ${y-18})"/><path d="M${x-14} ${y-6}h28l-4 22h-20z" fill="#d9774a"/></g>`}
+function front(id,x,y,w,h){
+ const o=SH[id],cx=x+w/2,ay=y+84,aw=o.aw,n=aw.length>2?9:7,sw=w/n,dy=y+130,nm=o.name.ko,fs=Math.min(30,Math.floor(178/nm.length));
+ let s=`<g class="bld" data-go="${id}" tabindex="0" role="button" aria-label="${nm}"><rect x="${x+8}" y="${y+10}" width="${w}" height="${h}" rx="14" fill="#000" opacity=".12"/><g stroke="${INK}" stroke-width="4" stroke-linejoin="round">`;
+ if(o.hoop)s+=`<rect x="${x+w-78}" y="${y-30}" width="56" height="40" rx="4" fill="#fff"/><rect x="${x+w-62}" y="${y-20}" width="24" height="18" fill="none" stroke="#e8553b" stroke-width="3"/><ellipse cx="${x+w-50}" cy="${y+12}" rx="16" ry="5" fill="none" stroke="#e8553b"/>`;
+ s+=`<rect class="wallr" x="${x}" y="${y}" width="${w}" height="${h}" rx="12" fill="${o.wall}"/><rect x="${x-6}" y="${y-4}" width="${w+12}" height="22" rx="8" fill="${o.dark}"/>`;
+ if(id==='book')s+=[[14,96],[w-40,150],[14,200]].map(([a,b])=>`<rect x="${x+a}" y="${y+b}" width="26" height="12" fill="#d9442f" stroke-width="2"/>`).join('');
+ if(o.cross)for(let r=y+138;r<y+h-8;r+=22)s+=`<path d="M${x+4} ${r}h${w-8}" stroke="#bfe0d4" stroke-width="2"/>`;
+ s+=`<rect x="${cx-98}" y="${y+26}" width="196" height="48" rx="12" fill="${o.sign||'#fffaf0'}"/>`;
+ for(let i=0;i<n;i++){const f=aw[i%aw.length];s+=`<rect x="${x+i*sw}" y="${ay}" width="${sw}" height="30" fill="${f}" stroke-width="3"/><path d="M${x+i*sw} ${ay+30}a${sw/2} ${sw/3} 0 0 0 ${sw} 0z" fill="${f}" stroke-width="3"/>`}
+ s+=`<rect x="${x+14}" y="${dy}" width="60" height="${y+h-dy}" fill="${o.door}"/><rect x="${x+22}" y="${dy+10}" width="44" height="34" rx="4" fill="#e8f6f9" stroke-width="3"/><circle cx="${x+64}" cy="${dy+(y+h-dy)*.6}" r="3.5" fill="#f5c842" stroke-width="2"/>`;
+ const its=itemsOf(id),wx=x+88,ww=w-102,wh=y+h-14-dy,cols=its.length>6?4:its.length>4?3:2,rows=Math.ceil(its.length/cols),sz=Math.min(wh/rows-6,ww/cols-6);
+ s+=`<rect x="${wx}" y="${dy}" width="${ww}" height="${wh}" rx="4" fill="${o.win||'#eef7f9'}"/>`;
+ for(let r=1;r<=rows;r++)s+=`<path d="M${wx} ${dy+r*wh/rows-3}h${ww}" stroke-width="3"/>`;
+ s+=`</g>`+its.map((it,i)=>{const c=i%cols,r=Math.floor(i/cols);return `<use href="#i-${it}" x="${wx+c*ww/cols+(ww/cols-sz)/2}" y="${dy+r*wh/rows+(wh/rows-sz)-4}" width="${sz}" height="${sz}"/>`}).join('');
+ if(o.cross)s+=`<g stroke="${INK}" stroke-width="3"><circle cx="${x+w-22}" cy="${y+6}" r="17" fill="#fff"/><path d="M${x+w-27} ${y-4}h10v7h7v10h-7v7h-10v-7h-7v-10h7z" fill="#2f9a7e"/></g>`;
+ if(o.cart)s+=`<g stroke="${INK}" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M${x+w-58} ${y-26}h8l8 26h30l6-18h-40"/><circle cx="${x+w-38}" cy="${y+6}" r="4" fill="${INK}"/><circle cx="${x+w-20}" cy="${y+6}" r="4" fill="${INK}"/></g>`;
+ if(o.paws)s+=[cx-84,cx+84].map(p=>`<g fill="#a8673a"><circle cx="${p}" cy="${y+54}" r="6"/><circle cx="${p-7}" cy="${y+43}" r="3"/><circle cx="${p}" cy="${y+40}" r="3"/><circle cx="${p+7}" cy="${y+43}" r="3"/></g>`).join('');
+ if(o.plants)s+=plant(x+4,y+h-10)+plant(x+w-4,y+h-10);
+ if(o.rainbow){const cs=['#e8553b','#f5a623','#3f9b5a','#3f7fd6','#8a5bc4','#e8553b'];s+=`<text x="${cx}" y="${y+61}" text-anchor="middle" font-family="Jua,sans-serif" font-size="${fs}">${[...nm].map((c,i)=>`<tspan fill="${cs[i%6]}">${c}</tspan>`).join('')}</text>`}
+ else s+=`<text x="${cx}" y="${y+61}" text-anchor="middle" font-family="Jua,sans-serif" font-size="${fs}" fill="${o.signInk||INK}">${nm}</text>`;
+ if(S.cleared.includes(id)){const st=S.stars[id]||0;s+=[0,1,2].map(i=>`<path transform="translate(${cx-36+i*24},${y-34}) scale(1.05)" d="M12 2l3 7 7 .6-5.4 4.7 1.7 7.2L12 17.6 5.7 21.5l1.7-7.2L2 9.6 9 9z" fill="${i<st?'#f5c842':'#e8ded0'}" stroke="#2b2622" stroke-width="1.8" stroke-linejoin="round"/>`).join('')}
+ if(S.cleared.includes(id))s+=`<circle cx="${x+w-14}" cy="${y+12}" r="26" fill="#3f9b5a" stroke="${INK}" stroke-width="4"/><path d="M${x+w-27} ${y+12}l9 9 17-17" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>`;
+ return s+'</g>';
+}
+const catSVG=c=>`<g stroke="#2b2622" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"><path d="M10 32q-10-10 2-16" fill="none"/><ellipse cx="26" cy="34" rx="18" ry="11" fill="${c}"/><path d="M31 10l2-9 6 6M43 7l6-6 1 9" fill="${c}"/><circle cx="40" cy="18" r="11" fill="${c}"/></g><g fill="#2b2622"><circle cx="36.5" cy="17" r="1.7"/><circle cx="43.5" cy="17" r="1.7"/></g><path d="M38 22q2 2 4 0" fill="none" stroke="#2b2622" stroke-width="1.6"/>`;
+function mapSVG(){
+ let s=`<svg viewBox="0 0 1560 640" preserveAspectRatio="xMidYMid meet" role="img" aria-label="우리 동네 지도"><rect width="1560" height="640" fill="#dff1e6"/>`;
+ s+=`<rect y="286" width="1560" height="26" fill="#f3e6c8"/><rect x="-10" y="312" width="1580" height="66" fill="#a9b8bd" stroke="${INK}" stroke-width="4"/><path d="M0 345H1560" stroke="#fff" stroke-width="5" stroke-dasharray="34 26"/><rect y="378" width="1560" height="22" fill="#f3e6c8"/>`;
+ for(let i=0;i<6;i++)s+=`<rect x="${700+i*20}" y="318" width="11" height="54" fill="#fff"/>`;
+ s+=TOPR.map((id,i)=>front(id,16+i*256,26,240,262)).join('')+BOTR.map((id,i)=>front(id,16+i*256,404,240,226)).join('');
+ const x=1296,y=404,w=240,h=226,hc=allDone()?' pulse':'';
+ s+=`<g class="bld${hc}" data-go="home" tabindex="0" role="button" aria-label="우리 집"><g stroke="${INK}" stroke-width="4" stroke-linejoin="round"><rect x="${x+w-70}" y="${y+18}" width="24" height="44" fill="#b8402b"/><rect class="wallr" x="${x+14}" y="${y+72}" width="${w-28}" height="${h-72}" fill="#fff3dc"/><path d="M${x} ${y+80}L${x+w/2} ${y+2}L${x+w} ${y+80}Z" fill="#e8553b"/><rect x="${x+w/2-56}" y="${y+40}" width="112" height="32" rx="8" fill="#fffaf0"/><rect x="${x+w/2-30}" y="${y+124}" width="60" height="${h-124}" fill="#c98a4b"/><rect x="${x+26}" y="${y+110}" width="52" height="52" fill="#bfe3f5"/><path d="M${x+52} ${y+110}v52M${x+26} ${y+136}h52" fill="none"/><rect x="${x+w-78}" y="${y+110}" width="52" height="52" fill="#bfe3f5"/><path d="M${x+w-52} ${y+110}v52M${x+w-78} ${y+136}h52" fill="none"/></g>`;
+ s+=`<circle cx="${x+w/2+16}" cy="${y+178}" r="4" fill="${INK}"/><text x="${x+w/2}" y="${y+64}" text-anchor="middle" font-family="Jua,sans-serif" font-size="24" fill="${INK}">우리 집</text></g>`;
+ const CP=[[230,268],[486,268],[742,268],[998,268],[1254,268],[230,356],[486,356],[998,356],[1520,356]],CL={beg:[0,5,3],mid:[1,6,4],adv:[2,7,8]}[S.level],CC=['#f5a623','#bfbfbf','#6b5f55'];
+ CL.forEach((pi,k)=>{if(!(S.cats||[]).includes(pi))s+=`<g class="cat" data-cat="${pi}" role="button" aria-label="숨은 고양이" transform="translate(${CP[pi][0]-26},${CP[pi][1]-10})"><rect width="56" height="48" fill="transparent"/>${catSVG(CC[k])}</g>`});
+ const p=POS[S.at];
+ s+=`<g id="pl" class="pl" style="transform:translate(${p[0]-30}px,${p[1]-80}px)"><g transform="scale(.5)">${ch('kid')}</g></g>`;
+ return s+'</svg>';
+}
+function shopSVG(id){
+ const o=SH[id];
+ let s=`<svg viewBox="0 0 1000 600" preserveAspectRatio="xMidYMid meet" id="shopsvg"><rect width="1000" height="600" fill="${o.inn}"/>`;
+ for(let x=0;x<1000;x+=60)s+=`<rect x="${x}" width="30" height="470" fill="#000" opacity=".035"/>`;
+ s+=`<rect y="470" width="1000" height="130" fill="#fff"/>`;
+ for(let i=0;i<20;i++)for(let j=0;j<3;j++)if((i+j)%2)s+=`<rect x="${i*50}" y="${470+j*50}" width="50" height="50" fill="${o.tile}"/>`;
+ s+=`<path d="M0 470H1000" stroke="${INK}" stroke-width="4"/>`;
+ s+=[250,450].map(x=>`<ellipse cx="${x}" cy="76" rx="70" ry="22" fill="#f5c842" opacity=".25"/><path d="M${x} 0v42" stroke="${INK}" stroke-width="3"/><path d="M${x-28} 66q0-24 28-24t28 24z" fill="#f5c842" stroke="${INK}" stroke-width="4" stroke-linejoin="round"/>`).join('');
+ s+=`<rect x="690" y="18" width="250" height="60" rx="14" fill="#fffaf0" stroke="${INK}" stroke-width="4"/><text x="815" y="60" text-anchor="middle" font-family="Jua,sans-serif" font-size="${Math.min(34,Math.floor(220/o.name.ko.length))}" fill="${INK}">${o.name.ko}</text>`;
+ s+=`<g stroke="${INK}" stroke-width="4" stroke-linejoin="round"><rect x="90" y="96" width="520" height="380" rx="10" fill="#6fb3c6"/><rect x="110" y="116" width="480" height="340" fill="#2f5566"/><rect x="104" y="262" width="492" height="16" fill="#8fd0e0"/><rect x="104" y="440" width="492" height="16" fill="#8fd0e0"/></g>`;
+ const its=itemsOf(id),nc=its.length>6?4:its.length>4?3:2,k=nc-2,xs=[[220,480],[190,350,510],[170,290,410,530]][k],sz=[130,112,92][k],hw=[80,76,58][k];
+ s+=its.map((it,i)=>{const cx=xs[i%nc],r=Math.floor(i/nc),by=r?440:262,iy=by-132+(130-sz),t=IT[it];
+  const tag=nc===4?`<rect x="${cx-57}" y="${by-10}" width="114" height="46" rx="6" fill="#fffaf0" stroke="${INK}" stroke-width="3"/><text x="${cx}" y="${by+10}" text-anchor="middle" font-family="Jua,sans-serif" font-size="${t.ko.length>4?16:18}" fill="${INK}">${t.ko}</text><text x="${cx}" y="${by+30}" text-anchor="middle" font-family="Jua,sans-serif" font-size="17" fill="#e8553b">${won(t.p)}</text>`
+   :`<rect x="${cx-74}" y="${by-4}" width="148" height="32" rx="6" fill="#fffaf0" stroke="${INK}" stroke-width="3"/><text x="${cx-64}" y="${by+20}" font-family="Jua,sans-serif" font-size="${t.ko.length>3?17:20}" fill="${INK}">${t.ko}</text><text x="${cx+66}" y="${by+20}" text-anchor="end" font-family="Jua,sans-serif" font-size="18" fill="#e8553b">${won(t.p)}</text>`;
+  return `<g class="item" data-it="${it}" role="button" aria-label="${t.ko}"><rect class="slot" x="${cx-hw}" y="${iy-8}" width="${hw*2}" height="${by-iy+44}" rx="12"/><use href="#i-${it}" x="${cx-sz/2}" y="${iy}" width="${sz}" height="${sz}"/>${tag}</g>`}).join('');
+ s+=`<g id="kp" transform="translate(690,100) scale(1.75)">${ch(o.kc)}</g>`;
+ s+=`<g stroke="${INK}" stroke-width="4" stroke-linejoin="round"><rect x="640" y="340" width="350" height="150" fill="#e8553b"/><rect x="630" y="326" width="370" height="22" rx="4" fill="#8fd0e0"/><rect x="900" y="272" width="80" height="56" rx="6" fill="#4fa9bd"/><rect x="912" y="252" width="56" height="24" rx="3" fill="#1d2b33"/></g><rect x="640" y="400" width="350" height="14" fill="#fff"/>`;
+ s+=`<g stroke="${INK}" stroke-width="4" stroke-linejoin="round">`+[0,1,2].map(i=>`<path d="M${18} ${512-i*16}h70l-8 44h-54z" fill="#f5c842"/>`).join('')+'</g>';
+ return s+'</svg>';
+}
+function homeSVG(full){
+ let s=`<svg viewBox="0 0 1000 600" preserveAspectRatio="xMidYMid meet"><rect width="1000" height="600" fill="#fde8cf"/><g fill="#f6d3ac">`;
+ for(let x=30;x<1000;x+=60)for(let y=30;y<470;y+=60)s+=`<circle cx="${x}" cy="${y}" r="4"/>`;
+ s+=`</g><g stroke="${INK}" stroke-width="4" stroke-linejoin="round"><rect x="110" y="70" width="260" height="200" rx="8" fill="#bfe3f5"/><ellipse cx="190" cy="130" rx="34" ry="14" fill="#fff" stroke="none"/><path d="M240 70v200M110 170h260" fill="none"/><path d="M90 58h300" fill="none"/><path d="M96 58h60c-10 60-10 140 10 220H96z" fill="#e8553b"/><path d="M384 58h-60c10 60 10 140-10 220h70z" fill="#e8553b"/>`;
+ s+=`<rect x="880" y="170" width="100" height="300" rx="10" fill="#e9f1f4"/><path d="M880 290h100M900 210v50M900 310v60" fill="none"/></g>`;
+ s+=`<rect y="470" width="1000" height="130" fill="#e0b07a"/>`+[120,240,360,480,600,720,840].map(x=>`<path d="M${x} 470v130" stroke="#c9955f" stroke-width="3"/>`).join('')+`<path d="M0 470H1000" stroke="${INK}" stroke-width="4"/>`;
+ s+=`<g transform="translate(560,92) scale(1.7)">${ch(S.guard||'mom')}</g>`;
+ s+=`<g stroke="${INK}" stroke-width="4"><rect x="500" y="352" width="360" height="24" rx="6" fill="#c98a4b"/><rect x="525" y="376" width="18" height="96" fill="#b07440"/><rect x="817" y="376" width="18" height="96" fill="#b07440"/></g>`;
+ if(full){const l=rItems();s+=l.length>3?l.map((it,i)=>`<use href="#i-${it}" x="${i<6?505+i*58:534+(i-6)*58}" y="${i<6?298:244}" width="56" height="56"/>`).join(''):l.map((it,i)=>`<use href="#i-${it}" x="${560+i*90}" y="270" width="86" height="86"/>`).join('')}
+ else s+=`<g transform="rotate(-6 790 338)"><rect x="760" y="322" width="64" height="32" rx="3" fill="#fff" stroke="${INK}" stroke-width="3"/><path d="M768 332h46M768 342h36" stroke="#9a8f86" stroke-width="3"/></g>`;
+ return s+`<g transform="translate(250,300) scale(1.05)">${ch('kid')}</g></svg>`;
+}
+const stage=(svg,bg,map)=>{const st=$('stage');st.style.background=bg;st.classList.toggle('map',!!map);st.innerHTML=svg;st.scrollLeft=0;if(map)requestAnimationFrame(()=>scrollTo(S.at,false))};
+function scrollTo(id,smooth){const st=$('stage'),sv=st.firstElementChild;if(!sv||!POS[id])return;const l=POS[id][0]/1560*sv.clientWidth-st.clientWidth/2;try{st.scrollTo({left:l,behavior:smooth?'smooth':'auto'})}catch(e){st.scrollLeft=l}}
+const stampSVG=it=>`<svg viewBox="0 0 200 200"><circle cx="100" cy="100" r="88" fill="rgba(255,255,255,.9)" stroke="#e8553b" stroke-width="10"/><circle cx="100" cy="100" r="72" fill="none" stroke="#e8553b" stroke-width="3"/><use href="#i-${it}" x="58" y="32" width="84" height="84"/><text x="100" y="152" text-anchor="middle" font-family="Jua,sans-serif" font-size="28" fill="#e8553b">참 잘했어요</text></svg>`;
+function stamp(it){const d=document.createElement('div');d.className='stamp';d.innerHTML=stampSVG(it);$('stage').appendChild(d);setTimeout(()=>d.remove(),2000)}
+
+function updTop(){
+ const R=S.round,l=rItems();$('ttlm').textContent=LV[S.level].name+' · '+LV[S.level].sub;
+ $('lst').innerHTML=l.map(i=>{const g=R.got.includes(i),q=R.qty?R.qty[i]:1;return `<span class="${g?'got':''}" title="${IT[i].ko}"><svg viewBox="0 0 100 100"><use href="#i-${i}"/></svg>${l.length>2?'':IT[i].ko}${q>1?'×'+q:''}${g?CHK:''}</span>`}).join('');
+ $('wtot').textContent=S.hideW?'? 원':won(wsum());$('stn').textContent=S.cleared.length+'/11';
+ const ls=typeof liveSt==='function'&&S.round&&S.scene!=='title'?liveSt():0;$('lst2').innerHTML=ls?[1,2,3].map(i=>`<svg viewBox="0 0 24 24"><path d="M12 2l3 7 7 .6-5.4 4.7 1.7 7.2L12 17.6 5.7 21.5l1.7-7.2L2 9.6 9 9z" fill="${i<=ls?'#f5c842':'#e8ded0'}" stroke="#2b2622" stroke-width="1.8"/></svg>`).join(''):'';
+ $('hlp').textContent='도움말 '+({zh:'中文',en:'English',vi:'Tiếng Việt',ru:'Русский',off:'끄기'})[S.lang];
+ $('snd').setAttribute('aria-pressed',S.sound);$('sndt').textContent=S.sound?'소리 켜짐':'소리 꺼짐';
+}
+const GD={mom:{k:'mom',l:L('엄마','妈妈','Mom','Mẹ','Мама')},dad:{k:'dad',l:L('아빠','爸爸','Dad','Bố','Папа')},gma:{k:'gma',l:L('할머니','奶奶','Grandma','Bà','Бабушка')},gpa:{k:'gpa',l:L('할아버지','爷爷','Grandpa','Ông','Дедушка')}};
+const RUF={mom:['мама','маме','мамы','маму','мамой'],dad:['папа','папе','папы','папу','папой'],gma:['бабушка','бабушке','бабушки','бабушку','бабушкой'],gpa:['дедушка','дедушке','дедушки','дедушку','дедушкой']};
+function gs(t){
+ if(!t||!S.guard||S.guard==='mom')return t;const g=GD[S.guard].l,f=RUF[S.guard];
+ return t.replace(/엄마가/g,(S.guard==='gma'||S.guard==='gpa')?g.ko+'께서':g.ko+'가').replace(/엄마에게/g,(S.guard==='gma'||S.guard==='gpa')?g.ko+'께':g.ko+'에게').replace(/엄마/g,g.ko).replace(/妈妈/g,g.zh).replace(/\bMom\b/g,g.en).replace(/Mẹ/g,g.vi).replace(/mẹ/g,g.vi.toLowerCase()).replace(/([Мм])ам(ой|а|е|ы|у)/g,(w,c,e)=>{const r=f[{'а':0,'е':1,'ы':2,'у':3,'ой':4}[e]];return c==='М'?r[0].toUpperCase()+r.slice(1):r});
+}
+const names=w=>w==='mom'?GD[S.guard||'mom'].l:w==='guide'?L('안내','提示','Tip','Gợi ý','Подсказка'):w==='me'?L(S.name,'我','Me','Con','Я'):SH[S.cur].keeper;
+
+let LAST=null,PAY=null,REVEAL=false;
+function setFace(f,ms){const u=document.querySelector('#kp > use');if(!u)return;u.setAttribute('href','#face'+(f?'-'+f:''));clearTimeout(setFace.t);if(f)setFace.t=setTimeout(()=>setFace(''),ms||1300)}
+function say(o,silent){
+ if(!silent)REVEAL=false;
+ LAST=o;$('dlg').scrollTop=0;
+ if(o.choices&&!o._s){o.choices=o.keep?o.choices:shuf(o.choices);o._s=1;o._dis=[]}
+ if(o.build&&!o._s){o.build.cards=shuf(o.build.cards);o._s=1;o._b=[]}
+ $('por').innerHTML=por(o.who);
+ $('who').innerHTML=lb(names(o.who)).replace('<small>','<small style="display:inline">');
+ $('line').textContent=gs(o.line.ko);$('tr').textContent=gs(tl(o.line));
+ $('trb').hidden=S.lang==='off';$('trb').textContent=REVEAL?'번역 숨기기':'번역 보기';$('trb').setAttribute('aria-pressed',REVEAL);
+ $('fold').hidden=S.scene!=='map';
+ $('hint').hidden=!o.hint;$('hint').innerHTML=o.hint?lb(o.hint):'';
+ $('fb').innerHTML=o._fb?lb(o._fb):'';
+ let h=o.html||'';
+ if(o.build){const b=o.build;h+=`<div class="bld2"><div class="slots">${[0,1,2,3].map(i=>{const c=o._b[i];return `<span class="slot2${c!=null?' on':''}">${c!=null?esc(b.cards[c]):''}</span>`}).join('')}</div><div class="cards">${b.cards.map((c,i)=>`<button class="card2 j" data-k="${i}"${o._b.includes(i)||o._ok!=null?' disabled':''}>${esc(c)}</button>`).join('')}<button class="sec j sm2" id="bclr"${o._ok!=null?' disabled':''}>${lb(L('지우기','清除','Clear','Xóa','Стереть'))}</button></div></div>`}
+ if(o.choices)h+=`<div class="chs">${o.choices.map((c,i)=>{const no=o._dis.includes(i),ok=o._ok===i;return `<div class="ch"><button class="opt j${no?' no':''}${ok?' ok':''}" data-i="${i}"${no||o._ok!=null?' disabled':''}>${lb(c.t)}</button><button class="spk sm" data-s="${i}" aria-label="듣기">${SPK}</button></div>`}).join('')}</div>`;
+ o._bt=o.btns||(o.go?[{t:NX,go:o.go}]:[]);
+ if(o._bt.length)h+=`<div class="nxr">${o._bt.map((b,i)=>`<button class="nx j${b.alt?' alt':''}" data-b="${i}">${lb(b.t)}</button>`).join('')}</div>`;
+ $('acts').innerHTML=h;
+ if(o.pay){if(!PAY||PAY.o!==o)PAY={o,price:o.pay.price,done:o.pay.done,hide:o.pay.hide,tray:[],warned:0,nw:0};drawPay()}
+ if(!silent)speak(o.line.ko);
+}
+function rerender(){if(LAST)say(LAST,true)}
+function showFb(f){$('dlg').scrollTop=0;if(LAST)LAST._fb=f;$('fb').innerHTML=lb(f);speak(f.ko)}
+const money=(d,a)=>d>=1000?`<button class="bill b${d}" ${a}><span>${won(d)}</span></button>`:`<button class="coin c${d}" ${a}>${d}</button>`;
+const moneyV=d=>d>=1000?`<span class="bill b${d}"><span>${won(d)}</span></span>`:`<span class="coin c${d}">${d}</span>`;
+function drawPay(){
+ const P=PAY,paid=P.tray.reduce((a,b)=>a+b,0),av=d=>S.wallet[d]-P.tray.filter(x=>x===d).length;
+ let h=(LAST&&LAST.html)||'';
+ h+=`<div class="pay"><div class="prow"><span>${lb(L('가격','价格','Price','Giá','Цена'))}</span>${P.hide?`<b class="pr">?</b><button class="sec j sm2" id="prl">${lb(L('가격 다시 듣기','再听一遍价格','Hear the price again','Nghe lại giá','Послушать цену ещё раз'))}</button>`:`<b class="pr">${won(P.price)}</b><span class="rk">${readKo(P.price)} 원</span>`}<span>${lb(L('낸 돈','付的钱','Paid','Đã trả','Отдано'))}</span><b>${won(paid)}</b></div>`;
+ h+=`<div class="pbt"><button class="sec j" id="prs">${P.warned?lb(L('다시 세기','重新数','Count again','Đếm lại','Пересчитать')):lb(L('다시','重来','Reset','Làm lại','Заново'))}</button><button class="nx j" id="pgo">${P.warned?lb(L('그냥 내기','就这样付','Pay anyway','Cứ trả','Всё равно заплатить')):lb(L('돈 내기','付钱','Pay','Trả tiền','Заплатить'))}</button></div>`;
+ h+=`<div class="tray">${P.tray.length?P.tray.map((d,i)=>money(d,`data-t="${i}" aria-label="${won(d)} 다시 넣기"`)).join(''):`<span class="empty">${lb(L('지갑의 돈을 누르면 여기에 놓여요.','点钱包里的钱，钱会放到这里。','Tap money in the wallet to put it here.','Chạm vào tiền trong ví để đặt vào đây.','Нажми на деньги в кошельке, чтобы положить их сюда.'))}</span>`}</div>`;
+ h+=`<div class="wal"><span class="j">${lb(L('내 지갑','我的钱包','My wallet','Ví của con','Мой кошелёк'))}</span>${DEN.filter(d=>d<=1000||S.wallet[d]>0).map(d=>{const a=av(d);return `<div class="wi">${money(d,`data-w="${d}" aria-label="${won(d)} 내기"${a>0?'':' disabled'}`)}<span class="cnt">×${a}</span></div>`}).join('')}</div></div>`;
+ $('acts').innerHTML=h;
+}
+function payGo(){
+ const P=PAY,paid=P.tray.reduce((a,b)=>a+b,0);
+ if(!paid)return showFb(L('지갑에서 돈을 눌러 보세요.','点一下钱包里的钱。','Tap the money in your wallet.','Hãy chạm vào tiền trong ví.','Нажми на деньги в кошельке.'));
+ if(paid<P.price){const m=P.price-paid;setFace('q');return showFb(P.hide?L('돈이 모자라요. 가격을 다시 들어 보세요.','钱不够。再听一遍价格吧。','Not enough. Listen to the price again.','Chưa đủ tiền. Hãy nghe lại giá.','Не хватает. Послушай цену ещё раз.'):L(`돈이 모자라요. ${won(m)} 더 주세요.`,`钱不够，请再给${fmt(m)}韩元。`,`Not enough. Please give ${fmt(m)} won more.`,`Chưa đủ tiền. Cho thêm ${fmt(m)} won nhé.`,`Не хватает. Дай ещё ${fmt(m)} вон.`))}
+ const extra=P.tray.find(d=>paid-d>=P.price);
+ if(extra&&S.level!=='beg'&&!P.warned){P.warned=1;miss(L('필요한 만큼만 돈 내기','只付需要的钱','Pay only what you need','Chỉ trả số tiền cần thiết','Платить только нужную сумму'));setFace('q');showFb(L(`작은 돈 있어요? ${won(extra)}은 안 내도 돼요.`,`有零钱吗？${fmt(extra)}韩元不用给。`,`Do you have smaller money? You don't need to give ${fmt(extra)} won.`,`Con có tiền lẻ không? Không cần đưa ${fmt(extra)} won đâu.`,`Есть мелочь? ${fmt(extra)} вон давать не нужно.`));return drawPay()}
+ const R=S.round;
+ if(paid>P.price&&R&&R.noch===S.cur&&!P.nw&&canExact(P.price)){P.nw=1;setFace('q');return showFb(L('죄송해요. 지금 잔돈이 없어요. 딱 맞게 줄 수 있어요?','对不起，现在没有零钱。能给正好的钱吗？',"Sorry, I don't have change right now. Can you pay the exact amount?",'Xin lỗi, cô không có tiền thối. Con đưa vừa đủ được không?','Извини, у меня нет сдачи. Можешь дать без сдачи?'))}
+ P.tray.forEach(d=>S.wallet[d]--);let c=paid-P.price;const chg=c;DEN.forEach(d=>{while(c>=d){S.wallet[d]=(S.wallet[d]||0)+1;c-=d}});PAY=null;setFace('h');updTop();P.done(chg);
+}
+const MAPB={t:L('지도로 가기','回到地图','Back to the map','Về bản đồ','К карте'),go:()=>goMap()};
+const FLYB={t:L('전단지 보기','看传单','See the flyer','Xem tờ rơi','Посмотреть листовку'),go:()=>openFlyer(),alt:1};
+const EXITB={t:L('다른 가게로 가기','去别的商店','Go to another shop','Đi cửa hàng khác','Пойти в другой магазин'),go:()=>goMap(),alt:1};
+const LISTB={t:L('쪽지 보기','看便条','See the list','Xem tờ giấy','Посмотреть список'),go:()=>openList(),alt:1};
+const K=(line,x)=>say(Object.assign({who:'keeper',line},x));
+const beg=()=>S.level==='beg';
+const WAIT=()=>S.fast?500:1200;
+function intro(){
+ const R=S.round,n=S.cleared.length+1,it=rItems(),k=R.shops.length,nm=callName(S.name);
+ S.scene='home';S.at='home';stage(homeSVG(false),'#fde8cf');save();
+ const lines=[n===1?L(`${nm}, 심부름 좀 해 줄래?`,'能帮我跑个腿吗？','Can you run an errand for me?','Con đi mua đồ giúp mẹ được không?','Сходишь в магазин по поручению?'):L(`${nm}, 또 심부름 부탁해.`,'再帮我跑个腿吧。','Can you run another errand?','Con đi mua giúp mẹ lần nữa nhé.','Сходишь ещё раз в магазин?'),
+  L(`${it.map(qKo).join(', ')} 사 와.`,`买${it.map(qZh).join('、')}回来。`,`Please buy ${it.map(qEn).join(', ')}.`,`Con mua ${it.map(qVi).join(', ')} về nhé.`,`Купи, пожалуйста: ${it.map(qRu).join(', ')}.`),
+  k>1?L(`돈은 ${won(R.money)}이야. 가게 ${k>2?'세':'두'} 곳에 가야 해. 어느 가게들에 가야 할까?`,`这是${fmt(R.money)}韩元。要去${k>2?'三':'两'}家店。应该去哪些店呢？`,`Here's ${fmt(R.money)} won. You need to visit ${k>2?'three':'two'} shops. Which ones?`,`Đây là ${fmt(R.money)} won. Con phải đi ${k>2?'ba':'hai'} cửa hàng. Đi những cửa hàng nào nhỉ?`,`Вот ${fmt(R.money)} вон. Нужно зайти в ${k>2?'три':'два'} магазина. В какие?`)
+  :L(`돈은 ${won(R.money)}이야. 어느 가게에 가야 할까?`,`这是${fmt(R.money)}韩元。应该去哪家店呢？`,`Here's ${fmt(R.money)} won. Which shop should you go to?`,`Đây là ${fmt(R.money)} won. Con nên đi cửa hàng nào nhỉ?`,`Вот ${fmt(R.money)} вон. В какой магазин пойдёшь?`)];
+ const run=i=>i<2?say({who:'mom',line:lines[i],go:()=>run(i+1)}):say({who:'mom',line:lines[2],hint:L('엄마에게 대답해요.','回答妈妈。','Answer Mom.','Hãy trả lời mẹ.','Ответь маме.'),keep:1,choices:[{t:L('네, 다녀오겠습니다!','好的，我出门了！',"Okay, I'm off!",'Vâng, con đi đây ạ!','Хорошо, я пошёл!'),ok:1,go:goMap}]});
+ run(0);
+}
+function goMap(){
+ S.scene='map';stage(mapSVG(),'#dff1e6',1);save();
+ const cats=L(` 지도에 숨은 고양이도 찾아보세요! (${S.cats.length}/3)`,` 还可以找找地图上藏着的小猫！（${S.cats.length}/3）`,` Find the hidden cats on the map too! (${S.cats.length}/3)`,` Hãy tìm cả những chú mèo trốn trên bản đồ! (${S.cats.length}/3)`,` Найди на карте спрятанных котиков! (${S.cats.length}/3)`);
+ if(allDone())say({who:'guide',line:L('다 샀어요! 집으로 돌아가요.','都买好了！回家吧。','You bought everything! Go back home.','Mua xong hết rồi! Về nhà thôi.','Всё куплено! Возвращайся домой.'),hint:L('지도에서 우리 집을 눌러요.','在地图上点“我们家”。','Tap your home on the map.','Hãy chạm vào nhà mình trên bản đồ.','Нажми на свой дом на карте.')});
+ else say({who:'guide',line:L('쪽지의 물건을 파는 가게를 찾아가요.','去卖便条上东西的商店吧。','Go to the shop that sells the things on your list.','Hãy đến cửa hàng bán những món trong tờ giấy.','Иди в магазин, где продаётся то, что в списке.'),hint:L('화면을 옆으로 밀면 다른 가게도 보여요. 가게 진열창을 잘 보세요.'+cats.ko,'左右滑动屏幕可以看到更多商店。仔细看看橱窗。'+cats.zh,'Swipe sideways to see more shops. Look closely at the shop windows.'+cats.en,'Vuốt sang ngang để xem thêm cửa hàng. Hãy nhìn kỹ tủ kính.'+cats.vi,'Листай в сторону, чтобы увидеть другие магазины. Смотри на витрины.'+cats.ru),btns:[LISTB,FLYB]});
+}
+const rowOf=id=>TOPR.includes(id)?0:1;
+function enter(go){
+ if(S.busy)return;if(go==='flyer')return openFlyer();
+ if(rowOf(go)!==rowOf(S.at)&&!S.crossed)return crossStep(go);
+ S.busy=true;scrollTo(go,true);const p=POS[go],pl=$('pl');if(pl)pl.style.transform=`translate(${p[0]-30}px,${p[1]-80}px)`;S.at=go;
+ setTimeout(()=>{S.busy=false;$('dlg').classList.remove('mini');go==='home'?homeVisit():shopVisit(go)},650);
+}
+function crossStep(go){
+ say({who:'guide',line:L('길을 건너야 해요! 어떻게 건널까요?','要过马路了！怎么过呢？','You need to cross the road! How do you cross?','Con phải qua đường! Qua đường thế nào nhỉ?','Нужно перейти дорогу! Как правильно?'),hint:L('신호등이 초록불이에요.','红绿灯是绿灯。','The traffic light is green.','Đèn giao thông đang xanh.','На светофоре зелёный.'),choices:[
+  {t:L('초록불에 손을 들고 건너요.','绿灯时举手过马路。','Cross on green with my hand up.','Qua đường khi đèn xanh và giơ tay lên.','Перехожу на зелёный, подняв руку.'),ok:1,go:()=>{S.crossed=true;enter(go)}},
+  {t:L('빨간불에 뛰어가요.','红灯时跑过去。','Run across on red.','Chạy qua khi đèn đỏ.','Бегу на красный.'),fb:L('빨간불에는 멈춰요. 초록불에 건너요.','红灯要停，绿灯再过。','Stop on red. Cross on green.','Đèn đỏ thì dừng lại. Đèn xanh mới qua.','На красный стой. Переходи на зелёный.')},
+  {t:L('휴대폰을 보면서 건너요.','边看手机边过马路。','Cross while looking at my phone.','Vừa đi vừa xem điện thoại.','Перехожу, глядя в телефон.'),fb:L('길을 건널 때는 휴대폰을 넣고 좌우를 잘 봐요.','过马路时收起手机，看看左右。','Put your phone away and look left and right.','Khi qua đường hãy cất điện thoại và nhìn hai bên.','Убери телефон и посмотри налево и направо.')}]});
+}
+const greet=go=>[{t:L('안녕하세요.','你好。','Hello.','Xin chào.','Здравствуйте.'),ok:1,go},
+ {t:L('안녕히 계세요.','再见。（离开时说）','Goodbye. (when leaving)','Tạm biệt. (khi ra về)','До свидания. (когда уходишь)'),fb:L("가게에 들어갈 때는 '안녕하세요'라고 해요.",'进商店时说“안녕하세요”。','When you walk in, say "안녕하세요".','Khi vào cửa hàng, hãy nói "안녕하세요".','Когда входишь, скажи "안녕하세요".')},
+ {t:NO_MEAL[0],fb:FB_MEAL}];
+const WELCOME=L('어서 오세요!','欢迎光临！','Welcome!','Xin mời vào!','Добро пожаловать!'),SAYHI=L('인사해요.','打个招呼。','Say hello.','Hãy chào hỏi.','Поздоровайся.');
+function shopVisit(id){
+ const o=SH[id],R=S.round;S.cur=id;S.scene='shop';S.pick=false;stage(shopSVG(id),o.inn);
+ if(R.shops.includes(id)){
+  if(R.paid[id])return K(allDone()?L('또 왔네요! 이제 집에 가서 엄마께 드려요.','又来啦！快回家交给妈妈吧。',"You're back! Go home and give the things to Mom.",'Con lại đến à! Về nhà đưa cho mẹ đi.','Снова ты! Неси покупки домой маме.'):L('또 왔네요! 다른 가게에도 가 보세요.','又来啦！去另一家店看看吧。',"You're back! Try the other shop too.",'Con lại đến à! Hãy đi cửa hàng khác nữa nhé.','Снова ты! Загляни и в другой магазин.'),{btns:[MAPB]});
+  return K(WELCOME,{hint:SAYHI,choices:greet(()=>findStep(false)),btns:[EXITB]});
+ }
+ if(S.cleared.includes(id))return K(L('또 왔네요! 쪽지를 다시 한번 볼까요?','又来啦！再看一遍便条吧？',"You're back! Shall we check the list again?",'Con lại đến à! Xem lại tờ giấy nhé?','Снова ты! Давай ещё раз посмотрим список?'),{btns:[LISTB,MAPB]});
+ miss(wrongInfo(id).err);
+ K(WELCOME,{hint:SAYHI,choices:greet(()=>otherFlow(id)),btns:[EXITB]});
+}
+function showHand(it){const sv=$('shopsvg');if(!sv)return;const r=sv.querySelector(`[data-it="${it}"] .slot`);if(!r)return;const x=+r.getAttribute('x')+(+r.getAttribute('width'))/2-14,y=+r.getAttribute('y')+(+r.getAttribute('height'))*.45;sv.insertAdjacentHTML('beforeend',`<g class="hand" pointer-events="none"><g transform="translate(${x},${y})"><path d="M10 0h12v26h14q8 0 8 8v20q0 14-14 14H20Q8 68 4 56L0 40q0-6 6-6h4z" fill="#fff" stroke="#2b2622" stroke-width="4" stroke-linejoin="round"/></g></g>`)}
+function findStep(more){
+ const R=S.round,mine=R.items[S.cur],gh=mine.filter(i=>R.got.includes(i)).length;S.pick=true;const sv=$('shopsvg');if(sv)sv.classList.add('pickon');
+ K(more?L('네, 여기 있어요. 또 뭐 드릴까요?','好的，给你。还要什么？','Here you are. What else would you like?','Đây ạ. Con cần gì nữa không?','Вот, пожалуйста. Что ещё?'):L('뭐 드릴까요?','您要什么？','What can I get you?','Con cần gì nào?','Что тебе дать?'),{hint:L(`쪽지에 있는 물건을 진열대에서 찾아 눌러 보세요. (${gh}/${mine.length})`,`在货架上找到便条上的东西，点一下。（${gh}/${mine.length}）`,`Find an item from your list on the shelf and tap it. (${gh}/${mine.length})`,`Hãy tìm món trong tờ giấy trên kệ và chạm vào. (${gh}/${mine.length})`,`Найди товар из списка на полке и нажми на него. (${gh}/${mine.length})`),btns:[LISTB]});
+ if(LS('errand-ko-tut')!=='1'){const t=mine.find(i=>!R.got.includes(i));if(t)showHand(t)}
+}
+function pickItem(el){
+ const id=el.dataset.it,t=IT[id],R=S.round;
+ const anim=c=>{el.classList.remove('pop','bad');void el.getBoundingClientRect();el.classList.add(c)};
+ if(!S.pick){speak(t.ko);return anim('pop')}
+ if(R.got.includes(id)){anim('bad');return showFb(L('그건 벌써 받았어요. 쪽지를 다시 보세요.','那个已经拿到了。再看看便条吧。','You already got that. Check your list again.','Món đó con lấy rồi. Hãy xem lại tờ giấy.','Это ты уже взял. Посмотри список ещё раз.'))}
+ if(R.items[S.cur].includes(id)){S.pick=false;LS('errand-ko-tut','1');document.querySelectorAll('.hand').forEach(h=>h.remove());$('shopsvg').classList.remove('pickon');el.classList.add('sel');speak(t.ko);setTimeout(()=>R.sold&&R.sold.shop===S.cur&&R.sold.item===id?soldStep(id):askStep(id),700)}
+ else{anim('bad');setFace('q');miss();showFb(L(`이건 ${josa(t.ko,'이에요','예요')}. 쪽지를 다시 보세요.`,`这是${t.zh}。再看看便条吧。`,`This is ${t.a}. Check your list again.`,`Đây là ${t.vi}. Hãy xem lại tờ giấy.`,`Это ${t.ru}. Посмотри список ещё раз.`))}
+}
+function contShop(){const R=S.round;R.items[S.cur].some(i=>!R.got.includes(i))?findStep(true):sitStep()}
+function soldStep(it){
+ const R=S.round,t=IT[it],a=IT[R.sold.alt];
+ K(L(`죄송해요. ${josa(t.ko,'은','는')} 다 팔렸어요. 대신 ${josa(a.ko,'은','는')} 어때요?`,`对不起，${t.zh}卖完了。${a.zh}怎么样？`,`Sorry, ${t.a} is sold out. How about ${a.a} instead?`,`Xin lỗi, ${t.vi} hết rồi. Thay bằng ${a.vi} được không?`,`Извини, ${t.ru} закончилось. Может, возьмёшь ${a.ru}?`),{hint:L('물건이 없어요. 다른 물건을 사도 괜찮아요.','东西卖完了。买别的也可以。',"It's sold out. It's okay to buy something else.",'Hết hàng rồi. Mua món khác cũng được.','Товара нет. Можно купить другое.'),choices:[
+  {t:L('네, 그걸로 주세요.','好的，就要那个。',"Yes, I'll take that.",'Dạ, cho con món đó.','Да, давайте это.'),ok:1,go:()=>{const arr=R.items[S.cur];arr[arr.indexOf(it)]=R.sold.alt;R.qty[R.sold.alt]=R.qty[it];R.swapped={from:it,to:R.sold.alt};R.got.push(R.sold.alt);R.sold=null;updTop();save();contShop()}},
+  {t:L('싫어요! 빨리 주세요!','不要！快给我！','No! Give it to me now!','Không! Đưa nhanh đây!','Нет! Дайте сейчас же!'),fb:FB_KIND},
+  {t:L('안녕히 계세요.','再见。','Goodbye.','Tạm biệt.','До свидания.'),fb:L('아직 물건을 다 안 샀어요.','东西还没买完。',"You haven't finished shopping.",'Con chưa mua xong.','Ты ещё не всё купил.')}]});
+}
+function repeatStep(t,then){say({who:'guide',line:L(`따라 말해 보세요. "${t.ko}"`,`跟着说：“${t.ko}”`,`Say it out loud: "${t.ko}"`,`Hãy nói theo: "${t.ko}"`,`Повтори вслух: "${t.ko}"`),hint:L('소리를 듣고 큰 소리로 따라 말해요. 다 말했으면 버튼을 눌러요.','听一听，大声跟着说。说完后按按钮。','Listen and say it out loud. Then tap the button.','Hãy nghe rồi nói to theo. Nói xong thì bấm nút.','Послушай и повтори вслух. Потом нажми кнопку.'),btns:[{t:L('한 번 더 듣기','再听一遍','Listen again','Nghe lại','Послушать ещё раз'),go:()=>speak(t.ko),alt:1},{t:L('말했어요!','我说了！','I said it!','Con nói rồi!','Я сказал!'),go:then}]})}
+const FB_BUY=L("물건을 살 때는 '○○ 주세요'라고 말해요.",'买东西时说“○○ 주세요”。','When you buy something, say "○○ 주세요".','Khi mua đồ, hãy nói "○○ 주세요".','Когда покупаешь, говори "○○ 주세요".');
+function askStep(it){
+ const w=IT[it],R=S.round,first=!R.items[S.cur].some(i=>R.got.includes(i));
+ if(beg()){
+  const good=L(`${w.ko} 주세요.`,`请给我${w.zh}。`,`${cap(w.a)}, please.`,`Cho con ${w.vi}.`,`Дайте, пожалуйста, ${w.ru}.`);
+  return say({who:'guide',line:L('주인에게 뭐라고 말할까요?','该对店主说什么？','What do you say to the shopkeeper?','Con nói gì với chủ cửa hàng?','Что скажешь продавцу?'),choices:[
+   {t:good,ok:1,go:()=>{R.got.push(it);updTop();save();first?repeatStep(good,contShop):contShop()}},
+   {t:L(`${w.ko} 싫어요.`,`我不喜欢${w.zh}。`,"I don't like it.",'Con không thích.','Мне это не нравится.'),fb:FB_BUY},
+   {t:L(`${w.ko} 맛있어요.`,`${w.zh}很好吃。`,"It's tasty.",'Ngon lắm.','Это вкусно.'),fb:FB_BUY}]});
+ }
+ const q=R.qty[it],u=unitOf(it),wu=shuf(['개','권','병','켤레','송이','봉지','장'].filter(x=>x!==u))[0],wq=q===1?2:q-1;
+ const target=[w.ko,NUM[q],u,'주세요.'];
+ say({who:'guide',line:L('낱말 카드를 순서대로 눌러서 주인에게 할 말을 만들어요.','按顺序点单词卡，组成要对店主说的话。','Tap the word cards in order to make what you will say.','Chạm các thẻ từ theo thứ tự để tạo câu nói với chủ cửa hàng.','Нажимай карточки по порядку и составь, что скажешь продавцу.'),hint:L('물건 이름 → 수 → 세는 말 → 주세요. 쪽지에서 수와 세는 말을 확인해요.','顺序：东西名称 → 数量 → 量词 → 주세요。看看便条上的数量和量词。','Order: item → number → counter → 주세요. Check the number and counter on the list.','Thứ tự: tên món → số → từ đếm → 주세요. Xem số và từ đếm trong tờ giấy.','Порядок: товар → число → счётное слово → 주세요. Проверь в списке.'),
+  build:{cards:[...target,NUM[wq],wu],target,it,u,q,wq,next:()=>{R.got.push(it);updTop();save();contShop()}},btns:[LISTB]});
+}
+function buildCheck(o){
+ const b=o.build,seq=o._b.map(i=>b.cards[i]),w=IT[b.it],sent=b.target.join(' ');
+ if(seq.join(' ')===sent){o._ok=1;o._fb=null;rerender();setFace('h');speak(sent);return setTimeout(b.next,WAIT()+300)}
+ let fb;
+ if(seq[2]!==b.u&&seq.includes(b.u)===false)fb=L(`${josa(w.ko,'은','는')} '${b.u}'${roP(b.u)} 세요.`,`${w.zh}用“${b.u}”（${zhU(b.it)}）来数。`,`Count ${w.a} with "${b.u}".`,`${w.vi} đếm bằng "${b.u}".`,`${w.ru}: счётное слово "${b.u}".`);
+ else if(seq.includes(NUM[b.wq]))fb=L(`쪽지를 보세요. ${NUM[b.q]} ${josa(b.u,'이에요','예요')}.`,`看看便条，是${b.q}${zhU(b.it)}。`,`Check the list: it's ${b.q}.`,`Xem tờ giấy: là ${b.q}.`,`Посмотри список: нужно ${b.q}.`);
+ else fb=L('순서를 확인해요. 물건 이름 → 수 → 세는 말 → 주세요.','看看顺序：东西名称 → 数量 → 量词 → 주세요。','Check the order: item → number → counter → 주세요.','Kiểm tra thứ tự: tên món → số → từ đếm → 주세요.','Проверь порядок: товар → число → счётное слово → 주세요.');
+ miss(L(sent,'','','',''));setFace('q');o._b=[];o._fb=fb;rerender();speak(fb.ko);
+}
+function sitStep(){
+ const e=sitOf(S.cur);
+ K(L('네, 여기 있어요. '+e.q.ko,'好的，给你。'+e.q.zh,'Here you are. '+e.q.en,'Đây ạ. '+e.q.vi,'Вот, пожалуйста. '+e.q.ru),{hint:e.hint||L('주인에게 대답해요.','回答店主。','Answer the shopkeeper.','Hãy trả lời chủ cửa hàng.','Ответь продавцу.'),choices:[{t:e.ok,ok:1,go:priceStep},...e.no.map(([t,fb])=>({t,fb}))]});
+}
+const FB_PRICE=L("가격을 물을 때는 '얼마예요?'라고 해요.",'问价格时说“얼마예요?”。','To ask the price, say "얼마예요?".','Khi hỏi giá, hãy nói "얼마예요?".','Чтобы спросить цену, скажи "얼마예요?".');
+function priceStep(){
+ const R=S.round,many=priceOf(S.cur,R.items[S.cur],R.qty,sitOf(S.cur)).many||sitOf(S.cur).add;
+ const HM=L('얼마예요?','多少钱？','How much is it?','Bao nhiêu tiền ạ?','Сколько стоит?'),TOT=L('모두 얼마예요?','一共多少钱？','How much is it in total?','Tất cả bao nhiêu tiền ạ?','Сколько всего?');
+ K(L('더 필요한 건 없어요?','还需要别的吗？','Anything else?','Con cần gì nữa không?','Что-нибудь ещё?'),{hint:many?L('물건이 여러 개예요. 모두 얼마인지 물어보세요.','东西有好几个，问问一共多少钱。','You have several things. Ask the total price.','Có nhiều món. Hãy hỏi tổng cộng bao nhiêu.','Покупок несколько. Спроси общую цену.'):L('가격을 물어보세요.','问问价格。','Ask the price.','Hãy hỏi giá.','Спроси цену.'),choices:[
+  many?{t:TOT,ok:1,go:payStep}:{t:HM,ok:1,go:payStep},
+  many?{t:HM,fb:L("물건이 여러 개일 때는 '모두 얼마예요?'라고 해요.",'东西有好几个时说“모두 얼마예요?”。','For several things, say "모두 얼마예요?".','Khi có nhiều món, hãy nói "모두 얼마예요?".','Если покупок несколько, говори "모두 얼마예요?".')}:{t:L('몇 살이에요?','你几岁？','How old are you?','Cô bao nhiêu tuổi?','Сколько вам лет?'),fb:FB_PRICE},
+  {t:L('이름이 뭐예요?','你叫什么名字？',"What's your name?",'Cô tên là gì?','Как вас зовут?'),fb:FB_PRICE}]});
+}
+function payStep(){
+ const R=S.round,pr=priceOf(S.cur,R.items[S.cur],R.qty,sitOf(S.cur));
+ K(pr.line,{hint:beg()?L('지갑에서 돈을 눌러 내세요.','点钱包里的钱来付钱。','Tap the money in your wallet to pay.','Chạm vào tiền trong ví để trả.','Нажми на деньги в кошельке, чтобы заплатить.'):L('주인의 말을 잘 듣고 필요한 만큼만 돈을 내세요.','仔细听店主说的价格，只付需要的钱。','Listen to the price and pay only what you need.','Hãy nghe kỹ giá và chỉ trả số tiền cần thiết.','Послушай цену и дай столько, сколько нужно.'),pay:{price:pr.T,done:byeStep,hide:!beg()}});
+}
+function byeStep(c){
+ const safe=S.cur==='pharm'?L('약은 꼭 어른과 함께 먹어요. ','一定要和大人一起吃药。','Always take medicine with an adult. ','Hãy luôn uống thuốc cùng người lớn. ','Лекарство принимай только вместе со взрослыми. '):L('','','','',''),
+  b0=c?L(`거스름돈 ${won(c)} 여기 있어요. 감사합니다! 안녕히 가세요.`,`找您${fmt(c)}韩元。谢谢！慢走。`,`Here's your ${fmt(c)} won change. Thank you! Goodbye.`,`Tiền thừa ${fmt(c)} won đây. Cảm ơn! Tạm biệt.`,`Ваша сдача ${fmt(c)} вон. Спасибо! До свидания.`):L('감사합니다! 안녕히 가세요.','谢谢！慢走。','Thank you! Goodbye.','Cảm ơn! Tạm biệt.','Спасибо! До свидания.');
+ K(L(safe.ko+b0.ko,safe.zh+b0.zh,safe.en+b0.en,safe.vi+b0.vi,safe.ru+b0.ru),{hint:L('인사하고 나가요.','打招呼后离开。','Say goodbye and leave.','Chào rồi ra về.','Попрощайся и выходи.'),choices:[
+  {t:L('안녕히 계세요.','再见。（对留下的人说）','Goodbye. (to someone who stays)','Tạm biệt. (nói với người ở lại)','До свидания. (тому, кто остаётся)'),ok:1,go:finishShop},
+  {t:L('안녕히 가세요.','再见。（对离开的人说）','Goodbye. (to someone who leaves)','Tạm biệt. (nói với người ra về)','До свидания. (тому, кто уходит)'),fb:L("나는 가게를 나가고, 주인은 가게에 있어요. 그래서 '안녕히 계세요'라고 해요.",'我离开，店主留在店里，所以说“안녕히 계세요”。','You leave and the shopkeeper stays, so say "안녕히 계세요".','Con ra về còn chủ cửa hàng ở lại, nên nói "안녕히 계세요".','Ты уходишь, а продавец остаётся, поэтому говори "안녕히 계세요".')},
+  {t:L('어서 오세요.','欢迎光临。','Welcome.','Xin mời vào.','Добро пожаловать.'),fb:FB_OWNER}]});
+}
+function finishShop(){
+ S.round.paid[S.cur]=true;updTop();save();
+ say({who:'guide',line:allDone()?L('쪽지의 물건을 다 샀어요! 이제 집으로 돌아가요.','便条上的东西都买好了！现在回家吧。','You bought everything on the list! Now go home.','Con mua xong hết rồi! Giờ về nhà thôi.','Ты купил всё из списка! Теперь домой.'):L('이 가게 물건은 다 샀어요! 이제 다른 가게에 가요.','这家店的东西买好了！现在去另一家店吧。','Done here! Now go to the other shop.','Xong cửa hàng này rồi! Giờ đi cửa hàng khác nhé.','Здесь всё! Теперь в другой магазин.'),btns:[MAPB]});
+}
+function wrongInfo(id){
+ const n=SH[id].name,ri=rItems(),it=ri.find(i=>!S.round.got.includes(i))||ri[0],t=IT[it],where=SH[shopOf(it)].name,here=L(`여기는 ${josa(n.ko,'이에요','예요')}.`,`这里是${n.zh}。`,`This is the ${n.en.toLowerCase()}.`,`Đây là ${n.vi.toLowerCase()}.`,`Это ${n.ru.toLowerCase()}.`);
+ const fb=S.level==='adv'?L(`${here.ko} 여기에서는 ${josa(t.ko,'을','를')} 팔지 않아요. 가게 진열창을 잘 보세요.`,`${here.zh}这里不卖${t.zh}。仔细看看商店的橱窗。`,`${here.en} We don't sell ${t.a}. Look at the shop windows.`,`${here.vi} Ở đây không bán ${t.vi}. Hãy nhìn kỹ tủ kính.`,`${here.ru} Здесь не продают: ${t.ru}. Смотри на витрины.`)
+  :L(`${here.ko} ${josa(t.ko,'은','는')} ${where.ko}에 있어요.`,`${here.zh}${t.zh}在${where.zh}。`,`${here.en} For ${t.a}, try the ${where.en.toLowerCase()}.`,`${here.vi} ${cap(t.vi)} có ở ${where.vi.toLowerCase()}.`,`${here.ru} ${cap(t.ru)} — в магазине «${where.ru}».`);
+  const err=L(`${josa(t.ko,'은','는')} ${where.ko}에 있어요.`,`${t.zh}在${where.zh}。`,`${cap(t.a)} is at the ${where.en.toLowerCase()}.`,`${cap(t.vi)} có ở ${where.vi.toLowerCase()}.`,`${cap(t.ru)} — в магазине «${where.ru}».`);
+ return {fb,err,t};
+}
+function otherFlow(id){
+ const {fb,t}=wrongInfo(id);
+ K(L('뭐 드릴까요?','您要什么？','What can I get you?','Con cần gì nào?','Что тебе дать?'),{hint:L('쪽지를 보세요. 여기에서 살 물건이 있어요?','看看便条。这里有要买的东西吗？','Check your list. Is there anything to buy here?','Hãy xem tờ giấy. Ở đây có món cần mua không?','Посмотри список. Здесь есть что купить?'),choices:[
+  {t:L('죄송해요. 다음에 올게요.','对不起，下次再来。',"Sorry, I'll come next time.",'Xin lỗi, lần sau con sẽ đến.','Извините, зайду в другой раз.'),ok:1,go:()=>K(L('네, 또 오세요!','好的，欢迎再来！','Sure, come again!','Ừ, lần sau lại đến nhé!','Хорошо, приходи ещё!'),{btns:[MAPB]})},
+  {t:L(`${t.ko} 주세요.`,`请给我${t.zh}。`,`${cap(t.a)}, please.`,`Cho con ${t.vi}.`,`Дайте, пожалуйста, ${t.ru}.`),fb},
+  {t:L(`${t.ko} 있어요?`,`有${t.zh}吗？`,`Do you have ${t.a}?`,`Có ${t.vi} không ạ?`,`У вас есть ${t.ru}?`),fb}],btns:[EXITB]});
+}
+function homeVisit(){
+ const R=S.round,done=allDone();S.scene='home';stage(homeSVG(done),'#fde8cf');
+ if(!done)return say({who:'mom',line:L('아직 다 안 샀어. 쪽지를 봐!','还没买完呢，看看便条！',"You haven't bought everything yet. Check your list!",'Con chưa mua đủ. Xem tờ giấy đi!','Ещё не всё куплено. Посмотри список!'),btns:[LISTB,MAPB]});
+ say({who:'mom',line:L(`${callName(S.name)}, 왔구나!`,'你回来啦！',"Oh, you're back!",'Con về rồi à!','О, ты вернулся!'),hint:L('엄마에게 인사해요.','跟妈妈打招呼。','Greet Mom.','Hãy chào mẹ.','Поздоровайся с мамой.'),choices:[
+  {t:L('다녀왔습니다!','我回来了！',"I'm home!",'Con về rồi ạ!','Я дома!'),ok:1,go:home2},
+  {t:L('다녀오겠습니다!','我出门了！',"I'm heading out!",'Con đi đây ạ!','Я пошёл!'),fb:L("나갈 때 하는 말이에요. 집에 오면 '다녀왔습니다!'라고 해요.",'这是出门时说的。回家时说“다녀왔습니다！”。','You say that when you leave. When you come home, say "다녀왔습니다!".','Câu đó nói khi ra ngoài. Khi về nhà hãy nói "다녀왔습니다!".','Так говорят, когда уходят. Когда приходишь домой, говори "다녀왔습니다!".')},
+  {t:L('어서 오세요!','欢迎光临！','Welcome!','Xin mời vào!','Добро пожаловать!'),fb:FB_OWNER}]});
+}
+function home2(){
+ const R=S.round,r=wsum(),fbm=L('지갑의 돈을 하나씩 다시 세어 보세요.','把钱包里的钱一张一张再数一遍。','Count the money in your wallet one by one.','Hãy đếm lại từng tờ tiền trong ví.','Пересчитай деньги в кошельке по одной.'),alt=[r+1000,r>=500?r-500:r+500];
+ S.hideW=true;updTop();
+ const cash=`<div class="wv"><span class="j">${lb(L('내 지갑','我的钱包','My wallet','Ví của con','Мой кошелёк'))}</span>${DEN.flatMap(d=>Array(S.wallet[d]||0).fill(d)).map(moneyV).join('')}</div>`;
+ const sw=R.swapped?L(`${josa(IT[R.swapped.to].ko,'을','를')} 대신 사 왔구나. 잘 골랐어! `,`你买了${IT[R.swapped.to].zh}来代替，选得好！`,`You bought ${IT[R.swapped.to].a} instead. Good choice! `,`Con mua ${IT[R.swapped.to].vi} thay thế à. Chọn hay lắm! `,`Ты купил вместо этого: ${IT[R.swapped.to].ru}. Хороший выбор! `):L('','','','','');
+ say({who:'mom',line:L(sw.ko+'고마워! 거스름돈은 얼마야?',sw.zh+'谢谢！找回的零钱是多少？',sw.en+'Thanks! How much change is there?',sw.vi+'Cảm ơn con! Tiền thừa là bao nhiêu?',sw.ru+'Спасибо! Сколько сдачи?'),hint:L('지갑의 돈을 세어 보고 대답해요.','数一数钱包里的钱再回答。','Count the money in your wallet and answer.','Đếm tiền trong ví rồi trả lời.','Посчитай деньги в кошельке и ответь.'),html:cash,choices:[
+  {t:L(`${won(r)}이에요.`,`${fmt(r)}韩元。`,`${fmt(r)} won.`,`${fmt(r)} won ạ.`,`${fmt(r)} вон.`),ok:1,go:()=>{S.hideW=false;updTop();home3()}},...alt.map(v=>({t:L(`${won(v)}이에요.`,`${fmt(v)}韩元。`,`${fmt(v)} won.`,`${fmt(v)} won ạ.`,`${fmt(v)} вон.`),fb:fbm}))]});
+}
+const starsH=st=>`<div class="stars3" aria-label="별 ${st}개">${[1,2,3].map(i=>`<svg viewBox="0 0 24 24"><path d="M12 2l3 7 7 .6-5.4 4.7 1.7 7.2L12 17.6 5.7 21.5l1.7-7.2L2 9.6 9 9z" fill="${i<=st?'#f5c842':'#e8ded0'}" stroke="#2b2622" stroke-width="1.5" stroke-linejoin="round"/></svg>`).join('')}</div>`;
+const liveSt=()=>{const R=S.round;return !R?3:R.miss===0?3:R.miss<=2?2:1};
+function home3(){
+ const R=S.round,st=liveSt(),fresh2=R.shops.filter(id=>!S.cleared.includes(id));
+ R.shops.forEach(id=>{if(!S.cleared.includes(id))S.cleared.push(id);S.stars[id]=Math.max(S.stars[id]||0,st)});
+ rItems().forEach(it=>{if(!S.seen.includes(it))S.seen.push(it)});
+ S.sess+=fresh2.length;stamp(rItems()[0]);updTop();
+ const done=S.cleared.length>=ALL.length;if(done)LS('errand-ko-v2-done-'+S.level,'1');save();
+ const stl=L(`별 ${st}개를 받았어요.`,`获得${st}颗星。`,`You got ${st} star${st>1?'s':''}.`,`Con được ${st} ngôi sao.`,`Ты получил звёзд: ${st}.`);
+ say({who:'mom',line:done?L('정말 대단해! 동네 가게 11곳 심부름을 모두 했어! '+stl.ko,'太厉害了！11家店的跑腿都完成了！'+stl.zh,'Amazing! You finished errands at all 11 shops! '+stl.en,'Giỏi quá! Con đã đi đủ 11 cửa hàng! '+stl.vi,'Потрясающе! Ты сходил во все 11 магазинов! '+stl.ru):L(`잘했어! ${stl.ko} (${S.cleared.length}/11)`,`做得好！${stl.zh}（${S.cleared.length}/11）`,`Well done! ${stl.en} (${S.cleared.length}/11)`,`Giỏi lắm! ${stl.vi} (${S.cleared.length}/11)`,`Молодец! ${stl.ru} (${S.cleared.length}/11)`),
+  html:starsH(st),
+  btns:[done?{t:L(`${LV[S.level].name} 완료 보기`,'查看完成','See your result','Xem kết quả','Посмотреть результат'),go:openRev}:S.goal&&S.sess>=S.goal?{t:L('오늘 목표 확인하기','查看今天的目标',"Check today's goal",'Xem mục tiêu hôm nay','Цель на сегодня'),go:openGoal}:{t:L('다음 심부름','下一个跑腿','Next errand','Việc tiếp theo','Следующее поручение'),go:()=>{newRound();updTop();intro()}}]});
+}
+function openGoal(){
+ $('revc').innerHTML=`<h2 class="j">오늘 목표 달성!</h2><p>${esc(S.name)}, 오늘 가게 ${S.sess}곳을 클리어했어요. 지금까지 ${S.cleared.length}/11곳을 했어요.</p><p>다음 시간에 첫 화면에서 '이어하기'를 누르면 여기서부터 계속할 수 있어요.</p><div class="rbt"><button class="nx j" id="gstop">오늘은 여기까지</button><button class="sec j" id="gmore">한 번 더 하기</button></div>`;
+ $('rev').hidden=false;
+}
+const REV=[L('안녕하세요.','你好。','Hello.','Xin chào.','Здравствуйте.'),L('사과 두 개 주세요.','请给我两个苹果。','Two apples, please.','Cho con hai quả táo.','Два яблока, пожалуйста.'),L('또 뭐 드릴까요?','还要什么？','What else would you like?','Con cần gì nữa không?','Что ещё?'),L('모두 얼마예요?','一共多少钱？','How much is it in total?','Tất cả bao nhiêu tiền ạ?','Сколько всего?'),L('오늘 세일해요.','今天打折。',"It's on sale today.",'Hôm nay giảm giá.','Сегодня скидка.'),L('네, 그걸로 주세요.','好的，就要那个。',"Yes, I'll take that.",'Dạ, cho con món đó.','Да, давайте это.'),L('네, 봉투 주세요.','好的，请给我袋子。','Yes, a bag please.','Dạ, cho con một cái túi.','Да, дайте пакет.'),L('거스름돈 500원 여기 있어요.','找您500韩元。',"Here's your 500 won change.",'Tiền thừa 500 won đây.','Ваша сдача 500 вон.'),L('안녕히 계세요.','再见。（对留下的人说）','Goodbye. (to someone who stays)','Tạm biệt. (nói với người ở lại)','До свидания. (тому, кто остаётся)'),L('다녀왔습니다!','我回来了！',"I'm home!",'Con về rồi ạ!','Я дома!')];
+const CULT=[L('우리 나라 가게에서는 봉투를 어떻게 해요?','在你的国家，商店里的袋子要怎么办？','In your country, how do shops handle bags?','Ở nước con, cửa hàng có tính tiền túi không?','А как с пакетами в магазинах твоей страны?'),L('우리 나라 돈은 어떻게 생겼어요? 한국 돈과 무엇이 달라요?','你们国家的钱是什么样的？和韩国的钱有什么不同？',"What does your country's money look like? How is it different from Korean money?",'Tiền ở nước con trông thế nào? Khác tiền Hàn Quốc ở điểm nào?','Как выглядят деньги в твоей стране? Чем они отличаются от корейских?'),L('우리 나라에서는 가게 주인에게 어떻게 인사해요?','在你的国家，怎么跟店主打招呼？','How do you greet shopkeepers in your country?','Ở nước con, chào chủ cửa hàng như thế nào?','Как в твоей стране здороваются с продавцом?')];
+let REVL=[];
+function confetti(){const box=document.createElement('div');box.className='conf';const cs=['#e8553b','#f5c842','#4fa9bd','#3f9b5a','#f7a8c4'];box.innerHTML=Array.from({length:60},(_,i)=>`<i style="left:${Math.random()*100}%;background:${cs[i%5]};animation-delay:${(Math.random()*.8).toFixed(2)}s;animation-duration:${(2+Math.random()*1.5).toFixed(2)}s"></i>`).join('');document.body.appendChild(box);setTimeout(()=>box.remove(),4200)}
+function openRev(){
+ const errs=Object.values(S.errs).sort((a,b)=>b.n-a.n).slice(0,3),sum=ALL.reduce((a,id)=>a+(S.stars[id]||0),0),d=new Date();
+ REVL=errs.map(e=>e.t).concat(REV.filter(r=>!errs.some(e=>e.t.ko===r.ko)));
+ const card=(r,i,n)=>`<div class="rc${n?' err':''}"><div><b>${esc(gs(r.ko))}</b>${tla(r)?`<small>${esc(gs(tla(r)))}</small>`:''}${n?`<small class="cnt2">${n}번 틀렸어요</small>`:''}</div><button class="spk sm" data-r="${i}" aria-label="듣기">${SPK}</button></div>`;
+ $('revc').innerHTML=`<div class="cert"><p class="ct j">상장</p><p class="cn j">${esc(S.name)}</p><p>위 학생은 「귤이의 우리 동네 심부름」 ${LV[S.level].name} 단계에서 동네 가게 11곳 심부름을 모두 해냈으므로 이 상장을 줍니다.</p><p class="cs j">별 ${sum} / 33 · 숨은 고양이 ${S.cats.length} / 3</p><p class="cd">${d.getFullYear()}년 ${d.getMonth()+1}월 ${d.getDate()}일 · 우리 동네 가게 주인들</p></div>
+ <div class="stamps many">${ALL.map(id=>stampSVG(SH[id].items[0])).join('')}</div>
+ ${errs.length?`<h3 class="j rh">다시 연습할 표현</h3><div class="rv">${errs.map((e,i)=>card(e.t,i,e.n)).join('')}</div>`:`<p class="rh2">틀린 표현이 하나도 없어요. 완벽해요!</p>`}
+ <h3 class="j rh">새로 만난 낱말 (${S.seen.length}개)</h3><div class="nwl">${S.seen.map(it=>`<button class="nw" data-n="${it}"><svg viewBox="0 0 100 100"><use href="#i-${it}"/></svg><span>${IT[it].ko}</span></button>`).join('')}</div>
+ <h3 class="j rh">${LV[S.level].name}에서 배운 말</h3><div class="rv">${REVL.slice(errs.length).map((r,i)=>card(r,i+errs.length,0)).join('')}</div>
+ <h3 class="j rh">이야기 나눠요</h3><ol class="cq">${CULT.map(c=>`<li>${esc(c.ko)}${tla(c)?`<small>${esc(tla(c))}</small>`:''}</li>`).join('')}</ol>
+ <p class="next">상장 화면을 캡처해서 선생님께 보여 주세요. ${S.level==='beg'?'다음은 중급이에요. 가게 두 곳에서 물건 3~5가지를 사 와요!':S.level==='mid'?'다음은 고급이에요. 가게 세 곳에서 물건 4~6가지를 사 와요!':'초급, 중급, 고급을 모두 해냈어요. 정말 대단해요!'}</p>
+ <div class="rbt"><button class="nx j" id="again">처음부터 다시 하기</button><button class="sec j" id="letter">보호자 안내장</button><button class="sec j" id="totop">처음 화면으로</button></div>`;
+ $('rev').hidden=false;confetti();
+}
+const LETTER={t:L('가정 통신: 우리 아이가 배운 한국어','家庭通知：孩子学到的韩语','Note for families: Korean your child learned','Thư gửi gia đình: Tiếng Hàn con đã học','Письмо родителям: что ребёнок выучил по-корейски'),
+ p1:L('우리 아이가 한국어 수업에서 「귤이의 우리 동네 심부름」 게임으로 동네 가게에서 쓰는 한국어를 배웠습니다.','孩子在韩语课上通过《橘子的小区跑腿》游戏，学习了在附近商店使用的韩语。','In Korean class, your child learned the Korean used at neighborhood shops through the game "Gyul-i\'s Neighborhood Errands".','Trong giờ tiếng Hàn, con đã học tiếng Hàn dùng ở các cửa hàng gần nhà qua trò chơi "Đi chợ quanh xóm cùng Gyul-i".','На уроках корейского ваш ребёнок с помощью игры «Поручения Гюли в нашем районе» выучил фразы, которые нужны в магазинах.'),
+ p2:L('집 근처 가게에 함께 가서 아이가 직접 "○○ 주세요", "얼마예요?"라고 말해 보게 해 주세요. 작은 성공이 큰 자신감이 됩니다.','请和孩子一起去附近的商店，让孩子亲自说“○○ 주세요”、“얼마예요?”。小小的成功会带来很大的自信。','Please visit a nearby shop together and let your child say "○○ 주세요" and "얼마예요?" by themselves. Small successes build big confidence.','Xin hãy cùng con đến cửa hàng gần nhà và để con tự nói "○○ 주세요", "얼마예요?". Thành công nhỏ sẽ tạo nên sự tự tin lớn.','Пожалуйста, сходите вместе в ближайший магазин и дайте ребёнку самому сказать "○○ 주세요" и "얼마예요?". Маленькие успехи дают большую уверенность.'),
+ s:L('한국어학급 선생님 드림','韩语班老师敬上',"From your child's Korean class teacher",'Giáo viên lớp tiếng Hàn','Учитель корейского класса')};
+function openLetter(){
+ const lg=S.lang==='off'?'zh':S.lang,tx=o=>o[lg]||o.en,ph=REVL.slice(0,8);
+ const body=`${LETTER.t.ko}\n${tx(LETTER.t)}\n\n${S.name}\n${LETTER.p1.ko}\n${tx(LETTER.p1)}\n\n${ph.map(p=>`· ${gs(p.ko)} — ${gs(tx(p))}`).join('\n')}\n\n${LETTER.p2.ko}\n${tx(LETTER.p2)}\n\n${LETTER.s.ko} / ${tx(LETTER.s)}`;
+ $('flyc').innerHTML=`<div class="fh"><h2 class="j">보호자 안내장<small>${esc(tx(LETTER.t))}</small></h2><button class="nx j" id="fcl">닫기</button></div><div class="fs letter"><h3>${esc(LETTER.t.ko)}</h3><div class="lt"><p><b>${esc(S.name)}</b></p><p>${esc(LETTER.p1.ko)}<br><small>${esc(tx(LETTER.p1))}</small></p><ul>${ph.map(p=>`<li><b>${esc(gs(p.ko))}</b> — ${esc(gs(tx(p)))}</li>`).join('')}</ul><p>${esc(LETTER.p2.ko)}<br><small>${esc(tx(LETTER.p2))}</small></p><p class="sg">${esc(LETTER.s.ko)} · ${esc(tx(LETTER.s))}</p><button class="nx j" id="lcopy">안내장 글 복사하기</button><p class="cpm" id="cpm"></p></div></div>`;
+ $('fly').hidden=false;
+ $('lcopy').onclick=()=>{try{navigator.clipboard.writeText(body).then(()=>$('cpm').textContent='복사했어요. 알림장이나 메시지에 붙여 넣으세요.',()=>$('cpm').textContent='복사가 안 됐어요. 화면을 캡처해 주세요.')}catch(e){$('cpm').textContent='복사가 안 됐어요. 화면을 캡처해 주세요.'}};
+}
+$('rev').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+ if(b.dataset.r)speak(REVL[+b.dataset.r].ko);
+ if(b.dataset.n)speak(IT[b.dataset.n].ko);
+ if(b.id==='letter')openLetter();
+ if(b.id==='again'){$('rev').hidden=true;fresh();S.sess=0;updTop();intro()}
+ if(b.id==='totop'){$('rev').hidden=true;fresh();updTop();save();showTitle()}
+ if(b.id==='gmore'){$('rev').hidden=true;S.goal=0;newRound();updTop();intro()}
+ if(b.id==='gstop'){$('rev').hidden=true;newRound();updTop();save();showTitle()}});
+function openFlyer(){
+ const T=L('','今日价格',"Today's prices",'Giá hôm nay','Цены сегодня');
+ $('flyc').innerHTML=`<div class="fh"><h2 class="j">오늘의 가격${tla(T)?`<small>${esc(tla(T))}</small>`:''}</h2><button class="nx j" id="fcl">닫기</button></div>${TOPR.concat(BOTR).map(id=>`<div class="fs"><h3>${SH[id].name.ko}${tla(SH[id].name)?` <small>${esc(tla(SH[id].name))}</small>`:''}</h3><div class="fg">${itemsOf(id).map(it=>{const n=L('',IT[it].zh,IT[it].a,IT[it].vi,IT[it].ru);return `<button class="fi" data-f="${it}"><svg viewBox="0 0 100 100"><use href="#i-${it}"/></svg><b>${IT[it].ko}</b>${tla(n)?`<small>${esc(tla(n))}</small>`:''}<span>${won(IT[it].p)}</span><small class="rk">${readKo(IT[it].p)} 원</small></button>`}).join('')}</div></div>`).join('')}`;
+ $('fly').hidden=false;
+}
+$('fly').addEventListener('click',e=>{const b=e.target.closest('button');if(e.target.id==='fly'||(b&&b.id==='fcl')){$('fly').hidden=true;return}if(b&&b.dataset.n)return speak(IT[b.dataset.n].ko);if(b&&b.dataset.f){const t=IT[b.dataset.f];speak(`${t.ko}, ${readKo(t.p)} 원`)}});
+$('acts').addEventListener('click',e=>{
+ const t=e.target.closest('button');if(!t||t.disabled)return;const o=LAST;
+ if(t.dataset.s!=null)return speak(o.choices[+t.dataset.s].t.ko);
+ if(t.dataset.k!=null){o._b.push(+t.dataset.k);speak(o.build.cards[+t.dataset.k]);rerender();if(o._b.length===4)buildCheck(o);return}
+ if(t.id==='bclr'){o._b=[];return rerender()}
+ if(t.dataset.i!=null){const i=+t.dataset.i,c=o.choices[i];
+  if(c.ok){o._ok=i;o._fb=null;t.classList.add('ok');$('acts').querySelectorAll('.opt').forEach(b=>b.disabled=true);$('fb').innerHTML='';if(S.scene==='shop')setFace('h');speak(c.t.ko);setTimeout(c.go,WAIT())}
+  else{o._dis.push(i);t.classList.add('no');t.disabled=true;const okc=o.choices.find(x=>x.ok);if(S.scene==='shop')setFace('q');miss(okc&&okc.t);showFb(c.fb)}return}
+ if(t.dataset.b!=null)return o._bt[+t.dataset.b].go();
+ if(t.id==='prl')return speak(o.line.ko);
+ if(t.dataset.w){PAY.tray.push(+t.dataset.w);return drawPay()}
+ if(t.dataset.t!=null){PAY.tray.splice(+t.dataset.t,1);return drawPay()}
+ if(t.id==='prs'){PAY.tray=[];return drawPay()}
+ if(t.id==='pgo')payGo();
+});
+function catGet(i){if(S.cats.includes(i))return;S.cats.push(i);save();const c=document.querySelector(`[data-cat="${i}"]`);if(c)c.remove();speak('야옹! 고양이를 찾았어요!');const d=document.createElement('div');d.className='stamp';d.innerHTML=`<svg viewBox="0 0 200 200"><circle cx="100" cy="100" r="88" fill="rgba(255,255,255,.92)" stroke="#f5a623" stroke-width="10"/><g transform="translate(52,40) scale(1.6)">${catSVG('#f5a623')}</g><text x="100" y="168" text-anchor="middle" font-family="Jua,sans-serif" font-size="26" fill="#b8662a">고양이 ${S.cats.length}/3</text></svg>`;$('stage').appendChild(d);setTimeout(()=>d.remove(),2000);if(LAST&&S.scene==='map')goMap()}
+$('stage').addEventListener('click',e=>{const c=e.target.closest('[data-cat]');if(c&&S.scene==='map')return catGet(+c.dataset.cat);const b=e.target.closest('[data-go]');if(b&&S.scene==='map')return enter(b.dataset.go);const it=e.target.closest('[data-it]');if(it)pickItem(it)});
+$('stage').addEventListener('keydown',e=>{if(e.key!=='Enter'&&e.key!==' ')return;const b=e.target.closest('[data-go]');if(b&&S.scene==='map'){e.preventDefault();enter(b.dataset.go)}});
+$('spk').onclick=()=>{if(LAST){const s=S.sound;S.sound=true;speak(LAST.line.ko);S.sound=s}};
+$('trb').onclick=()=>{REVEAL=!REVEAL;if(REVEAL&&S.level==='adv'&&S.round&&LAST&&!LAST._peek&&S.scene!=='title'){LAST._peek=1;S.round.miss++;updTop()}rerender()};
+$('fold').onclick=()=>{$('dlg').classList.toggle('mini');$('fold').textContent=$('dlg').classList.contains('mini')?'펴기':'접기'};
+const LANGS=['zh','en','vi','ru','off'],LNAME={zh:'中文',en:'English',vi:'Tiếng Việt',ru:'Русский',off:'끄기'};
+$('hlp').onclick=()=>{S.lang=LANGS[(LANGS.indexOf(S.lang)+1)%LANGS.length];updTop();rerender();save()};
+$('lstb').onclick=openList;
+$('homeb').onclick=()=>{save();updTop();showTitle()};
+$('snd').onclick=()=>{S.sound=!S.sound;if(!S.sound)try{speechSynthesis.cancel()}catch(e){};updTop()};
+const segSet=(id,attr,val)=>$(id).querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x.dataset[attr]===String(val)));
+$('seg').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;S.lang=b.dataset.l;segSet('seg','l',S.lang);updTop();rerender()});
+$('goal').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;S.goal=+b.dataset.g;segSet('goal','g',S.goal)});
+$('guard').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;S.guard=b.dataset.gd;segSet('guard','gd',S.guard);drawHero();save()});
+$('voice').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;S.slow=b.dataset.v==='1';segSet('voice','v',S.slow?1:0);speak('안녕하세요.');save()});
+$('speed').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;S.fast=b.dataset.f==='1';segSet('speed','f',S.fast?1:0);save()});
+function loadLv(lv){
+ S.level=lv;let v=null;try{v=JSON.parse(localStorage.getItem(SKEY(lv))||'null')}catch(e){}
+ if(v&&v.round&&v.round.shops&&v.round.qty){S.cleared=v.cleared||[];S.round=v.round;S.wallet=v.wallet||{};S.at=v.at||'home';S.stars=v.stars||{};S.errs=v.errs||{};S.seen=v.seen||[];S.cats=v.cats||[];DEN.forEach(k=>S.wallet[k]=S.wallet[k]||0)}else{S.cleared=[];S.round=null;S.at='home';S.stars={};S.errs={};S.seen=[];S.cats=[]}
+}
+const LS=(k,v)=>{try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(e){return null}};
+function progOf(lv){try{const v=JSON.parse(localStorage.getItem(SKEY(lv))||'null');return v&&v.cleared?v.cleared.length:0}catch(e){return 0}}
+const doneLv=lv=>LS('errand-ko-v2-done-'+lv)==='1';
+function drawHero(){$('hero').innerHTML=`<svg viewBox="0 0 620 170" preserveAspectRatio="xMidYMid meet"><ellipse cx="310" cy="160" rx="300" ry="8" fill="#000" opacity=".08"/><g transform="translate(30,4)">${ch(S.guard||'mom')}</g><g transform="translate(160,36) scale(.8)">${ch('kid')}</g>${LIST.map((it,i)=>`<use href="#i-${it}" x="${290+i*105}" y="56" width="100" height="100"/>`).join('')}</svg>`}
+function showTitle(){
+ $('homeb').hidden=true;$('fly').hidden=true;$('rev').hidden=true;PAY=null;S.pick=false;S.busy=false;S.hideW=false;$('dlg').classList.remove('mini');try{speechSynthesis.cancel()}catch(e){}
+ S.scene='title';stage(mapSVG(),'#dff1e6',1);$('ttl').hidden=false;
+ const c=S.cleared.length,cont=S.round&&c<11&&(c>0||S.round.got.length>0);
+ ['beg','mid','adv'].forEach(lv=>{$('prog-'+lv).textContent=`${lv===S.level?c:progOf(lv)}/11 완료${doneLv(lv)?' · 완료!':''}`});
+ $('lv').querySelectorAll('button[data-lv]').forEach(x=>x.setAttribute('aria-pressed',x.dataset.lv===S.level));
+ $('go').textContent=cont?`이어하기 (${c}/11)`:'시작하기';$('restart').hidden=!cont;
+ if(S.name!=='귤이')$('nm').value=S.name;
+ segSet('seg','l',S.lang);segSet('guard','gd',S.guard);segSet('voice','v',S.slow?1:0);segSet('speed','f',S.fast?1:0);segSet('goal','g',S.goal);drawHero();
+ say({who:'guide',line:L('이름을 쓰고 시작하기를 눌러요.','写下名字，然后点“시작하기”。','Write your name and tap Start.','Viết tên rồi bấm "시작하기".','Напиши имя и нажми "시작하기".')},true);
+}
+$('lv').addEventListener('click',e=>{const b=e.target.closest('button[data-lv]');if(!b)return;save();loadLv(b.dataset.lv);updTop();showTitle()});
+function begin(){
+ S.name=($('nm').value.trim()||'귤이').slice(0,8);if(!S.round||S.cleared.length>=11)fresh();
+ S.sess=0;S.crossed=false;$('ttl').hidden=true;$('homeb').hidden=false;updTop();save();const R=S.round;
+ if(R.got.length||Object.keys(R.paid).length)goMap();else intro();
+}
+$('go').onclick=begin;
+$('restart').onclick=()=>{fresh();begin()};
+function voiceCheck(){try{const v=speechSynthesis.getVoices();$('vnote').hidden=!(v.length&&!v.some(x=>/^ko/i.test(x.lang)))}catch(e){$('vnote').hidden=false}}
+try{speechSynthesis.addEventListener('voiceschanged',voiceCheck)}catch(e){}
+setTimeout(voiceCheck,1500);
+function boot(d){
+ let base=null;try{base=JSON.parse(localStorage.getItem('errand-ko-v2-last')||'null')}catch(e){}
+ if(base){S.name=base.name||S.name;S.lang=base.lang||S.lang;S.guard=base.guard||'mom';S.slow=!!base.slow;S.fast=!!base.fast}
+ if(d&&d.round&&d.round.qty){Object.assign(S,d);S.busy=false;S.pick=false;S.stars=S.stars||{};S.errs=S.errs||{};S.seen=S.seen||[];S.cats=S.cats||[];DEN.forEach(k=>S.wallet[k]=S.wallet[k]||0)}
+ else loadLv(base&&base.level||'beg');
+ updTop();
+ if(d&&d.scene&&d.scene!=='title'&&S.round&&S.round.qty){$('ttl').hidden=true;$('homeb').hidden=false;goMap()}else showTitle();
+}
+window.claude?.hot?.snapshot?.(()=>({level:S.level,name:S.name,lang:S.lang,guard:S.guard,slow:S.slow,fast:S.fast,sound:S.sound,wallet:S.wallet,cleared:S.cleared,round:S.round,stars:S.stars,errs:S.errs,seen:S.seen,cats:S.cats,goal:S.goal,sess:S.sess,scene:S.scene,at:S.at,cur:S.cur,crossed:S.crossed}));
+window.claude?.hot?.ready?window.claude.hot.ready(boot):boot(window.claude?.hot?.data??{});
+}
+</script>
+</body>
+</html>

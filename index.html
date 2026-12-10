@@ -1,0 +1,623 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>찡쌤의 한국어 게임</title>
+<meta name="claude:search" content="이주배경학생 한국어학급에서 쓰는 한국어 학습 게임 여섯 가지를 한곳에 모은 안내 사이트예요. 인쇄용 보드게임 세트와 태블릿 게임 다섯 가지를 게임별로 살펴보고, 수준과 학습 내용을 비교하고, 바로 시작할 수 있어요. 나무 선반에 꽂힌 보드게임 세트처럼 색깔 상자가 늘어선 교실 자료실 모양이에요.">
+<meta name="theme-color" content="#ece7fb">
+<link rel="icon" href="img/box-icon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Jua&family=Gowun+Dodum&display=swap" rel="stylesheet">
+<style>
+/* VOICE: 선생님을 위한 다정하고 믿음직한 게임 자료실 — 설렘은 색으로, 정돈은 여백과 정렬로
+   IDEA: 교실 뒤 나무 선반에 꽂힌 게임 상자 여섯 개. 상자 옆면 색 = 그 게임의 색이 카드·버튼·상세 화면까지 이어져요
+   PICTURE: 첫 화면의 나무 선반(누르면 그 게임 안내로), 게임마다 실제 첫 화면 그림
+   COLOUR and TYPE: 크림 바탕 + 부드러운 먹색 글자, 라벤더 메뉴, 게임별 파스텔 6색, 연한 나무 선반, 파스텔 노랑 형광펜. Jua 제목 + Gowun Dodum 본문
+   LAYOUT: 다한 KSL 교실처럼 왼쪽 메뉴 + 오른쪽 본문(처음 화면 / 게임 안내 / 게임 하기 화면 / 사용 가이드 / 만든 이야기). 게임은 이 사이트 안에서 열려요 */
+:root{color-scheme:light dark;--bg:light-dark(#fffaf3,#1c1b24);--ink:light-dark(#3a3550,#f1eef8);--soft:light-dark(#6f6a84,#b9b4c9);--line:light-dark(#efe6f4,#34314a);--panel:light-dark(#fff,#242232);--tint:light-dark(#f7f2fb,#2a2839);--wood:light-dark(#ecd3b2,#8a7258);--wood2:light-dark(#dcbc94,#6e5a45);--side:light-dark(#ece7fb,#2a2740);--side2:light-dark(#ddd5f7,#3a3657);--sidetx:light-dark(#3a3550,#ece8fb);--hl:#ffe49a;--accent:light-dark(#8f7fd6,#b9adf0)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:17px/1.65 "Gowun Dodum","Noto Sans KR",system-ui,sans-serif;word-break:keep-all;overflow-wrap:anywhere;overflow-x:clip;display:flex;min-height:100vh}
+h1,h2,h3{font-family:Jua,"Noto Sans KR",sans-serif;font-weight:400;line-height:1.1;text-wrap:balance;margin:0}
+a{color:inherit}button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid #2b6cd4;outline-offset:3px;border-radius:6px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:12px 22px;border-radius:999px;text-decoration:none;font-family:Jua,sans-serif;font-size:18px;border:2px solid var(--line);background:var(--panel);color:var(--ink);transition:transform .15s}
+.btn.solid{background:var(--accent);color:#fff;border-color:var(--accent)}.btn:hover{transform:translateY(-2px)}
+.btn.go{background:var(--c);color:#3a3550;border-color:var(--d)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<a class="sr" href="#view" id="skip">본문으로 건너뛰기</a>
+
+<style>
+#side{width:268px;flex:none;position:sticky;top:0;height:100vh;height:100dvh;background:var(--side);color:var(--sidetx);display:flex;flex-direction:column;border-right:1px solid var(--side2)}
+.brand{display:flex;gap:12px;align-items:center;padding:22px 20px 16px;text-decoration:none}
+.brand img{width:42px;height:42px;background:#fff;border-radius:14px;padding:5px;box-shadow:0 4px 10px rgba(143,127,214,.2)}
+.brand b{display:block;font-family:Jua,sans-serif;font-weight:400;font-size:19px;line-height:1.2}
+.brand small{font-size:13px;color:var(--soft)}
+.find{padding:4px 16px 12px}.find input{width:100%;font:inherit;font-size:16px;min-height:44px;padding:8px 16px;border-radius:999px;border:1.5px solid var(--side2);background:var(--panel);color:var(--ink)}
+.find input::placeholder{color:var(--soft)}
+#nav{flex:1;overflow-y:auto;padding:0 10px 12px}
+.grp{font-size:13px;color:var(--soft);padding:16px 12px 6px;display:flex;align-items:center;gap:6px}.grp .gn{font-family:Jua,sans-serif;font-size:12px;background:var(--panel);color:var(--ink);border-radius:999px;padding:1px 8px}
+.item{display:flex;align-items:center;gap:10px;min-height:44px;padding:6px 12px;border-radius:14px;text-decoration:none;font-size:16px;color:var(--sidetx)}
+.item:hover{background:var(--side2)}.item.on{background:var(--panel);color:var(--ink);box-shadow:0 3px 10px rgba(143,127,214,.18)}
+.item .dot{width:22px;height:22px;flex:none;border-radius:6px;background:var(--c);box-shadow:inset -3px 0 0 rgba(0,0,0,.15)}
+.item img{width:24px;height:24px;flex:none;border-radius:6px}
+.item .n{margin-inline-start:auto;font-family:Jua,sans-serif;font-size:13px;opacity:.7}
+.foot{padding:14px 20px 20px;font-size:13px;color:var(--soft);border-top:1px solid var(--side2);line-height:1.6}.foot a{color:var(--accent)}
+#main{flex:1;display:flex;flex-direction:column}
+.top{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:10px;min-height:60px;padding:8px max(3vw,16px);background:color-mix(in srgb,var(--bg) 90%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.burger{display:none;width:44px;height:44px;border-radius:12px;border:1.5px solid var(--line);background:var(--panel);font-size:20px}
+.crumb{font-family:Jua,sans-serif;font-size:18px;flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.crumb a{text-decoration:none;color:var(--soft)}
+.tb{display:inline-flex;align-items:center;min-height:44px;padding:6px 14px;border-radius:999px;border:1.5px solid var(--line);background:var(--panel);text-decoration:none;font-size:15px;white-space:nowrap}
+@media(max-width:900px){#side{position:fixed;left:0;z-index:40;transform:translateX(-105%);transition:transform .25s;box-shadow:0 0 40px rgba(0,0,0,.3)}body.open #side{transform:none}.burger{display:inline-grid;place-items:center}.top .tb.hide-s{display:none}}
+.shade{display:none}body.open .shade{display:block;position:fixed;inset:0;z-index:35;background:rgba(0,0,0,.35)}
+</style>
+<aside id="side" aria-label="메뉴">
+  <a class="brand" href="#home"><img src="img/box-icon.svg" alt=""><span><b>찡쌤의 한국어 게임</b><small>이주배경학생 한국어 놀이터</small></span></a>
+  <div class="find" role="search"><label class="sr" for="q">게임 찾기</label><input id="q" type="search" placeholder="게임·배우는 말 찾기 (예: 명절)" autocomplete="off"></div>
+  <nav id="nav" aria-label="게임 목록"></nav>
+  <div class="foot">만든이 · 서울영림초등학교 오증교<br>연락처 및 문의 · <a href="mailto:ohjk27@gmail.com">ohjk27@gmail.com</a></div>
+</aside>
+<div class="shade" id="shade"></div>
+<div id="main">
+  <div class="top"><button class="burger" id="burger" type="button" aria-label="메뉴 열기" aria-expanded="false">☰</button><div class="crumb" id="crumb"></div><a class="tb" id="startTop" hidden>▶ 게임 하기</a><button class="tb" id="bStu" type="button" aria-haspopup="dialog" title="학생을 고르면 여섯 게임 기록이 그 학생 것으로 이어져요">👤 학생 고르기</button><button class="tb" id="bSet" type="button" aria-haspopup="dialog" title="도움말 언어·글자 크기·읽기 속도를 한곳에서 정해요">⚙ 설정</button><button class="tb" id="bFull" type="button" hidden>⛶ 전체 화면</button></div>
+
+<style>
+.page{max-width:1180px;margin:0 auto;padding:clamp(24px,4vw,48px) max(4vw,16px) 64px}
+.kicker{display:inline-flex;font-size:15px;color:var(--soft);margin:0 0 14px;padding:6px 12px;border:1px solid var(--line);border-radius:999px;background:var(--panel)}
+.h1{font-size:clamp(38px,5.4vw,60px);max-width:13em}
+.h1 em{font-style:normal;background:linear-gradient(transparent 62%,var(--hl) 62%,var(--hl) 92%,transparent 92%)}
+.lead{max-width:38em;font-size:clamp(17px,1.6vw,19px);margin:16px 0 0;color:var(--soft)}
+.ctas{display:flex;flex-wrap:wrap;gap:12px;margin:24px 0 0}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:28px 0 0;padding:0;list-style:none;max-width:780px}
+.stats li{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:12px 16px;font-size:14px;color:var(--soft)}
+.stats b{display:block;font-family:Jua,sans-serif;font-weight:400;font-size:clamp(22px,2.4vw,28px);color:var(--ink);line-height:1.2}
+@media(max-width:640px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.shelf{margin-top:clamp(32px,5vw,52px)}
+.row{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:clamp(6px,1.4vw,16px);align-items:end;height:clamp(250px,30vw,330px);padding:0 clamp(10px,3vw,40px)}
+.spine{height:var(--h);background:var(--c);color:#3a3550;border-radius:12px 12px 4px 4px;text-decoration:none;display:flex;flex-direction:column;align-items:center;padding:12px 4px;gap:10px;position:relative;box-shadow:inset -9px 0 0 var(--d),inset 0 3px 0 rgba(255,255,255,.5);transition:transform .25s}
+.spine:hover,.spine:focus-visible{transform:translateY(-14px)}
+.spine img{width:clamp(30px,3.4vw,46px);height:auto;background:#fff;border-radius:12px;padding:3px}
+.spine .no{font-family:Jua,sans-serif;font-size:13px;background:#fff;color:#3a3550;border-radius:999px;padding:1px 8px}
+.spine .vt{writing-mode:vertical-rl;font-family:Jua,sans-serif;font-size:clamp(14px,1.8vw,22px);white-space:nowrap}
+.spine::after{content:"";position:absolute;left:20%;right:20%;bottom:14px;height:4px;border-radius:2px;background:currentColor;opacity:.35}
+.board{height:22px;background:var(--wood);border-radius:6px;box-shadow:0 10px 0 var(--wood2),0 24px 30px rgba(120,90,60,.12)}
+.note{text-align:center;font-size:14px;color:var(--soft);margin:24px 0 0}
+.sec{font-size:clamp(28px,3.4vw,38px);margin:clamp(48px,6vw,72px) 0 8px}
+.sec small{font-family:"Gowun Dodum",sans-serif;font-size:16px;color:var(--soft);margin-inline-start:8px}
+.subl{margin:0 0 22px;color:var(--soft)}
+.quick{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin-top:36px}
+@media(max-width:1000px){.quick{grid-template-columns:repeat(3,minmax(0,1fr))}}@media(max-width:600px){.quick{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.qb{display:flex;flex-direction:column;gap:2px;padding:16px 18px;border-radius:18px;background:var(--panel);border:1px solid var(--line);text-decoration:none}
+.qb b{font-family:Jua,sans-serif;font-weight:400;font-size:19px}.qb span{font-size:14px;color:var(--soft)}
+.qb:hover{border-color:var(--accent)}
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 20px}
+.filters button{font-size:16px;min-height:44px;padding:8px 16px;border-radius:999px;border:1.5px solid var(--line);background:var(--panel)}
+.filters button[aria-pressed=true]{background:var(--accent);color:#fff;border-color:var(--accent)}
+.found{min-height:1.4em;margin:-8px 0 12px;font-size:15px;color:var(--soft)}
+</style>
+<style>
+.stage{display:none;flex:1;padding:0;background:var(--c,var(--tint))}
+body.playing .stage{display:flex;flex-direction:column}body.playing #view,body.playing footer{display:none}
+.stage iframe{flex:1;width:100%;height:calc(100vh - 61px);height:calc(100dvh - 61px);border:0;background:#fff;display:block}
+.load{position:absolute;inset:61px 0 0;display:grid;place-items:center;font-family:Jua,sans-serif;font-size:20px;color:var(--soft);pointer-events:none}
+.stage.ready .load{display:none}
+</style>
+<main id="view" tabindex="-1"></main>
+<div class="stage" id="stage"><div class="load">게임을 불러오는 중이에요…</div><iframe id="frame" title="게임" allow="fullscreen; autoplay; clipboard-write" allowfullscreen></iframe></div>
+
+<style>
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(18px,2.4vw,28px)}
+@media(max-width:1000px){.grid{grid-template-columns:minmax(0,1fr)}}
+.game{display:flex;flex-direction:column;background:var(--panel);border:1px solid var(--line);border-radius:24px;overflow:hidden;transition:transform .25s,box-shadow .25s}
+.game:hover{transform:translateY(-4px);box-shadow:0 18px 40px -16px var(--d)}
+.cover{display:block;position:relative;background:var(--c);padding:clamp(12px,1.6vw,18px);line-height:0}
+.cover img{width:100%;height:auto;aspect-ratio:11/7;object-fit:cover;border-radius:12px;box-shadow:0 10px 24px rgba(90,70,140,.16);background:#fff}
+.badge{position:absolute;left:26px;top:26px;line-height:1;background:#fff;color:#1f2330;font-family:Jua,sans-serif;font-size:15px;padding:8px 12px;border-radius:999px;box-shadow:0 4px 12px rgba(0,0,0,.15)}
+.body{padding:clamp(18px,2vw,24px);display:flex;flex-direction:column;gap:12px;flex:1}
+.ttl{display:flex;align-items:center;gap:12px}.ttl img{width:46px;height:46px;border-radius:12px;flex:none}
+.tag{margin:0;font-size:14px;color:var(--soft)}
+.wk{font-family:Jua,sans-serif;font-size:13px;background:var(--c);color:#3a3550;padding:2px 9px;border-radius:999px;margin-inline-end:8px}
+.game h3{font-size:clamp(24px,2.4vw,30px)}.game h3 a{text-decoration:none}
+.desc{margin:0}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:0;padding:0;list-style:none}
+.chips li{font-size:14px;padding:3px 11px;border-radius:999px;background:color-mix(in srgb,var(--c) 45%,transparent);white-space:nowrap}
+.meta{margin:0;font-size:15px;color:var(--soft)}
+.acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:auto;padding-top:4px}
+.fbar{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-start;gap:10px 16px;margin:0 0 20px}.fbar .filters{margin:0}
+.vtog{display:inline-flex;border:1.5px solid var(--line);border-radius:999px;background:var(--panel);padding:3px;flex:none}
+.vtog button{min-height:40px;padding:6px 14px;border-radius:999px;border:0;background:none;font-size:15px;white-space:nowrap}
+.vtog button[aria-pressed=true]{background:var(--accent);color:#fff}
+.grid.compact{grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+@media(max-width:1000px){.grid.compact{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:560px){.grid.compact{grid-template-columns:minmax(0,1fr)}}
+.grid.compact .cover,.grid.compact .desc,.grid.compact .chips,.grid.compact .meta{display:none}
+.grid.compact .game{border-top:8px solid var(--c)}.grid.compact .body{padding:16px 18px;gap:10px}
+.grid.compact .game h3{font-size:22px}.grid.compact .acts .btn{min-height:44px;padding:8px 16px;font-size:16px}
+.empty{padding:40px;text-align:center;color:var(--soft);background:var(--tint);border-radius:20px}
+</style>
+
+<style>
+.hero2{background:var(--c);color:#3a3550;border-radius:28px;padding:clamp(20px,3vw,36px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(18px,3vw,36px);align-items:center}
+@media(max-width:860px){.hero2{grid-template-columns:minmax(0,1fr)}}
+.hero2 img.shot{width:100%;height:auto;aspect-ratio:11/7;object-fit:cover;border-radius:16px;box-shadow:0 14px 34px rgba(90,70,140,.2);background:#fff}
+.hero2 .ic{width:58px;height:58px;border-radius:14px;background:#fff;padding:3px}
+.hero2 h1{font-size:clamp(34px,4.4vw,52px);margin:12px 0 10px}
+.hero2 p{margin:0 0 6px}
+.hero2 .btn{border-color:var(--d);background:rgba(255,255,255,.6);color:#3a3550}.hero2 .btn.solid{background:#fff;border-color:#fff}
+.facts{margin:28px 0 0;width:100%;border-collapse:collapse;background:var(--panel);border:1px solid var(--line);border-radius:18px;overflow:hidden;font-size:16px}
+.facts th,.facts td{text-align:start;padding:12px 18px;border-bottom:1px solid var(--line);vertical-align:top}
+.facts th{font-family:Jua,sans-serif;font-weight:400;white-space:nowrap;width:8.5em;background:var(--tint)}
+.facts tr:last-child th,.facts tr:last-child td{border-bottom:0}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:22px;margin-top:22px}
+@media(max-width:860px){.two{grid-template-columns:minmax(0,1fr)}}
+.box{background:var(--panel);border:1px solid var(--line);border-top:6px solid var(--c);border-radius:20px;padding:22px 24px}
+.box h2{font-size:26px;margin-bottom:12px}
+.learn{margin:0;padding:0;list-style:none;display:grid;gap:10px}
+.learn li{padding:10px 14px;background:var(--tint);border-radius:12px}.learn b{font-family:Jua,sans-serif;font-weight:400;margin-inline-end:8px}
+.steps{list-style:none;margin:0;padding:0;display:grid;gap:10px;counter-reset:s}
+.steps li{counter-increment:s;position:relative;padding:4px 0 4px 50px;min-height:38px}
+.steps li::before{content:counter(s);position:absolute;left:0;top:0;width:36px;height:36px;border-radius:50%;background:var(--c);color:#3a3550;display:grid;place-items:center;font-family:Jua,sans-serif;font-size:18px}
+.tip{margin-top:22px;background:color-mix(in srgb,var(--c) 30%,var(--panel));border-radius:18px;padding:18px 22px}
+.tip b{font-family:Jua,sans-serif;font-weight:400;font-size:20px}.tip ul{margin:8px 0 0;padding-inline-start:1.2em}
+.pn{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:32px}
+</style>
+
+<style>
+.pick{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+@media(max-width:860px){.pick{grid-template-columns:minmax(0,1fr)}}
+.pk{background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:20px 22px}
+.pk>b{font-family:Jua,sans-serif;font-weight:400;font-size:21px}.pk p{margin:6px 0 12px;color:var(--soft);font-size:15px}
+.pchips{display:flex;flex-wrap:wrap;gap:8px}
+.pchip{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:6px 14px 6px 6px;border-radius:999px;text-decoration:none;background:color-mix(in srgb,var(--c) 40%,var(--panel));border:1.5px solid var(--c);font-size:15px}
+.pchip img{width:30px;height:30px;border-radius:8px}
+.cmp{width:100%;border-collapse:collapse;background:var(--panel);border:1px solid var(--line);border-radius:18px;overflow:hidden;font-size:15px}
+.cmp th,.cmp td{text-align:start;padding:11px 14px;border-bottom:1px solid var(--line);vertical-align:top}
+.cmp thead th{font-family:Jua,sans-serif;font-weight:400;background:var(--tint)}
+.cmp td:first-child{font-family:Jua,sans-serif;white-space:nowrap}
+.cmp td:first-child i{display:inline-block;width:12px;height:12px;border-radius:3px;background:var(--c);margin-inline-end:6px}
+.why p{max-width:44em;margin:0 0 14px}
+.yt{margin-top:20px;background:#ffe1e6;color:#3a3550;border-radius:22px;padding:24px 26px;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:16px}
+.yt b{font-family:Jua,sans-serif;font-weight:400;font-size:24px;color:#d0566b}.yt p{margin:4px 0 0;max-width:36em}
+.yt .btn{border-color:#fff;background:#fff;color:#3a3550}
+@media(max-width:600px){.cmp{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 14px;padding-inline-start:8em}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-7em;color:var(--soft);font-family:"Gowun Dodum",sans-serif}.facts th{width:6.5em;padding:10px 12px}.facts td{padding:10px 12px}}
+footer{background:var(--side);color:var(--sidetx);padding:clamp(32px,5vw,52px) max(4vw,16px);margin-top:auto}
+footer .in{max-width:1180px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:24px}
+@media(max-width:760px){footer .in{grid-template-columns:minmax(0,1fr)}}
+footer h2{font-size:26px}footer p{margin:8px 0 0;color:var(--soft);font-size:15px}
+.maker{background:var(--panel);border-radius:18px;padding:20px 22px}
+.maker b{display:block;font-family:Jua,sans-serif;font-weight:400;font-size:22px;margin:2px 0 6px}.maker a{color:var(--accent)}
+</style>
+<style>
+.dlgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+@media(max-width:860px){.dlgrid{grid-template-columns:minmax(0,1fr)}}
+.dlr{display:flex;align-items:center;gap:12px;flex-wrap:wrap;background:var(--panel);border:1px solid var(--line);border-inline-start:8px solid var(--k);border-radius:16px;padding:12px 16px}
+.dlr b{font-family:Jua,sans-serif;font-weight:400;font-size:19px;flex:1 1 10em}.dlr .wk2{font-size:13px;color:var(--soft);display:block;font-family:"Gowun Dodum",sans-serif}
+.pdfb{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:6px 14px;border-radius:12px;border:1.5px solid var(--line);background:var(--tint);font-size:15px;white-space:nowrap}
+.pdfb:hover{border-color:var(--accent)}.pdfb small{color:var(--soft);font-size:12px}
+.pdfb i{font-style:normal;font-family:Jua,sans-serif;font-size:11px;background:#f4a3a3;color:#3a3550;border-radius:5px;padding:2px 5px}
+.rec{background:var(--panel);border:1px solid var(--line);border-radius:20px;overflow:hidden;margin-bottom:18px}
+.rec>header{display:flex;align-items:center;gap:12px;flex-wrap:wrap;background:var(--c);padding:12px 18px}
+.rec>header img{width:36px;height:36px;border-radius:10px;background:#fff}.rec>header h2{font-size:22px;flex:1}
+.rec>header a{min-height:40px;padding:6px 14px;font-size:15px}
+.rec table{width:100%;border-collapse:collapse;font-size:15px}.rec th,.rec td{text-align:start;padding:10px 16px;border-bottom:1px solid var(--line);vertical-align:top}
+.rec thead th{font-family:Jua,sans-serif;font-weight:400;color:var(--soft)}.rec tr:last-child td{border-bottom:0}
+.rec .none{padding:14px 18px;color:var(--soft);margin:0}
+.bar{display:inline-block;width:80px;height:8px;border-radius:4px;background:var(--line);vertical-align:middle;margin-inline-end:8px;overflow:hidden}.bar i{display:block;height:100%;background:var(--d)}
+.tools2{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:0 0 22px}
+.tools2 input[type=search]{flex:1 1 220px;font:inherit;font-size:16px;min-height:46px;padding:8px 16px;border-radius:999px;border:1.5px solid var(--line);background:var(--panel);color:var(--ink)}
+.ask{background:#fff3c4;color:#4a3b00;border-radius:14px;padding:12px 16px;margin:0 0 18px;display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+#toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);z-index:60;background:#3a3550;color:#fff;padding:12px 20px;border-radius:999px;font-size:15px;box-shadow:0 10px 30px rgba(0,0,0,.2);max-width:90vw}
+</style>
+<div id="toast" role="status" aria-live="polite" hidden></div>
+<style>
+.dlg{position:fixed;inset:0;z-index:70;background:rgba(58,53,80,.35);display:grid;place-items:center;padding:16px}
+.dlg[hidden]{display:none!important}
+.dlg .bx{background:var(--panel);color:var(--ink);border-radius:24px;padding:24px 26px;width:min(560px,100%);max-height:90vh;overflow:auto;box-shadow:0 30px 60px rgba(58,53,80,.25)}
+.dlg h2{font-size:28px;margin-bottom:6px}.dlg h3{font-family:Jua,sans-serif;font-weight:400;font-size:19px;margin:18px 0 8px}
+.dlg .hint{margin:0;color:var(--soft);font-size:15px}
+.opts{display:flex;flex-wrap:wrap;gap:8px}
+.opts button,.stus button{min-height:44px;padding:6px 14px;border-radius:999px;border:1.5px solid var(--line);background:var(--tint);font-size:16px}
+.opts button[aria-pressed=true],.stus button.on{background:var(--accent);color:#fff;border-color:var(--accent)}
+.stus{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}.stus span{display:inline-flex;align-items:center}
+.stus .x{min-height:44px;width:40px;padding:0;margin-inline-start:-6px;border-radius:0 999px 999px 0;font-size:18px;color:var(--soft)}
+.stus .nm{border-radius:999px 0 0 999px}
+.addf{display:flex;gap:8px;margin-top:14px}.addf input{flex:1;font:inherit;font-size:16px;min-height:46px;padding:8px 16px;border-radius:999px;border:1.5px solid var(--line);background:var(--panel);color:var(--ink)}
+.snd{display:flex;flex-wrap:wrap;gap:10px;align-items:center}.snd span{font-size:15px;color:var(--soft)}
+.snd details{width:100%;font-size:15px}.snd summary{cursor:pointer;color:var(--accent)}
+.foot2{display:flex;justify-content:flex-end;gap:8px;margin-top:20px}
+.tb.on{background:#ece7fb;border-color:#c9c0f2}
+</style>
+<div class="dlg" id="dSet" role="dialog" aria-modal="true" aria-labelledby="dSetT" hidden><div class="bx">
+  <h2 id="dSetT">⚙ 공통 설정</h2><p class="hint">여기서 정하면 여섯 게임을 열 때마다 같은 설정이 들어가요. 이 기기에만 저장돼요.</p>
+  <h3>도움말 언어</h3><div class="opts" id="oLang" role="group" aria-label="도움말 언어"></div><p class="hint" id="langNote" style="margin-top:8px;font-size:14px"></p>
+  <h3>글자 크기</h3><div class="opts" id="oSize" role="group" aria-label="글자 크기"></div>
+  <h3>소리 읽기 속도</h3><div class="opts" id="oRate" role="group" aria-label="소리 읽기 속도"></div>
+  <h3>소리 점검</h3><div id="sndSet"></div>
+  <div class="foot2"><button class="btn solid" type="button" data-close>닫기</button></div>
+</div></div>
+<div class="dlg" id="dStu" role="dialog" aria-modal="true" aria-labelledby="dStuT" hidden><div class="bx">
+  <h2 id="dStuT">👤 누가 해요?</h2><p class="hint">번호나 별칭을 한 번 고르면 여섯 게임의 기록이 모두 그 학생 것으로 이어져요. 실명 대신 번호나 별칭을 써 주세요. 기록은 이 기기·브라우저에만 저장돼요.</p>
+  <div class="stus" id="stuList"></div>
+  <form class="addf" id="stuForm" autocomplete="off"><label class="sr" for="stuIn">번호나 별칭</label><input id="stuIn" maxlength="12" placeholder="번호나 별칭 (예: 3번, 하늘)"><button class="btn solid" type="submit">추가</button></form>
+  <div class="foot2"><button class="btn" type="button" id="stuNone">학생 고르지 않기</button><button class="btn solid" type="button" data-close>닫기</button></div>
+</div></div>
+<style>
+.pp{background:linear-gradient(160deg,#cdd0f6,#e2d6f3);border-radius:28px;padding:clamp(18px,3vw,30px);margin-top:24px}
+.pphead{display:flex;flex-wrap:wrap;align-items:center;gap:16px;background:var(--panel);border-radius:20px;padding:18px 22px}
+.pphead .seal{width:64px;height:64px;border-radius:50%;background:#3a3550;color:#ffe49a;display:grid;place-items:center;font-size:30px;flex:none}
+.pphead h2{font-size:clamp(26px,3vw,34px)}.pphead p{margin:2px 0 0;color:var(--soft)}
+.pphead .tot{margin-inline-start:auto;text-align:end;font-family:Jua,sans-serif;font-size:15px;color:var(--soft)}.pphead .tot b{display:block;font-size:34px;font-weight:400;color:var(--ink)}
+.ppbar{height:12px;border-radius:6px;background:var(--line);overflow:hidden;margin-top:14px}.ppbar i{display:block;height:100%;background:linear-gradient(90deg,#8f7fd6,#f6b77a)}
+.pages{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:16px}
+@media(max-width:900px){.pages{grid-template-columns:minmax(0,1fr)}}
+.pgx{background:var(--panel);border-radius:20px;padding:16px 18px;border-top:8px solid var(--c)}
+.pgx h3{display:flex;align-items:center;gap:10px;font-size:20px}.pgx h3 img{width:32px;height:32px;border-radius:9px}.pgx h3 small{margin-inline-start:auto;font-family:"Gowun Dodum",sans-serif;font-size:14px;color:var(--soft)}
+.stamps{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
+.stp{width:78px;display:flex;flex-direction:column;align-items:center;gap:4px;font-size:12px;text-align:center;color:var(--soft);line-height:1.3;background:none;border:0;padding:0}
+.stp i{width:58px;height:58px;border-radius:50%;border:2.5px dashed var(--line);display:grid;place-items:center;font-style:normal;font-size:24px;color:transparent}
+.stp.on i{border:3px solid var(--d);background:var(--c);color:#3a3550;transform:rotate(-8deg);box-shadow:inset 0 0 0 4px rgba(255,255,255,.6)}
+.stp.on{color:var(--ink)}button.stp{cursor:pointer}button.stp:hover i{border-color:var(--d)}
+.stamps.box .stp{width:62px}.stamps.box .stp i{width:46px;height:46px;font-size:18px}
+.nextup{margin:10px 0 0;font-size:14px;color:var(--soft)}
+.grad{margin-top:16px;background:#fff8df;border:2px dashed #f6b77a;border-radius:20px;padding:18px 22px;text-align:center}
+.grad b{font-family:Jua,sans-serif;font-weight:400;font-size:26px;display:block}
+.who{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+</style>
+<footer><div class="in">
+  <div><h2>찡쌤의 한국어 게임</h2><p>교실에서 인쇄해 쓰는 보드게임 세트와 태블릿으로 하는 한국어 게임 다섯 가지를 한곳에 모았어요. 게임은 모두 이 사이트 안에서 설치나 가입 없이 바로 열려요. 학생 기록은 각 게임이 그 기기의 브라우저에 저장해요.</p><p>게임 화면 그림은 각 게임의 첫 화면이에요. 보드게임 세트 자료는 CC BY-NC 4.0으로 나눠요. 수업·연수·교내 복사는 자유롭고, 다시 나눌 때는 출처(서울영림초등학교 오증교)를 밝혀 주세요.</p></div>
+  <div class="maker"><p style="margin:0">만든 이</p><b>서울영림초등학교 오증교</b><a href="mailto:ohjk27@gmail.com">ohjk27@gmail.com</a><br><a href="https://www.youtube.com/@jjingssaem" target="_blank" rel="noopener">유튜브 찡쌤 (@jjingssaem)</a><p>쓰시다가 고칠 점이나 필요한 게임이 있으면 알려 주세요.</p></div>
+</div></footer>
+</div>
+
+<script>
+{
+const KSL='https://ksl-classroom.vercel.app/';
+const SHEET={nuri:['sheets/nuri-sheets.pdf','장소 12곳 낱말·문제·정답·말하기 문장 · A4 13쪽','누리와 학교 방탈출_활동지·정답지.pdf'],ttori:['sheets/ttori-sheets.pdf','사건 13개 활동지와 정답지·번역 검토표 · A4 25쪽','똘이의 한국어 탐정단_활동지·정답지.pdf'],dali:['sheets/dali-sheets.pdf','명절 비교 카드·퀴즈 활동지와 정답지 · A4 6쪽','달이의 한국 사계절 여행_활동지·정답지.pdf']};
+const pbx=s=>`<button type="button" class="pdfb" data-pdf="${s[0]}" data-name="${s[2]}"><i>PDF</i>활동지·정답지</button>`;
+const G=[
+ {id:'box',play:'play/box/index.html',no:1,name:'한국어 보드게임 세트',short:'보드게임 세트',c:'#bfe6d3',t:'#3a3550',d:'#8fcfb1',h:'100%',area:'class',kind:'인쇄해서 하는 보드게임',
+  badge:'처음이라면 여기부터',tag:'교실 보드게임 · 16주',
+  desc:'학교, 친구, 집, 마트, 몸과 마음, 시간, 직업, 축제… 아이들이 매일 만나는 장면을 한 바퀴씩 돌며 한국어로 말하는 보드게임 16종이에요. 게임판·규칙서·카드를 PDF로 내려받아 바로 인쇄해 써요.',
+  chips:['학교생활','친구·안전','집·동네','마트','몸과 마음','세계 여러 나라'],
+  meta:'16종 · 카드 1,728장 · 2~4명 · 한 판 20~35분',
+  facts:[['어떤 게임','주사위로 말을 옮기고, 칸과 같은 색 카드를 뽑아 한국어로 말하는 모둠 보드게임'],['수준','카드마다 ★ 쉬움 ~ ★★★ 어려움, 학생마다 말하기 성공 기준을 달리 정해요'],['인원·시간','2~4명 · 한 판 20~35분'],['도움 글씨','카드에 중국어·영어 뜻'],['준비물','게임판·규칙서·카드 양면 PDF(무료 인쇄), 말과 주사위'],['쓰는 순서','1주부터 16주까지 추천 순서가 있어요']],
+  learn:[['장면 16가지','한국 학교, 사이좋게 안전하게, 우리 집, 마트 장보기, 음식, 교통, 직업, 축제, 세계 여러 나라, 공공 기관, 교과서 말 등'],['말하기','"이렇게 말해요" 문장 읽기 → 그 낱말로 내 문장 만들기'],['함께 놀기','바꾸기·골라 가기 찬스, 듣는 사람 역할, 협동 놀이']],
+  steps:['주사위를 굴려 나온 수만큼 말을 옮겨요.','칸과 같은 색 카드를 2장 뽑아 말하고 싶은 1장을 골라요.','질문에 답하고 "이렇게 말해요" 문장을 읽으면 성공이에요.','미션 카드를 다 채우고 출발 칸으로 먼저 돌아오면 이겨요.'],
+  tips:['16종 모두 규칙과 카드 모양이 같아서 한 번 익히면 다음 게임은 설명 없이 시작해요.','처음 온 학생은 "한국 학교 한 바퀴"부터 시작해요.','세트 안에서 카드 낱말로 게임을 찾을 수 있어요.','게임판·카드 PDF는 왼쪽 메뉴의 「인쇄 자료」에서도 한꺼번에 내려받을 수 있어요.'],
+  words:'보드게임 인쇄 카드 학교 친구 안전 집 마트 음식 교통 직업 축제 세계 공공기관 몸 마음 시간 가족 PDF 모둠'},
+ {id:'nuri',play:'play/nuri/index.html',no:2,name:'누리와 학교 방탈출',short:'누리 방탈출',c:'#cdd0f6',t:'#3a3550',d:'#a5aaeb',h:'92%',area:'school',kind:'태블릿 방탈출 게임',
+  badge:'학교생활 한국어',tag:'학교생활 · 초등 3~6학년',
+  desc:'밤의 학교에 갇혔어요! 학교 고양이 누리와 함께 장소 12곳을 돌며 한국어 자물쇠를 풀고, 글자 열쇠 12개를 모아 교문 암호를 만들어 탈출해요.',
+  chips:['조사','허락 표현','숫자 읽기','높임말','흉내말','화재 대피'],
+  meta:'장소 12곳 · 자물쇠 60개 · 4차시 · 혼자 또는 2~3명',
+  facts:[['대상','초등 3~6학년 이주배경학생 (한국어학급·일반학급)'],['수준','초급(보기 3개·자동 읽기) · 중급 · 고급(예시 없이 스스로 말하기)'],['분량','장소 12곳, 장소마다 자물쇠 5개, 장소 하나에 약 10분, 4차시면 끝까지'],['인원','혼자 하거나 2~3명이 한 화면에서 함께'],['도움말','영어 · 중국어 · 베트남어 · 러시아어 · 몽골어(몽골어는 방법 안내만)'],['선생님','활동지·정답지 인쇄, 학급 결과 표·엑셀 내려받기, 자주 틀린 문제 보기']],
+  learn:[['교실','조사, 허락 표현, 한자어 숫자'],['급식실','급식 표현과 인사'],['체육관','고유어 숫자, 동작 말'],['그 밖에','가나다 순, 높임말, 흉내말, 색깔, 외래어, 자기소개, 화재 대피, 발표 말']],
+  steps:['이름을 쓰고 수준을 골라 시작해요.','학교 지도에서 장소를 골라 단서를 찾아요.','고르기·순서 맞추기·짝 맞추기·숫자·말하기 자물쇠를 풀어요.','글자 열쇠 12개를 모아 교문 암호를 만들면 탈출!'],
+  tips:['한 차시에 장소 3곳씩 하면 4차시에 끝나요.','고급에서는 세 번 틀리면 힌트가 나와요.','다른 기기의 결과는 결과 코드로 붙여 넣어 모을 수 있어요.'],
+  words:'방탈출 학교 고양이 자물쇠 열쇠 조사 허락 숫자 높임말 흉내말 색깔 외래어 자기소개 화재 대피 발표 급식 체육관 교실'},
+ {id:'gyuli',play:'play/gyuli/index.html',no:3,name:'귤이의 우리 동네 심부름',short:'귤이 심부름',c:'#ffd8ae',t:'#3a3550',d:'#f6b77a',h:'86%',area:'life',kind:'태블릿 심부름 게임',
+  badge:'동네 생활 한국어',tag:'동네·생활 · 물건 사기',
+  desc:'엄마가 준 쪽지를 보고 알맞은 동네 가게를 찾아가요. 한국어로 물건을 사서 집으로 돌아오면 한 곳 완료! 동네 가게 11곳을 모두 다녀와요.',
+  chips:['가게 이름','물건 이름','주세요','얼마예요?','쪽지 읽기'],
+  meta:'가게 11곳 × 3단계 · 혼자 하기 · 오늘 목표 정하기',
+  facts:[['어떤 게임','쪽지 속 물건을 파는 가게를 찾아 한국어로 사 오는 심부름 게임'],['수준','초급(가게 1곳·물건 1~3가지) · 중급(가게 2곳·물건 3~5가지) · 고급(가게 3곳·물건 4~6가지)'],['분량','단계마다 동네 가게 11곳, 오늘 목표를 3곳·5곳·끝까지 중에서 골라요'],['부탁하는 사람','엄마 · 아빠 · 할머니 · 할아버지 중에서 골라요'],['도움말','중국어 · 영어 · 베트남어 · 러시아어'],['소리','목소리 속도(보통·천천히), 넘기기 속도, 소리 켜고 끄기']],
+  learn:[['동네 가게','빵집, 서점, 약국, 꽃집, 문구점, 편의점처럼 동네에서 만나는 가게'],['물건 사기','쪽지를 읽고 필요한 물건을 골라 사는 말'],['집으로','심부름을 마치고 집에 돌아와 도장 받기']],
+  steps:['내 이름과 도움말 언어를 골라요.','부탁하는 사람의 쪽지를 읽어요.','동네 지도에서 알맞은 가게를 찾아가 물건을 사요.','집에 돌아오면 한 곳 완료, 도장을 받아요.'],
+  tips:['한글을 막 읽기 시작한 학생에게는 초급과 "천천히" 목소리를 권해요.','오늘 목표를 3곳으로 정하면 한 차시 활동으로 알맞아요.','게임 뒤에 실제 쪽지를 써서 역할놀이로 이어 가요.'],
+  words:'심부름 동네 가게 물건 사기 쪽지 엄마 아빠 할머니 할아버지 빵집 서점 약국 꽃집 문구점 편의점 장보기 주세요 얼마예요'},
+ {id:'ttori',play:'play/ttori/index.html',no:4,name:'똘이의 한국어 탐정단',short:'똘이 탐정단',c:'#e2d6f3',t:'#3a3550',d:'#c3aee6',h:'96%',area:'school',kind:'태블릿 추리 게임',
+  badge:'듣기·읽기 추리',tag:'학교 사건 · 듣기·읽기',
+  desc:'부엉이 단장 똘이와 함께 학교에서 일어난 사건을 풀어요. 목격자의 말을 읽고 듣고, 단서를 모으고, 추리 보고서로 거짓말을 밝혀내요.',
+  chips:['증언 듣기','증언 읽기','단서 찾기','추리 보고서','낱말 뜻'],
+  meta:'사건 12개 + 졸업 사건 1개 · 혼자 또는 모둠 대결',
+  facts:[['어떤 게임','증언을 읽고 들으며 단서를 모아 사건을 해결하는 추리 게임'],['수준','초급(글자가 처음부터 보이고 말이 느려요) · 중급(먼저 듣고 글자는 필요할 때) · 고급(보통 빠르기, 힌트 2번까지)'],['분량','학교 사건 12개 + 졸업 사건 1개'],['인원','혼자 하거나 모둠 대결 켜기'],['도움말','중국어 · 영어 · 베트남어 · 러시아어'],['선생님','선생님 공간, 사건 파일 보관함, 인쇄']],
+  learn:[['1 조사','그림을 눌러 단서를 찾아요'],['2 추리','증언을 듣고 증거를 이어요'],['3 해결','추리 보고서로 사건을 풀어요']],
+  steps:['탐정 이름을 정하고 수준을 골라요.','오늘의 사건 파일을 열어요.','증언을 읽고 들으며 단서를 모아요.','추리 보고서를 완성해 사건을 해결해요.'],
+  tips:['듣기가 약한 학생은 초급(글자 먼저)부터, 듣기를 기르려면 중급을 권해요.','모둠 대결을 켜면 반 전체 활동으로 쓸 수 있어요.','다음 추천 사건이 화면에 나와서 차례대로 이어 가기 좋아요.'],
+  words:'탐정 추리 사건 증언 단서 듣기 읽기 거짓말 부엉이 보고서 모둠 대결 학교'},
+ {id:'dali',play:'play/dali/index.html',no:5,name:'달이의 한국 사계절 여행',short:'달이 사계절',c:'#bfe5ee',t:'#3a3550',d:'#8fcfdd',h:'90%',area:'culture',kind:'태블릿 문화 모험 게임',
+  badge:'한국 문화·명절',tag:'명절·세시풍속 · 문화 비교',
+  desc:'달토끼 달이와 배를 타고 봄·여름·가을·겨울 섬을 여행해요. 명절 미션을 풀면 문화 스티커와 별을 받고, 섬을 다 돌면 여권 스탬프를 모아요.',
+  chips:['동지','설날','정월대보름','추석','-와/과 같아요/달라요'],
+  meta:'사계절 섬 4곳 · 명절 4가지 · 수집 4종',
+  facts:[['어떤 게임','한국의 명절과 세시풍속을 미션으로 배우는 문화 퀴즈 모험'],['명절','동지 · 설날 · 정월대보름 · 추석'],['문화 비교','미션마다 내 나라 문화와 비교하는 카드에서 "-와/과 같아요/달라요" 문장 만들기'],['모으기','문화 스티커 · 별 · 숨은 복주머니 · 여권 스탬프, 완주 인증서'],['도움말','중국어 · 영어, 한국어 음성'],['선생님','선생님 · 기록 불러오기']],
+  learn:[['동지','팥죽 끓이기, 나이만큼 새알심 넣기'],['설날','세배 순서 익히기, 윷 던지기'],['정월대보름','부럼 깨기, 더위팔기'],['추석','송편 빚기, 강강술래']],
+  steps:['이름을 쓰고 달이와 인사해요.','배를 타고 계절 섬을 골라요.','명절 미션을 풀고 내 나라 문화와 비교해 말해요.','네 섬을 다 돌면 여권 스탬프와 인증서를 받아요.'],
+  tips:['명절이 다가오는 주에 그 계절 섬을 열면 실제 행사와 이어져요.','"-와/과 같아요/달라요" 문장을 학생 나라 소개 발표로 넓혀 가요.','반 친구들과 함께 하면 서로의 명절을 비교하는 상호문화 수업이 돼요.'],
+  words:'명절 세시풍속 문화 동지 팥죽 설날 세배 윷 정월대보름 부럼 더위팔기 추석 송편 강강술래 사계절 여권 비교'},
+ {id:'defense',play:'play/defense/index.html',no:6,name:'교과서 낱말 디펜스',short:'낱말 디펜스',c:'#d6edc3',t:'#3a3550',d:'#acd690',h:'95%',area:'study',kind:'태블릿 디펜스 게임',
+  badge:'교과 학습 한국어',tag:'교과 낱말 · 1~6학년',
+  desc:'모르는 말 몬스터에게 알맞은 낱말을 알려 주면 친구가 돼요. 국어·수학·사회·과학 교과서 낱말을 소리 → 뜻 → 문장 순서로 익혀요.',
+  chips:['국어','수학','사회','과학','학습 도구어'],
+  meta:'1~6학년 · 탑 4단계 · 도움 언어 8개',
+  facts:[['어떤 게임','몬스터에게 알맞은 낱말을 골라 주는 디펜스 게임'],['대상','1~6학년 국어·수학·사회·과학 교과서 낱말과 학습 도구어 (1~2학년 사회·과학은 통합교과와 연계)'],['단계','① 소리 탑 → ② 뜻 탑 → ③ 문장 탑 → ④ 보스'],['수준','초급 · 중급 · 고급 (초급은 몬스터가 기다려 줘서 시간 부담이 없어요)'],['도움 언어','중국어 · 영어 · 베트남어 · 러시아어 · 몽골어 · 우즈베크어 · 일본어 · 필리핀어'],['선생님','선생님 보고서, 낱말 도감, 학생 바꾸기']],
+  learn:[['① 소리 탑','소리를 듣고 같은 낱말 찾기'],['② 뜻 탑','몬스터가 든 뜻을 읽고 낱말 카드 고르기'],['③ 문장 탑','교과서 문장의 빈칸에 들어갈 낱말 찾기'],['④ 보스','문장 세 개를 완성해 큰 몬스터도 친구로']],
+  steps:['"누가 할까요?"에서 내 이름을 골라요.','학년과 과목을 골라요.','소리·뜻·문장 탑에서 몬스터에게 낱말을 알려 줘요.','연속으로 맞히면 콤보, 황금 몬스터는 점수 세 배!'],
+  tips:['다음 주 교과 수업에 나올 단원을 미리 골라 예습하면 좋아요.','낱말 자료는 다한 KSL 교실 「교과서 낱말 배움터」와 같아요. 왼쪽 메뉴 「다한 KSL 교실」에서 이어서 복습해요.','기록은 그 기기에만 저장되니 같은 기기를 쓰게 해 주세요.'],
+  words:'교과서 낱말 디펜스 몬스터 국어 수학 사회 과학 학습 도구어 1학년 2학년 3학년 4학년 5학년 6학년 소리 뜻 문장'}
+];
+const AREAS=[['all','전체 6'],['class','교실 보드게임'],['school','학교생활'],['life','동네·생활'],['culture','한국 문화'],['study','교과 낱말']];
+const PICK=[
+ {q:'이번 주에 처음 온 학생',why:'학교 장소와 사람, 꼭 필요한 말부터 놀면서 익혀요.',ids:['box','nuri']},
+ {q:'한글은 읽지만 말이 서툰 학생',why:'쪽지를 읽고 가게에서 사는 말처럼, 바로 쓰는 생활 표현을 연습해요.',ids:['gyuli','box']},
+ {q:'듣기·읽기를 더 길러야 하는 학생',why:'증언을 먼저 듣고 글자는 필요할 때 켜는 방식으로 듣기를 늘려요.',ids:['ttori','nuri']},
+ {q:'교과 수업을 따라가기 힘든 학생',why:'학년·과목별 교과서 낱말을 소리, 뜻, 문장 순서로 익혀요.',ids:['defense']},
+ {q:'명절·문화 수업을 하는 주',why:'한국 명절을 배우고 내 나라 문화와 같은 점, 다른 점을 말해요.',ids:['dali','box']},
+ {q:'반 친구들과 함께하는 시간',why:'모둠 보드게임, 한 화면 협동, 모둠 대결로 함께 말해요.',ids:['box','nuri','ttori']}
+];
+const $=i=>document.getElementById(i);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const byId=id=>G.find(g=>g.id===id);
+const cv=g=>`--c:${g.c};--t:${g.t};--d:${g.d}`;
+const ic=g=>`img/${g.id}-icon.svg`;
+let area='all',query='';let VIEW='full';try{VIEW=localStorage.getItem('madang.view')==='compact'?'compact':'full'}catch(e){}
+function nav(r){
+  let h=`<a class="item${r==='home'?' on':''}" href="#home"><span>🏠</span><span>처음 화면</span></a><a class="item${r==='passport'?' on':''}" href="#passport"><span>🛂</span><span>한국어 여권</span></a><div class="grp">한국어 게임 <span class="gn">${G.length}</span></div>`;
+  h+=G.map(g=>`<a class="item${r==='game-'+g.id?' on':''}" href="#game-${g.id}" style="${cv(g)}"><img src="${ic(g)}" alt=""><span>${esc(g.name)}</span></a>`).join('');
+  h+=`<div class="grp">함께 보기</div><a class="item" href="${KSL}" target="_blank" rel="noopener"><span>📚</span><span>다한 KSL 교실 ↗</span></a>`;
+  $('nav').innerHTML=h;
+}
+function card(g){
+  return `<article class="game" style="${cv(g)}"><a class="cover" href="#game-${g.id}" tabindex="-1" aria-hidden="true"><img src="img/${g.id}.webp" alt="" width="880" height="560" loading="lazy"><span class="badge">${esc(g.badge)}</span></a>
+  <div class="body"><div class="ttl"><img src="${ic(g)}" alt="" width="46" height="46"><div><p class="tag"><span class="wk">${g.no}번째 추천</span>${esc(g.kind)}</p><h3><a href="#game-${g.id}">${esc(g.name)}</a></h3></div></div>
+  <p class="desc">${esc(g.desc)}</p><ul class="chips" aria-label="배우는 말">${g.chips.map(c=>`<li>${esc(c)}</li>`).join('')}</ul><p class="meta">${esc(g.meta)}</p>
+  <div class="acts"><a class="btn go" href="#play-${g.id}">▶ 게임 시작하기</a><a class="btn" href="#game-${g.id}">자세히 보기</a></div></div></article>`;
+}
+function list(){
+  const k=query.trim().toLowerCase();
+  return G.filter(g=>(area==='all'||g.area===area)&&(!k||(g.name+g.desc+g.chips.join(' ')+g.words+g.tag).toLowerCase().includes(k)));
+}
+function gridHTML(){const l=list();return l.length?`<div class="grid${VIEW==='compact'?' compact':''}">${l.map(card).join('')}</div>`:`<div class="empty">찾는 게임이 아직 없어요. 다른 말로 찾아보세요.</div>`}
+function home(){
+  return `<div class="page"><p class="kicker">한국어학급 · 이주배경학생 · 초등 한국어 첫걸음부터 교과 낱말까지</p>
+  <h1 class="h1">놀다 보면 <em>말이 트이는</em> 한국어 게임 여섯 가지</h1>
+  <p class="lead">교실에서 모둠으로 하는 보드게임 세트부터, 태블릿으로 혼자서도 이어 하는 방탈출·심부름·탐정·명절 여행·낱말 디펜스까지 한곳에 모았어요. 게임마다 초급부터 고급까지 수준을 고르고, 학생의 말로 된 도움말을 켤 수 있어요.</p>
+  <div class="ctas"><a class="btn solid" href="#guide">처음이라면: 어떤 게임부터? ↓</a><a class="btn" href="#all">게임 고르기</a></div>
+  <ul class="stats"><li><b>6가지</b>게임</li><li><b>보드게임 16종</b>인쇄해서 바로</li><li><b>3단계</b>초급·중급·고급</li><li><b>무료</b>설치·가입 없이</li></ul>
+  <div class="shelf" aria-label="게임 상자 선반, 누르면 그 게임 안내로 가요"><div class="row">${G.map(g=>`<a class="spine" href="#game-${g.id}" style="${cv(g)};--h:${g.h}"><span class="no">${g.no}</span><img src="${ic(g)}" alt="" width="46" height="46"><span class="vt">${esc(g.short)}</span><span class="sr">${esc(g.name)}</span></a>`).join('')}</div><div class="board"></div></div>
+  <p class="note">추천 순서대로 꽂혀 있어요. 상자를 누르면 그 게임 안내로 가요.</p>
+  <nav class="quick" aria-label="바로가기"><a class="qb" href="#passport"><b>🛂 한국어 여권</b><span>여섯 게임 도장 모으기</span></a><a class="qb" href="#guide"><b>🧭 사용 가이드</b><span>우리 반 학생에게 맞는 게임 고르기</span></a><a class="qb" href="#print"><b>🖨️ 인쇄 자료</b><span>게임판·카드·활동지 PDF 40개</span></a><a class="qb" href="#records"><b>📒 학생 기록</b><span>게임별로 학생 기록 한눈에 보기</span></a><a class="qb" href="#story"><b>✏️ 만든 이야기</b><span>이 게임들을 만든 까닭</span></a></nav>
+  <h2 class="sec" id="all">게임 고르기 <small>${G.length}가지</small></h2><p class="subl">번호는 권장 순서예요. 학생 상황에 맞게 골라 쓰세요.</p>
+  <div class="fbar"><div class="filters" role="group" aria-label="배우는 내용으로 걸러 보기">${AREAS.map(a=>`<button type="button" data-a="${a[0]}" aria-pressed="${area===a[0]}">${esc(a[1])}</button>`).join('')}</div>
+  <div class="vtog" role="group" aria-label="보기 방식"><button type="button" data-vw="full" aria-pressed="${VIEW==='full'}">▤ 설명까지 보기</button><button type="button" data-vw="compact" aria-pressed="${VIEW==='compact'}">▦ 제목만 보기</button></div></div>
+  <p class="found" id="found" aria-live="polite"></p><div id="grid">${gridHTML()}</div></div>`;
+}
+function gamePage(g){
+  const i=G.indexOf(g),p=G[(i+G.length-1)%G.length],n=G[(i+1)%G.length];
+  return `<div class="page" style="${cv(g)}"><section class="hero2"><div><img class="ic" src="${ic(g)}" alt="" width="58" height="58"><h1>${esc(g.name)}</h1><p><b>${esc(g.tag)}</b> · ${g.no}번째 추천</p><p>${esc(g.desc)}</p>
+  <div class="ctas"><a class="btn solid" href="#play-${g.id}">▶ 게임 시작하기</a><a class="btn" href="#guide">다른 게임과 비교</a></div></div>
+  <img class="shot" src="img/${g.id}.webp" alt="${esc(g.name)} 첫 화면" width="880" height="560"></section>
+  <table class="facts"><tbody>${g.facts.map(f=>`<tr><th scope="row">${esc(f[0])}</th><td>${esc(f[1])}</td></tr>`).join('')}</tbody></table>
+  <div class="two"><div class="box"><h2>무엇을 배워요?</h2><ul class="learn">${g.learn.map(l=>`<li><b>${esc(l[0])}</b>${esc(l[1])}</li>`).join('')}</ul></div>
+  <div class="box"><h2>이렇게 놀아요</h2><ol class="steps">${g.steps.map(s=>`<li>${esc(s)}</li>`).join('')}</ol></div></div>
+  ${SHEET[g.id]?`<div class="box" style="margin-top:22px"><h2>함께 쓰는 자료</h2><p style="margin:0 0 12px;color:var(--soft)">${esc(SHEET[g.id][1])}</p>${pbx(SHEET[g.id])}</div>`:''}
+  <div class="tip"><b>선생님께</b><ul>${g.tips.map(t=>`<li>${esc(t)}</li>`).join('')}</ul></div>
+  <div class="pn"><a class="btn" href="#game-${p.id}">← ${esc(p.short)}</a><a class="btn" href="#game-${n.id}">${esc(n.short)} →</a></div></div>`;
+}
+function guide(){
+  const rows=[['대상',g=>({box:'초등 전 학년',nuri:'초등 3~6학년',gyuli:'초등',ttori:'초등',dali:'초등',defense:'초등 1~6학년'})[g.id]],['하는 방법',g=>g.kind],['수준',g=>g.id==='box'?'카드 ★~★★★':'초급·중급·고급'],['도움 언어',g=>({box:'중국어·영어(카드)',nuri:'영·중·베·러·몽',gyuli:'중·영·베·러',ttori:'중·영·베·러',dali:'중·영',defense:'8개 언어'})[g.id]],['함께 하기',g=>({box:'모둠 2~4명',nuri:'2~3명 한 화면',gyuli:'혼자',ttori:'모둠 대결',dali:'혼자·반 전체',defense:'혼자'})[g.id]]];
+  return `<div class="page"><h1 class="h1" style="font-size:clamp(34px,4.4vw,50px)">우리 반 학생은 <em>어떤 게임부터?</em></h1><p class="lead">학생의 지금 모습에 맞는 게임을 눌러 안내를 보세요. 번호는 권장 순서예요.</p>
+  <h2 class="sec" style="margin-top:36px">상황별 추천</h2><div class="pick">${PICK.map(k=>`<div class="pk"><b>${esc(k.q)}</b><p>${esc(k.why)}</p><div class="pchips">${k.ids.map(id=>{const g=byId(id);return `<a class="pchip" style="${cv(g)}" href="#game-${g.id}"><img src="${ic(g)}" alt="">${g.no}. ${esc(g.name)}</a>`}).join('')}</div></div>`).join('')}</div>
+  <h2 class="sec" id="guide-table">한눈에 비교</h2><p class="subl">게임 이름을 누르면 자세한 안내로 가요.</p>
+  <table class="cmp stack"><thead><tr><th>게임</th>${rows.map(r=>`<th>${r[0]}</th>`).join('')}</tr></thead><tbody>${G.map(g=>`<tr style="${cv(g)}"><td><i></i><a href="#game-${g.id}">${esc(g.name)}</a></td>${rows.map(r=>`<td data-l="${r[0]}">${esc(r[1](g))}</td>`).join('')}</tr>`).join('')}</tbody></table>
+  <h2 class="sec">쓰기 전에 알아 두세요</h2><div class="two" style="margin-top:0">
+  <div class="box" style="--c:#c9c0f2"><h2>소리가 잘 나는지 확인해요</h2>${sndBox()}<ul class="learn" style="margin-top:12px"><li>태블릿 게임은 크롬이나 엣지에서 가장 잘 돌아가요.</li><li>보드게임 세트는 카드 PDF를 양면(긴 쪽 넘김), 실제 크기로 인쇄해요.</li></ul></div>
+  <div class="box" style="--c:#ffe49a"><h2>학생 기록</h2><ul class="learn"><li>기록은 게임마다 그 기기의 브라우저에 저장돼요. 다른 기기와 이어지지 않아요.</li><li>위쪽 <b>👤 학생 고르기</b>에서 한 번 고르면 여섯 게임이 모두 그 학생 기록으로 열려요.</li><li>이름은 실명 대신 번호나 별칭을 써 주세요. 학생이 바뀌면 다시 골라요.</li></ul></div></div></div>`;
+}
+function story(){
+  return `<div class="page"><h1 class="h1" style="font-size:clamp(34px,4.4vw,50px)">놀이가 <em>말이 되는</em> 교실</h1>
+  <div class="why" style="margin-top:24px"><p>새로 온 아이들은 한국어가 낯설어 입을 닫기 쉬워요. 그런데 게임을 할 때는 다르더라고요. 주사위를 굴리고, 자물쇠를 풀고, 몬스터를 친구로 만들고 싶어서 아이들이 먼저 한국어로 말을 꺼내요.</p>
+  <p>그래서 교실에서 모둠으로 하는 보드게임 세트를 먼저 만들고, 혼자서도 이어서 연습할 수 있는 태블릿 게임을 하나씩 더했어요. 학교생활, 동네 심부름, 학교 사건 추리, 한국의 명절, 교과서 낱말까지, 아이들이 한국어를 처음 만나는 날부터 교과 수업을 따라가기까지의 길을 따라 놓았어요.</p>
+  <p>모든 게임은 초급부터 고급까지 수준을 고를 수 있고, 학생의 말로 된 도움말을 켤 수 있어요. 따로 설치하거나 가입하지 않고 바로 열어 쓸 수 있게 가볍게 만들었어요.</p>
+  <p>한 게임에 모든 것을 담기보다, 우리 반에 지금 필요한 게임을 골라 쓸 수 있도록 한곳에 모았어요. 쓰시다가 고칠 점이나 필요한 게임이 있으면 메일로 알려 주세요. 현장의 목소리로 계속 고쳐 나갈게요.</p></div>
+  <div class="yt" style="background:#dff1ea;margin-bottom:14px"><div><b style="color:#2f7a5a">📚 다한 KSL 교실</b><p>한글, 학교생활, 교과 낱말, 문화까지 이주배경학생 한국어 학습 프로그램을 모은 짝꿍 사이트예요. 낱말 디펜스는 「교과서 낱말 배움터」와 같은 낱말을 써요.</p></div><a class="btn" href="${KSL}" target="_blank" rel="noopener">다한 KSL 교실 바로가기 ↗</a></div>
+  <div class="yt"><div><b>▶ 찡쌤의 한국어교실</b><p>다문화 교육으로 모두의 꿈을 잇는 유튜브 채널이에요. 교실 이야기와 게임 활용법을 나눠요.</p></div><a class="btn" href="https://www.youtube.com/@jjingssaem" target="_blank" rel="noopener">유튜브 채널 바로가기 ↗</a></div></div>`;
+}
+function render(){
+  let r=(location.hash||'#home').slice(1);
+  if(r==='all'||r==='guide-table'){const t=r;r=r==='all'?'home':'guide';show(r);requestAnimationFrame(()=>{const e=$(t);if(e)e.scrollIntoView()});return}
+  show(r);window.scrollTo(0,0);
+}
+function show(r){
+  const g=r.startsWith('game-')&&byId(r.slice(5));
+  const v=$('view');let crumb='처음 화면';const st=$('startTop');st.hidden=true;$('bFull').hidden=true;
+  const pg=r.startsWith('play-')&&byId(r.slice(5));
+  if(!pg&&document.body.classList.contains('playing'))setTimeout(newStamps,300);
+  document.body.classList.toggle('playing',!!pg);
+  if(pg){const s=$('stage'),f=$('frame');s.style.cssText=cv(pg);if(f.dataset.g!==pg.id){s.classList.remove('ready');f.dataset.g=pg.id;f.title=pg.name;applyAll();f.src=pg.play}
+    crumb=`<a href="#game-${pg.id}">← ${esc(pg.short)} 안내</a> › 게임 하기`;$('bFull').hidden=false;document.title=pg.name+' · 찡쌤의 한국어 게임';$('crumb').innerHTML=crumb;nav('game-'+pg.id);document.body.classList.remove('open');return}
+  if(g){v.innerHTML=gamePage(g);crumb=`<a href="#home">처음 화면</a> › ${esc(g.name)}`;st.hidden=false;st.href='#play-'+g.id;document.title=g.name+' · 찡쌤의 한국어 게임'}
+  else if(r==='guide'){v.innerHTML=guide();crumb=`<a href="#home">처음 화면</a> › 사용 가이드`;document.title='사용 가이드 · 찡쌤의 한국어 게임'}
+  else if(r==='passport'){v.innerHTML=passportPage();crumb=`<a href="#home">처음 화면</a> › 한국어 여권`;document.title='한국어 여권 · 찡쌤의 한국어 게임'}
+  else if(r==='print'){v.innerHTML=printPage();crumb=`<a href="#home">처음 화면</a> › 인쇄 자료`;document.title='인쇄 자료 · 찡쌤의 한국어 게임'}
+  else if(r==='records'){v.innerHTML=recordsPage();crumb=`<a href="#home">처음 화면</a> › 학생 기록`;document.title='학생 기록 · 찡쌤의 한국어 게임'}
+  else if(r==='story'){v.innerHTML=story();crumb=`<a href="#home">처음 화면</a> › 만든 이야기`;document.title='만든 이야기 · 찡쌤의 한국어 게임'}
+  else{r='home';v.innerHTML=home();document.title='찡쌤의 한국어 게임';found()}
+  $('crumb').innerHTML=crumb;nav(g?'game-'+g.id:r);document.body.classList.remove('open');$('burger').setAttribute('aria-expanded','false');
+}
+function found(){const f=$('found');if(!f)return;const n=list().length;f.textContent=query?`“${query}” 찾기 결과 ${n}가지`:(area==='all'?'':`${n}가지 게임`)}
+$('view').addEventListener('click',e=>{const w=e.target.closest('[data-vw]');if(w){VIEW=w.dataset.vw;try{localStorage.setItem('madang.view',VIEW)}catch(x){}document.querySelectorAll('[data-vw]').forEach(x=>x.setAttribute('aria-pressed',x===w));$('grid').innerHTML=gridHTML();return}
+  const b=e.target.closest('[data-a]');if(!b)return;area=b.dataset.a;document.querySelectorAll('[data-a]').forEach(x=>x.setAttribute('aria-pressed',x===b));$('grid').innerHTML=gridHTML();found()});
+$('q').addEventListener('input',e=>{query=e.target.value;if(!$('grid')){location.hash='all';return}$('grid').innerHTML=gridHTML();found()});
+$('q').addEventListener('keydown',e=>{if(e.key==='Enter'){const a=$('all');if(a)a.scrollIntoView();document.body.classList.remove('open')}});
+$('burger').addEventListener('click',()=>{const o=document.body.classList.toggle('open');$('burger').setAttribute('aria-expanded',o)});
+$('shade').addEventListener('click',()=>document.body.classList.remove('open'));
+$('frame').addEventListener('load',()=>{$('stage').classList.add('ready');hookFrame()});
+$('bFull').addEventListener('click',()=>{const f=$('frame');try{const q=f.requestFullscreen||f.webkitRequestFullscreen;q&&Promise.resolve(q.call(f)).catch(()=>{})}catch(e){}});
+$('skip').addEventListener('click',e=>{e.preventDefault();$('view').focus()});
+/* ---------- 인쇄 자료 ---------- */
+const BOX=[['school','한국 학교 한 바퀴','1주','#bfe6d3'],['safe','사이좋게 안전하게 한 바퀴','2주','#b9e8dd'],['body','몸과 마음 한 바퀴','3주','#bde4e4'],['family','우리 가족 이야기 한 바퀴','4주','#f6c9d3'],['home','우리 집 한 바퀴','5주','#fdd5b8'],['village','한국어 마을 한 바퀴','6주','#ffeaa0'],['time','시간 여행 한 바퀴','7주','#d3cdf3'],['food','냠냠 음식 한 바퀴','8주','#f7c6cb'],['mart','우리 동네 마트 장보기','9주','#fbc7c1'],['traffic','교통 한 바퀴','10주','#c4dcf3'],['nature','자연 탐험 한 바퀴','11주','#c7e5cd'],['jobs','우리 동네 직업 한 바퀴','12주','#cbd4ea'],['fest','놀이와 축제 한 바퀴','13주','#f5c2d8'],['public','공공 기관 한 바퀴','14주','#ddcfc8'],['world','세계 여러 나라 한 바퀴','15주','#dccbec'],['study','교과서 말 한 바퀴','16주','#c9d1ea']];
+const SZ={"pilot-record":0.07,"passport":0.2,"common-rules":0.5,"family-kit":1.2,"study-kit":1.2,"school-kit":1.2,"village-kit":1.3,"time-kit":1.3,"body-kit":1.3,"home-kit":1.3,"food-kit":1.3,"traffic-kit":1.3,"world-kit":1.3,"jobs-kit":1.3,"nature-kit":1.4,"public-kit":1.4,"fest-kit":1.4,"safe-kit":1.4,"mart-kit":2.4,"time-cards":4.1,"public-cards":4.3,"study-cards":4.4,"world-cards":4.4,"village-cards":4.4,"food-cards":4.5,"mart-cards":4.5,"traffic-cards":4.5,"family-cards":4.5,"home-cards":4.5,"jobs-cards":4.5,"safe-cards":4.6,"school-cards":4.6,"nature-cards":4.6,"body-cards":4.6,"fest-cards":4.6};
+const pb=(f,label,name)=>`<button type="button" class="pdfb" data-pdf="play/box/pdf/${f}.pdf" data-name="${esc(name)}"><i>PDF</i>${esc(label)}<small>${SZ[f]<1?Math.round(SZ[f]*1000)+'KB':SZ[f]+'MB'}</small></button>`;
+function printPage(){
+  return `<div class="page"><h1 class="h1" style="font-size:clamp(34px,4.4vw,50px)">인쇄해서 바로 쓰는 <em>보드게임 자료</em></h1><p class="lead">보드게임 세트 16종의 규칙서·게임판과 카드, 태블릿 게임 활동지·정답지 PDF를 여기서 내려받아요. 단추를 누르면 저장할지 묻는 창이 떠요.</p>
+  <div class="tip" style="--c:#ffe49a;margin-top:24px"><b>인쇄할 때</b><ul><li>카드는 <b>양면, 긴 쪽 넘김, 실제 크기(100%)</b>로 인쇄해요. 먼저 한 장만 시험 인쇄해 앞뒤가 맞는지 확인해요.</li><li>게임판은 A3로 크게 인쇄하거나 A4 두 장을 이어 붙여요.</li><li>말과 주사위는 교실에 있는 것을 써요.</li></ul></div>
+  <h2 class="sec" style="margin-top:36px">모든 게임에 함께 쓰는 자료</h2><div class="dlgrid">
+  <div class="dlr" style="--k:#c9c0f2"><b>함께 더 재미있게 · 공통 규칙<span class="wk2">찬스·협동 놀이·작은 덱</span></b>${pb('common-rules','공통 규칙 1쪽','함께더재미있게_공통규칙.pdf')}</div>
+  <div class="dlr" style="--k:#ffe49a"><b>한국어 여권 · 수료증<span class="wk2">게임을 마칠 때마다 도장</span></b>${pb('passport','여권·수료증','한국어여권_수료증.pdf')}</div>
+  <div class="dlr" style="--k:#bfe5ee"><b>시범 운영 기록지<span class="wk2">시간·막힌 장면·협동 횟수 기록</span></b>${pb('pilot-record','기록지','한국어보드게임세트_시범운영_기록지.pdf')}</div></div>
+  <h2 class="sec">태블릿 게임 활동지·정답지</h2><div class="dlgrid">${['nuri','ttori','dali'].map(id=>{const g=byId(id);return `<div class="dlr" style="--k:${g.c}"><b>${esc(g.name)}<span class="wk2">${esc(SHEET[id][1])}</span></b>${pbx(SHEET[id])}</div>`}).join('')}</div>
+  <h2 class="sec">보드게임 게임별 자료 <small>16종 · 추천 주 순서</small></h2><div class="dlgrid">${BOX.map(b=>`<div class="dlr" style="--k:${b[3]}"><b>${esc(b[1])}<span class="wk2">${b[2]} 추천</span></b>${pb(b[0]+'-kit','규칙서·게임판',b[1]+'_규칙서·게임판.pdf')}${pb(b[0]+'-cards','카드 양면',b[1]+'_카드_양면.pdf')}</div>`).join('')}</div>
+  <p class="subl" style="margin-top:22px">카드 그림은 Microsoft Fluent Emoji(MIT 라이선스)를 썼어요. 자료는 CC BY-NC 4.0으로 나눠요. 수업·연수·교내 복사는 자유롭고, 다시 나눌 때는 출처를 밝혀 주세요.</p></div>`;
+}
+let DL;try{DL=(window.claude&&claude.use)?Promise.race([claude.use('downloads'),new Promise(r=>setTimeout(()=>r(null),8000))]):Promise.resolve(null)}catch(e){DL=Promise.resolve(null)}
+function toast(m,ms){const e=$('toast');e.textContent=m;e.hidden=false;clearTimeout(toast.t);toast.t=setTimeout(()=>e.hidden=true,ms||3500)}
+async function saveFile(name,getData){
+  const d=await DL;if(!d){try{const data=await getData(),blob=data instanceof Blob?data:new Blob([data],{type:'application/json'}),u=URL.createObjectURL(blob),a=document.createElement('a');a.href=u;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),4000);toast('내려받기를 시작했어요: '+name)}catch(e){toast('내려받지 못했어요. 다시 해 볼까요?',5000)}return}
+  try{toast('파일을 준비하고 있어요…',20000);const data=await getData();await d.save({filename:name,data});toast('저장했어요: '+name)}
+  catch(e){const c=e&&e.code;toast(c==='declined'?'저장을 취소했어요.':c==='rate_limited'?'잠시 뒤에 다시 눌러 주세요.':c==='host_unavailable'?'이 앱에서는 저장할 수 없어요. 컴퓨터 브라우저에서 열어 주세요.':'저장하지 못했어요. 다시 해 볼까요?',5000)}
+}
+const savePdf=(url,name)=>saveFile(name,async()=>{const r=await fetch(url);if(!r.ok)throw {code:'x'};return await r.blob()});
+window.addEventListener('message',e=>{const m=e.data;if(!m||m.type!=='kb-pdf'||e.source!==$('frame').contentWindow)return;let u;try{u=new URL(m.url,location.href)}catch(x){return}if(u.origin!==location.origin||!/\.pdf$/.test(u.pathname))return;savePdf(u.href,String(m.name||'자료.pdf').slice(0,120))});
+
+/* ---------- 학생 기록 ---------- */
+const LS={get(k){try{const v=localStorage.getItem(k);return v?JSON.parse(v):null}catch(e){return null}},raw(k){try{return localStorage.getItem(k)}catch(e){return null}}};
+const KEYS=/^(ksl-detective|errand-ko-v2|ksl-word-defense|nuri-escape|ksl-four-seasons|kbView|madang\.)/;
+const dt=n=>{if(!n)return '-';const d=new Date(n);return isNaN(d)?'-':`${d.getMonth()+1}월 ${d.getDate()}일`};
+const bar=(n,m)=>`<span class="bar"><i style="width:${m?Math.min(100,Math.round(n/m*100)):0}%"></i></span>${n}/${m}`;
+const cnt=o=>o&&typeof o==='object'?Object.keys(o).length:0;
+const REC={
+ ttori(){const P=LS.get('ksl-detective-profiles'),L=(P&&P.list)||{};return {head:['탐정 이름','해결한 사건','모은 별','고급 해결'],rows:Object.keys(L).map(n=>{const s=L[n].saved||{},v=Object.values(s).map(Number).filter(x=>x>0);return [n,bar(v.length,13),v.reduce((a,b)=>a+b,0)+'개',cnt(L[n].adv)+'개']})}},
+ gyuli(){const rows=[],add=(name,get)=>{[['beg','초급'],['mid','중급'],['adv','고급']].forEach(([k,n])=>{let s=null;try{s=JSON.parse(get('errand-ko-v2-'+k)||'null')}catch(e){}if(s)rows.push([name,n,bar((s.cleared||[]).length,11),cnt(s.errs)+'개'])})};
+   const last=LS.get('errand-ko-v2-last')||{};add(last.name||'귤이',k=>LS.raw(k));const st=LS.get('madang.gyuli.stash')||{};Object.keys(st).forEach(n=>add(n,k=>st[n][k]));return {head:['이름','단계','다녀온 가게','틀린 낱말'],rows}},
+ defense(){const S=LS.get('ksl-word-defense-v1'),P=(S&&S.profiles)||{};return {head:['이름','친구가 된 낱말','별','자주 틀린 낱말'],rows:Object.values(P).map(p=>{const m=Object.entries(p.missed||{}).map(([k,v])=>[k,typeof v==='number'?v:(v&&v.n)||1]).sort((a,b)=>b[1]-a[1]).slice(0,3).map(x=>x[0]).join(', ');return [p.name||'이름 없음',cnt(p.friends)+'개',Object.values(p.stars||{}).reduce((a,b)=>a+(+b||0),0)+'개',m||'-']})}},
+ nuri(){const P=LS.get('nuri-escape-v2'),L=(P&&P.profiles)||{};return {head:['이름','수준','연 장소','글자 열쇠','틀린 횟수','마지막'],rows:Object.values(L).map(s=>[s.name||'이름 없음',({basic:'초급',challenge:'중급',adv:'고급'})[s.level]||s.level||'-',bar(cnt(s.done),12),(s.got||[]).length+'/12'+(s.end?' 탈출!':''),(s.miss||0)+'번',dt(s.at)])}},
+ dali(){const P=LS.get('ksl-four-seasons-profiles')||{},D=P.data||{};return {head:['이름','수준','끝낸 미션','여권 스탬프','별·복주머니','마지막'],rows:(P.list||[]).map(x=>{const s=D[x.id]||{};return [x.name||s.name||'이름 없음',({beg:'초급',mid:'중급',adv:'고급'})[s.level]||'-',cnt(s.done)+'개',bar(cnt(s.stamps),4),cnt(s.stars)+' · '+cnt(s.bok),s.last?String(s.last).replace(/^\d{4}-0?(\d+)-0?(\d+).*/,'$1월 $2일'):'-']})}}
+};
+let rq='',pending=null;
+function recordsPage(){
+  const k=rq.trim();
+  let h=`<div class="page"><h1 class="h1" style="font-size:clamp(34px,4.4vw,50px)">게임별 <em>학생 기록</em></h1><p class="lead">이 사이트 안에서 한 게임 기록을 학생별로 모아 보여 줘요. 기록은 이 기기·이 브라우저에만 있어요. 다른 기기로 옮길 때는 백업 파일을 내려받아 그 기기에서 불러와요.</p>
+  <div class="tools2" style="margin-top:22px"><label class="sr" for="rq">학생 이름으로 찾기</label><input id="rq" type="search" placeholder="학생 이름·번호로 찾기" value="${esc(rq)}">${CUR()?`<button type="button" class="btn" id="rqCur">👤 ${esc(CUR())}만 보기</button>`:''}<button type="button" class="btn" id="bBak">⬇ 기록 백업 내려받기</button><label class="btn" style="cursor:pointer">⬆ 백업 불러오기<input id="fImp" type="file" accept=".json,application/json" class="sr"></label></div>`;
+  if(pending)h+=`<div class="ask"><span>백업 파일에 기록 ${Object.keys(pending).length}묶음이 있어요. 불러오면 이 기기에 같은 게임 기록이 있을 때 백업 내용으로 바뀌어요.</span><button type="button" class="btn solid" id="impOk">불러오기</button><button type="button" class="btn" id="impNo">그만두기</button></div>`;
+  ['nuri','gyuli','ttori','dali','defense'].forEach(id=>{const g=byId(id);let r;try{r=REC[id]()}catch(e){r={head:[],rows:[]}}
+    const rows=k?r.rows.filter(x=>String(x[0]).includes(k)):r.rows;
+    h+=`<section class="rec" style="${cv(g)}"><header><img src="${ic(g)}" alt=""><h2>${esc(g.name)}</h2><a class="btn" href="#play-${g.id}">게임 안의 선생님 화면 열기</a></header>`+
+    (rows.length?`<table class="stack"><thead><tr>${r.head.map(x=>`<th>${x}</th>`).join('')}</tr></thead><tbody>${rows.map(x=>`<tr>${x.map((c,i)=>`<td data-l="${r.head[i]}">${i===0?esc(c):c}</td>`).join('')}</tr>`).join('')}</tbody></table>`:`<p class="none">${k?'찾는 학생의 기록이 없어요.':'아직 이 사이트에서 한 기록이 없어요.'}</p>`)+(r.note?`<p class="none" style="padding-top:0">${r.note}</p>`:'')+`</section>`});
+  h+=`<div class="tip" style="--c:#c9c0f2"><b>알아 두세요</b><ul><li>보드게임 세트는 교실에서 종이로 하는 게임이라 기록이 없어요. 한 게임을 마치면 「🛂 한국어 여권」 화면에서 도장을 눌러 주세요.</li><li>틀린 문제, 자주 틀린 낱말 같은 자세한 내용은 각 게임의 선생님 화면에서 볼 수 있어요.</li></ul></div></div>`;
+  return h;
+}
+function backup(){const data={};try{for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(KEYS.test(k))data[k]=localStorage.getItem(k)}}catch(e){}
+  if(!Object.keys(data).length){toast('아직 백업할 기록이 없어요.');return}
+  const d=new Date(),s=`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+  saveFile(`찡쌤의한국어게임_학생기록_${s}.json`,async()=>JSON.stringify({app:'jjing-game-madang',ver:1,saved:s,data},null,1))}
+$('view').addEventListener('click',e=>{const b=e.target.closest('[data-pdf]');if(b){savePdf(b.dataset.pdf,b.dataset.name);return}
+  if(e.target.id==='bBak')backup();
+  if(e.target.id==='rqCur'){rq=CUR();show('records');return}
+  if(e.target.closest('.sndBtn'))sndTest(e.target.closest('.snd'));
+  if(e.target.id==='impNo'){pending=null;show('records')}
+  if(e.target.id==='impOk'){let n=0;try{Object.entries(pending).forEach(([k,v])=>{if(KEYS.test(k)&&typeof v==='string'){localStorage.setItem(k,v);n++}})}catch(x){}pending=null;$('frame').dataset.g='';$('frame').src='about:blank';show('records');toast(n?`기록 ${n}묶음을 불러왔어요.`:'불러오지 못했어요.')}});
+$('view').addEventListener('change',e=>{if(e.target.id!=='fImp')return;const f=e.target.files[0];if(!f)return;f.text().then(s=>{const o=JSON.parse(s);if(!o||o.app!=='jjing-game-madang'||typeof o.data!=='object')throw 0;pending=o.data;show('records')}).catch(()=>toast('찡쌤의 한국어 게임 백업 파일이 아니에요.',4500))});
+$('view').addEventListener('input',e=>{if(e.target.id!=='rq')return;rq=e.target.value;const pos=e.target.selectionStart;show('records');const i=$('rq');i.focus();try{i.setSelectionRange(pos,pos)}catch(x){}});
+/* ---------- 공통 설정 · 학생 고르기 ---------- */
+const ST={get(k,d){try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}},del(k){try{localStorage.removeItem(k)}catch(e){}}};
+const LANGS=[['off','한국어만'],['zh','中文'],['en','English'],['vi','Tiếng Việt'],['ru','Русский'],['mn','Монгол'],['uz','Oʻzbekcha'],['ja','日本語'],['tl','Filipino']];
+const SIZES=[['m','보통',1],['l','크게',1.12],['xl','아주 크게',1.25]],RATES=[['slow','천천히',.75],['norm','보통',1],['fast','조금 빠르게',1.15]];
+const SUP={zh:'여섯 게임 모두',en:'여섯 게임 모두',vi:'귤이·똘이·누리·달이·낱말 디펜스',ru:'귤이·똘이·누리·달이·낱말 디펜스',mn:'누리·낱말 디펜스',uz:'낱말 디펜스',ja:'낱말 디펜스',tl:'낱말 디펜스',off:'여섯 게임 모두(똘이는 중국어·영어로 남아요)'};
+let SET=Object.assign({lang:'zh',size:'m',rate:'norm'},ST.get('madang.set',{}));
+const CUR=()=>ST.get('madang.cur','');
+const STUS=()=>ST.get('madang.students',[]);
+const zoom=()=>(SIZES.find(s=>s[0]===SET.size)||SIZES[0])[2], rate=()=>(RATES.find(s=>s[0]===SET.rate)||RATES[1])[2];
+function applyAll(){
+  const L=SET.lang,N=CUR(),slow=SET.rate==='slow';
+  try{ /* 똘이 */ const s=ST.get('ksl-detective-set',{lv:2,lang:'ze'});const m={zh:'ze',en:'ze',vi:'vi',ru:'ru'};if(m[L])s.lang=m[L];ST.set('ksl-detective-set',s);
+    if(N){const P=ST.get('ksl-detective-profiles',null)||{cur:N,list:{}};P.list=P.list||{};if(!P.list[N])P.list[N]={saved:{},run:null,rep:{},mine:[]};P.cur=N;P.named=true;ST.set('ksl-detective-profiles',P)}}catch(e){}
+  try{ /* 귤이: 학생마다 기록을 바꿔 끼워요 */
+    const K=['beg','mid','adv','last'].map(x=>'errand-ko-v2-'+x);
+    if(N){let own=ST.get('madang.gyuli.owner',null);const live=ST.get('errand-ko-v2-last',null);if(own===null&&live&&live.name)own=live.name;
+      if(own!==N){const stash=ST.get('madang.gyuli.stash',{});if(own){stash[own]={};K.forEach(k=>{try{const v=localStorage.getItem(k);if(v!=null)stash[own][k]=v}catch(e){}})}
+        K.forEach(k=>ST.del(k));const mine=stash[N]||{};Object.keys(mine).forEach(k=>{try{localStorage.setItem(k,mine[k])}catch(e){}});delete stash[N];ST.set('madang.gyuli.stash',stash);ST.set('madang.gyuli.owner',N)}}
+    const g=ST.get('errand-ko-v2-last',null)||{level:'beg'};if(['zh','en','vi','ru','off'].includes(L))g.lang=L;g.slow=slow;if(N)g.name=N;ST.set('errand-ko-v2-last',g)}catch(e){}
+  try{ /* 낱말 디펜스 */ const S=ST.get('ksl-word-defense-v1',{})||{};S.lang=L==='off'?'none':L;S.slow=slow;S.profiles=S.profiles||{};
+    if(N){let id=Object.keys(S.profiles).find(k=>S.profiles[k]&&S.profiles[k].name===N);if(!id){id='m'+Date.now();S.profiles[id]={name:N,stars:{},best:{},friends:{},missed:{},log:{}}}S.cur=id}ST.set('ksl-word-defense-v1',S)}catch(e){}
+  try{ /* 누리 */ const P=ST.get('nuri-escape-v2',null)||{profiles:{},last:'',set:{lang:'',sfx:true},imp:{}};P.set=P.set||{sfx:true};const m={off:'',en:'en',zh:'zh',vi:'vi',ru:'ru',mn:'mn'};if(L in m)P.set.lang=m[L];if(N&&P.profiles&&P.profiles[N])P.last=N;ST.set('nuri-escape-v2',P)}catch(e){}
+  try{ /* 달이 */ const P=ST.get('ksl-four-seasons-profiles',null);if(P&&P.list){if(N){const x=P.list.find(y=>y.name===N);P.cur=x?x.id:null}const d=P.cur&&P.data&&P.data[P.cur];if(d){if(['zh','en','vi','ru','off'].includes(L))d.help=L;d.slow=slow}ST.set('ksl-four-seasons-profiles',P)}}catch(e){}
+}
+function hookFrame(){
+  let w,doc;try{w=$('frame').contentWindow;doc=w.document}catch(e){return}if(!doc||!doc.documentElement)return;
+  try{doc.documentElement.style.zoom=zoom()===1?'':String(zoom())}catch(e){}
+  try{const ss=w.speechSynthesis;if(ss&&!ss.__mad){const o=ss.speak.bind(ss);ss.speak=u=>{try{u.rate=Math.min(2,(u.rate||1)*rate())}catch(e){}return o(u)};ss.__mad=1}}catch(e){}
+  const N=CUR();if(!N||!['nuri','gyuli','dali'].includes($('frame').dataset.g))return;
+  const fill=()=>{try{doc.querySelectorAll('input:not([type]),input[type=text]').forEach(i=>{if(!i.value&&/이름/.test(i.placeholder||'')&&i.offsetParent){i.value=N;i.dispatchEvent(new w.Event('input',{bubbles:true}))}})}catch(e){}};
+  fill();setTimeout(fill,700);setTimeout(fill,1800);
+}
+function reloadGame(){const f=$('frame');if(document.body.classList.contains('playing')&&f.dataset.g){applyAll();$('stage').classList.remove('ready');try{f.contentWindow.location.reload()}catch(e){f.src=f.src}}}
+function stuChip(){const n=CUR(),b=$('bStu');b.textContent=n?'👤 '+n:'👤 학생 고르기';b.classList.toggle('on',!!n)}
+function openDlg(id){const d=$(id);d.hidden=false;const f=d.querySelector('button,input');f&&f.focus()}
+function closeDlg(d){d.hidden=true}
+document.querySelectorAll('.dlg').forEach(d=>{d.addEventListener('click',e=>{if(e.target===d||e.target.closest('[data-close]'))closeDlg(d)});});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')document.querySelectorAll('.dlg:not([hidden])').forEach(closeDlg)});
+function renderSet(){
+  const o=(id,arr,key)=>{$(id).innerHTML=arr.map(a=>`<button type="button" data-k="${key}" data-v="${a[0]}" aria-pressed="${SET[key]===a[0]}">${esc(a[1])}</button>`).join('')};
+  o('oLang',LANGS,'lang');o('oSize',SIZES,'size');o('oRate',RATES,'rate');
+  $('langNote').textContent='이 언어를 쓰는 게임: '+SUP[SET.lang]+'. 없는 게임은 원래 설정을 그대로 써요.';
+  $('sndSet').innerHTML=sndBox();
+}
+$('bSet').addEventListener('click',()=>{renderSet();openDlg('dSet')});
+$('dSet').addEventListener('click',e=>{const b=e.target.closest('[data-k]');if(b){SET[b.dataset.k]=b.dataset.v;ST.set('madang.set',SET);renderSet();reloadGame();return}if(e.target.closest('.sndBtn'))sndTest(e.target.closest('.snd'))});
+function renderStu(){const n=CUR(),L=STUS();$('stuList').innerHTML=L.length?L.map(s=>`<span><button type="button" class="nm${s===n?' on':''}" data-pick="${esc(s)}" aria-pressed="${s===n}">${esc(s)}</button><button type="button" class="x" data-del="${esc(s)}" aria-label="${esc(s)} 목록에서 빼기">×</button></span>`).join(''):'<p class="hint">아직 학생이 없어요. 아래에 번호나 별칭을 써서 추가해요.</p>'}
+function pick(n){ST.set('madang.cur',n);stuChip();renderStu();reloadGame();if(location.hash==='#records'){rq='';show('records')}if(location.hash==='#passport')show('passport');toast(n?`${n} 학생으로 바꿨어요.`:'학생을 고르지 않았어요.')}
+$('bStu').addEventListener('click',()=>{renderStu();openDlg('dStu')});
+$('stuList').addEventListener('click',e=>{const p=e.target.closest('[data-pick]'),d=e.target.closest('[data-del]');if(p){pick(p.dataset.pick);closeDlg($('dStu'))}if(d){const n=d.dataset.del;ST.set('madang.students',STUS().filter(x=>x!==n));if(CUR()===n){ST.del('madang.cur');stuChip()}renderStu()}});
+$('stuForm').addEventListener('submit',e=>{e.preventDefault();const n=$('stuIn').value.trim().slice(0,12);if(!n)return;const L=STUS();if(!L.includes(n)){L.push(n);ST.set('madang.students',L)}$('stuIn').value='';pick(n);closeDlg($('dStu'))});
+$('stuNone').addEventListener('click',()=>{ST.del('madang.cur');pick('');closeDlg($('dStu'))});
+/* 소리 점검 */
+function sndBox(){return `<div class="snd"><button type="button" class="btn sndBtn">🔊 소리 테스트</button><span role="status" aria-live="polite" data-st>누르면 "안녕하세요"를 지금 정한 속도로 읽어 줘요.</span><details><summary>한국어 음성이 없다고 나오면</summary><ul><li><b>Windows</b>: 설정 → 시간 및 언어 → 언어에서 한국어를 추가하고, 언어 옵션의 음성(텍스트 음성 변환)을 설치한 뒤 브라우저를 다시 열어요.</li><li><b>Mac·아이패드</b>: 설정 → 손쉬운 사용 → 말하기 콘텐츠 → 음성에서 한국어 음성(유나)을 내려받아요.</li><li><b>크롬북·안드로이드 태블릿</b>: 설정의 접근성 → 텍스트 음성 변환에서 한국어 음성을 확인해요.</li><li>그래도 안 들리면 기기 볼륨과 음소거를 확인해요. 크롬이나 엣지에서 가장 잘 돌아가요.</li></ul></details></div>`}
+function sndTest(box){const st=box&&box.querySelector('[data-st]');const say=m=>{if(st)st.textContent=m};
+  if(!('speechSynthesis' in window)){say('이 브라우저는 소리 읽기를 지원하지 않아요. 크롬이나 엣지로 열어 주세요.');return}
+  try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance('안녕하세요. 소리가 잘 들려요?');u.lang='ko-KR';u.rate=.9*rate();const v=speechSynthesis.getVoices().filter(x=>/^ko/i.test(x.lang));if(v[0])u.voice=v[0];speechSynthesis.speak(u)}catch(e){}
+  const rep=()=>{const v=speechSynthesis.getVoices(),ko=v.filter(x=>/^ko/i.test(x.lang));say(ko.length?`한국어 음성을 찾았어요(${ko.length}개). 소리가 안 들리면 볼륨과 음소거를 확인해요.`:(v.length?'한국어 음성을 찾지 못했어요. 아래 방법으로 한국어 음성을 설치해 주세요.':'음성을 찾지 못했어요. 아래 방법을 확인해 주세요.'))};
+  if(speechSynthesis.getVoices().length)rep();else{say('음성을 찾는 중이에요…');let done=0;speechSynthesis.onvoiceschanged=()=>{if(!done){done=1;rep()}};setTimeout(()=>{if(!done){done=1;rep()}},1800)}}
+stuChip();
+/* ---------- 한국어 여권 (여섯 게임 도장) ---------- */
+function progFor(n){
+  const o={};
+  try{const P=LS.get('ksl-detective-profiles')||{},s=((P.list||{})[n]||{}).saved||{};o.ttori=Object.values(s).filter(x=>+x>0).length}catch(e){o.ttori=0}
+  try{let src=null;const last=LS.get('errand-ko-v2-last')||{},own=ST.get('madang.gyuli.owner',null)||last.name;
+    if(own===n)src=k=>LS.raw(k);else{const st=LS.get('madang.gyuli.stash')||{};if(st[n])src=k=>st[n][k]}
+    o.gyuli={};['beg','mid','adv'].forEach(k=>{let s=null;try{s=src&&JSON.parse(src('errand-ko-v2-'+k)||'null')}catch(e){}o.gyuli[k]=s?(s.cleared||[]).length:0})}catch(e){o.gyuli={beg:0,mid:0,adv:0}}
+  try{const S=LS.get('ksl-word-defense-v1')||{},p=Object.values(S.profiles||{}).find(x=>x&&x.name===n);o.defense=p?cnt(p.friends):0}catch(e){o.defense=0}
+  try{const P=LS.get('nuri-escape-v2')||{},s=(P.profiles||{})[n];o.nuri=s?{done:cnt(s.done),end:!!s.end}:{done:0,end:false}}catch(e){o.nuri={done:0,end:false}}
+  try{const P=LS.get('ksl-four-seasons-profiles')||{},x=(P.list||[]).find(y=>y.name===n),s=x&&P.data&&P.data[x.id];o.dali=s?cnt(s.stamps):0}catch(e){o.dali=0}
+  o.box=(ST.get('madang.passport.box',{})[n])||{};
+  return o;
+}
+const PASS=[
+ {id:'box',title:'보드게임 세트',hint:'교실에서 한 게임을 마치면 선생님이 도장을 눌러 줘요.',list:o=>BOX.map(b=>({l:b[1].replace(' 한 바퀴','').replace('우리 동네 마트 장보기','마트 장보기'),on:!!o.box[b[0]],k:b[0]}))},
+ {id:'nuri',title:'누리와 학교 방탈출',list:o=>[{l:'장소 4곳',on:o.nuri.done>=4,need:`장소 ${o.nuri.done}/4`},{l:'장소 8곳',on:o.nuri.done>=8,need:`장소 ${o.nuri.done}/8`},{l:'학교 탈출',on:o.nuri.end||o.nuri.done>=12,need:'교문 암호 풀기'}]},
+ {id:'gyuli',title:'귤이의 우리 동네 심부름',list:o=>[['beg','초급'],['mid','중급'],['adv','고급']].map(([k,n])=>({l:n+' 11곳',on:o.gyuli[k]>=11,need:`${n} 가게 ${o.gyuli[k]}/11`}))},
+ {id:'ttori',title:'똘이의 한국어 탐정단',list:o=>[{l:'사건 4개',on:o.ttori>=4,need:`사건 ${o.ttori}/4`},{l:'사건 8개',on:o.ttori>=8,need:`사건 ${o.ttori}/8`},{l:'졸업 사건',on:o.ttori>=13,need:`사건 ${o.ttori}/13`}]},
+ {id:'dali',title:'달이의 한국 사계절 여행',list:o=>['첫 번째 섬','두 번째 섬','세 번째 섬','네 번째 섬'].map((l,i)=>({l,on:o.dali>i,need:`여권 스탬프 ${o.dali}/${i+1}`}))},
+ {id:'defense',title:'교과서 낱말 디펜스',list:o=>[20,50,100].map(n=>({l:`낱말 친구 ${n}`,on:o.defense>=n,need:`낱말 친구 ${o.defense}/${n}`}))}
+];
+function passCount(n){const o=progFor(n);let got=0,all=0;PASS.forEach(p=>p.list(o).forEach(s=>{all++;if(s.on)got++}));return {got,all,o}}
+function allNames(){const s=new Set(STUS());try{Object.keys((LS.get('ksl-detective-profiles')||{}).list||{}).forEach(x=>s.add(x));Object.keys((LS.get('nuri-escape-v2')||{}).profiles||{}).forEach(x=>s.add(x));((LS.get('ksl-four-seasons-profiles')||{}).list||[]).forEach(x=>s.add(x.name));Object.values((LS.get('ksl-word-defense-v1')||{}).profiles||{}).forEach(x=>x&&s.add(x.name))}catch(e){}s.delete('탐정');return [...s].filter(Boolean)}
+function passportPage(){
+  const n=CUR();
+  let h=`<div class="page"><h1 class="h1" style="font-size:clamp(34px,4.4vw,50px)">여섯 게임을 도는 <em>한국어 여권</em></h1><p class="lead">게임을 하면서 한국어로 해낸 만큼 도장이 쌓여요. 태블릿 게임 도장은 기록을 보고 저절로 찍히고, 보드게임 세트 도장은 선생님이 눌러 줘요.</p>`;
+  if(!n){const L=allNames();return h+`<div class="pp"><div class="pphead"><div class="seal">🛂</div><div><h2>누구의 여권을 볼까요?</h2><p>학생을 고르면 그 학생의 여권이 열려요.</p></div></div><div class="who">${L.length?L.map(x=>`<button type="button" class="btn" data-pp="${esc(x)}">👤 ${esc(x)}</button>`).join(''):'<p class="hint">아직 학생이 없어요. 위쪽 「👤 학생 고르기」에서 학생을 추가해요.</p>'}</div></div></div>`}
+  const {got,all,o}=passCount(n),done=PASS.every(p=>p.list(o).some(s=>s.on));
+  h+=`<div class="pp"><div class="pphead"><div class="seal">🛂</div><div><h2>${esc(n)}의 한국어 여권</h2><p>Korean Passport · 찡쌤의 한국어 게임</p></div><div class="tot"><b>${got} / ${all}</b>모은 도장</div></div><div class="ppbar" role="img" aria-label="도장 ${got}개 / ${all}개"><i style="width:${Math.round(got/all*100)}%"></i></div>
+  <div class="pages">${PASS.map(p=>{const g=byId(p.id),L=p.list(o),k=L.filter(s=>s.on).length,nx=L.find(s=>!s.on);return `<section class="pgx" style="${cv(g)}"><h3><img src="${ic(g)}" alt="">${esc(p.title)}<small>${k}/${L.length}</small></h3>
+    <div class="stamps${p.id==='box'?' box':''}">${L.map(s=>p.id==='box'?`<button type="button" class="stp${s.on?' on':''}" data-boxst="${s.k}" aria-pressed="${s.on}"><i>✓</i>${esc(s.l)}</button>`:`<span class="stp${s.on?' on':''}"><i>✓</i>${esc(s.l)}</span>`).join('')}</div>
+    <p class="nextup">${p.hint?esc(p.hint):nx?'다음 도장까지: '+esc(nx.need):'🎉 이 게임 도장을 모두 모았어요!'}</p>${p.id!=='box'?`<a class="btn" style="margin-top:10px;min-height:42px;padding:6px 16px;font-size:16px" href="#play-${p.id}">▶ 이어서 하기</a>`:''}</section>`}).join('')}</div>
+  ${done?`<div class="grad"><b>🎓 여섯 게임 첫 도장 완료!</b>${esc(n)} 학생은 여섯 게임에서 모두 도장을 받았어요. 종이 수료증은 인쇄 자료의 「한국어 여권·수료증」 PDF로 만들어 줘요.</div>`:`<p class="note" style="margin-top:14px">여섯 게임에서 도장을 하나씩 받으면 수료 표시가 나와요.</p>`}</div>
+  <p class="subl" style="margin-top:16px">도장 기준은 게임 마당이 각 게임 기록을 보고 정해요. 기록은 이 기기·이 브라우저에만 있어요. 종이 여권은 인쇄 자료의 「한국어 여권·수료증」 PDF를 써요.</p></div>`;
+  return h;
+}
+function newStamps(){const n=CUR();if(!n)return;const seen=ST.get('madang.passport.seen',{}),c=passCount(n).got;if(c>(seen[n]||0)){if(seen[n]!=null)toast(`🎉 ${n} 학생이 새 도장을 받았어요! (${c}개)`,4500);seen[n]=c;ST.set('madang.passport.seen',seen)}}
+$('view').addEventListener('click',e=>{const a=e.target.closest('[data-pp]');if(a){pick(a.dataset.pp);show('passport');return}
+  const b=e.target.closest('[data-boxst]');if(b){const n=CUR();if(!n)return;const all=ST.get('madang.passport.box',{}),m=all[n]||{},k=b.dataset.boxst;if(m[k])delete m[k];else m[k]=1;all[n]=m;ST.set('madang.passport.box',all);show('passport');newStamps()}});
+window.addEventListener('hashchange',render);
+render();
+}
+</script>
+</body>
+</html>

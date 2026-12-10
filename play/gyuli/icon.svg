@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs><clipPath id="r"><rect width="512" height="512" rx="112"/></clipPath></defs><g clip-path="url(#r)"><rect width="512" height="512" fill="#fff4dc"/>
+<rect x="0" y="380" width="512" height="132" fill="#9fdcc4"/></g>
+<g stroke="#2b2622" stroke-width="14" stroke-linejoin="round" stroke-linecap="round">
+ <!-- bag -->
+ <path d="M318 300q0-62 50-62t50 62" fill="none"/>
+ <path d="M290 300h156l-14 150H304z" fill="#e8553b"/>
+ <circle cx="368" cy="372" r="22" fill="#fff4dc" stroke-width="10"/>
+ <!-- body -->
+ <circle cx="214" cy="270" r="150" fill="#f7a53a"/>
+ <path d="M214 124v-34" fill="none"/>
+ <path d="M214 96c18-44 70-50 92-36-18 38-64 50-92 36z" fill="#5fb35b"/>
+</g>
+<g fill="#2b2622"><circle cx="164" cy="252" r="17"/><circle cx="264" cy="252" r="17"/></g>
+<path d="M188 290q26 30 52 0" fill="none" stroke="#2b2622" stroke-width="13" stroke-linecap="round"/>
+<g fill="#f28b8b" opacity=".8"><ellipse cx="124" cy="296" rx="22" ry="13"/><ellipse cx="304" cy="296" rx="22" ry="13"/></g>
+<g fill="#fff" opacity=".55"><ellipse cx="146" cy="184" rx="28" ry="16" transform="rotate(-30 146 184)"/></g>
+</svg>
