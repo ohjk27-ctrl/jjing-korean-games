@@ -387,7 +387,7 @@ function nav(r){
 }
 function card(g){
   return `<article class="game" style="${cv(g)}"><a class="cover" href="#game-${g.id}" tabindex="-1" aria-hidden="true"><img src="img/${g.id}.webp" alt="" width="880" height="560" loading="lazy"><span class="badge">${esc(g.badge)}</span></a>
-  <div class="body"><div class="ttl"><img src="${ic(g)}" alt="" width="46" height="46"><div><p class="tag"><span class="wk">${g.no}번째 추천</span>${esc(g.kind)}</p><h3><a href="#game-${g.id}">${esc(g.name)}</a></h3></div></div>
+  <div class="body"><div class="ttl"><img src="${ic(g)}" alt="" width="46" height="46"><div><p class="tag"><span class="wk">${g.no}번째 게임</span>${esc(g.kind)}</p><h3><a href="#game-${g.id}">${esc(g.name)}</a></h3></div></div>
   <p class="desc">${esc(g.desc)}</p><ul class="chips" aria-label="배우는 말">${g.chips.map(c=>`<li>${esc(c)}</li>`).join('')}</ul><p class="meta">${esc(g.meta)}</p>
   <div class="acts"><a class="btn go" href="#play-${g.id}">▶ 게임 시작하기</a><a class="btn" href="#game-${g.id}">자세히 보기</a></div></div></article>`;
 }
@@ -410,7 +410,7 @@ function home(){
 }
 function gamePage(g){
   const i=G.indexOf(g),p=G[(i+G.length-1)%G.length],n=G[(i+1)%G.length];
-  return `<div class="page" style="${cv(g)}"><section class="hero2"><div><img class="ic" src="${ic(g)}" alt="" width="58" height="58"><h1>${esc(g.name)}</h1><p><b>${esc(g.tag)}</b> · ${g.no}번째 추천</p><p>${esc(g.desc)}</p>
+  return `<div class="page" style="${cv(g)}"><section class="hero2"><div><img class="ic" src="${ic(g)}" alt="" width="58" height="58"><h1>${esc(g.name)}</h1><p><b>${esc(g.tag)}</b> · ${g.no}번째 게임</p><p>${esc(g.desc)}</p>
   <div class="ctas"><a class="btn solid" href="#play-${g.id}">▶ 게임 시작하기</a><a class="btn" href="#guide">다른 게임과 비교</a></div></div>
   <img class="shot" src="img/${g.id}.webp" alt="${esc(g.name)} 첫 화면" width="880" height="560"></section>
   <table class="facts"><tbody>${g.facts.map(f=>`<tr><th scope="row">${esc(f[0])}</th><td>${esc(f[1])}</td></tr>`).join('')}</tbody></table>
