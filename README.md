@@ -2,7 +2,9 @@
 
 이주배경학생 한국어학급에서 쓰는 한국어 게임을 한곳에 모은 사이트예요.
 
-**사이트 주소:** https://ohjk27-ctrl.github.io/jjing-korean-games/
+**사이트 주소(정식 주소):** https://ohjk27-ctrl.github.io/jjing-korean-games/
+
+> 이 저장소가 원본이에요. 고칠 때는 여기에서 고치고, 다른 곳(claude.ai 미리보기 등)은 여기 내용을 그대로 옮겨요. 선생님들께는 위 정식 주소를 알려 주세요.
 
 ## 들어 있는 게임
 | 게임 | 하는 방법 |
@@ -29,3 +31,5 @@
 보드게임 세트 자료는 CC BY-NC 4.0으로 나눠요. 콩이의 한글 블록 쌓기와 토리의 한국어 낚시왕의 낱말 그림은 Microsoft Fluent Emoji(MIT 라이선스)를 썼어요. 수업·연수·교내 복사는 자유롭고, 다시 나눌 때는 출처(서울영림초등학교 오증교)를 밝혀 주세요.
 
 만든 이: 서울영림초등학교 오증교 · ohjk27@gmail.com
+- 한 번 연 화면과 게임은 기기에 보관돼서 인터넷이 끊겨도 다시 열려요(`sw.js`). 인쇄용 PDF는 보관하지 않아요.
+- 글꼴(주아·고운돋움·블랙한산스·IBM Plex Sans KR·Noto Sans KR, SIL Open Font License)은 `fonts/`에 사이트에서 쓰는 글자만 담아 넣었어요.

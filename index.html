@@ -6,9 +6,21 @@
 <title>찡쌤의 한국어 게임</title>
 <meta name="claude:search" content="이주배경학생 한국어학급에서 쓰는 한국어 학습 게임 여덟 가지를 한곳에 모은 안내 사이트예요. 인쇄용 보드게임 세트와 태블릿 게임 일곱 가지를 게임별로 살펴보고, 수준과 학습 내용을 비교하고, 바로 시작할 수 있어요. 나무 선반에 꽂힌 보드게임 세트처럼 색깔 상자가 늘어선 교실 자료실 모양이에요.">
 <meta name="theme-color" content="#ece7fb">
+<meta name="description" content="이주배경학생 한국어학급에서 쓰는 한국어 학습 게임 모음. 인쇄용 보드게임 세트와 태블릿 게임을 수준별로 골라 바로 시작해요. 무료, 설치·가입 없이.">
+<link rel="canonical" href="https://ohjk27-ctrl.github.io/jjing-korean-games/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:site_name" content="찡쌤의 한국어 게임">
+<meta property="og:title" content="찡쌤의 한국어 게임 — 놀다 보면 말이 트이는 한국어 게임">
+<meta property="og:description" content="한국어학급·이주배경학생을 위한 보드게임 세트와 태블릿 한국어 게임. 무료, 설치·가입 없이 바로 시작해요.">
+<meta property="og:url" content="https://ohjk27-ctrl.github.io/jjing-korean-games/">
+<meta property="og:image" content="https://ohjk27-ctrl.github.io/jjing-korean-games/img/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="나무 선반에 꽂힌 색깔 게임 상자들과 찡쌤의 한국어 게임 제목">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="img/box-icon.svg">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Jua&family=Gowun+Dodum&display=swap" rel="stylesheet">
+<link href="fonts/fonts.css" rel="stylesheet">
 <style>
 /* VOICE: 선생님을 위한 다정하고 믿음직한 게임 자료실 — 설렘은 색으로, 정돈은 여백과 정렬로
    IDEA: 교실 뒤 나무 선반에 꽂힌 게임 상자 여덟 개. 상자 옆면 색 = 그 게임의 색이 카드·버튼·상세 화면까지 이어져요
@@ -63,7 +75,7 @@ a{color:inherit}button{font:inherit;color:inherit;cursor:pointer}
   <a class="brand" href="#home"><img src="img/box-icon.svg" alt=""><span><b>찡쌤의 한국어 게임</b><small>이주배경학생 한국어 놀이터</small></span></a>
   <div class="find" role="search"><label class="sr" for="q">게임 찾기</label><input id="q" type="search" placeholder="게임·배우는 말 찾기 (예: 명절)" autocomplete="off"></div>
   <nav id="nav" aria-label="게임 목록"></nav>
-  <div class="foot">만든이 · 서울영림초등학교 오증교<br>연락처 및 문의 · <a href="mailto:ohjk27@gmail.com">ohjk27@gmail.com</a><br>유튜브 · <a href="https://www.youtube.com/@jjingssaem" target="_blank" rel="noopener">youtube.com/@jjingssaem</a></div>
+  <div class="foot">만든이 · 서울영림초등학교 오증교<br>연락처 및 문의 · <a href="mailto:ohjk27@gmail.com">ohjk27@gmail.com</a><br>유튜브 · <a href="https://www.youtube.com/@jjingssaem" target="_blank" rel="noopener">youtube.com/@jjingssaem</a><span id="officialUrl" hidden><br>정식 주소 · <a href="https://ohjk27-ctrl.github.io/jjing-korean-games/" target="_blank" rel="noopener">ohjk27-ctrl.github.io/jjing-korean-games</a></span></div>
 </aside>
 <div class="shade" id="shade"></div>
 <div id="main">
@@ -90,6 +102,9 @@ a{color:inherit}button{font:inherit;color:inherit;cursor:pointer}
 .spine::after{content:"";position:absolute;left:20%;right:20%;bottom:14px;height:4px;border-radius:2px;background:currentColor;opacity:.35}
 .board{height:22px;background:var(--wood);border-radius:6px;box-shadow:0 10px 0 var(--wood2),0 24px 30px rgba(120,90,60,.12)}
 .note{text-align:center;font-size:14px;color:var(--soft);margin:24px 0 0}
+.note .mobi{display:none}
+@media(max-width:640px){.shelf{overflow-x:auto;overscroll-behavior-x:contain;padding-top:18px;margin-inline:-4px;scroll-snap-type:x proximity;-webkit-overflow-scrolling:touch}.shelf .row{width:640px;grid-template-columns:repeat(8,minmax(0,1fr));height:290px;gap:8px}.shelf .board{width:656px}.spine{scroll-snap-align:start}.spine .vt{font-size:17px}.spine img{width:34px}.note .mobi{display:inline}}
+.keep{margin-top:22px;background:#fff5d6;border:1px solid #f0d98a;border-radius:16px;padding:16px 20px;color:#4a4030}.keep ul{margin:8px 0 6px;padding-inline-start:20px}.keep li{margin:4px 0}.keep .last{margin:6px 0 0;font-size:14px}
 .sec{font-size:clamp(28px,3.4vw,38px);margin:clamp(48px,6vw,72px) 0 8px}
 .sec small{font-family:"Gowun Dodum",sans-serif;font-size:16px;color:var(--soft);margin-inline-start:8px}
 .subl{margin:0 0 22px;color:var(--soft)}
@@ -401,7 +416,7 @@ function home(){
   <h1 class="h1">놀다 보면 <em>말이 트이는</em> 한국어 게임 여덟 가지</h1>
   <p class="lead">교실에서 모둠으로 하는 보드게임 세트부터, 태블릿으로 혼자서도 이어 하는 듣기 낚시·한글 블록 쌓기·심부름·명절 여행·방탈출·낱말 디펜스·탐정까지 한곳에 모았어요. 게임마다 초급부터 고급까지 수준을 고르고, 학생의 말로 된 도움말을 켤 수 있어요.</p>
   <div class="shelf" aria-label="게임 상자 선반, 누르면 그 게임 안내로 가요"><div class="row">${G.map(g=>`<a class="spine" href="#game-${g.id}" style="${cv(g)};--h:${g.h}"><span class="no">${g.no}</span><img src="${ic(g)}" alt="" width="46" height="46"><span class="vt">${esc(g.short)}</span><span class="sr">${esc(g.name)}</span></a>`).join('')}</div><div class="board"></div></div>
-  <p class="note">상자를 누르면 그 게임 안내로 가요.</p>
+  <p class="note"><span class="mobi">옆으로 밀면 상자가 더 있어요. </span>상자를 누르면 그 게임 안내로 가요.</p>
   <nav class="quick" aria-label="바로가기"><a class="qb" href="#passport"><b>🛂 한국어 여권</b><span>여덟 게임 도장 모으기</span></a><a class="qb" href="#guide"><b>🧭 사용 가이드</b><span>우리 반 학생에게 맞는 게임 고르기</span></a><a class="qb" href="#print"><b>🖨️ 인쇄 자료</b><span>게임판·카드·활동지 PDF 42개</span></a><a class="qb" href="#records"><b>📒 학생 기록</b><span>게임별로 학생 기록 한눈에 보기</span></a><a class="qb" href="#story"><b>✏️ 만든 이야기</b><span>이 게임들을 만든 까닭</span></a></nav>
   <h2 class="sec" id="all">게임 고르기 <small>${G.length}가지</small></h2><p class="subl">학생 상황에 맞게 골라 쓰세요.</p>
   <div class="fbar"><div class="filters" role="group" aria-label="배우는 내용으로 걸러 보기">${AREAS.map(a=>`<button type="button" data-a="${a[0]}" aria-pressed="${area===a[0]}">${esc(a[1])}</button>`).join('')}</div>
@@ -450,6 +465,7 @@ function show(r){
   const v=$('view');let crumb='처음 화면';const st=$('startTop');st.hidden=true;$('bFull').hidden=true;
   const pg=r.startsWith('play-')&&byId(r.slice(5));
   if(!pg&&document.body.classList.contains('playing'))setTimeout(newStamps,300);
+  if(!pg){const f=$('frame');if(f.dataset.g){try{f.contentWindow.speechSynthesis&&f.contentWindow.speechSynthesis.cancel()}catch(e){}delete f.dataset.g;$('stage').classList.remove('ready');f.src='about:blank'}}
   document.body.classList.toggle('playing',!!pg);
   if(pg){const s=$('stage'),f=$('frame');s.style.cssText=cv(pg);if(f.dataset.g!==pg.id){s.classList.remove('ready');f.dataset.g=pg.id;f.title=pg.name;applyAll();f.src=pg.play}
     crumb=`<a href="#game-${pg.id}">← ${esc(pg.short)} 안내</a> › 게임 하기`;$('bFull').hidden=false;document.title=pg.name+' · 찡쌤의 한국어 게임';$('crumb').innerHTML=crumb;nav('game-'+pg.id);document.body.classList.remove('open');return}
@@ -516,8 +532,9 @@ const REC={
 let rq='',pending=null;
 function recordsPage(){
   const k=rq.trim();
-  let h=`<div class="page"><h1 class="h1" style="font-size:clamp(34px,4.4vw,50px)">게임별 <em>학생 기록</em></h1><p class="lead">이 사이트 안에서 한 게임 기록을 학생별로 모아 보여 줘요. 기록은 이 기기·이 브라우저에만 있어요. 다른 기기로 옮길 때는 백업 파일을 내려받아 그 기기에서 불러와요.</p>
-  <div class="tools2" style="margin-top:22px"><label class="sr" for="rq">학생 이름으로 찾기</label><input id="rq" type="search" placeholder="학생 이름·번호로 찾기" value="${esc(rq)}">${CUR()?`<button type="button" class="btn" id="rqCur">👤 ${esc(CUR())}만 보기</button>`:''}<button type="button" class="btn" id="bBak">⬇ 기록 백업 내려받기</button><label class="btn" style="cursor:pointer">⬆ 백업 불러오기<input id="fImp" type="file" accept=".json,application/json" class="sr"></label></div>`;
+  let h=`<div class="page"><h1 class="h1" style="font-size:clamp(34px,4.4vw,50px)">게임별 <em>학생 기록</em></h1><p class="lead">이 사이트 안에서 한 게임 기록을 학생별로 모아 보여 줘요.</p>
+  <div class="keep" role="note"><b>⚠ 기록은 이 기기·이 브라우저에만 저장돼요</b><ul><li>브라우저 기록(인터넷 사용 기록·쿠키) 지우기, 시크릿 창, 기기 초기화를 하면 기록이 사라져요. 다른 태블릿에서는 보이지 않아요.</li><li>학기 말이나 기기를 바꾸기 전에 <b>기록 백업 내려받기</b>로 파일을 받아 두세요. 다른 기기에서 <b>백업 불러오기</b>로 이어 쓸 수 있어요.</li><li>여럿이 쓰는 공용 태블릿이면 학생 이름이 기기에 남아요. 실명 대신 번호나 별칭을 쓰면 좋아요.</li></ul><p class="last">마지막 백업: <b>${(()=>{try{const v=localStorage.getItem('madang.lastBackup');return v?esc(v):'아직 안 했어요'}catch(e){return '알 수 없어요'}})()}</b></p></div>
+  <div class="tools2" style="margin-top:22px"><label class="sr" for="rq">학생 이름으로 찾기</label><input id="rq" type="search" placeholder="학생 이름·번호로 찾기" value="${esc(rq)}">${CUR()?`<button type="button" class="btn" id="rqCur">👤 ${esc(CUR())}만 보기</button>`:''}<button type="button" class="btn solid" id="bBak">⬇ 기록 백업 내려받기</button><label class="btn" style="cursor:pointer">⬆ 백업 불러오기<input id="fImp" type="file" accept=".json,application/json" class="sr"></label></div>`;
   if(pending)h+=`<div class="ask"><span>백업 파일에 기록 ${Object.keys(pending).length}묶음이 있어요. 불러오면 이 기기에 같은 게임 기록이 있을 때 백업 내용으로 바뀌어요.</span><button type="button" class="btn solid" id="impOk">불러오기</button><button type="button" class="btn" id="impNo">그만두기</button></div>`;
   ['fishing','kongi','gyuli','dali','nuri','defense','ttori'].forEach(id=>{const g=byId(id);let r;try{r=REC[id]()}catch(e){r={head:[],rows:[]}}
     const rows=k?r.rows.filter(x=>String(x[0]).includes(k)):r.rows;
@@ -529,7 +546,8 @@ function recordsPage(){
 function backup(){const data={};try{for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(KEYS.test(k))data[k]=localStorage.getItem(k)}}catch(e){}
   if(!Object.keys(data).length){toast('아직 백업할 기록이 없어요.');return}
   const d=new Date(),s=`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
-  saveFile(`찡쌤의한국어게임_학생기록_${s}.json`,async()=>JSON.stringify({app:'jjing-game-madang',ver:1,saved:s,data},null,1))}
+  try{localStorage.setItem('madang.lastBackup',s)}catch(e){}
+  saveFile(`찡쌤의한국어게임_학생기록_${s}.json`,async()=>JSON.stringify({app:'jjing-game-madang',ver:1,saved:s,data},null,1));if($('bBak'))setTimeout(()=>{if(location.hash==='#records')render()},1500)}
 $('view').addEventListener('click',e=>{const b=e.target.closest('[data-pdf]');if(b){savePdf(b.dataset.pdf,b.dataset.name);return}
   if(e.target.id==='bBak')backup();
   if(e.target.id==='rqCur'){rq=CUR();show('records');return}
@@ -646,6 +664,10 @@ function newStamps(){const n=CUR();if(!n)return;const seen=ST.get('madang.passpo
 $('view').addEventListener('click',e=>{const a=e.target.closest('[data-pp]');if(a){pick(a.dataset.pp);show('passport');return}
   const b=e.target.closest('[data-boxst]');if(b){const n=CUR();if(!n)return;const all=ST.get('madang.passport.box',{}),m=all[n]||{},k=b.dataset.boxst;if(m[k])delete m[k];else m[k]=1;all[n]=m;ST.set('madang.passport.box',all);show('passport');newStamps()}});
 window.addEventListener('hashchange',render);
+if(!/github\.io$/.test(location.hostname)){const o=$('officialUrl');if(o)o.hidden=false}
+if('serviceWorker' in navigator&&/github\.io$/.test(location.hostname)){window.addEventListener('load',()=>{navigator.serviceWorker.register('sw.js').catch(()=>{})})}
+window.addEventListener('offline',()=>toast('인터넷이 끊겼어요. 이 기기에서 전에 연 게임은 계속 쓸 수 있어요.',6000));
+window.addEventListener('online',()=>toast('인터넷이 다시 연결됐어요.'));
 render();
 }
 </script>
