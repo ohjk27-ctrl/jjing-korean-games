@@ -401,9 +401,9 @@ function home(){
   <h1 class="h1">놀다 보면 <em>말이 트이는</em> 한국어 게임 여덟 가지</h1>
   <p class="lead">교실에서 모둠으로 하는 보드게임 세트부터, 태블릿으로 혼자서도 이어 하는 듣기 낚시·한글 블록 쌓기·심부름·명절 여행·방탈출·낱말 디펜스·탐정까지 한곳에 모았어요. 게임마다 초급부터 고급까지 수준을 고르고, 학생의 말로 된 도움말을 켤 수 있어요.</p>
   <div class="shelf" aria-label="게임 상자 선반, 누르면 그 게임 안내로 가요"><div class="row">${G.map(g=>`<a class="spine" href="#game-${g.id}" style="${cv(g)};--h:${g.h}"><span class="no">${g.no}</span><img src="${ic(g)}" alt="" width="46" height="46"><span class="vt">${esc(g.short)}</span><span class="sr">${esc(g.name)}</span></a>`).join('')}</div><div class="board"></div></div>
-  <p class="note">추천 순서대로 꽂혀 있어요. 상자를 누르면 그 게임 안내로 가요.</p>
+  <p class="note">상자를 누르면 그 게임 안내로 가요.</p>
   <nav class="quick" aria-label="바로가기"><a class="qb" href="#passport"><b>🛂 한국어 여권</b><span>여덟 게임 도장 모으기</span></a><a class="qb" href="#guide"><b>🧭 사용 가이드</b><span>우리 반 학생에게 맞는 게임 고르기</span></a><a class="qb" href="#print"><b>🖨️ 인쇄 자료</b><span>게임판·카드·활동지 PDF 42개</span></a><a class="qb" href="#records"><b>📒 학생 기록</b><span>게임별로 학생 기록 한눈에 보기</span></a><a class="qb" href="#story"><b>✏️ 만든 이야기</b><span>이 게임들을 만든 까닭</span></a></nav>
-  <h2 class="sec" id="all">게임 고르기 <small>${G.length}가지</small></h2><p class="subl">번호는 권장 순서예요. 학생 상황에 맞게 골라 쓰세요.</p>
+  <h2 class="sec" id="all">게임 고르기 <small>${G.length}가지</small></h2><p class="subl">학생 상황에 맞게 골라 쓰세요.</p>
   <div class="fbar"><div class="filters" role="group" aria-label="배우는 내용으로 걸러 보기">${AREAS.map(a=>`<button type="button" data-a="${a[0]}" aria-pressed="${area===a[0]}">${esc(a[1])}</button>`).join('')}</div>
   <div class="vtog" role="group" aria-label="보기 방식"><button type="button" data-vw="full" aria-pressed="${VIEW==='full'}">▤ 설명까지 보기</button><button type="button" data-vw="compact" aria-pressed="${VIEW==='compact'}">▦ 제목만 보기</button></div></div>
   <p class="found" id="found" aria-live="polite"></p><div id="grid">${gridHTML()}</div></div>`;
@@ -422,7 +422,7 @@ function gamePage(g){
 }
 function guide(){
   const rows=[['대상',g=>({box:'초등 전 학년',nuri:'초등 3~6학년',gyuli:'초등',ttori:'초등',dali:'초등',defense:'초등 1~6학년',kongi:'초등 전 학년(한글 첫걸음)',fishing:'초등 전 학년'})[g.id]],['하는 방법',g=>g.kind],['수준',g=>g.id==='box'?'카드 ★~★★★':g.id==='kongi'?'초급·중급·고급 9단계':g.id==='fishing'?'연못·강·바다 9단계':'초급·중급·고급'],['도움 언어',g=>({box:'중국어·영어(카드)',nuri:'영·중·베·러·몽',gyuli:'중·영·베·러',ttori:'중·영·베·러',dali:'중·영',defense:'8개 언어',kongi:'낱말 뜻 9개 언어',fishing:'중·영'})[g.id]],['함께 하기',g=>({box:'모둠 2~4명',nuri:'2~3명 한 화면',gyuli:'혼자',ttori:'모둠 대결',dali:'혼자·반 전체',defense:'혼자',kongi:'혼자',fishing:'혼자'})[g.id]]];
-  return `<div class="page"><h1 class="h1" style="font-size:clamp(34px,4.4vw,50px)">우리 반 학생은 <em>어떤 게임부터?</em></h1><p class="lead">학생의 지금 모습에 맞는 게임을 눌러 안내를 보세요. 번호는 권장 순서예요.</p>
+  return `<div class="page"><h1 class="h1" style="font-size:clamp(34px,4.4vw,50px)">우리 반 학생은 <em>어떤 게임부터?</em></h1><p class="lead">학생의 지금 모습에 맞는 게임을 눌러 안내를 보세요.</p>
   <h2 class="sec" style="margin-top:36px">상황별 추천</h2><div class="pick">${PICK.map(k=>`<div class="pk"><b>${esc(k.q)}</b><p>${esc(k.why)}</p><div class="pchips">${k.ids.map(id=>{const g=byId(id);return `<a class="pchip" style="${cv(g)}" href="#game-${g.id}"><img src="${ic(g)}" alt="">${g.no}. ${esc(g.name)}</a>`}).join('')}</div></div>`).join('')}</div>
   <h2 class="sec" id="guide-table">한눈에 비교</h2><p class="subl">게임 이름을 누르면 자세한 안내로 가요.</p>
   <table class="cmp stack"><thead><tr><th>게임</th>${rows.map(r=>`<th>${r[0]}</th>`).join('')}</tr></thead><tbody>${G.map(g=>`<tr style="${cv(g)}"><td><i></i><a href="#game-${g.id}">${esc(g.name)}</a></td>${rows.map(r=>`<td data-l="${r[0]}">${esc(r[1](g))}</td>`).join('')}</tr>`).join('')}</tbody></table>
