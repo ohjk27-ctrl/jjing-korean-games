@@ -2,10 +2,10 @@
    화면(html)은 인터넷이 되면 항상 새 것을 먼저 받고, 끊기면 보관본을 써요.
    그림·글꼴·소리 같은 파일은 보관본을 바로 쓰고 뒤에서 새 것으로 바꿔 둬요.
    인쇄용 PDF는 크기가 커서 보관하지 않아요. */
-const CACHE='jjing-games-v1';
+const CACHE='jjing-games-v2';
 const CORE=['./','index.html','fonts/fonts.css','fonts/Jua-Regular.woff2','fonts/GowunDodum-Regular.woff2',
 'img/box.webp','img/fishing.webp','img/kongi.webp','img/gyuli.webp','img/dali.webp','img/nuri.webp','img/defense.webp','img/ttori.webp',
-'img/box-icon.svg','img/fishing-icon.svg','img/kongi-icon.svg','img/gyuli-icon.svg','img/dali-icon.svg','img/nuri-icon.svg','img/defense-icon.svg','img/ttori-icon.svg'];
+'img/box-icon.svg','img/fishing-icon.svg','img/kongi-icon.svg','img/gyuli-icon.svg','img/dali-icon.svg','img/nuri-icon.svg','img/defense-icon.svg','img/ttori-icon.svg','img/ksl-icon.svg'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(CACHE).then(c=>Promise.all(CORE.map(u=>c.add(u).catch(()=>{})))).then(()=>self.skipWaiting()))});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k.startsWith('jjing-games-')&&k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim()))});
 function timeout(ms){return new Promise((_,rej)=>setTimeout(()=>rej(new Error('timeout')),ms))}

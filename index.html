@@ -397,7 +397,7 @@ let area='all',query='';let VIEW='full';try{VIEW=localStorage.getItem('madang.vi
 function nav(r){
   let h=`<a class="item${r==='home'?' on':''}" href="#home"><span>🏠</span><span>처음 화면</span></a><a class="item${r==='passport'?' on':''}" href="#passport"><span>🛂</span><span>한국어 여권</span></a><div class="grp">한국어 게임 <span class="gn">${G.length}</span></div>`;
   h+=G.map(g=>`<a class="item${r==='game-'+g.id?' on':''}" href="#game-${g.id}" style="${cv(g)}"><img src="${ic(g)}" alt=""><span>${esc(g.name)}</span></a>`).join('');
-  h+=`<div class="grp">함께 보기</div><a class="item" href="${KSL}" target="_blank" rel="noopener"><span>📚</span><span>찡쌤의 한국어교실 ↗</span></a>`;
+  h+=`<div class="grp">함께 보기</div><a class="item" href="${KSL}" target="_blank" rel="noopener"><img src="img/ksl-icon.svg" alt=""><span>찡쌤의 한국어교실 ↗</span></a>`;
   $('nav').innerHTML=h;
 }
 function card(g){
