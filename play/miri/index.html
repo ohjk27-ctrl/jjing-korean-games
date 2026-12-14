@@ -1,0 +1,1382 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>미리의 단톡방 생존기</title>
+<meta name="claude:search" content="한국어를 배우는 이주배경 초등학생을 위한 메신저 형태의 한국어 게임입니다. 초급·중급·고급 15편의 반 단톡방 이야기에서 알맞은 답장을 고르고 낱말 카드로 문장을 만들며 인사, 부탁, 거절, 사과, 위로, 오해 풀기, 공지 전달, 갈등 중재, 존댓말을 연습합니다. 미어캣 코치 미리가 힌트를 주고, 따뜻한 색의 휴대폰 화면, 눈치 하트, 별점, 스티커 도감, 오답 노트가 있습니다. 비주얼 노블 또는 문자 메시지 시뮬레이션 게임과 비슷합니다.">
+<link href="../../fonts/fonts.css" rel="stylesheet">
+<style>
+:root{--bg:#FFF4E6;--ink:#2B2118;--mute:#6B5B4E;--brand:#C2410C;--soft:#FFE3D1;--teal:#0F766E;--line:#EAD7C3;--gold:#F4A300;--ok:#15803D;--bad:#B91C1C}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0}
+body{font-family:'Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',system-ui,sans-serif;color:var(--ink);background:radial-gradient(900px 500px at 15% -10%,#FFD9B8 0,transparent 60%),radial-gradient(800px 600px at 100% 100%,#CFEFE9 0,transparent 55%),var(--bg);-webkit-tap-highlight-color:transparent}
+h1,h2,.jua{font-family:'Jua','Noto Sans KR',sans-serif;font-weight:400}
+button{font:inherit;color:inherit;cursor:pointer}
+[hidden]{display:none!important}
+button:focus-visible,input:focus-visible{outline:3px solid #0F766E;outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div id="app">
+
+<section id="s-title" class="screen on">
+<style>
+.screen{position:absolute;inset:0;display:none;overflow:auto;justify-content:center}
+.screen.on{display:flex}
+.wrap{width:min(100%,520px);padding:22px 20px 28px;display:flex;flex-direction:column;align-items:center;gap:14px}
+.logo{text-align:center;margin:0;font-size:40px;line-height:1.1;color:var(--brand);text-shadow:0 3px 0 #fff}
+.logo small{display:block;font-family:'Noto Sans KR';font-size:14px;color:var(--mute);text-shadow:none;margin-top:6px;letter-spacing:.02em}
+.hero{position:relative;width:170px;height:200px;animation:bob 3s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-6px)}}
+.hero .say{position:absolute;left:100%;top:6px;margin-left:6px;width:150px;background:#fff;border:2px solid var(--line);border-radius:14px 14px 14px 2px;padding:8px 10px;font-size:14px;font-weight:700}
+.panel{width:100%;background:#fff;border:1px solid var(--line);border-radius:18px;padding:14px 16px;box-shadow:0 6px 18px #c2410c14}
+.panel label,.panel .lb{display:block;font-weight:700;font-size:14px;margin-bottom:8px}
+.panel input[type=text]{width:100%;padding:12px 14px;border:2px solid var(--line);border-radius:12px;font-size:17px;font-family:inherit;background:#fffaf4}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{border:2px solid var(--line);background:#fffaf4;border-radius:999px;padding:7px 13px;font-size:14px;font-weight:500}
+.chip[aria-checked=true]{background:var(--brand);border-color:var(--brand);color:#fff;font-weight:700}
+.go{width:100%;border:0;border-radius:16px;background:var(--brand);color:#fff;padding:15px;font-size:20px;box-shadow:0 5px 0 #7c2a08;margin-top:4px}
+.go:active{transform:translateY(3px);box-shadow:0 2px 0 #7c2a08}
+@media (max-width:520px){.hero .say{left:72%;top:-18px;width:128px;font-size:13px}}
+.credit{font-size:12px;color:var(--mute);text-align:center;line-height:1.6}
+</style>
+<div class="wrap">
+  <h1 class="logo">미리의 단톡방 생존기<small>초급 · 중급 · 고급 15편</small></h1>
+  <div class="hero" id="t-hero"><div class="say">눈치 빠른 내가 도와줄게요! 같이 답장을 골라 봐요.</div></div>
+  <div class="panel"><label for="in-name">내 이름</label><input id="in-name" type="text" maxlength="8" placeholder="예: 민수, Anna" autocomplete="off"></div>
+  <div class="panel"><span class="lb" id="lb-c">내가 온 나라</span><div class="chips" id="ch-country" role="radiogroup" aria-labelledby="lb-c"></div></div>
+  <div class="panel"><span class="lb" id="lb-l">도움말 언어</span><div class="chips" id="ch-lang" role="radiogroup" aria-labelledby="lb-l"></div></div>
+  <details class="panel more"><summary>⚙ 더 보기: 답장 시간 · 화면 모양</summary>
+  <span class="lb" id="lb-s" style="margin-top:12px">답장 시간</span><div class="chips" id="ch-speed" role="radiogroup" aria-labelledby="lb-s"></div>
+  <span class="lb" id="lb-y" style="margin-top:12px">화면 모양</span><div class="chips" id="ch-layout" role="radiogroup" aria-labelledby="lb-y"></div></details>
+  <button class="go jua" id="b-start">시작하기</button>
+  <div class="credit">이야기 속 인물과 상황은 모두 지어낸 것입니다.</div>
+</div>
+</section>
+
+<section id="s-map" class="screen">
+<style>
+.mapw{width:min(100%,520px);padding:18px 18px 28px;display:flex;flex-direction:column;gap:14px}
+.mtop{display:flex;align-items:center;justify-content:space-between}
+.mtop h2{margin:0;font-size:26px;color:var(--brand)}
+.pill{border:2px solid var(--line);background:#fff;border-radius:999px;padding:7px 13px;font-size:13.5px;font-weight:700}
+.mhi{display:flex;gap:10px;align-items:flex-end}
+.mhi .bubble{background:#fff;border:2px solid var(--line);border-radius:16px 16px 16px 3px;padding:11px 13px;font-weight:700;font-size:15.5px;margin-bottom:34px}
+.epc{display:flex;align-items:center;gap:14px;text-align:left;width:100%;background:#fff;border:2px solid var(--line);border-radius:20px;padding:14px 16px;box-shadow:0 5px 0 #ead7c3;transition:transform .12s}
+.epc:not(.lock):hover{transform:translateY(-2px)}
+.epc .num{flex:none;width:52px;height:52px;border-radius:16px;background:var(--soft);color:var(--brand);display:grid;place-items:center;font-family:'Jua';font-size:28px}
+.epc .info{flex:1;display:flex;flex-direction:column;gap:2px}
+.epc b{font-size:19px;font-family:'Jua';font-weight:400}
+.epc small{color:var(--mute);font-size:13.5px}
+.epc em{font-style:normal;letter-spacing:2px;color:#d9c9b8;font-size:18px}
+.epc em i{font-style:normal;color:var(--gold)}
+.epc .goi{font-size:20px;color:var(--brand)}
+.epc.lock{opacity:.55;box-shadow:none}
+.mnav{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.mnav .pill{padding:12px;font-size:15px;border-radius:16px}
+.lvtabs{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.lvt{border:2px solid var(--line);background:#fff;border-radius:14px;padding:10px;font-family:'Jua',sans-serif;font-size:19px}.lvt small{display:block;font-family:'Noto Sans KR',sans-serif;font-size:12px;color:var(--mute)}.lvt[aria-selected=true]{background:#3C1E1E;color:#FEE500;border-color:#3C1E1E}.lvt[aria-selected=true] small{color:#fff3a0}
+.soon{border:2px dashed var(--line);border-radius:20px;padding:14px 16px;color:var(--mute);font-size:14px;text-align:center}
+</style>
+<div class="mapw">
+  <div class="mtop"><h2>미리의 단톡방 생존기</h2><button class="pill" id="m-set">⚙ 설정</button></div>
+  <div class="mhi"><div id="m-mir" style="width:92px;height:110px;flex:none"></div><div class="bubble" id="m-say"></div></div>
+  <div class="lvtabs" id="m-tabs" role="tablist" aria-label="단계"></div>
+  <div id="m-list" style="display:flex;flex-direction:column;gap:12px"></div>
+  <div class="soon">🎉 초급·중급·고급 15편이 모두 열렸어요!<br>새 이야기는 다음에 만나요.</div>
+  <div class="mnav"><button class="pill" id="m-stk">🎁 스티커 도감</button><button class="pill" id="m-notes">📒 오답 노트 <span id="m-nc"></span></button></div>
+</div>
+</section>
+
+<section id="s-game" class="screen">
+<style>
+#s-game{align-items:stretch}
+.phone{position:relative;width:min(100%,460px);height:100%;max-height:920px;margin:auto;display:flex;flex-direction:column;background:#FFFBF5;overflow:hidden}
+@media (min-width:600px){.phone{height:calc(100% - 28px);border-radius:30px;border:6px solid #2B2118;box-shadow:0 18px 50px #2b211833}}
+.gbar{display:flex;align-items:center;gap:8px;padding:10px 10px 10px 8px;background:#fff;border-bottom:1px solid var(--line)}
+.ib{width:38px;height:38px;border-radius:12px;border:0;background:#fff4e6;font-size:20px;line-height:1;display:grid;place-items:center;flex:none}
+.gbar .ttl{flex:1;min-width:0;display:flex;flex-direction:column}
+.gbar b{font-size:16px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.gbar small{color:var(--mute);font-size:12px}
+.stat{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:7px 14px;background:#fff8ee;border-bottom:1px solid var(--line);font-size:12.5px;color:var(--mute)}
+.hts{display:flex;align-items:center;gap:3px;font-weight:700;color:var(--ink)}
+.ht{width:22px;height:22px;fill:#E5D5C5;transition:fill .2s}
+.ht.on{fill:#E11D48}
+.hts.shake{animation:shk .45s}
+@keyframes shk{20%{transform:translateX(-5px)}40%{transform:translateX(5px)}60%{transform:translateX(-3px)}80%{transform:translateX(3px)}}
+.dots{display:flex;gap:5px}
+.dots i{width:9px;height:9px;border-radius:50%;background:#e5d5c5}
+.dots i.on{background:var(--teal)}
+#chat{flex:1;overflow-y:auto;padding:6px 0 10px;scroll-behavior:auto}
+.row{display:flex;gap:8px;margin:10px 12px;align-items:flex-start;animation:pop .25s ease-out}
+@keyframes pop{from{opacity:0;transform:translateY(8px) scale(.97)}}
+.row.me{justify-content:flex-end;align-items:flex-end}
+.av{width:38px;height:38px;flex:none;border-radius:50%;overflow:hidden}
+.who{font-size:12px;color:var(--mute);margin:0 0 3px 3px}
+.body{max-width:78%;display:flex;flex-direction:column}
+.bub{padding:9px 13px;border-radius:4px 18px 18px 18px;background:#fff;border:1px solid var(--line);font-size:16.5px;line-height:1.5;box-shadow:0 1px 0 #ead7c3;overflow-wrap:anywhere}
+.me .bub{background:var(--teal);color:#fff;border:0;border-radius:18px 4px 18px 18px}
+.tr{display:block;font-size:13px;color:var(--mute);margin-top:5px;padding-top:5px;border-top:1px dashed #d9c5b0;line-height:1.4}
+.tr[hidden]{display:none}
+.me .tr{color:#d4f1ec;border-top-color:#ffffff66}
+.time{font-size:10.5px;color:var(--mute);white-space:nowrap;align-self:flex-end}
+.sysl{margin:12px auto;font-size:12.5px;color:var(--mute);background:#f3e6d6;border-radius:999px;padding:5px 13px;width:max-content;max-width:92%;text-align:center;animation:pop .25s}
+.typing{display:flex;gap:4px;padding:13px 15px}
+.typing i{width:7px;height:7px;border-radius:50%;background:#b9a48f;animation:dt 1s infinite}
+.typing i:nth-child(2){animation-delay:.15s}.typing i:nth-child(3){animation-delay:.3s}
+@keyframes dt{40%{transform:translateY(-5px);background:var(--brand)}}
+.notice{border:2px solid #E9D8FD;background:#faf5ff}
+.notice h4{margin:0 0 6px;font-size:16px;color:#6D28D9}
+.notice ul{margin:0;padding-left:20px}.notice li{margin:2px 0}
+.coach{display:flex;gap:10px;margin:10px 12px;align-items:flex-start;animation:pop .3s}
+.coach .cb{flex:1;background:#FFF7DB;border:2px solid #F4D77A;border-radius:6px 18px 18px 18px;padding:11px 13px;font-size:15px;line-height:1.5}
+.coach .cb b.h{display:block;font-size:15.5px;margin-bottom:4px}
+.coach .good{margin-top:8px;padding:8px 10px;background:#fff;border:1.5px solid #86d3a0;border-radius:12px}
+.coach .good span.lbl{display:block;font-size:12px;color:var(--ok);font-weight:700;margin-bottom:2px}
+.coach button.nx{margin-top:10px;border:0;background:var(--brand);color:#fff;border-radius:12px;padding:9px 18px;font-weight:700;font-size:15px}
+.dock{background:#fff;border-top:1px solid var(--line);padding:8px 12px calc(12px + env(safe-area-inset-bottom))}
+.fake{border:2px solid var(--line);border-radius:999px;padding:11px 16px;color:#a8998a;font-size:15px;background:#fffaf4}
+.timerrow{display:flex;align-items:center;gap:8px;margin-bottom:8px}
+.timer{flex:1;height:7px;border-radius:99px;background:#f0e2d3;overflow:hidden}
+.timer i{display:block;height:100%;background:linear-gradient(90deg,#F4A300,#C2410C);transform-origin:left;transform:scaleX(1)}
+.tnum{font-size:13px;font-weight:700;min-width:34px;text-align:right;color:var(--brand)}
+.tip{display:flex;gap:8px;align-items:center;background:#E7F6F3;border:2px solid #A7DDD5;border-radius:14px;padding:6px 10px;margin-bottom:8px;font-size:14px;animation:pop .25s}
+.opt{display:flex;gap:10px;align-items:flex-start;width:100%;text-align:left;margin-bottom:8px;padding:11px 13px;border:2px solid var(--line);border-radius:16px;background:#fffaf4;font-size:16.5px;line-height:1.4;transition:transform .1s,border-color .1s}
+.opt:hover:not(:disabled){border-color:var(--teal);transform:translateY(-1px)}
+.opt .n{flex:none;width:24px;height:24px;border-radius:8px;background:var(--soft);color:var(--brand);font-weight:700;font-size:13px;display:grid;place-items:center;margin-top:1px}
+.opt .t{flex:1}
+.opt:disabled{cursor:default}
+.opt.dim{opacity:.3;text-decoration:line-through}
+.opt.pick{border-color:var(--teal);background:#E7F6F3}
+.tools{display:flex;justify-content:space-between;align-items:center}
+.tools .pill{padding:6px 12px}
+.tools .pill:disabled{opacity:.45}
+.tools small{color:var(--mute);font-size:12px}
+.ovl{position:absolute;inset:0;background:#2b2118cc;display:grid;place-items:center;padding:24px;z-index:5}
+.ovl .box{background:#fff;border-radius:24px;padding:22px 20px;text-align:center;max-width:340px;width:100%}
+.ovl h3{font-family:'Jua';font-weight:400;font-size:24px;margin:8px 0 6px;color:var(--brand)}
+.ovl p{margin:0 0 14px;color:var(--mute);line-height:1.5}
+.btn{border:0;border-radius:14px;background:var(--brand);color:#fff;padding:12px 18px;font-size:16px;font-weight:700;margin:4px}
+.btn.alt{background:#fff;color:var(--ink);border:2px solid var(--line)}
+.bmis{display:flex;flex-direction:column;gap:2px;margin-bottom:8px}.bmis span{font-weight:700;color:#3C1E1E;font-size:14.5px}.bmis small{color:var(--mute);font-size:12.5px}
+.bline{min-height:56px;display:flex;flex-wrap:wrap;gap:6px;align-items:center;padding:8px;border:2px dashed #cfcfcf;border-radius:14px;background:#FFFDE7;margin-bottom:8px}
+.bline.shake{animation:shk .45s;border-color:#E11D48}.bline .ph{color:#9a9a9a;font-size:14px}
+.bpool{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:8px;min-height:44px}
+.tok{border:2px solid #E3E3E3;background:#fff;border-radius:12px;padding:8px 12px;font-size:17px;font-weight:500;box-shadow:0 2px 0 #e3e3e3}
+.tok.on{background:#FEE500;border-color:#E6CC00;box-shadow:0 2px 0 #d6bf00}.tok.used{visibility:hidden}
+.tok.glow{border-color:#3C1E1E;box-shadow:0 0 0 4px #FEE500;animation:bob 1s infinite}
+.bact{display:flex;gap:6px;align-items:center}.bsend{padding:8px 16px;font-size:15px;margin:0}.bsend:disabled{opacity:.4}
+body[data-layout=tablet] .tok{font-size:20px;padding:11px 16px}body[data-layout=tablet] .bline{min-height:68px}body[data-layout=tablet] .bmis span{font-size:16px}
+.spk{border:0;background:transparent;font-size:15px;padding:0 0 0 6px;opacity:.55;cursor:pointer;vertical-align:baseline;line-height:1}.spk:hover,.spk:focus-visible{opacity:1}
+button.fake{display:block;width:100%;text-align:left;cursor:pointer}button.fake b{float:right;color:#3C1E1E;font-size:13px}
+.tut{text-align:left;padding-left:4px;list-style:none;margin:0 0 14px;line-height:1.55;font-size:15px}.tut li{margin:6px 0}
+.rstat{width:100%;display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.rstat div{background:#fff;border:1px solid var(--line);border-radius:16px;padding:10px 4px;display:flex;flex-direction:column;align-items:center}.rstat b{font-size:22px;font-family:'Jua',sans-serif;font-weight:400}.rstat span{font-size:12px;color:var(--mute)}
+.confetti{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:30}.confetti i{position:absolute;top:-40px;font-style:normal;font-size:26px;animation:fall linear forwards}
+@keyframes fall{to{transform:translateY(110vh) rotate(540deg)}}
+.rvo{display:flex;flex-direction:column;gap:8px;margin-top:8px}.rvo .opt{margin:0}
+@media (pointer:coarse){.tools small{display:none}}
+.keycard .h{margin-bottom:6px}.keys{margin:0 0 6px;padding-left:22px}.keys li{margin:5px 0;line-height:1.4}.keys li b{font-weight:700}.keys li span{display:block;font-size:13px;color:var(--mute)}.keycard small{color:var(--mute);font-size:12.5px}
+.rcard .keys li{font-size:16px}
+.sysl.tipl{background:#E9F7EF;color:#14532d;border:1px solid #b7e4c7;max-width:88%;width:auto;text-align:left;border-radius:14px;line-height:1.45}.sysl.tipl .tr{color:#3f6b52;border-top-color:#b7e4c7}
+details.more summary{cursor:pointer;font-weight:700;font-size:14px;color:var(--mute);list-style:none}details.more summary::-webkit-details-marker{display:none}details.more[open] summary{color:var(--ink)}
+.nextb{display:inline-block;margin-left:8px;vertical-align:middle;background:#E11D48;color:#fff;font-family:'Noto Sans KR',sans-serif;font-size:11.5px;font-weight:700;border-radius:999px;padding:2px 8px;animation:bob 1.6s infinite}
+.epc.next{border-color:#3C1E1E}
+body[data-layout=tablet] .keys li{font-size:18px}
+#toast{position:fixed;left:50%;top:76px;transform:translateX(-50%);background:#14532d;color:#fff;border-radius:999px;padding:8px 16px;font-weight:700;font-size:15px;z-index:20;opacity:0;pointer-events:none;transition:opacity .2s}
+#toast.on{opacity:1}
+</style>
+<div class="phone">
+  <header class="gbar">
+    <button class="ib" id="g-back" aria-label="지도로 돌아가기">‹</button>
+    <div class="ttl"><b id="g-title"></b><small id="g-sub"></small></div>
+    <button class="pill" id="g-lang"></button>
+    <button class="ib" id="g-snd" aria-label="소리 켜기/끄기">🔊</button>
+  </header>
+  <div class="stat"><div class="hts" id="g-hearts" aria-label="눈치 하트"></div><div id="g-ep"></div><div class="dots" id="g-dots" aria-hidden="true"></div></div>
+  <main id="chat" aria-live="polite"></main>
+  <footer class="dock" id="dock"></footer>
+  <aside id="side" aria-label="미리와 친구들"><div id="sd-mir"></div><div class="sdbubble" id="sd-say"></div><div class="sdh" id="sd-hearts" aria-label="눈치 하트"></div><div class="sdfr" id="sd-fr"></div></aside>
+  <div class="ovl" id="ovl" hidden></div>
+</div>
+</section>
+
+<section id="s-result" class="screen">
+<style>
+.rw{width:min(100%,480px);padding:22px 18px 30px;display:flex;flex-direction:column;align-items:center;gap:14px;text-align:center}
+.rw h2{margin:0;font-size:30px;color:var(--brand)}
+.bigstars{font-size:54px;letter-spacing:6px;color:#e5d5c5}
+.bigstars i{font-style:normal;display:inline-block}
+.bigstars i.on{color:var(--gold);animation:pst .6s both}
+@keyframes pst{0%{transform:scale(0) rotate(-40deg)}70%{transform:scale(1.35) rotate(8deg)}100%{transform:scale(1)}}
+.rcard{width:100%;background:#fff;border:1px solid var(--line);border-radius:18px;padding:14px 16px;text-align:left;box-shadow:0 5px 14px #c2410c12}
+.rcard h4{margin:0 0 8px;font-size:14px;color:var(--mute)}
+.frow{display:flex;align-items:center;gap:10px;margin:7px 0}
+.frow .av{width:34px;height:34px;border-radius:50%;overflow:hidden}.frow b{width:92px;font-size:14px}
+.frow .hh{display:flex;gap:2px}.frow .hh svg{width:20px;height:20px;fill:#E5D5C5}.frow .hh svg.on{fill:#E11D48}
+.stks{display:flex;gap:10px;flex-wrap:wrap}
+.stk{width:76px;text-align:center;font-size:12px;color:var(--mute)}.stk span{display:grid;place-items:center;width:64px;height:64px;margin:0 auto 4px;border-radius:18px;background:var(--soft);font-size:36px;animation:pst .6s both}
+.rbtns{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+</style>
+<div class="rw" id="r-box"></div>
+</section>
+
+<section id="s-notes" class="screen">
+<style>
+.nw{width:min(100%,520px);padding:16px 18px 30px;display:flex;flex-direction:column;gap:12px}
+.nw .top{display:flex;align-items:center;gap:10px}.nw h2{margin:0;font-size:26px;color:var(--brand)}
+.ncard{background:#fff;border:1px solid var(--line);border-radius:18px;padding:13px 15px}
+.ncard .ep{display:inline-block;font-size:12px;font-weight:700;background:var(--soft);color:var(--brand);border-radius:999px;padding:2px 10px;margin-bottom:6px}
+.ncard .q{font-size:13.5px;color:var(--mute);margin-bottom:8px}
+.ncard .ans{border-radius:12px;padding:8px 11px;margin:6px 0;font-size:15.5px;line-height:1.45}
+.ncard .no{background:#FEE2E2;border:1.5px solid #FCA5A5}.ncard .yes{background:#DCFCE7;border:1.5px solid #86EFAC}
+.ncard .ans span.lbl{display:block;font-size:11.5px;font-weight:700;margin-bottom:1px}
+.ncard .no .lbl{color:var(--bad)}.ncard .yes .lbl{color:var(--ok)}
+.ncard .why{font-size:14px;line-height:1.55;margin-top:8px}
+.empty{text-align:center;padding:26px 10px;color:var(--mute);line-height:1.7}
+.sgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.sk{background:#fff;border:1px solid var(--line);border-radius:18px;padding:14px 6px;text-align:center;font-size:13px}
+.sk span{display:block;font-size:44px;margin-bottom:4px}
+.sk.lock{background:#f3ebe1;color:#a8998a}.sk.lock span{filter:grayscale(1);opacity:.35}
+.sec{font-family:'Jua';font-size:17px;margin:6px 2px 0;color:var(--mute)}
+</style>
+<div class="nw" id="n-box"></div>
+</section>
+
+<section id="s-stk" class="screen"><div class="nw" id="k-box"></div></section>
+</div>
+<style id="tablet-css">
+#side{display:none;flex-direction:column;align-items:center;gap:12px;padding:18px 16px;background:linear-gradient(#FFEBD6,#FFF6EC);border-right:1px solid var(--line);overflow:auto;min-height:0}
+.sdbubble{background:#fff;border:2px solid var(--line);border-radius:16px;padding:9px 12px;font-weight:700;text-align:center;font-size:15px;line-height:1.4}
+.sdh{display:flex;gap:4px;align-items:center;font-weight:700;font-size:15px}
+.sdh .ht{width:30px;height:30px}
+.sdfr{width:100%;display:flex;flex-direction:column;gap:8px;margin-top:6px}
+.sdr{display:flex;align-items:center;gap:8px;background:#fff;border:1px solid var(--line);border-radius:14px;padding:6px 10px;font-size:14.5px;font-weight:700}
+.sdr .av{width:34px;height:34px}
+.sdr .hv{margin-left:auto;display:flex;align-items:center;gap:3px;color:#E11D48}
+.sdr .hv svg{width:18px;height:18px;fill:#E11D48}
+/* 태블릿 */
+body[data-layout=tablet] .phone{width:min(100% - 32px,1200px);max-width:none;height:calc(100% - 32px);max-height:none;border:1px solid var(--line);border-radius:28px;box-shadow:0 18px 50px #2b21181f;display:grid;grid-template-columns:clamp(230px,27vw,320px) 1fr;grid-template-rows:auto auto minmax(0,1fr) auto;grid-template-areas:"head head" "side stat" "side chat" "side dock"}
+body[data-layout=tablet] .gbar{grid-area:head;padding:12px 16px}
+body[data-layout=tablet] .gbar b{font-size:20px}
+body[data-layout=tablet] .gbar small{font-size:13.5px}
+body[data-layout=tablet] .ib{width:44px;height:44px}
+body[data-layout=tablet] .pill{font-size:15px;padding:9px 16px}
+body[data-layout=tablet] .stat{grid-area:stat;font-size:14px;padding:9px 22px}
+body[data-layout=tablet] .stat .hts{display:none}
+body[data-layout=tablet] #side{display:flex;grid-area:side}
+body[data-layout=tablet] #chat{grid-area:chat;padding:10px 22px;min-height:0}
+body[data-layout=tablet] .dock{grid-area:dock;padding:12px 22px calc(16px + env(safe-area-inset-bottom))}
+body[data-layout=tablet] .row{margin:12px 4px;gap:10px}
+body[data-layout=tablet] .av{width:46px;height:46px}
+body[data-layout=tablet] .body{max-width:68%}
+body[data-layout=tablet] .who{font-size:13.5px}
+body[data-layout=tablet] .bub{font-size:19px;padding:11px 16px}
+body[data-layout=tablet] .tr{font-size:15px}
+body[data-layout=tablet] .time{font-size:12px}
+body[data-layout=tablet] .sysl{font-size:14px}
+body[data-layout=tablet] .coach .cb{font-size:17px}
+body[data-layout=tablet] .tip{font-size:16px}
+body[data-layout=tablet] .timer{height:9px}
+body[data-layout=tablet] .tnum{font-size:15px}
+body[data-layout=tablet] .opt{font-size:19px;padding:15px 18px;margin-bottom:10px;border-radius:18px}
+body[data-layout=tablet] .opt .n{width:30px;height:30px;font-size:15px}
+body[data-layout=tablet] .fake{font-size:17px;padding:14px 20px}
+body[data-layout=tablet] .tools small{font-size:13.5px}
+body[data-layout=tablet] .wrap{width:min(100%,680px);padding-top:30px}
+body[data-layout=tablet] .logo{font-size:54px}
+body[data-layout=tablet] .logo small{font-size:17px}
+body[data-layout=tablet] .hero{width:220px;height:260px}
+body[data-layout=tablet] .hero .say{width:200px;font-size:16px}
+body[data-layout=tablet] .chip{font-size:16px;padding:9px 16px}
+body[data-layout=tablet] .panel label,body[data-layout=tablet] .panel .lb{font-size:16px}
+body[data-layout=tablet] .panel input[type=text]{font-size:20px}
+body[data-layout=tablet] .go{font-size:24px;padding:18px}
+body[data-layout=tablet] .mapw{width:min(100%,760px);padding-top:30px}
+body[data-layout=tablet] .mtop h2{font-size:34px}
+body[data-layout=tablet] .mhi .bubble{font-size:19px}
+body[data-layout=tablet] .epc{padding:18px 20px}
+body[data-layout=tablet] .epc b{font-size:24px}
+body[data-layout=tablet] .epc small{font-size:16px}
+body[data-layout=tablet] .epc .num{width:64px;height:64px;font-size:34px}
+body[data-layout=tablet] .mnav .pill{font-size:17px;padding:15px}
+body[data-layout=tablet] .rw{width:min(100%,680px);padding-top:34px}
+body[data-layout=tablet] .rw h2{font-size:38px}
+body[data-layout=tablet] .rcard{font-size:18px}
+body[data-layout=tablet] .nw{width:min(100%,780px);padding-top:28px}
+body[data-layout=tablet] .nw h2{font-size:34px}
+body[data-layout=tablet] .ncard .ans{font-size:18px}
+body[data-layout=tablet] .ncard .why{font-size:16px}
+body[data-layout=tablet] .sgrid{grid-template-columns:repeat(4,1fr)}
+body[data-layout=tablet] .sk{font-size:15px}
+body[data-layout=tablet] .ovl .box{max-width:420px;font-size:18px}
+@media (orientation:landscape){body[data-layout=tablet] #opts{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:8px}body[data-layout=tablet] .opt{margin:0;flex-direction:column;gap:8px;font-size:18px}body[data-layout=tablet] .dock{padding-top:10px}}
+@media (max-width:640px){body[data-layout=tablet] .phone{display:flex;width:100%;height:100%;border-radius:0;border:0}body[data-layout=tablet] #side{display:none}}
+/* 가로로 눕힌 휴대폰 */
+body[data-land="1"] .phone{width:100%;max-width:none;height:100%;max-height:none;border:0;border-radius:0}
+body[data-land="1"] .stat{padding:4px 14px}
+body[data-land="1"] .gbar{padding:6px 10px}
+body[data-land="1"] .gbar small{display:none}
+body[data-land="1"] #opts{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+body[data-land="1"] .opt{margin:0;font-size:14.5px;padding:8px 10px}
+body[data-land="1"] .tip{font-size:12.5px;margin-bottom:6px}
+body[data-land="1"] .dock{padding:6px 12px 8px}
+body[data-land="1"] .tools small{display:none}
+</style>
+<style id="kakao-tone">
+:root{--brand:#3C1E1E;--soft:#FFF4A8;--teal:#3C1E1E;--line:#E4DDB8;--bg:#FFF6A5;--ink:#191919;--mute:#5a4d3a}
+body{background:linear-gradient(180deg,#FFF6A5 0%,#FEE500 100%) fixed}
+button:focus-visible,input:focus-visible{outline-color:#3C1E1E}
+.go,.btn,.coach button.nx{background:#3C1E1E;color:#FEE500}
+.go{box-shadow:0 5px 0 #1e0e0e}.go:active{box-shadow:0 2px 0 #1e0e0e}
+.chip[aria-checked=true]{background:#3C1E1E;border-color:#3C1E1E;color:#FEE500}
+.chip,.panel input[type=text]{background:#fff}
+.epc{box-shadow:0 5px 0 #d6bf00}
+.epc .num{background:#FEE500;color:#3C1E1E}
+.epc.lock{box-shadow:none}
+.phone{background:#B2C7D9}
+.gbar{background:#B2C7D9;border-bottom:0}
+.gbar b{color:#191919}.gbar small{color:#3d4f5f}
+.ib{background:#ffffff8c}
+.stat{background:#A9BED0;border-bottom:0;color:#2c3a47}
+.hts{color:#191919}
+.ht{fill:#D3DEE8}
+.dots i{background:#cdd9e4}.dots i.on{background:#3C1E1E}
+#chat{background:#B2C7D9}
+.who{color:#2c3a47}
+.bub:not(.notice){border:0;box-shadow:none}
+.me .bub{background:#FEE500;color:#191919}
+.me .tr{color:#5c4a00;border-top-color:#0000001f}
+.time{color:#4a5a68}
+.sysl{background:#52677a;color:#fff}
+.sysl .tr{color:#e6eef5;border-top-color:#ffffff55}
+.typing i{background:#9aa9b6}
+.dock{background:#fff;border-top:1px solid #e5e5e5}
+.fake{background:#f2f2f2;border:0;color:#8f8f8f}
+.opt{background:#fff;border-color:#E3E3E3}
+.opt.pick{background:#FFF9C4;border-color:#3C1E1E}
+.opt .n{background:#FEE500;color:#3C1E1E}
+.timer{background:#eee}.timer i{background:linear-gradient(90deg,#FEE500,#F5A623)}
+.tnum{color:#3C1E1E}
+.tip{background:#EAF1F7;border-color:#B2C7D9}
+.coach .cb{background:#FFF9C4;border-color:#F0DC4A}
+#side{background:linear-gradient(#DCE7F0,#fff);border-right:1px solid #cfdbe5}
+.sdbubble{border-color:#cfdbe5}
+</style>
+<div id="toast" role="status"></div>
+
+<script>
+(()=>{
+'use strict';
+const $=(s,r=document)=>r.querySelector(s);
+const el=(t,c,h)=>{const e=document.createElement(t);if(c)e.className=c;if(h!=null)e.innerHTML=h;return e};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+let FAST=false;const wait=ms=>sleep(FAST?Math.min(ms,60):ms);
+const TTS=('speechSynthesis' in window)&&typeof SpeechSynthesisUtterance!=='undefined';
+function speak(t){if(!TTS)return;try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(String(t).replace(/[\u{1F000}-\u{1FFFF}\u2600-\u27BF\uFE0F]/gu,''));u.lang='ko-KR';u.rate=.9;const v=speechSynthesis.getVoices().find(x=>/^ko/i.test(x.lang));if(v)u.voice=v;speechSynthesis.speak(u)}catch(e){}}
+const spk=t=>TTS?`<button class="spk" type="button" aria-label="소리로 듣기" data-t="${esc(t)}">🔈</button>`:'';
+const reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+
+/* ---------- 저장 ---------- */
+const KEY='miri-tok-v1';
+const defState=()=>({name:'',country:0,lang:'none',speed:20,layout:'auto',sound:true,stars:{},notes:{},stickers:[]});
+function load(){try{const r=JSON.parse(localStorage.getItem(KEY)||'null');return Object.assign(defState(),r||{})}catch(e){return defState()}}
+let S=load();
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+
+/* ---------- 나라·글자 바꾸기 ---------- */
+const COUNTRIES=[
+ {ko:'중국',zh:'中国',en:'China',iy:'중국이에요'},{ko:'베트남',zh:'越南',en:'Vietnam',iy:'베트남이에요'},
+ {ko:'필리핀',zh:'菲律宾',en:'the Philippines',iy:'필리핀이에요'},{ko:'일본',zh:'日本',en:'Japan',iy:'일본이에요'},
+ {ko:'몽골',zh:'蒙古',en:'Mongolia',iy:'몽골이에요'},{ko:'러시아',zh:'俄罗斯',en:'Russia',iy:'러시아예요'},
+ {ko:'우즈베키스탄',zh:'乌兹别克斯坦',en:'Uzbekistan',iy:'우즈베키스탄이에요'},{ko:'태국',zh:'泰国',en:'Thailand',iy:'태국이에요'},
+ {ko:'미국',zh:'美国',en:'the USA',iy:'미국이에요'},{ko:'다른 나라',zh:'其他国家',en:'another country',iy:'다른 나라예요'}];
+function hasBat(s){const ch=s.trim().slice(-1);const c=ch.charCodeAt(0);if(c>=0xAC00&&c<=0xD7A3)return (c-0xAC00)%28!==0;if(/[aeiouyAEIOUY]/.test(ch))return false;return true}
+const nm=()=>S.name.trim()||'새친구';
+function T(o,lang){
+  if(!o)return '';
+  let t=lang==='ko'?o.ko:(o[lang]||o.ko);
+  const C=COUNTRIES[S.country]||COUNTRIES[0],n=nm();
+  return t.split('{name}').join(n).split('{ny}').join(hasBat(n)?'이에요':'예요').split('{cy}').join(C.iy).split('{c}').join(lang==='ko'?C.ko:(C[lang]||C.ko));
+}
+
+/* ---------- 그림: 미리와 친구들 ---------- */
+let UID=0;
+function miri(expr='ok',w=120){
+  const u='m'+(++UID),E=expr;
+  const happy=E==='happy',oops=E==='oops',think=E==='think';
+  const px=think?-2.2:0,py=think?-3:0;
+  const eye=(cx,s)=>happy
+    ?`<path d="M${cx-9} 75 Q${cx} 62 ${cx+9} 75" stroke="#fff" stroke-width="3.6" fill="none" stroke-linecap="round"/>`
+    :`<ellipse cx="${cx}" cy="72" rx="9.6" ry="11.2" fill="#fff"/><ellipse cx="${cx+1+px}" cy="${73+py}" rx="${oops?5.4:6.6}" ry="${oops?6.6:8}" fill="#1b1109"/><circle cx="${cx+3.6+px}" cy="${68.6+py}" r="2.9" fill="#fff"/><circle cx="${cx-1.8+px}" cy="${77.6+py}" r="1.4" fill="#fff"/>`;
+  const mouth=happy
+    ?`<path d="M68 94 Q80 114 92 94 Z" fill="#7a2e2e"/><path d="M73 103 Q80 99 87 103 Q80 111 73 103Z" fill="#ef7f86"/>`
+    :oops?`<path d="M70 101 Q75 96 80 101 Q85 96 90 101" stroke="#3b2517" stroke-width="2.6" fill="none" stroke-linecap="round"/>`
+    :think?`<ellipse cx="85" cy="99" rx="3.2" ry="4" fill="#7a2e2e"/>`
+    :`<path d="M80 91 V95 M80 95 Q73 101 67 97 M80 95 Q87 101 93 97" stroke="#3b2517" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`;
+  const brow=oops?`<path d="M42 54 L67 60M118 54 L93 60" stroke="#5A3A22" stroke-width="3.2" stroke-linecap="round"/>`
+    :think?`<path d="M91 50 Q104 41 117 50" stroke="#5A3A22" stroke-width="3.2" fill="none" stroke-linecap="round"/>`:'';
+  const extra=happy?`<path d="M22 38 l2.4 6 6 2.4 -6 2.4 -2.4 6 -2.4 -6 -6 -2.4 6 -2.4z" fill="#FEE500"/><path d="M137 26 l1.8 4.6 4.6 1.8 -4.6 1.8 -1.8 4.6 -1.8 -4.6 -4.6 -1.8 4.6 -1.8z" fill="#FEE500"/>`
+    :oops?`<path d="M132 38 q7 11 0 15 q-7 -4 0 -15z" fill="#8fd0f7" stroke="#5aaee0" stroke-width="1.2"/>`
+    :think?`<circle cx="133" cy="44" r="2.6" fill="#8a7a6a"/><circle cx="141" cy="36" r="3.4" fill="#8a7a6a"/><circle cx="151" cy="26" r="4.4" fill="#8a7a6a"/>`:'';
+  return `<svg viewBox="0 0 160 200" width="${w}" height="${Math.round(w*200/160)}" role="img" aria-label="미어캣 미리">
+<defs><linearGradient id="${u}f" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#EDBE8C"/><stop offset="1" stop-color="#D39961"/></linearGradient>
+<linearGradient id="${u}b" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFF3DA"/><stop offset="1" stop-color="#F6D9AD"/></linearGradient>
+<linearGradient id="${u}p" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6E4829"/><stop offset="1" stop-color="#4A2C16"/></linearGradient></defs>
+<ellipse cx="80" cy="192" rx="40" ry="5" fill="#00000016"/>
+<path d="M108 172 C146 176 154 140 140 120" stroke="#D39961" stroke-width="12" fill="none" stroke-linecap="round"/><circle cx="140" cy="120" r="6.4" fill="#5A3A22"/>
+<ellipse cx="62" cy="188" rx="17" ry="8" fill="#A9703F"/><ellipse cx="98" cy="188" rx="17" ry="8" fill="#A9703F"/>
+<path d="M54 188 v-4M62 189 v-5M70 188 v-4M90 188 v-4M98 189 v-5M106 188 v-4" stroke="#7d4f26" stroke-width="1.6" stroke-linecap="round"/>
+<ellipse cx="80" cy="148" rx="33" ry="42" fill="url(#${u}f)"/>
+<ellipse cx="80" cy="155" rx="22" ry="32" fill="url(#${u}b)"/>
+<path d="M66 140 Q80 146 94 140M64 154 Q80 161 96 154M67 168 Q80 174 93 168" stroke="#E9C998" stroke-width="2" fill="none" stroke-linecap="round"/>
+<ellipse cx="50" cy="146" rx="8.5" ry="17" transform="rotate(16 50 146)" fill="url(#${u}f)"/><ellipse cx="110" cy="146" rx="8.5" ry="17" transform="rotate(-16 110 146)" fill="url(#${u}f)"/>
+<circle cx="57" cy="161" r="6.4" fill="#7A4F2A"/><circle cx="103" cy="161" r="6.4" fill="#7A4F2A"/>
+<path d="M50 108 Q80 128 110 108 L114 122 Q80 144 46 122Z" fill="#FEE500"/>
+<path d="M60 117 l3 10M72 121 l2 10M86 121 l-2 10M98 117 l-3 10" stroke="#3C1E1E" stroke-width="2.4" stroke-linecap="round" opacity=".85"/>
+<path d="M96 128 L108 156 L93 152Z" fill="#FEE500" stroke="#E6CC00" stroke-width="1.2" stroke-linejoin="round"/>
+<ellipse cx="40" cy="50" rx="9.5" ry="12" transform="rotate(-20 40 50)" fill="#5A3A22"/><ellipse cx="40" cy="51" rx="4.6" ry="6.4" transform="rotate(-20 40 51)" fill="#9B6A45"/>
+<ellipse cx="120" cy="50" rx="9.5" ry="12" transform="rotate(20 120 50)" fill="#5A3A22"/><ellipse cx="120" cy="51" rx="4.6" ry="6.4" transform="rotate(20 120 51)" fill="#9B6A45"/>
+<ellipse cx="80" cy="74" rx="48" ry="42" fill="url(#${u}f)"/>
+<ellipse cx="80" cy="95" rx="22" ry="16" fill="url(#${u}b)"/>
+<ellipse cx="56" cy="73" rx="14.5" ry="18" transform="rotate(-14 56 73)" fill="url(#${u}p)"/><ellipse cx="104" cy="73" rx="14.5" ry="18" transform="rotate(14 104 73)" fill="url(#${u}p)"/>
+${eye(57)}${eye(103)}${brow}
+<ellipse cx="43" cy="93" rx="8.5" ry="5.2" fill="#F78F8F" opacity=".55"/><ellipse cx="117" cy="93" rx="8.5" ry="5.2" fill="#F78F8F" opacity=".55"/>
+<path d="M73.5 84 Q80 80.5 86.5 84 Q86.5 91.5 80 93 Q73.5 91.5 73.5 84Z" fill="#3b2517"/><ellipse cx="77.6" cy="84.2" rx="2.2" ry="1.2" fill="#fff" opacity=".7"/>
+${mouth}${extra}</svg>`;
+}
+const CH={
+ hajun:{n:'하준',bg:'#FFD9A8',bg2:'#FFF0D9',skin:'#F6CFA8',sh:'#E9B58B',hair:'#2B2118',hi:'#6a5240'},
+ seoa:{n:'서아',bg:'#BFE0FF',bg2:'#E8F4FF',skin:'#F8D6BA',sh:'#EDBB98',hair:'#241B1A',hi:'#5b4a48'},
+ doyun:{n:'도윤',bg:'#C6F0CF',bg2:'#EBFAEE',skin:'#EDBD94',sh:'#DDA578',hair:'#6B4423',hi:'#9a6a3e'},
+ rina:{n:'리나',bg:'#FFD1DC',bg2:'#FFEEF2',skin:'#F6D2B4',sh:'#EBB896',hair:'#3A2418',hi:'#6e4a3a'},
+ mom:{n:'엄마',bg:'#FDE2C4',bg2:'#FFF3E4',skin:'#F3CBA6',sh:'#E3B18A',hair:'#2E1F1A',hi:'#5c463c'},
+ teacher:{n:'담임 선생님',bg:'#E1D3FA',bg2:'#F5EFFF',skin:'#F4CBA6',sh:'#E6B38C',hair:'#3A2A22',hi:'#6b5446'}};
+function avatar(id,sz=38){
+  const c=CH[id];if(!c)return '';
+  const out={
+   hajun:`<path d="M5 66 Q7 46 32 45 Q57 46 59 66Z" fill="#F97316"/><path d="M19 48 Q32 57 45 48" stroke="#EA580C" stroke-width="4" fill="none" stroke-linecap="round"/><path d="M28 53 v8M36 53 v8" stroke="#fff" stroke-width="1.5" stroke-linecap="round"/>`,
+   seoa:`<path d="M5 66 Q7 46 32 45 Q57 46 59 66Z" fill="#60A5FA"/><path d="M24 46 L32 55 L40 46 L37 45 L32 50 L27 45Z" fill="#fff"/><circle cx="32" cy="60" r="1.2" fill="#fff"/>`,
+   doyun:`<path d="M5 66 Q7 46 32 45 Q57 46 59 66Z" fill="#22C55E"/><path d="M32 49 V66" stroke="#15803d" stroke-width="1.6"/><path d="M22 46 L32 52 L42 46" stroke="#15803d" stroke-width="2.4" fill="none" stroke-linejoin="round"/>`,
+   rina:`<path d="M5 66 Q7 46 32 45 Q57 46 59 66Z" fill="#F472B6"/><path d="M22 47 Q32 54 42 47" stroke="#fff" stroke-width="2.4" fill="none" stroke-linecap="round"/><circle cx="32" cy="59" r="2.2" fill="#FEE500"/>`,
+   mom:`<path d="M5 66 Q7 46 32 45 Q57 46 59 66Z" fill="#FB923C"/><path d="M26 46 L32 62 L38 46" fill="#FFF7ED"/><circle cx="32" cy="50" r="1.6" fill="#FEE500"/>`,
+   teacher:`<path d="M5 66 Q7 46 32 45 Q57 46 59 66Z" fill="#A78BFA"/><path d="M24 46 Q32 58 40 46" stroke="#7C3AED" stroke-width="2.6" fill="none" stroke-linecap="round"/><circle cx="32" cy="57" r="1.6" fill="#FEE500"/>`}[id];
+  const back={
+   hajun:'',
+   seoa:`<path d="M13 30 C12 11 22 6 32 6 C42 6 52 11 51 30 C51 41 49 47 44 49 L20 49 C15 47 13 41 13 30Z" fill="${c.hair}"/>`,
+   doyun:'',
+   mom:`<path d="M12 32 C11 12 22 6.5 32 6.5 C42 6.5 53 12 52 32 C53 44 50 52 46 55 L18 55 C14 52 11 44 12 32Z" fill="${c.hair}"/>`,
+   rina:`<path d="M44 18 C58 20 60 40 52 54 C50 44 48 34 42 26Z" fill="${c.hair}"/><circle cx="45" cy="19" r="3.2" fill="#FEE500"/>`,
+   teacher:`<circle cx="32" cy="8" r="7" fill="${c.hair}"/><path d="M27 6 Q32 3 37 6" stroke="${c.hi}" stroke-width="1.2" fill="none" stroke-linecap="round"/><rect x="28" y="12" width="8" height="2.6" rx="1.3" fill="#FEE500"/>`}[id];
+  const front={
+   hajun:`<path d="M16.5 31 C15 14 25 8.5 33 8.5 C43 8.5 49.5 15 47.5 31 C46 24 42 18.5 34 18.5 C29 22 21 21 16.5 31Z" fill="${c.hair}"/><path d="M23 13.5 Q28 10.6 34 11.4" stroke="${c.hi}" stroke-width="1.3" fill="none" stroke-linecap="round"/>`,
+   seoa:`<path d="M16.5 30 C16 14 24 9 32 9 C40 9 48 14 47.5 30 C45 23 40 18.8 32 19.6 C24 18.8 19 23 16.5 30Z" fill="${c.hair}"/><path d="M23 12.8 Q28 10.2 34 10.8" stroke="${c.hi}" stroke-width="1.3" fill="none" stroke-linecap="round"/><path d="M43 14 l5 -2.6 l0 7z M43 14 l-5 -2.6 l0 7z" fill="#EF4444"/><circle cx="43" cy="14" r="1.8" fill="#DC2626"/>`,
+   doyun:`<path d="M16.5 31 L16 13 L23 20 L26 8 L32 18 L39 7.5 L41 18.5 L48 13 L47.5 31 C45 24 40 19.5 32 20.4 C25 19.5 19.5 24 16.5 31Z" fill="${c.hair}"/><path d="M27 12 L28.5 16" stroke="${c.hi}" stroke-width="1.2" stroke-linecap="round"/>`,
+   mom:`<path d="M16.5 32 C15.5 14 25 9.5 33 9.5 C41 9.5 48.5 15 47.5 32 C46 24 42 19 36 18.5 C30 22 22 22 16.5 32Z" fill="${c.hair}"/><path d="M25 13 Q30 10.4 36 11" stroke="${c.hi}" stroke-width="1.3" fill="none" stroke-linecap="round"/>`,
+   rina:`<path d="M16.5 31 C15.5 14 24 9.5 32 9.5 C40 9.5 48.5 14 47.5 31 C44 22 38 20 30 21.5 C24 21 19 25 16.5 31Z" fill="${c.hair}"/><path d="M22 13.5 Q28 10.6 35 11" stroke="${c.hi}" stroke-width="1.3" fill="none" stroke-linecap="round"/>`,
+   teacher:`<path d="M16.5 31 C15.5 15 24 10 32 10 C40 10 48.5 15 47.5 31 C45 24 40 19 32 19.6 C24 19 19 24 16.5 31Z" fill="${c.hair}"/><path d="M22 14 Q28 11 35 11.6" stroke="${c.hi}" stroke-width="1.3" fill="none" stroke-linecap="round"/>`}[id];
+  const glasses=id==='teacher'?'<g fill="#ffffff55" stroke="#6B4A3A" stroke-width="1.4"><circle cx="26.3" cy="32.5" r="4.7"/><circle cx="37.7" cy="32.5" r="4.7"/><path d="M31 32.2 h2"/></g>':'';
+  const freckle=id==='doyun'?'<g fill="#B07a50"><circle cx="22.8" cy="36.6" r=".7"/><circle cx="24.8" cy="38" r=".7"/><circle cx="41.2" cy="36.6" r=".7"/><circle cx="39.2" cy="38" r=".7"/></g>':'';
+  const mouth=id==='doyun'?`<path d="M27 37.2 Q32 44.4 37 37.2Z" fill="#7a2e2e"/><path d="M28.4 37.4 H35.6 V38.8 Q32 39.8 28.4 38.8Z" fill="#fff"/>`:`<path d="M28 38.2 Q32 42 36 38.2" stroke="#8a3f33" stroke-width="1.7" fill="none" stroke-linecap="round"/>`;
+  return `<svg class="av" viewBox="0 0 64 64" width="${sz}" height="${sz}" aria-hidden="true"><rect width="64" height="64" fill="${c.bg}"/><circle cx="32" cy="30" r="26" fill="${c.bg2}"/>${out}${back}<rect x="28.2" y="39" width="7.6" height="9" rx="3" fill="${c.sh}"/><ellipse cx="17.4" cy="32" rx="2.7" ry="3.6" fill="${c.skin}"/><ellipse cx="46.6" cy="32" rx="2.7" ry="3.6" fill="${c.skin}"/><ellipse cx="32" cy="31" rx="14.6" ry="15.6" fill="${c.skin}"/>${front}<path d="M22.6 26.6 Q26.3 24.8 29.6 26.6M34.4 26.6 Q37.7 24.8 41.4 26.6" stroke="${c.hair}" stroke-width="1.4" fill="none" stroke-linecap="round"/><ellipse cx="26.3" cy="32.5" rx="2.5" ry="3.1" fill="#2b2118"/><ellipse cx="37.7" cy="32.5" rx="2.5" ry="3.1" fill="#2b2118"/><circle cx="27.2" cy="31.3" r=".95" fill="#fff"/><circle cx="38.6" cy="31.3" r=".95" fill="#fff"/>${glasses}${freckle}<ellipse cx="22.2" cy="37.6" rx="3.1" ry="1.9" fill="#F4A39A" opacity=".6"/><ellipse cx="41.8" cy="37.6" rx="3.1" ry="1.9" fill="#F4A39A" opacity=".6"/>${mouth}</svg>`;
+}
+const HEART='<svg viewBox="0 0 24 24"><path d="M12 21s-7.5-4.6-9.5-9.2C1 8 3.2 4.5 6.7 4.5c2 0 3.7 1.1 5.3 3 1.6-1.9 3.3-3 5.3-3 3.5 0 5.7 3.5 4.2 7.3C19.5 16.4 12 21 12 21z"/></svg>';
+
+/* ---------- 소리 ---------- */
+let AC=null;
+function tone(seq){if(!S.sound)return;try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();let t=AC.currentTime;seq.forEach(([f,d])=>{const o=AC.createOscillator(),g=AC.createGain();o.type='sine';o.frequency.value=f;g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.06,t+.01);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(g);g.connect(AC.destination);o.start(t);o.stop(t+d+.02);t+=d*.8})}catch(e){}}
+const SND={pop:[[880,.08],[1175,.1]],ok:[[660,.1],[880,.1],[1320,.16]],bad:[[260,.18],[196,.24]],star:[[784,.1],[988,.1],[1175,.1],[1568,.22]]};
+const beep=k=>tone(SND[k]);
+
+/* ---------- 이야기 자료 ---------- */
+const m=(who,ko,zh,en)=>({k:'m',who,ko,zh,en});
+const sys=(ko,zh,en)=>({k:'sys',ko,zh,en});
+const card=(who,title,items,zh,en)=>({k:'card',who,title,items,zh,en});
+const tp=(ko,zh,en)=>({ko,zh,en});
+const c=(s,ko,zh,en,why,wz,we)=>({s,ko,zh,en,why,wz,we});
+const ask=(to,q,tip,choices)=>({k:'ask',to,q,tip,choices});
+const bld=(to,q,tip,tokens,extra,zh,en,why,wz,we)=>({k:'build',to,q,tip,tokens,extra,zh,en,why,wz,we});
+
+const EPS=[
+{title:'첫 알림',sub:'인사하고 나를 소개해요',subz:'打招呼，介绍自己',sube:'Say hello and introduce yourself',chat:'4학년 2반 ✨',members:5,t0:20*60+40,
+ stickers:[['👋','첫인사'],['🌸','환영 꽃']],bonus:['🏅','인사왕'],
+ end:{hi:tp('{name} 덕분에 단톡방 분위기가 따뜻해졌어요!','多亏{name}，群聊气氛变得很温暖！','Thanks to {name}, the group chat already feels warm!')},
+ script:[
+ sys('선생님이 {name}님을 초대했어요.','老师邀请了{name}。','The teacher invited {name}.'),
+ sys('4학년 2반 단톡방에 들어왔어요.','你进入了四年二班的群聊。','You joined the 4th-grade class 2 group chat.'),
+ m('teacher','{name} 학생, 4학년 2반에 온 걸 환영해요! 🌸','{name}同学，欢迎来到四年二班！🌸','{name}, welcome to class 4-2! 🌸'),
+ m('teacher','친구들에게 인사해 볼까요?','和同学们打个招呼吧？','Shall we say hello to your classmates?'),
+ ask('class','선생님이 친구들에게 인사하라고 해요.',tp('처음 만났을 때 하는 인사를 골라요. 헤어질 때 하는 말은 아니에요!','选初次见面时说的问候语。告别的话可不对哦！','Pick a greeting for meeting someone — not a goodbye!'),[
+  c(2,"안녕하세요! 저는 {name}{ny}. 만나서 반가워요.","大家好！我是{name}。很高兴认识你们。","Hello! I'm {name}. Nice to meet you."),
+  c(1,"얘들아, 안녕! 나는 {name}. 만나서 반가워.","大家好！我是{name}。很高兴认识你们。","Hi guys! I'm {name}. Nice to meet you.","친구들에게는 괜찮아요. 하지만 선생님도 보는 단톡방에서는 ‘안녕하세요’로 인사하면 더 좋아요.","对朋友可以。但老师也在的群里，说“안녕하세요”更好。","Fine for friends, but in a chat the teacher sees, “안녕하세요” is better."),
+  c(0,"안녕히 계세요! 저는 {name}{ny}. 또 만나요.","再见！我是{name}。下次见。","Goodbye! I'm {name}. See you again.","‘안녕히 계세요’, ‘또 만나요’는 헤어질 때 하는 말이에요. 처음 만나면 ‘안녕하세요’라고 해요.","“안녕히 계세요”“또 만나요”是告别时说的。初次见面要说“안녕하세요”。","“안녕히 계세요” and “또 만나요” are goodbyes. When you meet, say “안녕하세요”.")]),
+ m('hajun','{name}! 안녕! 나는 하준이야 😆','{name}！你好！我是하준 😆','Hi {name}! I\'m Hajun 😆'),
+ m('hajun','어느 나라에서 왔어?','你是从哪个国家来的？','Which country are you from?'),
+ ask('hajun','하준이 어느 나라에서 왔는지 물어봐요.',tp('‘~에서 왔어요’는 어디에서 왔는지 말할 때 써요.','“~에서 왔어요”用来说从哪里来。','“~에서 왔어요” tells where you came from.'),[
+  c(2,"저는 {c}에서 왔어요. 반가워요!","我是从{c}来的。很高兴认识你！","I'm from {c}. Nice to meet you!"),
+  c(1,"저는 {cy}. 정말 반가워요!","我是{c}。很高兴认识你！","I am {c}. Nice to meet you!","‘저는 (나라)예요’는 내가 그 나라라는 뜻처럼 들려요. ‘~에서 왔어요’가 더 자연스러워요.","“저는 (国家)예요”听起来像“我就是那个国家”。说“~에서 왔어요”更自然。","“저는 (country)예요” sounds like “I am that country.” “~에서 왔어요” is more natural."),
+  c(0,"저는 {c}에 가요. 반가워요!","我去{c}。很高兴认识你！","I'm going to {c}. Nice to meet you!","‘가요’는 가는 중이라는 뜻이에요. 어디에서 왔는지 말할 때는 ‘왔어요’라고 해요.","“가요”是“去”的意思。说从哪里来要用“왔어요”。","“가요” means go. To say where you came from, use “왔어요”.")]),
+ m('hajun','아, 그렇구나! 나중에 이야기 더 해 줘 😊','啊，原来如此！以后多给我讲讲吧 😊','Oh, I see! Tell me more sometime 😊'),
+ m('seoa','안녕하세요…','你好……','Hello…'),
+ m('seoa','저는 서아예요. 같은 반이에요.','我是서아。我们是同班同学。','I\'m Seoa. We\'re in the same class.'),
+ ask('seoa','서아가 조용히 인사했어요. 이름을 부르며 답해요.',tp('친구 이름 뒤에 ‘아/야’를 붙여서 불러요. 서아야!','叫朋友的名字时，在后面加“아/야”。서아야！','Add “아/야” after a friend\'s name to call them. 서아야!'),[
+  c(2,"서아야, 안녕! 만나서 반가워.","서아，你好！很高兴见到你。","Hi, Seoa! Nice to meet you."),
+  c(1,"서아야, 안녕하세요. 반가워요.","서아，您好。很高兴见到您。","Hello, Seoa. Nice to meet you.","서아가 존댓말을 썼으니 괜찮아요. 하지만 친구에게는 ‘안녕! 반가워’가 더 편해요.","서아用了敬语，所以可以。但对朋友说“안녕！반가워”更轻松。","Seoa was polite, so it's okay, but “안녕! 반가워” is friendlier for a classmate."),
+  c(0,"서아 선생님, 안녕하세요. 반가워요.","서아老师，您好。很高兴见到您。","Hello, Teacher Seoa. Nice to meet you.","‘선생님’은 가르치는 분을 부르는 말이에요. 친구는 ‘서아야’라고 불러요.","“선생님”是称呼老师的。称呼朋友要说“서아야”。","“선생님” is for teachers. Call a friend “서아야”.")]),
+ m('seoa','네… 잘 부탁해요.','嗯……请多关照。','Yes… please take care of me.'),
+ m('teacher','오늘은 여기까지! 내일 학교에서 만나요. 잘 자요 🌙','今天就到这里！明天学校见。晚安 🌙','That\'s all for today! See you at school tomorrow. Good night 🌙'),
+ ask('teacher','선생님이 밤 인사를 해요.',tp('선생님께는 ‘네’와 ‘요/습니다’로 말해요. 자기 전 인사는 ‘안녕히 주무세요’.','对老师要说“네”，结尾用“요/습니다”。睡前问候是“안녕히 주무세요”。','To a teacher, say “네” and end with “요/습니다”. The bedtime greeting is “안녕히 주무세요”.'),[
+  c(2,"네, 알겠어요. 안녕히 주무세요!","好的，知道了。晚安！","Yes, okay. Good night!"),
+  c(1,"네, 알겠어요. 선생님도 잘 자요!","好的，知道了。老师也晚安！","Yes, okay. Sleep well too, teacher!","괜찮아요! 하지만 선생님께는 ‘잘 자요’보다 ‘안녕히 주무세요’가 더 높이는 말이에요.","可以！但对老师说“안녕히 주무세요”比“잘 자요”更尊敬。","Okay! But “안녕히 주무세요” is more respectful than “잘 자요” for a teacher."),
+  c(0,"응, 알았어. 선생님도 잘 자!","嗯，知道了。老师也晚安！","Yeah, got it. Night, teacher!","선생님께 ‘응’, ‘알았어’, ‘잘 자’는 반말이에요. ‘네’와 ‘안녕히 주무세요’를 써요.","对老师说“응”“알았어”“잘 자”是平语。要用“네”和“안녕히 주무세요”。","“응”, “알았어”, “잘 자” are casual. To a teacher use “네” and “안녕히 주무세요”.")]),
+ m('hajun','내일 같이 급식 먹자! 안녕~ 👋','明天一起吃午饭吧！拜拜~ 👋','Let\'s eat lunch together tomorrow! Bye~ 👋'),
+ sys('오늘의 대화가 끝났어요.','今天的聊天结束了。','Today\'s chat is over.')]},
+
+{title:'숙제가 뭐예요?',sub:'알림장을 읽고 부탁해요',subz:'读联络簿，请求帮助',sube:'Read the notice and ask for help',chat:'4학년 2반 ✨',members:5,t0:19*60+2,
+ stickers:[['📒','알림장'],['✏️','연필']],bonus:['🥇','알림장왕'],
+ end:{hi:tp('준비물도, 부탁도, 고맙다는 말도 아주 잘했어요!','准备物、请求、道谢都做得非常好！','Great job with supplies, asking for help and saying thanks!')},
+ script:[
+ sys('저녁 7시 · 4학년 2반 단톡방','晚上7点 · 四年二班群聊','7 p.m. · Class 4-2 group chat'),
+ m('teacher','오늘의 알림장이에요. 꼼꼼히 읽어 보세요!','这是今天的联络簿。请仔细阅读！','Here\'s today\'s notice. Please read it carefully!'),
+ card('teacher','📌 알림장',['내일 준비물: 연필, 공책, 색연필','숙제: 국어 책 10쪽 읽기','내일까지 해 오세요.'],'联络簿：明天的准备物：铅笔、笔记本、彩色铅笔 / 作业：读语文书10页 / 请在明天之前完成。','Notice: Bring tomorrow: pencil, notebook, colored pencils / Homework: read 10 pages of the Korean book / Finish by tomorrow.'),
+ m('hajun','알림장이다! 내일 뭐 가져가야 해?','联络簿来了！明天要带什么？','The notice! What should we bring tomorrow?'),
+ ask('hajun','알림장을 보고 준비물을 알려 줘요.',tp('‘준비물’은 학교에 가져가는 물건이에요. 숙제와 달라요!','“준비물”是带去学校的东西，和作业不一样！','“준비물” means things to bring to school — not homework!'),[
+  c(2,"연필이랑 공책이랑 색연필이 필요해.","需要铅笔、笔记本和彩色铅笔。","We need a pencil, a notebook and colored pencils."),
+  c(1,"연필이랑 공책이 필요해. 그게 다야.","需要铅笔和笔记本。就这些。","We need a pencil and a notebook. That's all.","색연필이 빠졌어요! 알림장을 끝까지 읽어요.","漏了彩色铅笔！要把联络簿读完。","You missed the colored pencils! Read the notice to the end."),
+  c(0,"국어 책 10쪽을 읽어 가야 해.","要读语文书10页。","We have to read 10 pages of the Korean book.","그건 숙제예요. ‘준비물’은 학교에 가져갈 물건이에요.","那是作业。“准备物”是要带去学校的东西。","That's homework. “준비물” are things to bring to school.")]),
+ m('hajun','고마워! 근데 숙제가 뭐였지? 잘 안 보여…','谢谢！不过作业是什么来着？看不清……','Thanks! But what was the homework? I can\'t see it…'),
+ sys('{name}도 숙제 내용이 잘 이해되지 않아요. 하준이에게 물어봐요.','{name}也不太明白作业内容。问问하준吧。','{name} isn\'t sure about the homework either. Ask Hajun.'),
+ ask('hajun','숙제를 잘 모르겠어요. 하준이에게 부탁해요.',tp('부탁할 때는 ‘~해 줄래?’가 부드러워요.','请求别人时，“~해 줄래？”更温和。','When asking a favor, “~해 줄래?” sounds soft and kind.'),[
+  c(2,"하준아, 숙제가 뭐야? 알려 줄래?","하준，作业是什么？能告诉我吗？","Hajun, what's the homework? Could you tell me?"),
+  c(1,"하준아, 숙제가 뭐야? 빨리 알려 줘!","하준，作业是什么？快告诉我！","Hajun, what's the homework? Tell me quick!","괜찮아요! 하지만 ‘빨리 알려 줘’는 재촉하는 것처럼 들려요. ‘알려 줄래?’가 더 부드러워요.","可以！但“빨리 알려 줘”听起来像在催。“알려 줄래？”更温和。","Okay! But “빨리 알려 줘” sounds pushy. “알려 줄래?” is softer."),
+  c(0,"하준아, 숙제가 뭔지 나는 몰라.","하준，我不知道作业是什么。","Hajun, I don't know what the homework is.","‘몰라’만 말하면 도와 달라는 뜻이 전해지지 않아요. ‘알려 줄래?’처럼 부탁해요.","只说“몰라”，对方不知道你想请他帮忙。要像“알려 줄래？”这样请求。","Just saying you don't know doesn't ask for help. Ask like “알려 줄래?”.")]),
+ m('hajun','국어 책 10쪽 읽기야! 내일까지 해야 해.','读语文书10页！明天之前要完成。','Read 10 pages of the Korean book! It\'s due tomorrow.'),
+ ask('hajun','하준이 숙제를 알려 줬어요. 어떻게 말할까요?',tp('도움을 받으면 ‘고마워’라고 말해요.','得到帮助要说“고마워”。','When someone helps you, say “고마워”.'),[
+  c(2,"고마워! 덕분에 알았어.","谢谢！多亏你我知道了。","Thanks! I get it now, thanks to you."),
+  c(1,"알았어! 이제 할게.","知道了！我现在就做。","Got it! I'll do it now.","알았다는 대답은 좋아요. 도움을 받았으니 ‘고마워’도 함께 말하면 더 좋아요.","回答“知道了”很好。得到了帮助，再加上“고마워”会更好。","Good answer. Since he helped, adding “고마워” is even better."),
+  c(0,"미안해! 덕분에 알았어.","对不起！多亏你我知道了。","Sorry! I get it now, thanks to you.","‘미안해’는 잘못했을 때 해요. 도움을 받았을 때는 ‘고마워’라고 해요.","“미안해”是做错事时说的。得到帮助时要说“고마워”。","“미안해” is for when you did wrong. For help, say “고마워”.")]),
+ m('doyun','숙제 안 하면 선생님한테 혼난다ㅋㅋ','不做作业会被老师批评哦，哈哈','You\'ll get scolded if you skip homework lol'),
+ ask('doyun','도윤이 장난으로 말했어요.',tp('ㅋㅋ는 웃는 소리예요. 도윤이는 장난이에요. 같이 웃어도 좋아요!','ㅋㅋ是笑声。도윤在开玩笑，你也可以一起笑！','ㅋㅋ means laughing. Doyun is joking — you can laugh along!'),[
+  c(2,"ㅋㅋ 그래서 지금 할 거야!","哈哈，所以我现在就做！","Haha, that's why I'll do it now!"),
+  c(1,"아니야, 선생님은 안 혼내셔.","不会的，老师不会批评。","No, the teacher won't scold us.","나쁘지 않아요. 하지만 장난에는 ‘ㅋㅋ’로 같이 웃으면 분위기가 더 좋아요.","不差。但开玩笑时用“ㅋㅋ”一起笑，气氛会更好。","Not bad. But laughing along with “ㅋㅋ” makes it nicer."),
+  c(0,"도윤이 너 진짜 나빠!","도윤你真坏！","Doyun, you're so mean!","도윤이는 장난으로 말했어요. 화를 내면 분위기가 어색해져요.","도윤只是开玩笑。生气会让气氛变得尴尬。","Doyun was joking. Getting angry makes it awkward.")]),
+ m('teacher','{name} 학생, 알림장 확인했나요?','{name}同学，联络簿看了吗？','{name}, did you check the notice?'),
+ ask('teacher','선생님이 알림장을 확인했는지 물어봐요.',tp('선생님께는 ‘네’로 대답하고 ‘요’나 ‘습니다’로 끝내요.','对老师回答“네”，结尾用“요”或“습니다”。','Answer a teacher with “네” and end with “요” or “습니다”.'),[
+  c(2,"네, 확인했어요. 감사합니다.","是的，我看了。谢谢您。","Yes, I checked it. Thank you."),
+  c(1,"네, 확인했어요. 고마워요.","是的，我看了。谢谢。","Yes, I checked it. Thanks.","좋아요! 선생님께는 ‘고마워요’보다 ‘감사합니다’가 더 높이는 말이에요.","不错！对老师说“감사합니다”比“고마워요”更尊敬。","Good! “감사합니다” is more respectful than “고마워요”."),
+  c(0,"응, 확인했어. 고마워.","嗯，看了。谢啦。","Yeah, checked. Thanks.","선생님께 ‘응’과 ‘~했어’는 반말이에요. ‘네’와 ‘~했어요’를 써요.","对老师说“응”和“~했어”是平语。要用“네”和“~했어요”。","“응” and “~했어” are casual. Use “네” and “~했어요”.")]),
+ m('teacher','잘했어요! 내일 만나요 😊','很好！明天见 😊','Well done! See you tomorrow 😊'),
+ sys('오늘의 대화가 끝났어요.','今天的聊天结束了。','Today\'s chat is over.')]},
+
+{title:'같이 먹을래?',sub:'급식 이야기를 하고 같이 먹어요',subz:'聊午饭，一起吃饭',sube:'Talk about lunch and eat together',chat:'4학년 2반 ✨',members:5,t0:11*60+50,
+ stickers:[['🍚','맛있는 밥'],['😋','냠냠']],bonus:['👑','급식 친구왕'],
+ end:{hi:tp('하준이와 서아와 함께 먹은 점심, 정말 맛있었죠?','和하준、서아一起吃的午饭，真好吃吧？','Lunch with Hajun and Seoa was delicious, wasn\'t it?')},
+ script:[
+ sys('점심시간 전 · 4학년 2반 단톡방','午饭前 · 四年二班群聊','Before lunch · Class 4-2 group chat'),
+ card('teacher','🍽️ 오늘의 급식',['비빔밥','계란국','배추김치','우유'],'今天的午饭：拌饭、鸡蛋汤、白菜泡菜、牛奶','Today\'s lunch: bibimbap, egg soup, napa cabbage kimchi, milk'),
+ m('hajun','오늘 급식 뭐야? 배고파 😭','今天午饭吃什么？好饿 😭','What\'s for lunch today? I\'m hungry 😭'),
+ ask('hajun','급식 메뉴를 알려 줘요.',tp('급식 카드를 다시 봐요. 먹는 음식을 말해요.','再看看午饭卡片，说出要吃的食物。','Look at the lunch card again and name the food.'),[
+  c(2,"비빔밥이랑 계란국이야. 김치랑 우유도 있어.","有拌饭和鸡蛋汤。还有泡菜和牛奶。","Bibimbap and egg soup. Kimchi and milk too."),
+  c(1,"비빔밥이랑 계란국이야. 맛있겠다!","有拌饭和鸡蛋汤。看起来很好吃！","Bibimbap and egg soup. Sounds yummy!","맞아요! 김치와 우유도 있다고 알려 주면 더 정확해요.","没错！再告诉他还有泡菜和牛奶会更准确。","Right! Mentioning kimchi and milk too is more complete."),
+  c(0,"급식은 열두 시에 먹어. 조금만 참아!","十二点吃午饭。再忍一下！","Lunch is at twelve. Hang in there!","하준이는 ‘뭐야?’라고 메뉴를 물었어요. 시간이 아니라 메뉴를 말해요.","하준问的是菜单。要回答菜单，不是时间。","Hajun asked what's for lunch. Answer with the menu, not the time.")]),
+ m('seoa','저는 김치를 안 좋아해요… 매워서요.','我不喜欢泡菜……太辣了。','I don\'t like kimchi… it\'s too spicy.'),
+ m('seoa','계란국은 좋아해요. {name}은 계란국 좋아해요?','我喜欢鸡蛋汤。你喜欢鸡蛋汤吗？','I like egg soup. Do you like egg soup?'),
+ ask('seoa','서아가 계란국을 좋아하는지 물어봐요.',tp('‘좋아해요’는 ‘~을/를’ 뒤에, ‘좋아요’는 ‘~이/가’ 뒤에 써요.','“좋아해요”用在“~을/를”后面，“좋아요”用在“~이/가”后面。','“좋아해요” goes with “~을/를”; “좋아요” goes with “~이/가”.'),[
+  c(2,"응, 나는 계란국을 좋아해. 서아는?","嗯，我喜欢鸡蛋汤。서아呢？","Yeah, I like egg soup. How about you, Seoa?"),
+  c(1,"응, 나도 계란국을 좋아해. 맛있어!","嗯，我也喜欢鸡蛋汤。很好吃！","Yeah, I like egg soup too. It's tasty!","맞게 말했어요! 서아에게 ‘서아는?’ 하고 물어보면 대화가 더 이어져요.","说得对！再问一句“서아는？”，对话会更长。","Correct! Asking “서아는?” keeps the talk going."),
+  c(0,"응, 나는 계란국을 좋아요. 서아는?","嗯，我喜欢鸡蛋汤。서아呢？","Yeah, I like egg soup. And you?","‘계란국을’ 뒤에는 ‘좋아해요’를 써요. ‘좋아요’는 ‘계란국이 좋아요’처럼 ‘이/가’와 써요.","在“계란국을”后面要用“좋아해요”。“좋아요”要和“이/가”一起用。","After “계란국을” use “좋아해요”. “좋아요” goes with “이/가”.")]),
+ m('seoa','저도 계란국 좋아해요! 😊','我也喜欢鸡蛋汤！😊','I like egg soup too! 😊'),
+ m('hajun','우리 점심 같이 먹을래?','我们一起吃午饭好吗？','Wanna eat lunch together?'),
+ ask('hajun','하준이 같이 먹자고 해요.',tp('‘~을래?’ 하고 물으면 ‘좋아! 같이 먹자.’처럼 대답해요.','对方问“~을래？”，可以回答“좋아！같이 먹자。”','When asked “~을래?”, answer like “좋아! 같이 먹자.”'),[
+  c(2,"좋아! 같이 먹자.","好啊！一起吃吧。","Sure! Let's eat together."),
+  c(1,"네, 같이 먹어요.","好的，一起吃吧。","Yes, let's eat together.","좋은 대답이에요! 친구에게는 ‘좋아!’처럼 편하게 말해도 돼요.","很好的回答！对朋友可以轻松地说“좋아！”。","Good answer! With friends you can just say “좋아!”."),
+  c(0,"싫어. 혼자 먹을래.","不要。我想一个人吃。","No. I'll eat alone.","같이 먹고 싶을 때는 ‘좋아!’라고 말해요. ‘싫어’는 하준이 마음이 상할 수 있어요.","想一起吃就说“좋아！”。“싫어”可能会让하준难过。","To accept, say “좋아!”. “싫어” may hurt Hajun.")]),
+ m('seoa','저도… 같이 먹어도 돼요?','我也……可以一起吃吗？','Can I… eat with you too?'),
+ ask('seoa','서아가 같이 먹어도 되는지 물어봐요.',tp('‘~도 돼요?’는 허락을 묻는 말이에요. 좋을 때는 ‘그럼!’이라고 해요.','“~도 돼요？”是征求许可。同意时说“그럼！”。','“~도 돼요?” asks permission. To say yes, say “그럼!”.'),[
+  c(2,"그럼! 같이 먹자. 여기 앉아.","当然！一起吃吧。坐这里。","Of course! Let's eat. Sit here."),
+  c(1,"응, 돼. 아무 데나 앉아.","嗯，可以。随便坐。","Yeah, fine. Sit anywhere.","허락은 했지만 조금 차갑게 들려요. ‘그럼! 여기 앉아’처럼 따뜻하게 말해요.","同意了，但听起来有点冷淡。像“그럼！여기 앉아”这样温暖地说。","You said yes, but it sounds cold. Try a warm “그럼! 여기 앉아”."),
+  c(0,"아니요. 다른 데 앉아.","不行。坐别的地方。","No. Sit somewhere else.","‘~도 돼요?’에 ‘아니요’는 ‘안 돼요’라는 뜻이에요. 서아가 마음이 상할 수 있어요.","对“~도 돼요？”回答“아니요”就是“不行”。서아可能会难过。","“아니요” to “~도 돼요?” means no. Seoa may feel hurt.")]),
+ m('seoa','고마워요! 😊','谢谢！😊','Thank you! 😊'),
+ sys('점심시간이 끝났어요.','午饭时间结束了。','Lunch time is over.'),
+ m('teacher','점심 맛있게 먹었나요?','午饭吃得好吗？','Did you enjoy your lunch?'),
+ ask('teacher','점심을 다 먹었어요. 선생님께 대답해요.',tp('밥을 먹은 뒤에는 ‘잘 먹었습니다’라고 인사해요.','吃完饭后要说“잘 먹었습니다”。','After eating, we say “잘 먹었습니다”.'),[
+  c(2,"네, 잘 먹었습니다. 감사합니다.","是的，我吃得很好。谢谢。","Yes, I ate well. Thank you."),
+  c(1,"네, 맛있었어요. 감사합니다.","是的，很好吃。谢谢。","Yes, it was tasty. Thank you.","좋아요! 밥을 먹은 뒤에 ‘잘 먹었습니다’라고 하는 것도 한국의 예절이에요.","不错！吃完饭说“잘 먹었습니다”也是韩国的礼貌。","Good! Saying “잘 먹었습니다” after eating is Korean manners."),
+  c(0,"네, 맛있게 드세요. 감사합니다.","好的，请慢用。谢谢。","Yes, enjoy your meal. Thank you.","‘맛있게 드세요’는 먹기 전에 상대에게 하는 말이에요. 다 먹은 뒤에는 ‘잘 먹었습니다’라고 해요.","“맛있게 드세요”是吃饭前对别人说的。吃完后要说“잘 먹었습니다”。","“맛있게 드세요” is said before a meal. After, say “잘 먹었습니다”.")]),
+ m('teacher','다행이네요! 오후 수업도 힘내요 💪','那就好！下午的课也加油 💪','Glad to hear it! Do your best this afternoon 💪'),
+ m('hajun','{name}, 내일도 같이 먹자! 😆','{name}，明天也一起吃吧！😆','{name}, let\'s eat together tomorrow too! 😆'),
+ sys('오늘의 대화가 끝났어요.','今天的聊天结束了。','Today\'s chat is over.')]},
+
+{title:'도서관 앞에서 만나',sub:'약속을 정하고 자리를 알려 줘요',subz:'约定时间，说明位置',sube:'Make plans and explain where things are',chat:'4학년 2반 ✨',members:5,t0:13*60+20,
+ stickers:[['📍','약속 장소'],['🛝','놀이터']],bonus:['⏰','약속왕'],
+ end:{hi:tp('시간도 장소도 척척! 약속을 정말 잘 지켰어요.','时间和地点都清清楚楚！你真会守约。','Time and place, all clear! You kept your plans really well.')},
+ script:[
+ sys('수업이 끝난 뒤 · 4학년 2반 단톡방','放学后 · 四年二班群聊','After school · Class 4-2 group chat'),
+ m('hajun','{name}! 오늘 학교 끝나고 같이 놀래?','{name}！今天放学后一起玩吗？','{name}! Want to play together after school today?'),
+ ask('hajun','하준이 같이 놀자고 해요.',tp('같이 놀고 싶으면 대답하고, 몇 시에 만날지도 물어봐요.','想一起玩就回答，再问问几点见面。','Say yes, then ask what time to meet.'),[
+  c(2,"좋아! 몇 시에 만날까?","好啊！几点见面？","Sure! What time should we meet?"),
+  c(1,"좋아! 이따가 보자.","好啊！回头见。","Sure! See you later.","좋아요! 몇 시에 만날지 물어보면 약속을 정하기 쉬워요.","很好！问问几点见面，约定会更容易。","Good! Asking what time makes planning easier."),
+  c(0,"학교는 벌써 끝났어.","学校已经结束了。","School is already over.","하준은 같이 놀자고 물었어요. ‘좋아’나 ‘미안해’로 먼저 대답해요.","하준是在问要不要一起玩。先用“좋아”或“미안해”回答。","Hajun asked you to play. Answer “좋아” or “미안해” first.")]),
+ m('hajun','3시 어때? 도서관 앞에서 만나자!','三点怎么样？在图书馆前面见吧！','How about 3? Let\'s meet in front of the library!'),
+ card('hajun','📍 우리 약속',['시간: 오후 3시','장소: 도서관 앞'],'我们的约定：时间：下午3点 / 地点：图书馆前面','Our plan: Time: 3 p.m. / Place: in front of the library'),
+ m('doyun','나도 갈래! 근데 도서관이 어디야? 🤔','我也去！不过图书馆在哪儿？🤔','Me too! But where\'s the library? 🤔'),
+ ask('doyun','도윤이 도서관이 어디에 있는지 몰라요.',tp('‘앞, 옆, 뒤’ 같은 말로 자리를 자세히 알려 줘요.','用“前面、旁边、后面”这样的词说清楚位置。','Use words like 앞 (front), 옆 (next to), 뒤 (behind).'),[
+  c(2,"학교 정문 옆에 있어. 같이 가자!","在学校正门旁边。一起去吧！","It's next to the main gate. Let's go together!"),
+  c(1,"학교 안에 있어. 같이 가자!","在学校里面。一起去吧！","It's inside the school. Let's go together!","맞지만 학교는 넓어요. ‘정문 옆’처럼 자세히 알려 주면 찾기 쉬워요.","没错，但学校很大。像“正门旁边”这样说清楚更容易找到。","True, but the school is big. “Next to the main gate” is easier."),
+  c(0,"세 시에 있어. 같이 가자!","三点在。一起去吧！","It's at three. Let's go together!","‘어디야?’는 장소를 묻는 말이에요. 시간이 아니라 장소를 말해요.","“어디야？”是问地点的。要回答地点，不是时间。","“어디야?” asks where. Answer with a place, not a time.")]),
+ m('doyun','아하! 알겠어 👍','啊哈！知道了 👍','Aha! Got it 👍'),
+ sys('오후 3시 5분 · 도서관 앞','下午3点05分 · 图书馆前面','3:05 p.m. · In front of the library'),
+ m('hajun','{name}, 어디야? 나 벌써 도착했어!','{name}，你在哪儿？我已经到了！','{name}, where are you? I\'m already here!'),
+ ask('hajun','조금 늦었어요. 거의 다 왔어요.',tp('늦으면 먼저 ‘미안해’라고 하고, 언제 도착하는지 알려 줘요.','迟到了先说“미안해”，再告诉对方什么时候到。','If you\'re late, say “미안해” first and tell when you\'ll arrive.'),[
+  c(2,"미안해! 지금 가고 있어. 5분 뒤에 도착해.","对不起！我在路上。5分钟后到。","Sorry! I'm on my way. There in 5 minutes."),
+  c(1,"지금 가고 있어. 5분 뒤에 도착해.","我在路上。5分钟后到。","I'm on my way. There in 5 minutes.","좋아요. ‘미안해’를 먼저 말하면 기다린 친구 마음이 더 편해요.","不错。先说“미안해”，等你的朋友会更舒服。","Good. Saying “미안해” first makes your friend feel better."),
+  c(0,"미안해! 나도 방금 도착했어. 어디야?","对不起！我也刚到。你在哪儿？","Sorry! I just got here too. Where are you?","아직 도착하지 않았는데 도착했다고 하면 친구가 헷갈려요. 사실대로 말해요.","还没到却说到了，朋友会糊涂的。要说实话。","Saying you're there when you're not confuses him. Tell the truth.")]),
+ m('hajun','괜찮아! 천천히 와 😊','没关系！慢慢来 😊','No problem! Take your time 😊'),
+ sys('오후 5시 · 집에 왔어요','下午5点 · 回到家了','5 p.m. · Back home'),
+ m('teacher','여러분, 놀고 나서 집에 잘 들어갔나요? 손 씻는 것 잊지 마세요!','同学们，玩完后平安到家了吗？别忘了洗手哦！','Everyone, did you get home safely after playing? Don\'t forget to wash your hands!'),
+ ask('teacher','선생님이 집에 잘 갔는지 물어봐요.',tp('선생님께는 ‘네’로 대답하고 ‘요’로 끝내요.','对老师回答“네”，结尾用“요”。','Answer a teacher with “네” and end with “요”.'),[
+  c(2,"네, 집에 잘 왔어요. 손도 씻을게요!","是的，平安到家了。我也会洗手！","Yes, I got home safely. I'll wash my hands too!"),
+  c(1,"네, 집에 왔어요. 이제 쉴게요!","是的，到家了。现在休息！","Yes, I'm home. I'll rest now!","좋아요! 손을 씻으라는 말씀에도 대답하면 더 좋아요.","不错！再回应老师洗手的叮嘱会更好。","Good! Also answering the hand-washing reminder is better."),
+  c(0,"응, 집에 잘 왔어. 손도 씻을게!","嗯，平安到家了。我也会洗手！","Yeah, got home fine. I'll wash up!","선생님께 ‘응’과 ‘~어’는 반말이에요. ‘네’와 ‘~요’를 써요.","对老师说“응”和“~어”是平语。要用“네”和“~요”。","“응” and “~어” are casual. Use “네” and “~요”.")]),
+ m('doyun','오늘 진짜 재밌었다! 내일 또 놀자 ㅋㅋ','今天真好玩！明天再玩吧 哈哈','Today was so fun! Let\'s play again tomorrow lol'),
+ ask('doyun','도윤이 오늘 재밌었다고 해요.',tp('나도 즐거웠으면 ‘나도’라고 맞장구쳐요.','你也开心的话，就说“나도”附和他。','If you had fun too, agree with “나도”.'),[
+  c(2,"나도 재밌었어! 내일 또 놀자.","我也很开心！明天再玩吧。","I had fun too! Let's play again tomorrow."),
+  c(1,"응, 재밌었어. 잘 가!","嗯，很开心。拜拜！","Yeah, it was fun. Bye!","좋아요. ‘내일 또 놀자’처럼 맞장구치면 도윤이 더 기뻐해요.","不错。像“내일 또 놀자”这样附和，도윤会更高兴。","Good. Agreeing with “내일 또 놀자” makes Doyun happier."),
+  c(0,"내일은 수요일이야. 잘 가!","明天是星期三。拜拜！","Tomorrow is Wednesday. Bye!","도윤은 오늘이 재밌었다고 했어요. 요일 말고 내 마음을 말해 줘요.","도윤说今天很开心。不要说星期几，说说你的心情。","Doyun said today was fun. Share your feeling, not the day.")]),
+ sys('오늘의 대화가 끝났어요.','今天的聊天结束了。','Today\'s chat is over.')]},
+
+{title:'생일 축하해!',sub:'축하하고 고마운 마음을 전해요',subz:'祝贺和表达感谢',sube:'Celebrate and say thanks',chat:'4학년 2반 ✨',members:5,t0:8*60+10,
+ stickers:[['🎂','생일 케이크'],['🎁','선물 상자']],bonus:['🎉','축하왕'],
+ end:{hi:tp('{name}의 따뜻한 축하 덕분에 서아가 정말 행복한 생일을 보냈어요!','多亏{name}温暖的祝福，서아过了一个非常幸福的生日！','Thanks to {name}\'s warm wishes, Seoa had a really happy birthday!')},
+ script:[
+ sys('아침 8시 · 4학년 2반 단톡방','早上8点 · 四年二班群聊','8 a.m. · Class 4-2 group chat'),
+ m('teacher','오늘은 서아의 생일이에요! 다 같이 축하해 줘요 🎂','今天是서아的生日！大家一起祝贺她吧 🎂','Today is Seoa\'s birthday! Let\'s all celebrate 🎂'),
+ ask('seoa','서아의 생일이에요. 축하해 줘요.',tp('생일에는 ‘생일 축하해!’라고 말해요.','生日时要说“생일 축하해！”。','On a birthday, say “생일 축하해!”.'),[
+  c(2,"서아야, 생일 축하해! 🎉","서아，生日快乐！🎉","Seoa, happy birthday! 🎉"),
+  c(1,"서아야, 정말 축하해! 🎉","서아，真恭喜你！🎉","Seoa, congrats! 🎉","좋아요! ‘생일 축하해’라고 하면 무엇을 축하하는지 더 잘 전해져요.","不错！说“생일 축하해”更清楚是在祝贺什么。","Good! “생일 축하해” makes it clear what you celebrate."),
+  c(0,"서아야, 새해 복 많이 받아! 🎉","서아，新年快乐！🎉","Seoa, happy new year! 🎉","그건 설날에 하는 인사예요. 생일에는 ‘생일 축하해!’라고 해요.","那是春节的问候。生日要说“생일 축하해！”。","That's a New Year greeting. For a birthday, say “생일 축하해!”.")]),
+ m('seoa','고마워요… 😊','谢谢……😊','Thank you… 😊'),
+ m('seoa','오늘 쉬는 시간에 그림 그릴 거예요 🎨 그림 그리는 거 좋아해요.','今天课间我要画画 🎨 我喜欢画画。','I\'m going to draw at break 🎨 I love drawing.'),
+ m('hajun','{name}, 우리 서아 선물 같이 살까? 뭐가 좋을까?','{name}，我们一起给서아买礼物吧？买什么好呢？','{name}, shall we buy Seoa a present together? What would be good?'),
+ ask('hajun','하준이 어떤 선물이 좋을지 물어봐요.',tp('‘~은/는 어때?’는 내 생각을 부드럽게 말하는 표현이에요. 서아가 좋아하는 것을 떠올려요!','“~은/는 어때？”是委婉说出想法的表达。想想서아喜欢什么！','“~은/는 어때?” softly suggests an idea. Think about what Seoa likes!'),[
+  c(2,"서아는 그림을 좋아해. 색연필은 어때?","서아喜欢画画。彩色铅笔怎么样？","Seoa likes drawing. How about colored pencils?"),
+  c(1,"서아는 그림을 좋아해. 색연필 사.","서아喜欢画画。买彩色铅笔。","Seoa likes drawing. Buy colored pencils.","좋은 생각이에요! 하지만 ‘사’는 시키는 말처럼 들려요. ‘색연필은 어때?’로 부드럽게 말해요.","好主意！但“사”听起来像命令。用“색연필은 어때？”委婉地说。","Good idea! But “사” sounds like an order. Say “색연필은 어때?”."),
+  c(0,"나는 축구를 좋아해. 축구공은 어때?","我喜欢足球。足球怎么样？","I like soccer. How about a soccer ball?","선물은 받는 사람이 좋아하는 것으로 골라요. 서아는 그림을 좋아해요.","礼物要选收礼人喜欢的。서아喜欢画画。","Pick what the receiver likes. Seoa likes drawing.")]),
+ m('hajun','좋아! 학교 끝나고 문구점에 가자 🎁','好！放学后去文具店吧 🎁','Great! Let\'s go to the stationery store after school 🎁'),
+ m('doyun','나는 케이크 보낼게 ㅋㅋ 🎂🎂🎂','我送蛋糕 哈哈 🎂🎂🎂','I\'ll send cake lol 🎂🎂🎂'),
+ ask('doyun','도윤이 케이크 그림을 잔뜩 보냈어요.',tp('ㅋㅋ는 장난스러운 웃음이에요. 같이 신나게 반응해요.','ㅋㅋ是开玩笑的笑声。一起开心地回应吧。','ㅋㅋ is playful laughing. React with fun!'),[
+  c(2,"ㅋㅋ 케이크 맛있겠다! 😋","哈哈，蛋糕看起来好好吃！😋","Haha, the cake looks yummy! 😋"),
+  c(1,"와, 케이크가 세 개네. 😐","哇，有三个蛋糕。😐","Oh, there are three cakes. 😐","괜찮아요. ‘ㅋㅋ 맛있겠다!’처럼 신나게 반응하면 분위기가 더 좋아져요.","可以。像“ㅋㅋ 맛있겠다！”这样开心地回应，气氛会更好。","Okay. A fun “ㅋㅋ 맛있겠다!” makes it livelier."),
+  c(0,"그림은 먹을 수 없어. 😑","图片不能吃。😑","You can't eat a picture. 😑","도윤은 장난으로 보냈어요. 너무 진지하게 대답하면 분위기가 어색해져요.","도윤是开玩笑的。回答得太认真，气氛会变尴尬。","Doyun was joking. Too serious a reply is awkward.")]),
+ sys('저녁 7시 · 4학년 2반 단톡방','晚上7点 · 四年二班群聊','7 p.m. · Class 4-2 group chat'),
+ m('seoa','선물 정말 고마워요! 색연필 너무 예뻐요 😊','真的谢谢你们的礼物！彩色铅笔太漂亮了 😊','Thank you so much for the present! The colored pencils are so pretty 😊'),
+ ask('seoa','서아가 선물이 고맙다고 해요.',tp('고맙다는 말에는 ‘마음에 들어서 다행이야’처럼 따뜻하게 대답해요.','对方道谢时，可以温暖地回答“마음에 들어서 다행이야”。','When thanked, answer warmly like “마음에 들어서 다행이야”.'),[
+  c(2,"마음에 들어서 다행이야! 그림 많이 그려.","你喜欢就好！多画画吧。","Glad you like it! Draw lots."),
+  c(1,"응, 알겠어. 그림 많이 그려.","嗯，知道了。多画画吧。","Yeah, okay. Draw lots.","대답은 했어요. ‘마음에 들어서 다행이야’라고 하면 따뜻한 마음이 전해져요.","回答了。说“마음에 들어서 다행이야”，能传达温暖的心意。","You replied. “마음에 들어서 다행이야” shows warmth."),
+  c(0,"미안해. 그래도 그림 많이 그려.","对不起。不过要多画画哦。","Sorry. But draw lots, okay?","‘미안해’는 잘못했을 때 하는 말이에요. 서아는 고맙다고 했어요.","“미안해”是做错事时说的。서아是在道谢。","“미안해” is for mistakes. Seoa was thanking you.")]),
+ m('teacher','친구 생일을 함께 축하하는 모습, 정말 멋져요! 👏','一起为朋友庆祝生日，真棒！👏','Celebrating a friend\'s birthday together — wonderful! 👏'),
+ ask('teacher','선생님이 칭찬해 주셨어요.',tp('칭찬을 들으면 ‘감사합니다’라고 해요.','被表扬时要说“감사합니다”。','When praised, say “감사합니다”.'),[
+  c(2,"감사합니다, 선생님! 😊","谢谢老师！😊","Thank you, teacher! 😊"),
+  c(1,"네, 선생님! 😊","好的，老师！😊","Yes, teacher! 😊","좋아요! 칭찬을 들었을 때는 ‘감사합니다’를 붙이면 더 예의 바르게 들려요.","不错！被表扬时加上“감사합니다”会更有礼貌。","Good! Adding “감사합니다” is more polite."),
+  c(0,"고마워, 선생님! 😊","谢啦，老师！😊","Thanks, teacher! 😊","‘고마워’는 친구에게 하는 반말이에요. 선생님께는 ‘감사합니다’라고 해요.","“고마워”是对朋友说的平语。对老师要说“감사합니다”。","“고마워” is casual. To a teacher, say “감사합니다”.")]),
+ m('seoa','오늘 정말 행복했어요. 모두 고마워요 💛','今天真的很幸福。谢谢大家 💛','I was really happy today. Thank you, everyone 💛'),
+ sys('오늘의 대화가 끝났어요.','今天的聊天结束了。','Today\'s chat is over.')]},
+
+{title:'선생님께 톡하기',sub:'선생님께 정중하게 알리고 여쭤봐요',chat:'담임 선생님 💬',members:2,t0:7*60+40,
+ stickers:[['🏥','빨리 나아요'],['💌','정중한 톡']],bonus:['🎓','존댓말왕'],
+ end:{hi:tp('이유도, 시간도, 감사 인사도 정중하게! 선생님이 안심하셨어요.','理由、时间、道谢都很有礼貌！老师放心了。','Reason, time and thanks, all polite! Your teacher feels reassured.')},
+ script:[
+ sys('아침 7시 40분 · 담임 선생님과 1:1 대화','早上7点40分 · 和班主任一对一聊天','7:40 a.m. · 1:1 chat with your homeroom teacher'),
+ sys('감기에 걸려서 아침에 병원에 들러야 해요. 선생님께 먼저 알려요.','感冒了，早上要先去医院。先告诉老师吧。','You have a cold and must stop by the clinic this morning. Tell your teacher first.'),
+ ask('teacher','선생님께 먼저 톡을 보내요.',tp('선생님께 톡을 보낼 때는 먼저 인사하고 내가 누구인지 밝혀요.','给老师发消息时，先问好，再说明自己是谁。','When messaging a teacher, greet first and say who you are.'),[
+  c(2,"선생님, 안녕하세요. 4학년 2반 {name}{ny}.","老师您好。我是四年二班的{name}。","Hello, teacher. This is {name} from class 4-2."),
+  c(1,"선생님, 안녕하세요. 급한 일이 있어요.","老师您好。我有急事。","Hello, teacher. Something urgent came up.","좋아요. 하지만 선생님은 학생이 많아요. 누구인지 이름도 말씀드려요.","不错。但老师有很多学生，要说出自己的名字。","Good. But teachers have many students. Say your name."),
+  c(0,"쌤, 안녕! 나 4학년 2반 {name}.","老师，嗨！我是四年二班的{name}。","Hey teach! It's {name} from 4-2.","‘쌤’, ‘안녕’, ‘나’는 친구처럼 편한 말이에요. 선생님께는 ‘선생님, 안녕하세요. 저는 ~예요’를 써요.","“쌤”“안녕”“나”是对朋友的说法。对老师要用“선생님，안녕하세요。저는 ~예요”。","“쌤”, “안녕”, “나” are casual. Use “선생님, 안녕하세요” with a teacher.")]),
+ m('teacher','{name} 학생, 안녕하세요. 무슨 일 있어요?','{name}同学，你好。有什么事吗？','Hi {name}. Is something wrong?'),
+ ask('teacher','늦는 이유와 도착 시간을 말씀드려요.',tp('이유는 ‘-아서/어서’로 말해요. ‘갈 것 같아요’처럼 부드럽게 말하면 좋아요.','用“-아서/어서”说理由。像“갈 것 같아요”这样委婉地说更好。','Give the reason with “-아서/어서”, and say it softly like “갈 것 같아요”.'),[
+  c(2,"감기에 걸려서 병원에 갔다가 10시쯤 갈 것 같아요.","我感冒了，去完医院大概10点到。","I have a cold, so after the clinic I'll come around 10."),
+  c(1,"감기에 걸려서 병원에 갔다가 늦게 갈 것 같아요.","我感冒了，去完医院会晚点到。","I have a cold, so after the clinic I'll be late.","이유는 잘 말했어요. 몇 시쯤 오는지도 말씀드리면 선생님이 더 안심하세요.","理由说得很好。再告诉老师大概几点到，老师会更放心。","Good reason. Saying what time helps your teacher relax."),
+  c(0,"감기에 걸려서 오늘은 학교에 안 갈게요.","我感冒了，今天不去学校了。","I have a cold, so I won't come today.","병원에 갔다가 학교에 갈 거예요. 사실과 다르게 말하면 선생님이 걱정하세요.","你看完病还会去学校。说得和事实不同，老师会担心。","You will come after the clinic. Saying otherwise worries the teacher.")]),
+ m('teacher','그렇군요. 많이 힘들지 않아요? 천천히 오세요. 병원에서 받은 확인서도 챙겨 오면 좋아요.','原来如此。很难受吗？慢慢来。把医院开的证明也带来就好。','I see. Are you feeling very bad? Take your time. Please bring the note from the clinic too.'),
+ bld('teacher','선생님께 알겠다고 대답해요.',tp('‘네,’로 시작하고 고마운 마음은 맨 끝에 말해요.','以“네，”开头，最后表达感谢。','Start with “네,” and say thanks at the end.'),
+  ['네,','확인서도','챙겨','갈게요.','감사합니다!'],['챙겨라.'],'好的，我会把证明也带去。谢谢您！','Yes, I\'ll bring the note too. Thank you!',
+  '선생님께는 ‘갈게요’처럼 ‘요’로 끝나는 말을 써요. ‘챙겨라’는 시키는 말이라 선생님께 쓰지 않아요.','对老师要用以“요”结尾的话，比如“갈게요”。“챙겨라”是命令的语气，不能对老师说。','Use endings with “요” like “갈게요” for teachers. “챙겨라” is a command, so don\'t use it with them.'),
+ m('teacher','그리고 오늘 2교시가 미술인데, 준비물 알고 있어요?','还有，今天第二节是美术课，准备物你知道吗？','Also, 2nd period today is art. Do you know what to bring?'),
+ ask('teacher','준비물을 몰라요. 선생님께 여쭤봐요.',tp('모르는 것을 여쭤볼 때는 ‘죄송하지만’, ‘알려 주실 수 있어요?’를 써요.','向老师请教时，用“죄송하지만”“알려 주실 수 있어요？”。','To ask a teacher, use “죄송하지만” and “알려 주실 수 있어요?”.'),[
+  c(2,"죄송하지만 잘 모르겠어요. 알려 주실 수 있어요?","不好意思，我不太清楚。您能告诉我吗？","Sorry, I'm not sure. Could you tell me?"),
+  c(1,"잘 모르겠어요. 준비물 좀 알려 주세요.","我不太清楚。请告诉我准备物。","I'm not sure. Please tell me what to bring.","뜻은 맞아요. ‘죄송하지만’, ‘알려 주실 수 있어요?’라고 하면 더 정중해요.","意思对了。说“죄송하지만”“알려 주실 수 있어요？”会更有礼貌。","Right meaning. “죄송하지만” and “알려 주실 수 있어요?” are more polite."),
+  c(0,"잘 모르겠어. 준비물이 뭔지 알려 줄래?","我不太清楚。能告诉我准备物是什么吗？","Not sure. Can you tell me what to bring?","‘모르겠어’, ‘알려 줄래?’는 친구에게 쓰는 반말이에요. 선생님께는 ‘알려 주실 수 있어요?’라고 해요.","“모르겠어”“알려 줄래？”是对朋友说的平语。对老师要说“알려 주실 수 있어요？”。","“모르겠어” and “알려 줄래?” are casual. Say “알려 주실 수 있어요?”.")]),
+ m('teacher','도화지와 사인펜이에요. 없으면 학교에서 빌려줄게요 😊','是图画纸和签字笔。没有的话学校可以借给你 😊','Drawing paper and markers. If you don\'t have them, the school can lend you some 😊'),
+ ask('teacher','선생님이 친절하게 알려 주셨어요.',tp('도움을 받으면 ‘감사합니다’, 나중에 만날 때는 ‘이따 뵐게요’라고 해요.','得到帮助说“감사합니다”，稍后见面说“이따 뵐게요”。','Say “감사합니다” for help and “이따 뵐게요” for see you later.'),[
+  c(2,"네, 감사합니다. 이따 학교에서 뵐게요!","好的，谢谢您。等会儿学校见！","Yes, thank you. See you at school later!"),
+  c(1,"네, 고마워요. 이따 학교에서 봬요!","好的，谢谢。等会儿学校见！","Okay, thanks. See you at school later!","괜찮아요! 선생님께는 ‘고마워요’보다 ‘감사합니다’가 더 높이는 말이에요.","可以！对老师说“감사합니다”比“고마워요”更尊敬。","Okay! “감사합니다” is more respectful than “고마워요”."),
+  c(0,"응, 고마워. 이따 학교에서 봐!","嗯，谢啦。等会儿学校见！","Yep, thanks. See ya at school!","‘응’, ‘고마워’, ‘봐’는 친구에게 쓰는 말이에요. 선생님께는 ‘감사합니다’, ‘뵐게요’라고 해요.","“응”“고마워”“봐”是对朋友说的。对老师要说“감사합니다”“뵐게요”。","“응”, “고마워”, “봐” are for friends. Use “감사합니다”, “뵐게요”.")]),
+ m('teacher','네, 몸조심하고 이따 만나요.','好的，注意身体，回头见。','Okay, take care and see you later.'),
+ sys('오늘의 대화가 끝났어요.','今天的聊天结束了。','Today\'s chat is over.')]},
+
+{title:'모둠 약속 잡기',sub:'날짜·장소를 정하고 할 일을 나눠요',chat:'과학 모둠 🔬',members:4,t0:18*60+30,
+ stickers:[['🔬','과학 모둠'],['📅','약속 달력']],bonus:['🤝','조율왕'],
+ end:{hi:tp('안 되는 날은 이유와 함께, 할 일은 똑똑하게! 모둠 약속이 딱 정해졌어요.','说明不行的理由，合理分工！小组约定定好了。','You gave reasons, shared the work and fixed the plan!')},
+ script:[
+ sys('과학 모둠 단톡방이 만들어졌어요.','科学小组群聊建好了。','A science group chat was created.'),
+ m('hajun','얘들아! 과학 발표 준비 언제 할까? 다음 주 월요일까지야.','大家！科学发表什么时候准备？下周一之前要完成。','Hey guys! When should we prepare the science presentation? It\'s due next Monday.'),
+ m('doyun','나는 토요일 좋아!','我星期六可以！','Saturday works for me!'),
+ ask('doyun','토요일에는 태권도에 가야 해요.',tp('안 될 때는 이유를 말하고 다른 날을 제안해요. ‘~는 어때?’','不行的时候说出理由，再提议别的日子。“~는 어때？”','If you can\'t, give a reason and suggest another day: “~는 어때?”'),[
+  c(2,"미안, 토요일엔 태권도에 가야 해. 일요일은 어때?","抱歉，星期六我要去跆拳道。星期天怎么样？","Sorry, I have taekwondo Saturday. How about Sunday?"),
+  c(1,"미안, 토요일엔 태권도에 가야 해서 안 돼.","抱歉，星期六要去跆拳道，不行。","Sorry, I have taekwondo Saturday, so I can't.","이유는 잘 말했어요. 다른 날을 함께 제안하면 약속을 정하기 쉬워요.","理由说得很好。再提议别的日子，约定会更容易。","Good reason. Suggesting another day makes planning easier."),
+  c(0,"토요일은 싫어. 그냥 일요일에 하자.","我不要星期六。干脆星期天吧。","I don't want Saturday. Let's just do Sunday.","‘싫어’, ‘그냥’은 친구가 서운할 수 있어요. 안 되는 이유를 말하고 ‘~는 어때?’로 제안해요.","“싫어”“그냥”可能让朋友失落。说出理由，再用“~는 어때？”提议。","“싫어” and “그냥” may hurt. Give a reason and suggest with “~는 어때?”.")]),
+ m('seoa','저는 일요일 오후 2시에 괜찮아요.','我星期天下午2点可以。','Sunday at 2 p.m. is fine for me.'),
+ m('hajun','좋아, 일요일 오후 2시! 어디서 할까?','好，星期天下午2点！在哪儿做？','Great, Sunday 2 p.m.! Where should we meet?'),
+ ask('hajun','모일 장소를 제안해요.',tp('장소를 제안할 때는 ‘~에서 하는 게 어때?’라고 말하고 이유도 덧붙여요.','提议地点时说“~에서 하는 게 어때？”，再加上理由。','Suggest a place with “~에서 하는 게 어때?” and add a reason.'),[
+  c(2,"도서관 스터디룸은 어때? 조용해서 좋아.","图书馆自习室怎么样？很安静。","How about the library study room? It's quiet."),
+  c(1,"도서관 스터디룸에서 해. 조용해서 좋아.","在图书馆自习室做。很安静。","Do it in the library study room. It's quiet.","좋은 장소예요! 하지만 ‘해’는 정해 버리는 말이에요. ‘~은 어때?’로 친구들 생각도 물어봐요.","好地方！但“해”是直接决定。用“~은 어때？”问问朋友们的想法。","Good place! But “해” decides for everyone. Ask with “~은 어때?”."),
+  c(0,"무조건 우리 집에서 해. 꼭 와야 해.","一定在我家做。必须来。","It has to be my house. You must come.","‘무조건’, ‘꼭 와야 해’는 친구들 생각을 묻지 않고 정해 버리는 말이에요.","“무조건”“꼭 와야 해”是不问朋友意见就决定的说法。","“무조건” and “꼭 와야 해” decide without asking others.")]),
+ m('doyun','스터디룸 좋다! 근데 누가 뭐 할 거야?','自习室不错！不过谁做什么？','Study room sounds good! But who does what?'),
+ bld('doyun','내가 할 일을 말해요.',tp('‘나는 ~을/를 ~할게’ 순서로 말해요.','按照“나는 ~을/를 ~할게”的顺序说。','Use the order “나는 ~을/를 ~할게”.'),
+  ['나는','발표','자료를','만들게.'],['만들어라.'],'我来做发表资料。','I\'ll make the presentation slides.',
+  '‘만들게’는 내가 하겠다는 약속이에요. ‘만들어라’는 남에게 시키는 말이에요.','“만들게”是说自己来做的承诺。“만들어라”是命令别人。','“만들게” is a promise to do it yourself. “만들어라” orders someone else.'),
+ m('seoa','그럼 저는 그림을 그릴게요. 하준이는 발표해 줄래요?','那我来画图。하준你来发表好吗？','Then I\'ll draw the pictures. Hajun, will you present?'),
+ m('hajun','좋아! 정리하자. 일요일 2시, 도서관 스터디룸!','好！整理一下：星期天2点，图书馆自习室！','Okay! To sum up: Sunday 2 p.m., library study room!'),
+ ask('hajun','약속을 한 번 더 확인해요.',tp('약속을 정리할 때는 날짜, 시간, 장소를 다시 말해요.','整理约定时，再说一遍日期、时间和地点。','To confirm a plan, repeat the day, time and place.'),[
+  c(2,"응! 일요일 오후 2시, 도서관 스터디룸!","嗯！星期天下午2点，图书馆自习室！","Yes! Sunday 2 p.m., library study room!"),
+  c(1,"응! 일요일 오후에 도서관에서 보자!","嗯！星期天下午在图书馆见！","Yes! See you Sunday afternoon at the library!","좋아요. 정확한 시간(2시)과 장소(스터디룸)까지 말하면 실수가 없어요.","不错。说出准确的时间（2点）和地点（自习室）就不会出错。","Good. Saying the exact time and room avoids mistakes."),
+  c(0,"응! 토요일 오후 2시, 도서관 스터디룸!","嗯！星期六下午2点，图书馆自习室！","Yes! Saturday 2 p.m., library study room!","약속은 일요일이에요. 정해진 날짜를 잘 확인해요.","约定是星期天。要确认好日期。","The plan is Sunday. Check the day carefully.")]),
+ m('seoa','{name}, 자료 만들 때 제가 도와줄 거 있어요?','{name}，做资料时有什么需要我帮忙的吗？','{name}, is there anything I can help with on the slides?'),
+ ask('seoa','서아가 도와주겠다고 해요.',tp('도움이 필요하면 무엇을 해 달라고 할지 구체적으로 부탁해요.','需要帮助时，具体说明想请对方做什么。','If you need help, ask for something specific.'),[
+  c(2,"고마워! 그림 몇 장만 먼저 보내 줄래?","谢谢！能先发给我几张图吗？","Thanks! Could you send me a few pictures first?"),
+  c(1,"고마워! 근데 혼자 해도 괜찮아.","谢谢！不过我一个人也可以。","Thanks! But I'm fine doing it alone.","괜찮아요. 하지만 필요한 도움을 부탁하면 모둠 일이 더 빨리 끝나요.","可以。但请求需要的帮助，小组工作会更快完成。","Okay. But asking for what you need speeds up group work."),
+  c(0,"고마워! 그럼 자료도 네가 다 만들어.","谢谢！那资料也全由你来做。","Thanks! Then you make all the slides too.","모둠 활동은 함께 나누어 하는 거예요. 내 몫은 내가 하고 필요한 것만 부탁해요.","小组活动要一起分担。自己的部分自己做，只请求需要的帮助。","Group work is shared. Do your part and ask only for what you need.")]),
+ m('seoa','네! 내일까지 보낼게요 😊','好的！明天之前发给你 😊','Sure! I\'ll send them by tomorrow 😊'),
+ sys('오늘의 대화가 끝났어요.','今天的聊天结束了。','Today\'s chat is over.')]},
+
+{title:'미안, 못 가',sub:'부드럽게 거절하고 진심으로 사과해요',chat:'4학년 2반 ✨',members:5,t0:20*60,
+ stickers:[['🙏','진심 사과'],['🧽','새 지우개']],bonus:['💖','마음 전달왕'],
+ end:{hi:tp('거절도 사과도 마음을 담아서! 친구들이 더 가까워졌어요.','拒绝和道歉都很真诚！和朋友们更亲近了。','You refused kindly and apologized sincerely. Your friends feel closer!')},
+ script:[
+ m('hajun','{name}! 이번 주 토요일에 우리 집에서 생일 파티 해. 올 수 있어?','{name}！这周六在我家开生日派对。你能来吗？','{name}! I\'m having a birthday party at my house this Saturday. Can you come?'),
+ sys('토요일에는 가족과 할머니 댁에 가야 해요.','星期六要和家人去奶奶家。','On Saturday you have to visit grandma with your family.'),
+ ask('hajun','파티에 갈 수 없어요. 부드럽게 거절해요.',tp('거절할 때는 고마운 마음 → 이유 → 아쉬운 마음 순서로 말하면 부드러워요.','拒绝时按“感谢 → 理由 → 遗憾”的顺序说会更委婉。','Refuse softly: thanks → reason → feeling sorry.'),[
+  c(2,"초대해 줘서 고마워! 근데 할머니 댁에 가야 해서 못 가. 아쉽다.","谢谢你邀请我！不过我要去奶奶家，去不了。好遗憾。","Thanks for inviting me! But I have to visit Grandma, so I can't come. What a shame."),
+  c(1,"미안, 그날 할머니 댁에 가야 해서 못 가. 정말 아쉽다.","抱歉，那天要去奶奶家，去不了。真遗憾。","Sorry, I have to visit Grandma that day, so I can't. What a shame.","이유와 아쉬운 마음은 좋아요. ‘초대해 줘서 고마워’를 먼저 말하면 더 부드러워요.","理由和遗憾都很好。先说“초대해 줘서 고마워”会更委婉。","Reason and regret are good. Starting with thanks is softer."),
+  c(0,"초대해 줘서 고마워! 근데 파티는 별로 재미없을 것 같아서 안 가.","谢谢你邀请我！不过派对好像不太好玩，我不去了。","Thanks for inviting me! But the party sounds boring, so I won't go.","‘재미없을 것 같아’는 하준이 마음을 상하게 해요. 갈 수 없는 진짜 이유를 말해요.","“재미없을 것 같아”会伤하준的心。要说出去不了的真正理由。","“Sounds boring” hurts Hajun. Give the real reason you can't go.")]),
+ m('hajun','아쉽다… 그래도 알려 줘서 고마워!','好遗憾……不过谢谢你告诉我！','Aw… but thanks for letting me know!'),
+ bld('hajun','파티에 못 가니까 다른 방법으로 축하해요.',tp('언제, 어디서를 먼저 말하고 ‘-(으)ㄹ게’로 약속해요.','先说什么时候、在哪里，再用“-(으)ㄹ게”约定。','Say when and where first, then promise with “-(으)ㄹ게”.'),
+  ['월요일에','학교에서','선물','줄게!'],['줘!'],'星期一在学校给你礼物！','I\'ll give you a present at school on Monday!',
+  '‘줄게’는 내가 주겠다는 약속이에요. ‘줘’는 달라는 말이라 뜻이 반대예요.','“줄게”是我会给你的承诺。“줘”是让对方给我，意思相反。','“줄게” means I will give. “줘” means give me, the opposite.'),
+ m('hajun','와, 진짜? 고마워 😆','哇，真的？谢谢 😆','Wow, really? Thanks 😆'),
+ sys('다음 날 아침 · 단톡방','第二天早上 · 群聊','Next morning · group chat'),
+ m('seoa','{name}, 어제 빌려준 지우개 아직 갖고 있어요? 오늘 써야 해서요.','{name}，昨天借你的橡皮还在吗？今天要用。','{name}, do you still have the eraser I lent you? I need it today.'),
+ sys('앗! 서아의 지우개를 잃어버렸어요…','哎呀！把서아的橡皮弄丢了……','Oh no! You lost Seoa\'s eraser…'),
+ ask('seoa','지우개를 잃어버렸어요. 서아에게 사과해요.',tp('사과할 때는 무슨 일이 있었는지 솔직하게 말하고, 어떻게 할지도 말해요.','道歉时要诚实说出发生了什么，再说你会怎么做。','When apologizing, say honestly what happened and what you\'ll do.'),[
+  c(2,"정말 미안해. 지우개를 잃어버렸어. 내일 새 거 사 줄게.","真对不起。我把橡皮弄丢了。明天买新的给你。","I'm really sorry. I lost your eraser. I'll buy you a new one tomorrow."),
+  c(1,"정말 미안해. 지우개를 잃어버렸어. 어디 갔는지 모르겠어.","真对不起。我把橡皮弄丢了。不知道去哪儿了。","I'm really sorry. I lost your eraser. I don't know where it went.","솔직하게 말한 건 좋아요. 어떻게 할지(새로 사 주기)도 말하면 서아가 더 이해해 줘요.","诚实说出来很好。再说你打算怎么做（买新的），서아会更理解。","Honest is good. Saying what you'll do helps Seoa understand."),
+  c(0,"지우개? 나 못 봤는데. 다른 사람이 가져갔나 봐.","橡皮？我没看到。可能被别人拿走了吧。","The eraser? I didn't see it. Maybe someone took it.","모른 척하고 남 탓을 하면 친구가 속상해요. 솔직하게 말하고 사과해요.","装不知道还怪别人，朋友会难过。要诚实地说并道歉。","Pretending and blaming others hurts. Be honest and apologize.")]),
+ m('seoa','괜찮아요. 솔직하게 말해 줘서 고마워요. 오늘은 제 다른 지우개 쓰면 돼요.','没关系。谢谢你诚实告诉我。今天我用别的橡皮就行。','It\'s okay. Thanks for being honest. I can use my other eraser today.'),
+ ask('seoa','서아가 이해해 줬어요.',tp('친구가 이해해 주면 고맙다고 말하고, 앞으로의 다짐도 말해요.','朋友理解你时，要说谢谢，再说以后的决心。','When a friend forgives you, thank them and promise to do better.'),[
+  c(2,"이해해 줘서 고마워. 다음부터 더 조심할게.","谢谢你理解。以后我会更小心。","Thanks for understanding. I'll be more careful."),
+  c(1,"응, 알겠어. 내일 새 거 꼭 사 줄게.","嗯，知道了。明天一定买新的给你。","Okay. I'll definitely buy a new one tomorrow.","약속을 지키는 건 좋아요. ‘이해해 줘서 고마워’도 말하면 더 따뜻해요.","遵守约定很好。再说“이해해 줘서 고마워”会更温暖。","Keeping your word is good. Adding thanks is warmer."),
+  c(0,"그럼 새 지우개는 안 사도 되지?","那我不用买新橡皮了吧？","So I don't have to buy a new one, right?","약속한 것은 지켜요. 서아가 괜찮다고 해도 새 지우개는 사 주는 게 좋아요.","说过的话要做到。即使서아说没关系，也最好买新的给她。","Keep your promise, even if Seoa says it's okay.")]),
+ m('doyun','와, 사과 진짜 멋지다 👍 나도 어제 하준이 연필을 부러뜨렸는데… 어떻게 말하지?','哇，道歉得真好 👍 我昨天把하준的铅笔弄断了……该怎么说呢？','Wow, great apology 👍 I broke Hajun\'s pencil yesterday… what should I say?'),
+ ask('doyun','도윤이 고민을 말해요. 조언해 줘요.',tp('친구에게 조언할 때는 ‘-는 게 어때?’를 써요.','给朋友建议时用“-는 게 어때？”。','Give advice with “-는 게 어때?”.'),[
+  c(2,"솔직하게 미안하다고 말하는 게 어때? 하준이도 이해해 줄 거야.","诚实地说对不起怎么样？하준也会理解的。","How about honestly saying sorry? Hajun will understand."),
+  c(1,"빨리 하준이한테 말해. 하준이도 이해해 줄 거야.","快去告诉하준。하준也会理解的。","Tell Hajun right away. He'll understand.","맞는 말이지만 시키는 것처럼 들려요. ‘말하는 게 어때?’라고 부드럽게 조언해요.","说得对，但听起来像命令。用“말하는 게 어때？”委婉地建议。","Right idea, but sounds like an order. Try “말하는 게 어때?”."),
+  c(0,"그냥 비밀로 하는 게 어때? 하준이는 모를 거야.","干脆保密怎么样？하준不会知道的。","How about keeping it secret? Hajun won't know.","숨기면 문제가 더 커질 수 있어요. 솔직하게 사과하도록 도와줘요.","隐瞒可能让问题更大。要帮他诚实道歉。","Hiding it can make things worse. Help him apologize honestly.")]),
+ m('doyun','그래, 지금 바로 말할게! 고마워 ㅋㅋ','好，我现在就去说！谢啦 哈哈','Okay, I\'ll tell him right now! Thanks lol'),
+ sys('오늘의 대화가 끝났어요.','今天的聊天结束了。','Today\'s chat is over.')]},
+
+{title:'괜찮아, 잘했어',sub:'속상한 친구를 위로하고 응원해요',chat:'4학년 2반 ✨',members:5,t0:16*60+10,
+ stickers:[['🌈','무지개 응원'],['🤗','따뜻한 마음']],bonus:['🏆','응원왕'],
+ end:{hi:tp('마음을 알아주는 말 한마디로 친구들이 힘을 냈어요!','一句体贴的话，让朋友们重新振作了！','One caring word gave your friends strength!')},
+ script:[
+ sys('오늘 국어 시간에 모둠 발표가 있었어요.','今天语文课有小组发表。','There were group presentations in Korean class today.'),
+ m('doyun','아… 나 발표할 때 너무 떨려서 다 까먹었어 😢 망했다.','唉……发表时太紧张，全忘了 😢 完蛋了。','Ugh… I was so nervous during my presentation, I forgot everything 😢 I blew it.'),
+ ask('doyun','도윤이 속상해해요. 위로해요.',tp('속상한 친구에게는 먼저 마음을 알아주고(떨렸겠다), 좋은 점을 말해 줘요.','对难过的朋友，先体会他的心情（一定很紧张吧），再说优点。','First show you understand (“떨렸겠다”), then say something good.'),[
+  c(2,"많이 떨렸겠다. 그래도 끝까지 해서 멋졌어!","一定很紧张吧。不过你坚持到最后，很棒！","You must have been nervous. But you finished, and that was great!"),
+  c(1,"괜찮아, 다음에 잘하면 돼. 신경 쓰지 마!","没关系，下次做好就行。别在意！","It's okay, just do better next time. Don't worry!","위로하는 마음은 좋아요. 먼저 ‘떨렸겠다’처럼 마음을 알아주면 더 위로가 돼요.","安慰的心很好。先说“떨렸겠다”体会他的心情，会更安慰人。","Kind, but first saying “떨렸겠다” comforts more."),
+  c(0,"ㅋㅋ 진짜 다 까먹었더라. 나도 봤어!","哈哈，真的全忘了。我也看到了！","LOL you really forgot everything. I saw it!","속상한 친구에게 장난치면 더 슬퍼질 수 있어요. 마음을 알아주는 말을 해요.","对难过的朋友开玩笑会让他更伤心。要说体贴的话。","Joking at a sad friend makes it worse. Say something caring.")]),
+ m('doyun','진짜? 고마워… 조금 나아졌어.','真的？谢谢……好多了。','Really? Thanks… I feel a little better.'),
+ m('hajun','맞아! 도윤이 그림 자료는 우리 반에서 제일 멋졌어 👍','对！도윤的图片资料是我们班最棒的 👍','Right! Doyun\'s pictures were the best in our class 👍'),
+ bld('doyun','다음에는 잘할 거라고 응원해요.',tp('‘다음에는’으로 시작하고, 앞으로의 일은 ‘-(으)ㄹ 거야’로 말해요.','以“다음에는”开头，将来的事用“-(으)ㄹ 거야”。','Start with “다음에는” and use “-(으)ㄹ 거야” for the future.'),
+  ['다음에는','더','잘할','거야.','힘내!'],['잘했어.'],'下次你会做得更好的。加油！','You\'ll do even better next time. Cheer up!',
+  '앞으로의 일은 ‘잘할 거야’로 말해요. ‘잘했어’는 이미 한 일을 칭찬할 때 써요.','将来的事用“잘할 거야”。“잘했어”是夸已经做过的事。','Use “잘할 거야” for the future. “잘했어” praises something already done.'),
+ m('seoa','저도 다음 주에 발표하는데 목소리가 작아서 걱정이에요…','我下周也要发表，可是声音太小，很担心……','I present next week too, but my voice is small and I\'m worried…'),
+ ask('seoa','서아가 걱정해요. 도와줄 방법을 제안해요.',tp('걱정하는 친구에게는 ‘같이 ~할까?’처럼 도와줄 방법을 제안해요.','对担心的朋友，用“같이 ~할까？”提出帮忙的方法。','Offer help to a worried friend: “같이 ~할까?”.'),[
+  c(2,"내일 쉬는 시간에 같이 연습할까? 내가 들어 줄게.","明天课间一起练习吧？我来听你说。","Shall we practice at break tomorrow? I'll listen."),
+  c(1,"걱정하지 마. 서아는 분명히 잘할 수 있을 거야.","别担心。서아一定能做好的。","Don't worry. I'm sure you'll do well, Seoa.","좋은 응원이에요. 같이 연습하자고 제안하면 서아에게 더 힘이 돼요.","很好的鼓励。再提议一起练习，서아会更有力量。","Nice encouragement. Offering to practice together helps more."),
+  c(0,"목소리가 작으면 그냥 발표하지 않으면 돼.","声音小的话干脆不发表就行了。","If your voice is small, just don't present.","피하는 것은 도움이 되지 않아요. 연습을 도와주겠다고 말해 봐요.","逃避没有帮助。试着说你会帮她练习。","Avoiding it won't help. Offer to help her practice.")]),
+ m('seoa','정말요? 고마워요! 😊','真的吗？谢谢！😊','Really? Thank you! 😊'),
+ m('teacher','오늘 발표 모두 수고했어요. 친구들끼리 서로 응원하는 모습이 정말 보기 좋네요.','今天发表大家都辛苦了。同学们互相加油的样子真让人高兴。','Great work on today\'s presentations. It\'s lovely to see you cheering each other on.'),
+ ask('teacher','선생님이 칭찬해 주셨어요.',tp('선생님의 칭찬에는 ‘감사합니다’와 함께 앞으로의 다짐을 말해요.','对老师的表扬，说“감사합니다”，再说以后的决心。','Reply to praise with “감사합니다” and a promise.'),[
+  c(2,"감사합니다! 다음 발표도 열심히 준비할게요.","谢谢老师！下次发表我也会认真准备。","Thank you! I'll prepare hard for the next one."),
+  c(1,"감사해요! 오늘 발표 정말 재밌었어요.","谢谢！今天的发表很有意思。","Thanks! Today's presentations were fun.","좋아요! 앞으로의 다짐을 한마디 덧붙이면 더 멋져요.","不错！再加一句以后的决心会更好。","Good! Adding a promise makes it better."),
+  c(0,"감사합니다! 근데 도윤이는 발표를 못했어요.","谢谢老师！不过도윤没发表好。","Thank you! But Doyun did badly.","친구를 깎아내리는 말은 하지 않아요. 고마움과 다짐을 말해요.","不要说贬低朋友的话。要表达感谢和决心。","Don't put a friend down. Share thanks and a promise.")]),
+ m('doyun','{name} 덕분에 힘났어! 다음엔 진짜 잘할 거야 💪','多亏{name}，我有劲了！下次一定做好 💪','Thanks to {name}, I feel better! I\'ll really nail it next time 💪'),
+ ask('doyun','도윤이 고맙다고 해요.',tp('친구가 고맙다고 하면 함께 기뻐하는 마음을 말로 표현해요.','朋友道谢时，用话语表达一起高兴的心情。','When a friend thanks you, share that you\'re happy too.'),[
+  c(2,"힘이 났다니 다행이다! 우리 같이 힘내자.","你振作起来就好！我们一起加油吧。","Glad you feel better! Let's do our best together."),
+  c(1,"ㅇㅇ 다행이다. 다음엔 잘해 봐.","嗯嗯，太好了。下次加油。","Yep, good. Do well next time.","‘ㅇㅇ’처럼 짧은 답은 무심하게 들릴 수 있어요. 함께 기뻐하는 마음을 말로 표현해요.","像“ㅇㅇ”这样太短的回答可能显得冷淡。要用话表达一起高兴的心情。","Short replies like “ㅇㅇ” can sound cold. Share your joy in words."),
+  c(0,"내 덕분이지? 다음에 맛있는 거 사 줘.","是我的功劳吧？下次请我吃好吃的。","Thanks to me, right? Buy me a treat.","친구를 도운 것은 보상을 바라는 일이 아니에요. 함께 기뻐해 줘요.","帮助朋友不是为了回报。和他一起高兴吧。","Helping isn't for a reward. Just be happy together.")]),
+ sys('오늘의 대화가 끝났어요.','今天的聊天结束了。','Today\'s chat is over.')]},
+
+{title:'새 친구가 왔어요',sub:'새 친구를 환영하고 학교를 안내해요',chat:'4학년 2반 ✨',members:6,t0:19*60+15,
+ stickers:[['🧭','길 안내'],['🌟','새 친구']],bonus:['🦸','친절왕'],
+ end:{hi:tp('처음 왔던 날의 마음으로 리나를 도왔어요. 정말 멋진 선배예요!','你带着刚来时的心情帮助了리나。真是很棒的前辈！','You helped Rina, remembering your own first day. What a great friend!')},
+ script:[
+ sys('선생님이 리나님을 초대했어요.','老师邀请了리나。','The teacher invited Rina.'),
+ m('teacher','여러분, 내일 우리 반에 새 친구 리나가 와요. 한국에 온 지 얼마 안 됐어요. 반갑게 맞아 줄까요?','同学们，明天我们班会来一位新朋友리나。她来韩国不久。大家欢迎她好吗？','Everyone, a new friend, Rina, joins our class tomorrow. She is new to Korea. Shall we welcome her?'),
+ m('rina','안녕하세요… 저는 리나예요. 한국어 아직 잘 못해요.','大家好……我叫리나。我韩语还说得不太好。','Hello… I\'m Rina. My Korean isn\'t good yet.'),
+ ask('rina','새 친구 리나를 환영해요.',tp('한국어가 서툰 친구에게는 짧고 쉬운 말로 따뜻하게 말해요.','对韩语还不熟练的朋友，用简短易懂的话温暖地说。','Use short, easy, warm words for a friend still learning Korean.'),[
+  c(2,"리나야, 안녕! 나는 {name}. 천천히 말해도 괜찮아 😊","리나，你好！我是{name}。慢慢说也没关系 😊","Hi Rina! I'm {name}. It's okay to speak slowly 😊"),
+  c(1,"리나 학생, 안녕하세요. 우리 반에 온 걸 환영합니다.","리나同学，您好。欢迎来到我们班。","Hello, Rina. Welcome to our class.","정중한 인사예요. 하지만 같은 반 친구니까 ‘안녕! 반가워’처럼 편하게 말하면 리나가 더 편해해요.","很有礼貌。但同班同学之间，像“안녕！반가워”这样轻松地说，리나会更自在。","Polite, but a friendly “안녕! 반가워” is more comfortable for a classmate."),
+  c(0,"안녕. 근데 한국어 못하면 학교생활 힘들 텐데.","你好。不过韩语不好的话学校生活会很辛苦。","Hi. But school life will be hard if you can't speak Korean.","걱정하는 마음이어도 리나가 불안해질 수 있어요. 따뜻하게 환영하는 말을 해요.","即使是担心，리나也可能会不安。要说温暖欢迎的话。","Even meant kindly, it may worry Rina. Welcome her warmly.")]),
+ m('rina','고마워요! 근데… 내일 교실이 어디예요?','谢谢！不过……明天教室在哪里？','Thank you! But… where is our classroom?'),
+ bld('rina','교실 위치를 알려 줘요.',tp('‘3층’, ‘계단 옆’처럼 자리를 말하고 ‘-에 있어’로 끝내요.','先说“3楼”“楼梯旁边”这样的位置，再用“-에 있어”结尾。','Say the place like “3층”, “계단 옆”, and end with “-에 있어”.'),
+  ['우리','교실은','3층','계단','옆에','있어.'],['가.'],'我们教室在3楼楼梯旁边。','Our classroom is on the 3rd floor, next to the stairs.',
+  '자리를 알려 줄 때는 ‘-에 있어’를 써요. ‘가’는 움직이라는 말이에요.','说明位置时用“-에 있어”。“가”是叫人移动的话。','Use “-에 있어” to tell where something is. “가” tells someone to go.'),
+ m('rina','3층… 계단 옆… 알겠어요!','3楼……楼梯旁边……知道了！','3rd floor… next to the stairs… got it!'),
+ m('hajun','리나야, 내일 아침에 정문에서 만나서 같이 가자!','리나，明天早上在正门见面一起去吧！','Rina, let\'s meet at the main gate tomorrow and go together!'),
+ m('rina','급식은 어떻게 먹어요? 몰라서 걱정돼요.','午饭怎么吃？我不知道，有点担心。','How do we eat school lunch? I don\'t know, so I\'m worried.'),
+ ask('rina','급식 먹는 방법을 알려 줘요.',tp('순서를 알려 줄 때는 ‘먼저 ~하고, ~하면 돼’라고 말해요.','说明顺序时说“먼저 ~하고，~하면 돼”。','Explain steps with “먼저 ~하고, ~하면 돼”.'),[
+  c(2,"먼저 손을 씻고, 줄을 서서 받으면 돼. 내 옆에 앉아!","先洗手，然后排队领就行。坐我旁边吧！","First wash your hands, then line up for food. Sit by me!"),
+  c(1,"줄 서서 받아서 먹으면 돼. 어렵지 않아, 걱정 마!","排队领了吃就行。不难，别担心！","Just line up, get food and eat. It's easy, don't worry!","틀린 말은 아니지만 손 씻기부터 순서를 하나씩 알려 주면 리나가 더 잘 알 수 있어요.","没说错，但从洗手开始一步步告诉她，리나会更明白。","Not wrong, but explaining step by step from washing hands helps more."),
+  c(0,"급식은 선생님한테 물어봐. 나도 설명은 잘 못 해.","午饭的事去问老师吧。我也说不清楚。","Ask the teacher about lunch. I can't explain it well.","리나는 친구인 나에게 물어봤어요. 아는 것은 친절하게 알려 줘요.","리나是在问你这个朋友。知道的事就亲切地告诉她。","Rina asked you, her friend. Kindly tell her what you know.")]),
+ m('rina','알려 줘서 고마워요! 조금 덜 무서워요 😊','谢谢你告诉我！没那么害怕了 😊','Thanks for telling me! I\'m a little less scared 😊'),
+ ask('rina','리나가 고맙다고 해요.',tp('‘모르면 언제든지 물어봐’처럼 계속 도와주겠다는 말을 해요.','说“모르면 언제든지 물어봐”这样会继续帮忙的话。','Say you\'ll keep helping, like “언제든지 물어봐”.'),[
+  c(2,"천만에! 모르는 거 있으면 언제든지 물어봐.","不客气！有不懂的随时问我。","You're welcome! Ask me anytime."),
+  c(1,"천만에! 나도 처음에 많이 헤맸어.","不客气！我刚开始也很迷糊。","You're welcome! I was lost at first too.","공감하는 말은 좋아요. ‘언제든지 물어봐’라고 하면 리나가 더 안심해요.","有同感的话很好。说“언제든지 물어봐”，리나会更安心。","Empathy is nice. Adding “ask anytime” reassures Rina more."),
+  c(0,"천만에! 근데 이제 다 알지? 그만 물어봐.","不客气！不过现在都知道了吧？别再问了。","You're welcome! But you know it all now, right? Stop asking.","새 친구는 모르는 것이 많아요. 언제든 물어봐도 된다고 말해 줘요.","新朋友有很多不懂的。告诉她随时可以问。","A new friend has lots to learn. Tell her she can always ask.")]),
+ m('teacher','{name} 학생, 리나를 친절하게 도와줘서 정말 고마워요. 처음 왔을 때 생각이 났나요?','{name}同学，谢谢你亲切地帮助리나。想起自己刚来的时候了吗？','{name}, thank you for kindly helping Rina. Did it remind you of when you first came?'),
+ ask('teacher','선생님이 물어보세요. 내 경험을 말해요.',tp('내 경험을 말할 때는 ‘저도 처음에 ~았/었어요’를 써요.','说自己的经历时用“저도 처음에 ~았/었어요”。','Talk about your experience with “저도 처음에 ~았/었어요”.'),[
+  c(2,"네, 저도 처음에 많이 떨렸어요. 그래서 도와주고 싶었어요.","是的，我刚来时也很紧张。所以想帮她。","Yes, I was nervous at first too. That's why I wanted to help."),
+  c(1,"네, 생각났어요. 리나가 저랑 비슷해 보였어요.","是的，想起来了。리나看起来和我很像。","Yes, I remembered. Rina seemed like me.","좋아요. ‘그래서 돕고 싶었어요’처럼 마음까지 말씀드리면 더 좋아요.","不错。再说出“所以想帮助她”的心意会更好。","Good. Adding why you wanted to help is even better."),
+  c(0,"아니, 잘 기억 안 나. 그냥 도와주고 싶었어.","不，记不太清了。只是想帮忙。","Nah, don't really remember. I just wanted to help.","선생님께 ‘아니’, ‘~나’, ‘~야’는 반말이에요. ‘아니요, 잘 기억이 안 나요’처럼 말해요.","对老师说“아니”“~나”“~야”是平语。要说“아니요，잘 기억이 안 나요”。","“아니”, “~나”, “~야” are casual. Say “아니요, 잘 기억이 안 나요”.")]),
+ m('rina','{name}, 내일 만나요! 👋','{name}，明天见！👋','See you tomorrow, {name}! 👋'),
+ sys('오늘의 대화가 끝났어요.','今天的聊天结束了。','Today\'s chat is over.')]},
+
+{title:'ㅇㅋ의 비밀',sub:'짧은 답장 속 마음을 읽고 오해를 풀어요',chat:'4학년 2반 ✨',members:5,t0:18*60+50,
+ stickers:[['🔍','눈치 돋보기'],['💬','오해 풀림']],bonus:['🕵️','눈치 탐정'],
+ end:{hi:tp('짐작하지 않고 직접 확인해서 오해를 깔끔하게 풀었어요!','没有乱猜，而是直接确认，干净地解开了误会！','You checked instead of guessing and cleared up the misunderstanding!')},
+ script:[
+ sys('쉬는 시간에 실수로 서아의 필통을 떨어뜨렸어요. 그때 바로 사과하지 못했어요.','课间不小心碰掉了서아的笔袋，当时没能马上道歉。','At break you accidentally knocked Seoa\'s pencil case off. You didn\'t apologize right away.'),
+ ask('seoa','서아에게 톡으로 사과해요.',tp('직접 못 한 사과는 무엇이 미안한지 구체적으로 말하면 진심이 전해져요.','当面没说的道歉，具体说出为什么道歉，才能传达真心。','For a late apology, say exactly what you\'re sorry for.'),[
+  c(2,"서아야, 아까 필통 떨어뜨려서 미안해. 바로 사과 못 해서 마음에 걸렸어.","서아，刚才把你的笔袋弄掉了，对不起。没能马上道歉，我一直很在意。","Seoa, sorry I knocked your pencil case off. Not apologizing right away bothered me."),
+  c(1,"서아야, 아까 일은 미안해. 별일 아니었지만 그래도 사과할게.","서아，刚才的事对不起。虽然不是什么大事，还是向你道歉。","Seoa, sorry about earlier. It was no big deal, but I'll apologize anyway.","‘별일 아니었지만’은 서아의 기분을 가볍게 여기는 것처럼 들려요. 무엇이 미안한지 구체적으로 말해요.","“별일 아니었지만”听起来像轻视서아的感受。要具体说出哪里对不起。","“No big deal” makes light of her feelings. Say exactly what you're sorry for."),
+  c(0,"서아야, 아까 미안해. 근데 필통이 떨어지기 쉬운 자리에 있었어.","서아，刚才对不起。不过笔袋本来就放在容易掉的地方。","Seoa, sorry. But your pencil case was in a spot where it could fall.","사과 뒤에 ‘근데’를 붙여 남 탓을 하면 사과가 사라져요. 내 실수를 인정해요.","道歉后加上“근데”去怪别人，道歉就没意义了。要承认自己的错误。","Adding “but” and blaming her cancels the apology. Own your mistake.")]),
+ m('seoa','ㅇㅋ','ok','ok'),
+ m('doyun','헐 ㅋㅋ 서아 화났나 보다. 답이 ㅇㅋ 두 글자야 😱','天哪 哈哈，서아好像生气了。只回了“ok”两个字 😱','Whoa lol, Seoa must be mad. She only wrote “ㅇㅋ” 😱'),
+ ask('doyun','도윤이 서아가 화났다고 해요. 어떻게 말할까요?',tp('짧은 답장만 보고 기분을 단정하면 오해가 생겨요. 직접 확인하는 게 좋아요.','只凭简短的回复判断心情，容易产生误会。最好直接确认。','Judging feelings from a short reply causes misunderstandings. Check directly.'),[
+  c(2,"짧게 답했다고 꼭 화난 건 아닐 거야. 내가 직접 물어볼게.","回得短不一定是生气了。我直接问问她。","A short reply doesn't mean she's mad. I'll ask her myself."),
+  c(1,"그런가? 화났을지도 모르니까 오늘은 말 걸지 말아야겠다.","是吗？说不定生气了，今天还是别跟她说话了。","Really? She might be mad, so I won't talk to her today.","짐작만으로 피하면 오해가 더 커져요. 직접 확인해 보는 게 좋아요.","只凭猜测就躲开，误会会更大。最好直接确认。","Avoiding her on a guess makes it worse. Check directly."),
+  c(0,"맞아, 서아는 원래 좀 차가워. 우리끼리 이야기하자.","对，서아本来就有点冷淡。我们自己聊吧。","Yeah, Seoa is kind of cold. Let's just talk among us.","친구를 단정하고 뒤에서 말하면 오해가 커지고 서아가 상처받아요.","对朋友下结论、在背后议论，误会会变大，서아也会受伤。","Labeling her behind her back hurts her and spreads misunderstanding.")]),
+ bld('seoa','서아에게 기분을 조심스럽게 물어봐요.',tp('‘혹시’로 시작해 조심스럽게 묻고, ‘-ㄴ 건 아니지?’로 끝내요.','以“혹시”开头小心地问，用“-ㄴ 건 아니지？”结尾。','Start gently with “혹시” and end with “-ㄴ 건 아니지?”.'),
+  ['혹시','아직','화난','건','아니지?'],['화났지?','왜'],'你该不会还在生气吧？','You\'re not still upset, are you?',
+  '‘혹시 ~건 아니지?’는 상대 기분을 조심스럽게 묻는 말이에요. ‘화났지?’는 단정하는 것처럼 들려요.','“혹시 ~건 아니지？”是小心询问对方心情的说法。“화났지？”听起来像下结论。','“혹시 ~건 아니지?” asks gently. “화났지?” sounds like you\'ve already decided.'),
+ m('seoa','아니에요! 버스 안이라 짧게 쓴 거예요 😅 ㅇㅋ는 ‘오케이’예요. 괜찮아요!','不是的！我在公交车上所以写得短 😅 ㅇㅋ就是“OK”。没关系！','No! I was on the bus so I wrote short 😅 ㅇㅋ means “okay.” It\'s fine!'),
+ ask('seoa','오해가 풀렸어요.',tp('오해가 풀리면 다행이라는 마음과 고마움을 말해요.','误会解开时，说出“幸好”的心情和感谢。','When it\'s cleared up, say you\'re relieved and thankful.'),[
+  c(2,"다행이다! 내가 괜히 오해했네. 말해 줘서 고마워.","太好了！是我白误会了。谢谢你告诉我。","Phew! I misunderstood for nothing. Thanks for telling me."),
+  c(1,"아, 그렇구나. 나는 화난 줄 알고 깜짝 놀랐잖아.","啊，原来如此。我还以为你生气了，吓了一跳。","Oh, I see. I thought you were mad and got scared.","솔직한 마음은 좋아요. 다행이라는 마음과 ‘말해 줘서 고마워’를 덧붙이면 더 따뜻해요.","坦白的心情很好。再加上庆幸和“말해 줘서 고마워”会更温暖。","Honest, but adding relief and thanks is warmer."),
+  c(0,"그럼 처음부터 길게 쓰지 그랬어. 다들 오해했잖아.","那你一开始写长一点嘛。大家都误会了。","Then you should've written more. Everyone misunderstood.","서아 탓을 하면 다시 서운해질 수 있어요. 오해가 풀린 것을 함께 기뻐해요.","怪서아会让她又难过。一起为误会解开而高兴吧。","Blaming Seoa may hurt her again. Be glad it's sorted.")]),
+ m('doyun','헐 ㅋㅋ 내가 괜히 겁줬네. 미안!','天哪 哈哈，是我乱吓人了。对不起！','Lol, I scared you for nothing. Sorry!'),
+ ask('doyun','도윤이 사과해요. 앞으로의 약속을 말해요.',tp('‘다음부터는 ~하자’로 함께 지킬 약속을 제안해요.','用“다음부터는 ~하자”提议一起遵守的约定。','Suggest a shared rule with “다음부터는 ~하자”.'),[
+  c(2,"괜찮아! 다음부터는 짧은 답만 보고 판단하지 말자.","没关系！以后别只看简短回复就下判断了。","It's okay! Let's not judge by short replies from now on."),
+  c(1,"괜찮아! 다음부터는 서아한테 길게 쓰라고 하자.","没关系！以后让서아写长一点吧。","It's okay! Next time let's tell Seoa to write more.","서아에게만 바꾸라고 하면 안 돼요. 우리가 짐작하지 않는 것이 더 중요해요.","不能只让서아改变。我们不乱猜更重要。","It's not Seoa who needs to change. Not guessing is what matters."),
+  c(0,"너 때문에 진짜 걱정했잖아! 다음엔 조용히 해.","都怪你，我真的很担心！下次安静点。","You really worried me! Be quiet next time.","도윤이 이미 사과했어요. 너무 탓하면 분위기가 다시 나빠져요.","도윤已经道歉了。太责怪他气氛又会变差。","Doyun already apologized. Blaming him spoils the mood.")]),
+ sys('오늘의 대화가 끝났어요.','今天的聊天结束了。','Today\'s chat is over.')]},
+
+{title:'엄마에게 알려 줘요',sub:'학부모 공지를 읽고 쉬운 말로 전해요',chat:'우리 가족 💛',members:3,t0:19*60,
+ stickers:[['📢','공지 해독'],['💛','가족 통역사']],bonus:['📜','공지 박사'],
+ end:{hi:tp('어려운 공지를 쉬운 말로 바꿔서 엄마께 정확하게 알려 드렸어요!','把难懂的通知换成简单的话，准确地告诉了妈妈！','You turned a hard notice into easy words and told Mom exactly!')},
+ script:[
+ sys('저녁 7시 · 우리 가족 단톡방','晚上7点 · 家庭群聊','7 p.m. · Family chat'),
+ m('mom','{name}, 선생님이 학부모 단톡방에 공지를 보내셨어. 엄마는 어려운 말이 많아서 잘 모르겠어 😥','{name}，老师在家长群发了通知。妈妈觉得难懂的词很多，看不太明白 😥','{name}, the teacher posted a notice in the parents\' chat. There are many hard words, so Mom doesn\'t quite understand 😥'),
+ card('mom','📢 학부모 공지 (담임 선생님)',['다음 주 금요일(20일)은 현장체험학습일입니다.','도시락과 물을 준비해 주세요.','체험학습비 5,000원은 17일까지 스쿨뱅킹으로 납부합니다.','참가 동의서는 18일까지 회신해 주세요.'],'家长通知：下周五（20号）是校外体验学习日。/ 请准备便当和水。/ 体验学习费5000韩元请在17号前通过学校银行缴纳。/ 参加同意书请在18号前回复。','Parent notice: Next Friday (the 20th) is the field trip. / Please pack lunch and water. / The 5,000-won fee is paid via school banking by the 17th. / Return the consent form by the 18th.'),
+ ask('mom','엄마에게 공지의 핵심을 쉽게 알려 드려요.',tp('어려운 공지는 ‘언제, 무엇을, 준비물’ 순서로 쉬운 말로 바꿔 말해요.','难懂的通知要按“什么时候、做什么、准备什么”的顺序，用简单的话说。','Explain a hard notice simply: when, what, what to bring.'),[
+  c(2,"다음 주 금요일에 체험학습 가요. 도시락이랑 물이 필요해요.","下周五要去体验学习。需要便当和水。","We go on a field trip next Friday. I need lunch and water."),
+  c(1,"다음 주 금요일에 체험학습 가요. 준비물은 나중에 말할게요.","下周五要去体验学习。准备物以后再说。","We go on a field trip next Friday. I'll tell you what to bring later.","날짜는 잘 말했어요. 준비물(도시락, 물)도 지금 알려 드려야 엄마가 준비하실 수 있어요.","日期说得很好。也要现在告诉妈妈准备物（便当、水），妈妈才能准备。","Good date. Telling the items (lunch, water) now helps Mom prepare."),
+  c(0,"다음 주 금요일에 체험학습 가요. 준비물은 없대요.","下周五要去体验学习。听说不用准备东西。","We go on a field trip next Friday. There's nothing to bring.","공지에 도시락과 물을 준비하라고 했어요. 잘못 전하면 체험학습 날 곤란해져요.","通知说要准备便当和水。传错了，体验学习那天会很麻烦。","The notice says bring lunch and water. Wrong info causes trouble.")]),
+ m('mom','고마워! 그런데 ‘납부’랑 ‘회신’은 무슨 뜻이야?','谢谢！不过“납부”和“회신”是什么意思？','Thanks! But what do “납부” and “회신” mean?'),
+ ask('mom','어려운 낱말의 뜻을 쉽게 설명해요.',tp('공지 문장을 다시 읽어 봐요. ‘5,000원’ 옆에 있는 말과 ‘동의서’ 옆에 있는 말이에요.','再读一遍通知。一个词在“5000韩元”旁边，一个在“同意书”旁边。','Reread the notice: one word is next to “5,000원”, the other next to “동의서”.'),[
+  c(2,"‘납부’는 돈을 내는 거고, ‘회신’은 답장을 보내는 거예요.","“납부”是交钱，“회신”是回复。","“납부” means paying, and “회신” means sending a reply."),
+  c(1,"‘납부’는 돈을 내는 거고, ‘회신’은 다시 확인하는 거예요.","“납부”是交钱，“회신”是再确认一遍。","“납부” means paying, and “회신” means checking again.","‘납부’는 맞아요! ‘회신’은 답장(대답)을 보내는 것이에요.","“납부”对了！“회신”是发回复（回答）。","“납부” is right! “회신” means sending a reply."),
+  c(0,"‘납부’는 돈을 받는 거고, ‘회신’은 답장을 보내는 거예요.","“납부”是收钱，“회신”是回复。","“납부” means receiving money, and “회신” means replying.","‘납부’는 돈을 내는 거예요. 받는 것이 아니에요.","“납부”是交钱，不是收钱。","“납부” means paying, not receiving.")]),
+ m('mom','아하! 그럼 돈은 언제까지 내야 해?','啊哈！那钱要什么时候之前交？','Aha! So by when do we pay?'),
+ bld('mom','공지를 확인해서 날짜를 알려 드려요.',tp('공지 카드를 다시 봐요. ‘~까지’는 마감 날짜예요. 돈은 받는 걸까요, 내는 걸까요?','再看看通知卡片。“~까지”是截止日期。钱是收还是交？','Check the card. “~까지” is the deadline. Do we pay or receive?'),
+  ['17일까지','5,000원을','내야','해요.'],['18일까지','받아야'],'要在17号之前交5000韩元。','We have to pay 5,000 won by the 17th.',
+  '체험학습비는 17일까지 내요. 18일은 동의서를 보내는 날이에요. 돈은 ‘받는’ 게 아니라 ‘내는’ 거예요.','体验学习费要在17号前交。18号是交同意书的日子。钱是“交”不是“收”。','The fee is due the 17th; the 18th is for the form. And we pay, not receive.'),
+ m('mom','동의서는 어떻게 해?','同意书怎么办？','What about the consent form?'),
+ ask('mom','동의서를 어떻게 하는지 알려 드려요.',tp('마감 날짜를 알려 드리고, 내가 할 수 있는 일도 말해요.','告诉妈妈截止日期，再说自己能做什么。','Give the deadline and say what you can do.'),[
+  c(2,"18일까지 사인해서 보내야 해요. 제가 가방에 챙겨 갈게요.","要在18号前签名交回。我放进书包带去。","Sign and send it by the 18th. I'll put it in my bag."),
+  c(1,"사인해서 보내야 해요. 제가 내일 가방에 챙겨 갈게요.","要签名交回。我明天放进书包带去。","It needs a signature. I'll put it in my bag tomorrow.","좋아요. 마감일(18일)도 꼭 알려 드려야 늦지 않아요.","不错。也一定要告诉妈妈截止日期（18号），才不会迟交。","Good. Also give the deadline (the 18th) so it's not late."),
+  c(0,"20일까지 사인해서 보내면 돼요. 제가 그때 챙길게요.","20号前签名交回就行。到时候我来带。","Sign it by the 20th. I'll take it then.","20일은 체험학습 날이에요. 동의서는 18일까지 보내야 해요.","20号是体验学习的日子。同意书要在18号前交。","The 20th is the trip day. The form is due the 18th.")]),
+ m('mom','우리 {name} 덕분에 다 알았네. 정말 고마워 💛','多亏我们{name}，全都明白了。真谢谢你 💛','Thanks to you, {name}, I understand everything. Thank you so much 💛'),
+ ask('mom','엄마가 고맙다고 하세요.',tp('가족에게도 다정하게, 앞으로도 돕겠다는 마음을 말해요.','对家人也要温柔地说，以后也会帮忙。','Be warm with family and offer to keep helping.'),[
+  c(2,"천만에요! 모르는 공지 있으면 언제든지 물어보세요.","不客气！有看不懂的通知随时问我。","You're welcome! Ask me anytime about notices."),
+  c(1,"천만에요! 근데 이번 공지는 정말 쉬웠어요.","不客气！不过这次通知真的很简单。","You're welcome! But this notice was really easy.","엄마는 어렵다고 하셨어요. 쉬웠다고 하면 서운하실 수 있어요. 언제든 물어보시라고 해요.","妈妈说很难。说很简单可能会让妈妈失落。要说随时可以问。","Mom found it hard. Calling it easy may hurt. Say she can ask anytime."),
+  c(0,"천만에요. 이제부터는 엄마가 알아서 하세요.","不客气。以后妈妈自己看着办吧。","You're welcome. From now on, handle it yourself, Mom.","엄마는 한국어 공지가 어려우세요. 함께 도와드리면 가족 모두 편해요.","妈妈觉得韩语通知很难。一起帮忙，全家都轻松。","Korean notices are hard for Mom. Helping makes it easier for all.")]),
+ sys('오늘의 대화가 끝났어요.','今天的聊天结束了。','Today\'s chat is over.')]},
+
+{title:'사진 올려도 돼?',sub:'단톡방 예절을 지키고 친구 마음을 살펴요',chat:'4학년 2반 ✨',members:5,t0:22*60+40,
+ stickers:[['📷','허락받기'],['🌙','밤 10시 쉼']],bonus:['🛡️','예절 지킴이'],
+ end:{hi:tp('친구 사진도, 늦은 밤 단톡도 예절을 지켰어요. 모두가 편한 단톡방이 됐어요!','照片和深夜聊天都遵守了礼仪。群聊让大家都舒服了！','You kept good chat manners. Now the group chat feels safe for everyone!')},
+ script:[
+ sys('밤 10시 40분 · 4학년 2반 단톡방','晚上10点40分 · 四年二班群聊','10:40 p.m. · Class 4-2 group chat'),
+ m('doyun','ㅋㅋㅋ 이거 봐! 오늘 급식 시간에 하준이 자는 거 찍었어 📷','哈哈哈 看这个！今天午饭时间拍到하준在睡觉 📷','LOL look! I took a pic of Hajun sleeping at lunch 📷'),
+ sys('[사진] 하준이가 책상에 엎드려 자는 사진','[照片] 하준趴在桌上睡觉的照片','[Photo] Hajun asleep on his desk'),
+ ask('doyun','도윤이 친구 사진을 허락 없이 올렸어요.',tp('친구 사진은 허락을 받고 올려야 해요. 기분 나쁘지 않게, 하지만 분명하게 말해요.','朋友的照片要征得同意才能上传。说得清楚，但不要让人难受。','Friends\' photos need permission. Say it clearly but kindly.'),[
+  c(2,"도윤아, 하준이가 싫어할 수도 있어. 먼저 물어보고 올리는 게 어때?","도윤，하준可能会不喜欢。先问问他再上传怎么样？","Doyun, Hajun might not like it. How about asking him first?"),
+  c(1,"도윤아, 그 사진 당장 지워. 하준이가 보면 화낼 거야.","도윤，马上删掉那张照片。하준看到会生气的。","Doyun, delete that photo now. Hajun will be mad if he sees it.","뜻은 맞지만 명령처럼 들려서 다툼이 될 수 있어요. 이유를 말하며 부드럽게 제안해요.","意思对，但听起来像命令，可能吵起来。说出理由，委婉地建议。","Right idea, but an order can start a fight. Suggest gently with a reason."),
+  c(0,"ㅋㅋㅋ 완전 웃기다! 하준이 일어나기 전에 더 올려 줘.","哈哈哈 太好笑了！趁하준还没醒再多发几张。","LOL so funny! Post more before Hajun wakes up.","허락 없이 올린 사진을 같이 웃으면 친구가 상처받을 수 있어요.","跟着笑未经同意上传的照片，朋友可能会受伤。","Laughing at a photo posted without permission can hurt your friend.")]),
+ m('doyun','아… 그냥 장난이었는데. 알았어, 지울게.','啊……只是开玩笑。知道了，我删掉。','Oh… it was just a joke. Okay, I\'ll delete it.'),
+ sys('도윤이 사진을 지웠어요.','도윤删除了照片。','Doyun deleted the photo.'),
+ m('hajun','헉 뭐야 ㅠㅠ 무슨 사진이었어?','天哪什么啊 ㅠㅠ 是什么照片？','Wait what ㅠㅠ what photo was it?'),
+ ask('hajun','하준이 무슨 일인지 물어봐요.',tp('사실은 알려 주되, 이미 해결된 것도 함께 말해 안심시켜요.','告诉他事实，同时说已经解决了，让他安心。','Tell the truth, and say it\'s already handled so he feels safe.'),[
+  c(2,"네가 자는 사진이 올라왔는데, 도윤이가 바로 지웠어. 걱정 마.","你睡觉的照片被发上来了，不过도윤马上删了。别担心。","A photo of you sleeping was posted, but Doyun deleted it. Don't worry."),
+  c(1,"아무것도 아니야. 별일 없었으니까 신경 쓰지 마.","没什么。没出什么事，别在意。","It's nothing. Nothing happened, so don't worry.","배려하는 마음은 좋아요. 하지만 자기 사진 이야기니까 사실을 부드럽게 알려 주는 게 좋아요.","体贴的心很好。但这是他自己的照片，温和地告诉他事实更好。","Kind, but it's his photo, so gently tell the truth."),
+  c(0,"네가 자는 사진이었는데, 진짜 웃겼어. 너도 봤어야 했는데.","是你睡觉的照片，真的超好笑。你也该看看。","It was you sleeping, so funny. You should've seen it.","하준이가 창피할 수 있어요. 놀리지 말고 이미 해결된 것을 알려 줘요.","하준可能会难为情。不要取笑，告诉他已经解决了。","Hajun may feel embarrassed. Don't tease; say it's handled.")]),
+ m('teacher','여러분, 밤이 늦었어요. 단톡방은 밤 10시 이후에는 쉬어요. 그리고 친구 사진은 꼭 허락을 받고 올리기로 해요.','同学们，夜深了。群聊晚上10点以后就休息。还有，朋友的照片一定要征得同意再上传。','Everyone, it\'s late. The chat rests after 10 p.m. And always get permission before posting a friend\'s photo.'),
+ bld('teacher','선생님 말씀에 다짐으로 대답해요.',tp('‘앞으로는’으로 시작하고, 높임 표현 ‘-겠습니다’로 끝내요.','以“앞으로는”开头，用敬语“-겠습니다”结尾。','Start with “앞으로는” and end with the polite “-겠습니다”.'),
+  ['앞으로는','허락을','받고','올리겠습니다.'],['올려라.','허락도'],'以后我会征得同意再上传。','From now on, I\'ll get permission before posting.',
+  '선생님께 다짐할 때는 ‘-겠습니다’를 써요. ‘올려라’는 시키는 말이에요.','对老师表决心时用“-겠습니다”。“올려라”是命令的语气。','Use “-겠습니다” for promises to a teacher. “올려라” is a command.'),
+ m('doyun','하준아, 미안해. 다음부터는 꼭 물어볼게.','하준，对不起。以后一定先问你。','Hajun, I\'m sorry. Next time I\'ll ask first.'),
+ m('hajun','괜찮아… 근데 좀 창피했어 😳','没关系……不过有点难为情 😳','It\'s okay… but I was kind of embarrassed 😳'),
+ ask('hajun','하준이 창피했다고 해요.',tp('친구의 감정을 그대로 인정하는 말(창피했겠다)을 먼저 해요.','先说承认朋友感受的话（一定很难为情吧）。','First acknowledge his feeling (“창피했겠다”).'),[
+  c(2,"많이 창피했겠다. 그래도 솔직하게 말해 줘서 좋았어.","一定很难为情吧。不过你坦白说出来很好。","That must've been embarrassing. I'm glad you told us honestly."),
+  c(1,"괜찮아, 금방 지웠으니까 다들 금방 잊을 거야.","没事，很快就删了，大家很快就会忘的。","It's fine, it was deleted fast, so everyone will forget soon.","위로하려는 마음은 좋아요. 먼저 ‘창피했겠다’처럼 마음을 알아주면 더 위로가 돼요.","想安慰他很好。先说“창피했겠다”体会他的心情，会更安慰人。","Kind, but first saying “창피했겠다” comforts more."),
+  c(0,"그게 뭐가 창피해? 다들 장난으로 본 건데.","那有什么好难为情的？大家都只当玩笑。","What's embarrassing? Everyone saw it as a joke.","친구가 느낀 감정을 가볍게 여기면 서운해요. 마음을 인정해 줘요.","轻视朋友的感受会让他失落。要承认他的心情。","Brushing off his feeling hurts. Acknowledge it.")]),
+ m('teacher','모두 잘 정리해 줘서 고마워요. 이제 자러 갈까요? 🌙','谢谢大家好好收尾。现在去睡觉吧？🌙','Thanks for sorting it out. Shall we go to bed now? 🌙'),
+ ask('teacher','선생님이 자러 가자고 하세요.',tp('늦은 밤 선생님께 하는 인사는 ‘안녕히 주무세요’예요.','深夜对老师的问候是“안녕히 주무세요”。','The bedtime greeting for a teacher is “안녕히 주무세요”.'),[
+  c(2,"네, 선생님. 안녕히 주무세요!","好的，老师。晚安！","Yes, teacher. Good night!"),
+  c(1,"네, 선생님. 내일 학교에서 봬요!","好的，老师。明天学校见！","Yes, teacher. See you at school tomorrow!","좋아요! 늦은 밤에는 ‘안녕히 주무세요’가 더 알맞은 인사예요.","不错！深夜说“안녕히 주무세요”更合适。","Good! Late at night, “안녕히 주무세요” fits better."),
+  c(0,"네, 근데 조금만 더 이야기할게요!","好的，不过我再聊一会儿！","Okay, but I'll chat a bit more!","선생님이 10시 이후에는 쉬자고 하셨어요. 단톡방 약속을 지켜요.","老师说10点以后要休息。要遵守群聊的约定。","The teacher said the chat rests after 10. Keep the rule.")]),
+ sys('오늘의 대화가 끝났어요.','今天的聊天结束了。','Today\'s chat is over.')]},
+
+{title:'우리 반 회의',sub:'다른 의견을 모아 모두 만족하는 답을 찾아요',chat:'4학년 2반 ✨',members:5,t0:17*60+30,
+ stickers:[['⚖️','공정한 저울'],['🧩','의견 퍼즐']],bonus:['🕊️','평화 대장'],
+ end:{hi:tp('누구 편도 들지 않고 모두의 의견을 모았어요. 진짜 평화 대장이에요!','没有偏向任何一方，把大家的意见汇集起来了。真是和平队长！','You took no sides and brought everyone together. A true peacemaker!')},
+ script:[
+ sys('학급 회의 전날 · 4학년 2반 단톡방','班会前一天 · 四年二班群聊','Day before class meeting · Class 4-2 group chat'),
+ m('teacher','내일 학급 회의에서 ‘우리 반 놀이 시간’에 할 활동을 정해요. 미리 의견을 나눠 보세요.','明天班会要决定“班级游戏时间”的活动。大家先交流一下意见吧。','Tomorrow we\'ll decide our class play-time activity. Share your ideas first.'),
+ m('hajun','당연히 축구지! 다른 건 재미없어.','当然是足球！别的都没意思。','Soccer, obviously! Everything else is boring.'),
+ m('seoa','저는 축구를 잘 못해요… 그림 그리기나 보드게임이 좋아요.','我不太会踢足球……我喜欢画画或桌游。','I\'m not good at soccer… I like drawing or board games.'),
+ m('hajun','그림은 지루하잖아 😒','画画很无聊嘛 😒','Drawing is boring 😒'),
+ ask('hajun','하준과 서아의 의견이 부딪혀요.',tp('다툼을 말릴 때는 한쪽 편을 들지 않고 두 사람 의견을 모두 인정해요.','劝架时不偏向任何一方，承认两个人的意见。','To calm things, don\'t take sides. Respect both opinions.'),[
+  c(2,"둘이 좋아하는 게 다를 뿐이야. 축구도 그림도 다 좋은 의견이야.","你们只是喜欢的不一样。足球和画画都是好意见。","You just like different things. Soccer and drawing are both good ideas."),
+  c(1,"얘들아, 싸우지 마. 내일 회의에서 선생님이 정해 주실 거야.","大家别吵了。明天班会老师会帮我们决定的。","Guys, don't fight. The teacher will decide at tomorrow's meeting.","말리려는 마음은 좋아요. 하지만 두 사람의 의견을 모두 인정하면 우리끼리도 풀 수 있어요.","想劝架很好。但承认两人的意见，我们自己也能解决。","Good intent, but respecting both opinions lets you solve it yourselves."),
+  c(0,"하준이 말이 맞아. 그림은 좀 지루하긴 해. 축구 하자.","하준说得对。画画是有点无聊。踢足球吧。","Hajun's right. Drawing is kind of boring. Let's play soccer.","한쪽 편을 들면 다른 친구가 서운하고 다툼이 커져요.","偏向一方，另一位朋友会难过，争吵会变大。","Taking a side hurts the other friend and makes it worse.")]),
+ m('doyun','그냥 가위바위보로 정해 ㅋㅋ','直接石头剪刀布决定吧 哈哈','Just decide with rock-paper-scissors lol'),
+ ask('doyun','도윤이 가위바위보를 제안해요.',tp('모두 만족할 방법을 생각해요. 친구 의견의 좋은 점을 말하고 ‘~하는 건 어때?’로 새 의견을 더해요.','想想让大家都满意的方法。先说朋友意见的优点，再用“~하는 건 어때？”补充新意见。','Find a way everyone likes. Praise the idea, then add yours with “~하는 건 어때?”.'),[
+  c(2,"좋은 생각인데, 시간을 반으로 나눠서 둘 다 하는 건 어때?","好主意，不过把时间分成两半，两个都玩怎么样？","Good idea, but how about splitting the time and doing both?"),
+  c(1,"ㅋㅋ 좋다! 진 사람은 그냥 이긴 쪽을 따라오기로 하자.","哈哈好！输的人就跟着赢的一方吧。","LOL good! The loser just follows the winner.","빨리 정할 수는 있어요. 하지만 진 쪽이 서운할 수 있어서, 모두 만족할 방법을 찾으면 더 좋아요.","可以很快决定。但输的一方可能会难过，找让大家都满意的方法更好。","Quick, but the loser may feel bad. A win-win is better."),
+  c(0,"도윤이는 빠져. 이건 하준이랑 서아 둘의 문제야.","도윤你别插嘴。这是하준和서아两个人的问题。","Doyun, stay out. This is between Hajun and Seoa.","친구 의견을 무시하면 상처가 돼요. 먼저 좋은 점을 말하고 내 의견을 더해요.","无视朋友的意见会伤人。先说优点，再加上自己的意见。","Dismissing a friend hurts. Praise first, then add your idea.")]),
+ m('seoa','시간을 나누는 거 좋아요! 전반은 축구, 후반은 보드게임!','分时间好！前半段足球，后半段桌游！','Splitting time is great! Soccer first, then board games!'),
+ m('hajun','음… 좋아. 아까 지루하다고 한 건 미안해, 서아야.','嗯……好。刚才说无聊，对不起，서아。','Hmm… okay. Sorry I called it boring, Seoa.'),
+ bld('teacher','정한 내용을 선생님께 알려 드려요.',tp('선생님께는 ‘저희는’으로 시작하고 ‘-기로 했어요’로 끝내요.','对老师以“저희는”开头，以“-기로 했어요”结尾。','Start with “저희는” and end with “-기로 했어요” for the teacher.'),
+  ['저희는','축구와','보드게임을','반씩','하기로','했어요.'],['했어.','축구만'],'我们决定足球和桌游各玩一半。','We decided to do half soccer and half board games.',
+  '선생님께는 ‘저희’, ‘했어요’처럼 높여 말해요. ‘축구만’은 정한 내용과 달라요.','对老师要用“저희”“했어요”这样的敬语。“축구만”和决定的内容不一样。','Use “저희” and “했어요” for a teacher. “축구만” isn\'t what you decided.'),
+ m('teacher','와, 서로 양보해서 멋진 결론을 냈네요! 누가 의견을 잘 모았나요?','哇，大家互相让步，得出了很棒的结论！是谁把意见汇集起来的？','Wow, you compromised and found a great answer! Who brought the ideas together?'),
+ m('seoa','{name} 덕분이에요!','多亏了{name}！','Thanks to {name}!'),
+ ask('teacher','친구들 앞에서 칭찬받았어요.',tp('칭찬받을 때는 함께한 친구들에게 공을 돌리면 멋져요.','被表扬时，把功劳归给一起努力的朋友会很棒。','When praised, give credit to your friends too.'),[
+  c(2,"모두 조금씩 양보해 줘서 정할 수 있었어요. 감사합니다!","因为大家都让了一点步才定下来的。谢谢老师！","We decided because everyone gave a little. Thank you!"),
+  c(1,"네, 제가 시간을 나누자고 했어요. 감사합니다!","是的，是我提议分时间的。谢谢老师！","Yes, I suggested splitting the time. Thank you!","사실이지만, 함께한 친구들 덕분이라고 말하면 더 멋져요.","这是事实，但说是多亏一起的朋友会更好。","True, but crediting your friends is even better."),
+  c(0,"하준이가 고집을 부려서 정하기 힘들었어요.","하준太固执了，很难决定。","It was hard because Hajun was stubborn.","이미 화해한 친구를 탓하면 다시 다툼이 생길 수 있어요.","责怪已经和好的朋友，可能又会吵起来。","Blaming a friend who made up can restart the fight.")]),
+ m('hajun','{name}, 고마워. 서아한테 미안했는데 덕분에 화해했어.','{name}，谢谢。我对서아很抱歉，多亏你我们和好了。','{name}, thanks. I felt bad about Seoa, and you helped us make up.'),
+ ask('hajun','하준이 고맙다고 해요.',tp('먼저 사과한 친구의 용기를 칭찬해 줘요.','称赞朋友先道歉的勇气。','Praise your friend\'s courage for apologizing first.'),[
+  c(2,"먼저 사과한 거 정말 멋졌어. 내일 같이 재밌게 놀자!","你先道歉真的很帅。明天一起好好玩吧！","Apologizing first was really cool. Let's have fun tomorrow!"),
+  c(1,"다행이야. 서아도 이제 괜찮을 거야. 내일 보자!","太好了。서아现在也会没事的。明天见！","Glad. Seoa will be fine now. See you tomorrow!","좋아요. 먼저 사과한 하준이의 용기를 칭찬해 주면 더 기뻐해요.","不错。称赞하준先道歉的勇气，他会更高兴。","Good. Praising Hajun's courage would make him happier."),
+  c(0,"처음부터 지루하다고 하지 말지. 그래도 다행이다.","一开始就别说无聊嘛。不过还好。","You shouldn't have called it boring. Glad anyway.","화해한 친구에게 지난 일을 탓하면 마음이 상해요.","对和好的朋友翻旧账会伤他的心。","Bringing up the past to a friend who made up hurts.")]),
+ sys('오늘의 대화가 끝났어요.','今天的聊天结束了。','Today\'s chat is over.')]},
+
+{title:'건의할 게 있어요',sub:'이유를 들어 선생님께 정중하게 제안해요',chat:'담임 선생님 💬',members:2,t0:15*60+20,
+ stickers:[['🏷️','이름표'],['💡','좋은 생각']],bonus:['📣','건의왕'],
+ end:{hi:tp('문제와 해결 방법을 정중하게 말해서 우리 반을 더 따뜻하게 만들었어요!','有礼貌地说出问题和解决方法，让我们班变得更温暖了！','You politely shared a problem and a solution, and made the class warmer!')},
+ script:[
+ sys('방과 후 · 담임 선생님과 1:1 대화','放学后 · 和班主任一对一聊天','After school · 1:1 chat with your homeroom teacher'),
+ sys('새로 온 리나가 교실 물건 이름을 몰라 힘들어해요. 선생님께 건의하려고 해요.','新来的리나不知道教室里东西的名字，很辛苦。你想向老师提建议。','New student Rina struggles with names of classroom things. You want to make a suggestion.'),
+ ask('teacher','선생님께 건의를 시작해요.',tp('건의할 때는 먼저 지금 말씀드려도 괜찮은지 여쭤봐요.','提建议前，先问老师现在说方不方便。','Before suggesting, ask if now is a good time.'),[
+  c(2,"선생님, 혹시 지금 잠깐 말씀드려도 될까요? 건의할 게 있어요.","老师，现在可以跟您说一下吗？我有个建议。","Teacher, may I talk to you for a moment? I have a suggestion."),
+  c(1,"선생님, 건의할 게 있어요. 지금 바로 말씀드릴게요.","老师，我有个建议。我现在就说。","Teacher, I have a suggestion. I'll tell you right now.","높임말은 좋아요. 하지만 먼저 지금 괜찮으신지 여쭤보면 더 예의 바르게 들려요.","敬语很好。但先问老师现在方不方便，会更有礼貌。","Polite words, but asking if now is okay first is more courteous."),
+  c(0,"선생님, 우리 반에 바꿔야 할 게 있어. 들어 봐.","老师，我们班有要改的地方。你听我说。","Teacher, there's something to change in our class. Listen.","‘있어’, ‘들어 봐’는 반말이고 시키는 말이에요. 선생님께는 정중하게 여쭤봐요.","“있어”“들어 봐”是平语，还是命令。对老师要有礼貌地询问。","“있어” and “들어 봐” are casual commands. Ask politely.")]),
+ m('teacher','그럼요! 무슨 건의예요?','当然！什么建议？','Of course! What is it?'),
+ ask('teacher','건의 내용을 이유와 함께 말해요.',tp('‘~해서 ~하면 좋겠어요’처럼 문제와 바라는 점을 함께 말해요.','像“~해서 ~하면 좋겠어요”这样，把问题和希望一起说出来。','Say the problem and your wish: “~해서 ~하면 좋겠어요”.'),[
+  c(2,"리나가 물건 이름을 몰라 힘들어해요. 이름표를 붙이면 좋겠어요.","리나不知道东西的名字很辛苦。要是贴上名牌就好了。","Rina struggles with names of things. Name labels would help."),
+  c(1,"교실 물건마다 이름표를 붙이면 좋겠어요. 예쁠 것 같아요.","要是教室每样东西都贴上名牌就好了。好像会很好看。","I'd like name labels on classroom things. They'd look pretty.","좋은 생각이에요. 하지만 ‘예뻐서’보다 리나를 돕기 위해서라는 진짜 이유를 말씀드려요.","好主意。但比起“好看”，要说出帮助리나这个真正的理由。","Good idea, but give the real reason, helping Rina, not looks."),
+  c(0,"리나가 한국어를 못해서 우리 반이 불편해요. 어떻게 해요?","리나不会韩语，我们班很不方便。怎么办？","Rina can't speak Korean, so our class is inconvenienced. What now?","친구를 탓하는 것처럼 들려요. 어떻게 도우면 좋을지 제안해요.","听起来像在怪朋友。要提出怎样帮助她。","That sounds like blaming her. Suggest how to help.")]),
+ m('teacher','좋은 생각이네요. 그런데 이름표는 누가 만들면 좋을까요?','好主意。不过名牌由谁来做好呢？','Great idea. But who should make the labels?'),
+ bld('teacher','내가 돕겠다고 말씀드려요.',tp('‘제가’로 시작하고 함께할 사람을 말한 뒤 ‘-아/어 볼게요’로 약속해요.','以“제가”开头，说出一起做的人，再用“-아/어 볼게요”承诺。','Start with “제가”, say who helps, and promise with “-아/어 볼게요”.'),
+  ['제가','친구들과','같이','만들어','볼게요.'],['만들어라.','저랑'],'我和朋友们一起试着做。','I\'ll try making them with my friends.',
+  '선생님께 약속할 때는 ‘볼게요’를 써요. ‘만들어라’는 시키는 말이에요.','对老师承诺时用“볼게요”。“만들어라”是命令。','Use “볼게요” to promise a teacher. “만들어라” is a command.'),
+ m('teacher','정말 고마워요. 이름표에 리나가 아는 말도 같이 써 줄 수 있을까요?','真谢谢你。名牌上能不能也写上리나懂的语言？','Thank you so much. Could you also write words Rina knows on the labels?'),
+ ask('teacher','선생님이 다른 언어도 써 달라고 하세요.',tp('할 수 있는 것과 어려운 것을 솔직하게 말하고, 어떻게 할지 말해요.','坦白说出能做的和难做的，再说你打算怎么做。','Be honest about what you can and can\'t do, and how you\'ll handle it.'),[
+  c(2,"제가 아는 말은 쓸게요. 모르는 말은 리나에게 물어볼게요.","我会的语言我来写。不会的我问리나。","I'll write the words I know and ask Rina about the rest."),
+  c(1,"네, 할게요. 그런데 다 쓸 수 있을지는 모르겠어요.","好的，我来做。不过不知道能不能全写出来。","Okay, I'll do it. But I'm not sure I can write them all.","솔직한 마음은 좋아요. 어려운 부분은 어떻게 할지(리나에게 묻기)도 말씀드리면 더 믿음직해요.","坦白很好。再说说难的部分怎么办（问리나），会更让人放心。","Honest is good. Saying how you'll handle the hard part is better."),
+  c(0,"그건 어려워요. 다른 언어는 선생님이 써 주세요.","那个太难了。别的语言请老师写吧。","That's hard. Please write the other languages, teacher.","도와드리겠다고 했으니 할 수 있는 만큼 함께해요. 어려우면 방법을 같이 찾아요.","既然说要帮忙，就尽力一起做。难的话一起想办法。","You offered to help, so do what you can and find a way together.")]),
+ m('teacher','{name} 학생 덕분에 우리 반이 더 따뜻해지겠어요. 내일 같이 시작해요!','多亏{name}同学，我们班会更温暖。明天一起开始吧！','Thanks to you, {name}, our class will be warmer. Let\'s start tomorrow!'),
+ ask('teacher','대화를 마무리해요.',tp('선생님께는 ‘들어 주셔서 감사합니다’, ‘내일 뵙겠습니다’처럼 높여서 마무리해요.','对老师用“들어 주셔서 감사합니다”“내일 뵙겠습니다”这样的敬语结束。','End politely: “들어 주셔서 감사합니다”, “내일 뵙겠습니다”.'),[
+  c(2,"들어 주셔서 감사합니다. 내일 뵙겠습니다!","谢谢您听我说。明天见！","Thank you for listening. See you tomorrow!"),
+  c(1,"네, 감사해요. 내일 학교에서 봬요!","好的，谢谢。明天学校见！","Okay, thanks. See you at school tomorrow!","좋아요! ‘들어 주셔서 감사합니다’라고 하면 더 예의 바르게 마무리돼요.","不错！说“들어 주셔서 감사합니다”结尾会更有礼貌。","Good! “들어 주셔서 감사합니다” ends it more politely."),
+  c(0,"응, 고마워. 내일 학교에서 봐!","嗯，谢啦。明天学校见！","Yep, thanks. See ya at school!","‘응’, ‘고마워’, ‘봐’는 친구에게 쓰는 말이에요. 선생님께는 ‘감사합니다’, ‘뵙겠습니다’라고 해요.","“응”“고마워”“봐”是对朋友说的。对老师要说“감사합니다”“뵙겠습니다”。","“응”, “고마워”, “봐” are for friends. Use “감사합니다”, “뵙겠습니다”.")]),
+ sys('오늘의 대화가 끝났어요.','今天的聊天结束了。','Today\'s chat is over.')]}
+
+];
+EPS.forEach((e,i)=>e.lv=i<5?0:i<10?1:2);
+const LVN=['초급','중급','고급'];
+const KEYS=[[["만나서 반가워요", "很高兴认识你", "Nice to meet you"], ["저는 ○○에서 왔어요", "我是从○○来的", "I'm from ○○"], ["안녕히 주무세요", "晚安（对长辈说）", "Good night (polite)"]], [["준비물이 뭐예요?", "要准备什么？", "What should we bring?"], ["~해 줄래?", "能帮我~吗？", "Could you ~ for me?"], ["고마워! 덕분에 알았어", "谢谢！多亏你我知道了", "Thanks! Now I get it"]], [["~을/를 좋아해요", "我喜欢~", "I like ~"], ["같이 먹자", "一起吃吧", "Let's eat together"], ["잘 먹었습니다", "我吃好了（饭后礼貌语）", "Thank you for the meal"]], [["몇 시에 만날까?", "几点见面？", "What time shall we meet?"], ["○○ 옆에 있어", "在○○旁边", "It's next to ○○"], ["미안해, 5분 뒤에 도착해", "对不起，5分钟后到", "Sorry, I'll be there in 5 minutes"]], [["생일 축하해!", "生日快乐！", "Happy birthday!"], ["~은/는 어때?", "~怎么样？", "How about ~?"], ["마음에 들어서 다행이야", "你喜欢就好", "I'm glad you like it"]], [["~아서/어서 늦을 것 같아요", "因为~，可能会迟到", "I'll be late because ~"], ["죄송하지만 알려 주실 수 있어요?", "不好意思，您能告诉我吗？", "Sorry, could you tell me?"], ["이따 뵐게요", "待会儿见（敬语）", "See you later (polite)"]], [["~해서 안 돼. ~는 어때?", "因为~不行。~怎么样？", "I can't because ~. How about ~?"], ["~에서 하는 게 어때?", "在~做怎么样？", "How about doing it at ~?"], ["나는 ~을/를 할게", "我来做~", "I'll do ~"]], [["초대해 줘서 고마워", "谢谢你邀请我", "Thanks for inviting me"], ["정말 미안해. ~할게", "真对不起。我会~", "I'm really sorry. I'll ~"], ["~하는 게 어때?", "~怎么样？", "How about ~ing?"]], [["많이 떨렸겠다", "一定很紧张吧", "You must have been nervous"], ["다음에는 잘할 거야", "下次会做好的", "You'll do well next time"], ["같이 연습할까?", "一起练习好吗？", "Shall we practice together?"]], [["천천히 말해도 괜찮아", "慢慢说也没关系", "It's okay to speak slowly"], ["먼저 ~하고, ~하면 돼", "先~，然后~就行", "First ~, then ~"], ["언제든지 물어봐", "随时问我", "Ask me anytime"]], [["혹시 ~ㄴ 건 아니지?", "你该不会~吧？", "You're not ~, are you?"], ["내가 괜히 오해했네", "是我白误会了", "I misunderstood for nothing"], ["다음부터는 ~하지 말자", "以后别~了", "Let's not ~ from now on"]], [["납부: 돈을 내다", "납부：交钱", "납부: to pay"], ["회신: 답장을 보내다", "회신：回复", "회신: to reply"], ["~까지 ~해야 해요", "要在~之前~", "We must ~ by ~"]], [["먼저 물어보고 올리는 게 어때?", "先问问再发怎么样？", "How about asking before posting?"], ["많이 창피했겠다", "一定很难为情吧", "That must have been embarrassing"], ["앞으로는 ~겠습니다", "以后我会~", "From now on, I will ~"]], [["둘 다 좋은 의견이야", "两个都是好意见", "Both are good ideas"], ["반씩 나눠서 하는 건 어때?", "各做一半怎么样？", "How about splitting it in half?"], ["저희는 ~기로 했어요", "我们决定~了", "We decided to ~"]], [["지금 말씀드려도 될까요?", "现在可以跟您说吗？", "May I tell you now?"], ["~해서 ~하면 좋겠어요", "因为~，要是~就好了", "Since ~, it would be good to ~"], ["들어 주셔서 감사합니다", "谢谢您听我说", "Thank you for listening"]]];
+EPS.forEach((e,i)=>e.keys=KEYS[i]);
+const epNo=ei=>EPS.slice(0,ei+1).filter(e=>e.lv===EPS[ei].lv).length;
+const REACT={
+ hajun:{2:tp('👍 좋아!','👍 好！','👍 Nice!'),1:tp('응응 🙂','嗯嗯 🙂','Mm-hm 🙂'),0:tp('어…? 😅','嗯…？😅','Uh…? 😅')},
+ seoa:{2:tp('☺️','☺️','☺️'),1:tp('네… 🙂','嗯…🙂','Okay… 🙂'),0:tp('어… 😳','呃…😳','Um… 😳')},
+ doyun:{2:tp('ㅋㅋㅋㅋ 😆','哈哈哈哈 😆','LOL 😆'),1:tp('오 그래?','哦，是吗？','Oh, really?'),0:tp('엥? 🤔','诶？🤔','Huh? 🤔')},
+ rina:{2:tp('😊 고마워!','😊 谢谢！','😊 Thanks!'),1:tp('네 🙂','嗯 🙂','Okay 🙂'),0:tp('아… 😟','啊…😟','Oh… 😟')},
+ mom:{2:tp('💛 고마워!','💛 谢谢！','💛 Thank you!'),1:tp('응 🙂','嗯 🙂','Okay 🙂'),0:tp('어머… 😥','哎呀…😥','Oh dear… 😥')},
+ teacher:{2:tp('👍 잘했어요!','👍 做得好！','👍 Well done!'),1:tp('네, 좋아요 🙂','嗯，不错 🙂','Okay, good 🙂'),0:tp('음… 🤔','嗯…🤔','Hmm… 🤔')}};
+const UI={
+ c1:tp('👍 괜찮아요! 이렇게 하면 더 좋아요','👍 可以！这样会更好','👍 Not bad! This is even better'),
+ c0:tp('🐾 앗! 눈치 하트가 하나 줄었어요','🐾 哎呀！失去了一颗眼力爱心','🐾 Oops! You lost a Nunchi heart'),
+ ct:tp('⏰ 시간이 지났어요! 눈치 하트가 하나 줄었어요','⏰ 时间到了！失去了一颗眼力爱心','⏰ Time\'s up! You lost a Nunchi heart'),
+ better:tp('더 좋은 말','更好的说法','A better reply')};
+
+/* ---------- 화면 ---------- */
+const screens=['title','map','game','result','notes','stk'];
+function show(id){screens.forEach(s=>$('#s-'+s).classList.toggle('on',s===id));const sc=$('#s-'+id);sc.scrollTop=0}
+let toastT;function toast(t){const e=$('#toast');e.textContent=t;e.classList.add('on');clearTimeout(toastT);toastT=setTimeout(()=>e.classList.remove('on'),1100)}
+
+/* ---- 제목 화면 ---- */
+function chips(box,opts,get,set){
+  box.innerHTML='';
+  opts.forEach(([v,l])=>{const b=el('button','chip',esc(l));b.type='button';b.setAttribute('role','radio');b.setAttribute('aria-checked',String(get()===v));b.onclick=()=>{set(v);save();chips(box,opts,get,set)};box.append(b)});
+}
+const LANGS=[['none','없음'],['zh','中文'],['en','English']];
+const LAYOUTS=[['auto','자동 (기기에 맞춤)'],['phone','휴대폰 모양'],['tablet','태블릿 모양']];
+function applyLayout(){const w=innerWidth,h=innerHeight;let l=S.layout||'auto';const land=h<520&&w>h;if(l==='auto')l=(w>=760&&h>=520)?'tablet':'phone';document.body.dataset.layout=l;document.body.dataset.land=(land&&l==='phone')?'1':'0'}
+addEventListener('resize',applyLayout);
+const SPEEDS=[[8,'도전 8초'],[12,'보통 12초'],[20,'천천히 20초'],[0,'시간 없음']];
+function renderTitle(){
+  $('#t-hero').insertAdjacentHTML('afterbegin',miri('happy',150));
+  $('#in-name').value=S.name;
+  chips($('#ch-country'),COUNTRIES.map((c,i)=>[i,c.ko+(i<9?'':'')]),()=>S.country,v=>S.country=v);
+  chips($('#ch-lang'),LANGS,()=>S.lang,v=>S.lang=v);
+  chips($('#ch-speed'),SPEEDS,()=>S.speed,v=>S.speed=v);
+  chips($('#ch-layout'),LAYOUTS,()=>S.layout||'auto',v=>{S.layout=v;applyLayout()});
+}
+$('#in-name').addEventListener('input',e=>{S.name=e.target.value.slice(0,8);save()});
+$('#b-start').onclick=()=>{S.name=$('#in-name').value.trim();save();tone([[660,.08]]);renderMap();show('map')};
+
+/* ---- 지도 ---- */
+function starStr(n){return [0,1,2].map(i=>i<n?'<i>★</i>':'★').join('')}
+function renderMap(){
+  $('#m-mir').innerHTML=miri('ok',92);
+  $('#m-say').textContent=T(tp('{name}, 오늘은 어느 대화방부터 볼까요?'),'ko');
+  const lv=S.lvTab||0;const tb=$('#m-tabs');tb.innerHTML='';
+  LVN.forEach((n,k)=>{const idx=EPS.map((e,i)=>i).filter(i=>EPS[i].lv===k);const st=idx.reduce((a,i)=>a+(S.stars[i]||0),0);const b=el('button','lvt',`${n}<small>★ ${st} / ${idx.length*3}</small>`);b.type='button';b.setAttribute('role','tab');b.setAttribute('aria-selected',String(k===lv));b.onclick=()=>{S.lvTab=k;save();renderMap()};tb.append(b)});
+  const L=$('#m-list');L.innerHTML='';
+  EPS.forEach((ep,i)=>{
+    if(ep.lv!==lv)return;
+    const open=i===0||EPS[i-1].lv!==ep.lv||(S.stars[i-1]||0)>0;
+    const isNext=open&&!(S.stars[i]>0)&&!L.querySelector('.nextb');
+    const b=el('button','epc'+(open?'':' lock')+(isNext?' next':''),`<span class="num">${epNo(i)}</span><span class="info"><b>${esc(ep.title)}${isNext?'<span class="nextb">다음!</span>':''}</b><small>${esc(ep.sub)}</small><em aria-label="별 ${S.stars[i]||0}개">${starStr(S.stars[i]||0)}</em></span><span class="goi">${open?'▶':'🔒'}</span>`);
+    b.disabled=!open;b.onclick=()=>play(i);L.append(b);
+  });
+  const nc=Object.keys(S.notes).length;$('#m-nc').textContent=nc?`(${nc})`:'';
+}
+$('#m-set').onclick=()=>{show('title')};
+$('#m-notes').onclick=()=>{renderNotes();show('notes')};
+$('#m-stk').onclick=()=>{renderStk();show('stk')};
+
+/* ---- 게임 ---- */
+const chat=$('#chat'),dock=$('#dock');
+let runId=0,run=null,curPick=null,TIMER=null;
+function fmtTime(mn){const h=Math.floor(mn/60)%24,mm=mn%60;const ap=h<12?'오전':'오후';const h12=h%12===0?12:h%12;return `${ap} ${h12}:${String(mm).padStart(2,'0')}`}
+function scrollDown(){chat.scrollTo({top:chat.scrollHeight,behavior:reduce?'auto':'smooth'})}
+function setTr(node,o){const t=node.querySelector('.tr');if(!t)return;if(S.lang==='none'||!o||!o[S.lang]){t.hidden=true;t.textContent=''}else{t.hidden=false;t.textContent=T(o,S.lang)}}
+function refreshTr(){document.querySelectorAll('#s-game [data-o]').forEach(n=>setTr(n,n._o))}
+function langLabel(){return '🌐 '+({none:'도움말 끔',zh:'中文',en:'English'}[S.lang])}
+$('#g-lang').onclick=()=>{const o=['none','zh','en'];S.lang=o[(o.indexOf(S.lang)+1)%3];save();$('#g-lang').textContent=langLabel();refreshTr()};
+$('#g-snd').onclick=()=>{S.sound=!S.sound;save();$('#g-snd').textContent=S.sound?'🔊':'🔇'};
+function leaveGame(){TIMER=null;runId++;curPick=null;FAST=false;try{speechSynthesis.cancel()}catch(e){}closeOverlay();renderMap();show('map')}
+$('#g-back').onclick=()=>{if(!run||run.asked===0||!$('#ovl').hidden)return leaveGame();TIMER&&TIMER.pause();overlay(`<div style="display:grid;place-items:center">${miri('think',80)}</div><h3>정말 나갈까요?</h3><p>지금 나가면 이 이야기는 처음부터 다시 해야 해요.</p><button class="btn" id="o-stay" type="button">계속하기</button><button class="btn alt" id="o-leave" type="button">나가기</button>`);$('#o-stay').focus();$('#o-stay').onclick=()=>{closeOverlay();TIMER&&TIMER.resume()};$('#o-leave').onclick=leaveGame};
+let sdT;const SDSAY={ok:'눈치를 잘 살펴봐요!',think:'천천히 읽어 봐요.',happy:'딱 맞아요! 최고!',oops:'괜찮아요, 다음엔 잘할 수 있어요!'};
+function sideMiri(expr,back=2200){const m=$('#sd-mir');if(!m)return;m.innerHTML=miri(expr,170);$('#sd-say').textContent=SDSAY[expr];clearTimeout(sdT);if(expr!=='ok')sdT=setTimeout(()=>sideMiri('ok',0),back)}
+function sideFriends(){const r=run;$('#sd-fr').innerHTML=r.cast.map(w=>`<div class="sdr">${avatar(w,34)}<span>${esc(CH[w].n)}</span><span class="hv">${HEART}<b>${r.likes[w]||0}</b></span></div>`).join('')}
+function hearts(){const hs='<span style="margin-right:4px">눈치</span>'+[0,1,2].map(i=>`<svg class="ht ${i<run.hearts?'on':''}" viewBox="0 0 24 24"><path d="M12 21s-7.5-4.6-9.5-9.2C1 8 3.2 4.5 6.7 4.5c2 0 3.7 1.1 5.3 3 1.6-1.9 3.3-3 5.3-3 3.5 0 5.7 3.5 4.2 7.3C19.5 16.4 12 21 12 21z"/></svg>`).join('');$('#g-hearts').innerHTML=hs;$('#sd-hearts').innerHTML=hs}
+function dots(){$('#g-dots').innerHTML=Array.from({length:run.total},(_,i)=>`<i class="${i<run.asked?'on':''}"></i>`).join('');$('#g-ep').textContent=`${run.asked}/${run.total}`+(run.streak>=2?` · 🔥${run.streak}연속`:'')}
+function afterScore(s,msg){if(s===2){run.correct++;run.streak++;run.best=Math.max(run.best,run.streak);let t=msg;if(run.streak>=2)t=`🔥 ${run.streak}연속 정답!`;if(run.streak%3===0&&run.hints<3){run.hints++;t+=' 🐾 힌트 +1'}toast(t)}else run.streak=0;dots()}
+function keyList(ep){const L=S.lang;return '<ol class="keys">'+ep.keys.map(k=>`<li><b>${esc(k[0])}</b>${spk(k[0].replace(/[○~]/g,''))}${L==='none'?'':`<span>${esc(L==='zh'?k[1]:k[2])}</span>`}</li>`).join('')+'</ol>'}
+function keyCard(ep){addRow(`<div style="flex:none;width:44px">${miri('happy',44)}</div><div class="cb keycard"><b class="h">📚 오늘 배울 말</b>${keyList(ep)}<small>이야기 속에서 이 말을 찾아봐요!</small></div>`,'coach')}
+function tutorial(){return new Promise(res=>{overlay(`<div style="display:grid;place-items:center">${miri('happy',90)}</div><h3>이렇게 놀아요!</h3><ul class="tut"><li>💬 친구 말을 읽고 <b>알맞은 답장</b>을 골라요.</li><li>❤️ 틀리면 <b>눈치 하트</b>가 줄어요. 3개가 다 없어지면 다시 해요.</li><li>🐾 <b>미리 힌트</b>를 쓰면 틀린 답 하나가 사라져요.</li><li>🔥 <b>3번 연속</b> 맞히면 힌트가 하나 더 생겨요!</li><li>🔈 말풍선의 스피커를 누르면 <b>소리로 들을 수</b> 있어요.</li><li>⏩ 기다리는 동안 아래 칸을 누르면 <b>빨리 넘어가요</b>.</li></ul><button class="btn" id="o-tut" type="button">알겠어요! 시작</button>`);$('#o-tut').focus();$('#o-tut').onclick=()=>{S.tut=true;save();closeOverlay();res()}})}
+function clock(){run.min+=Math.random()<.5?0:1;return fmtTime(run.min)}
+function addRow(html,cls='row'){const r=el('div',cls,html);chat.append(r);scrollDown();return r}
+function addSys(st){const e=el('div','sysl',`<span>${esc(T(st,'ko'))}</span><span class="tr" hidden></span>`);e.dataset.o=1;e._o=st;setTr(e,st);chat.append(e);scrollDown();return e}
+function bubbleRow(who,st,extra=''){
+  const me=who==='me';
+  const body=`<div class="body">${me?'':`<div class="who">${esc(CH[who].n)}</div>`}<div class="bub ${extra}" data-o="1"><span class="ko">${esc(T(st,'ko'))}</span>${spk(T(st,'ko'))}<span class="tr" hidden></span></div></div><span class="time">${clock()}</span>`;
+  const r=addRow((me?'':avatar(who))+(me?`<span class="time">${fmtTime(run.min)}</span>`+body.replace(/<span class="time">[^<]*<\/span>$/,''):body),'row'+(me?' me':''));
+  const b=r.querySelector('.bub');b._o=st;setTr(b,st);return r;
+}
+async function say(st){
+  const my=runId;
+  const ty=addRow(avatar(st.who)+`<div class="body"><div class="who">${esc(CH[st.who].n)}</div><div class="bub typing"><i></i><i></i><i></i></div></div>`);
+  await wait(Math.min(1100,380+T(st,'ko').length*22));
+  if(my!==runId)return;
+  ty.remove();bubbleRow(st.who,st);beep('pop');await wait(380);
+}
+async function sayCard(st){
+  const my=runId;
+  const ty=addRow(avatar(st.who)+`<div class="body"><div class="who">${esc(CH[st.who].n)}</div><div class="bub typing"><i></i><i></i><i></i></div></div>`);
+  await wait(700);if(my!==runId)return;ty.remove();
+  const r=addRow(avatar(st.who)+`<div class="body"><div class="who">${esc(CH[st.who].n)}</div><div class="bub notice" data-o="1"><h4>${esc(st.title)}</h4><ul>${st.items.map(i=>`<li>${esc(i)}</li>`).join('')}</ul><span class="tr" hidden></span></div></div><span class="time">${clock()}</span>`);
+  const b=r.querySelector('.bub');b._o=st;setTr(b,st);beep('pop');await wait(500);
+}
+function addMe(ch){const r=addRow(`<span class="time">${fmtTime(run.min)}</span><div class="body"><div class="bub" data-o="1"><span class="ko">${esc(T(ch,'ko'))}</span>${spk(T(ch,'ko'))}<span class="tr" hidden></span></div></div>`,'row me');const b=r.querySelector('.bub');b._o=ch;setTr(b,ch)}
+function dockWait(){dock.innerHTML='<button class="fake" type="button" id="ffwd">메시지를 기다리는 중… <b>⏩ 눌러서 빨리 보기</b></button>';$('#ffwd').onclick=()=>{FAST=true}}
+
+function showTip(t,box){box.hidden=false;box.innerHTML=`<div style="flex:none">${miri('think',34)}</div><div><b>${esc(T(t,'ko'))}</b><span class="tr" hidden></span></div>`;box._o=t;box.dataset.o=1;setTr(box,t)}
+
+function doAsk(st,idx){
+  const my=runId;
+  return new Promise(resolve=>{(async()=>{
+    FAST=false;
+    if(!S.tut){await tutorial();if(my!==runId)return resolve('x')}
+    run.asked++;dots();
+    const best=st.choices.find(c=>c.s===2);
+    const chs=shuffle(st.choices);
+    const tlen=chs.reduce((a,c)=>a+T(c,'ko').length,0);const LIM=S.speed?Math.round(S.speed*Math.min(1.8,Math.max(1,tlen/60))):0;
+    dock.innerHTML=`<div class="timerrow" ${LIM?'':'hidden'}><div class="timer"><i id="tbar"></i></div><span class="tnum" id="tnum"></span></div><div class="tip" id="tip" hidden></div><div id="opts" role="group" aria-label="답장 고르기"></div><div class="tools"><button class="pill" id="hint"></button><small>1 · 2 · 3 키로도 고를 수 있어요</small></div>`;
+    const opts=$('#opts'),tip=$('#tip'),hint=$('#hint'),tbar=$('#tbar'),tnum=$('#tnum');
+    let done=false,hinted=false,tm=null,iv=null,left=LIM;
+    const btns=chs.map((ch,i)=>{
+      const b=el('button','opt',`<span class="n">${i+1}</span><span class="t"><span class="ko">${esc(T(ch,'ko'))}</span><span class="tr" hidden></span></span>`);
+      b.type='button';if(EPS[run.ei].lv===0){b.dataset.o=1;b._o=ch;setTr(b,ch)}b.onclick=()=>pick(i,false);opts.append(b);return b});
+    function hintLabel(){hint.textContent=`🐾 미리 힌트 ×${run.hints}`;hint.disabled=hinted||run.hints<=0}
+    hintLabel();
+    hint.onclick=()=>{if(hinted||run.hints<=0||done)return;hinted=true;run.hints--;run.hintsUsed++;hintLabel();showTip(st.tip,tip);sideMiri('think',4000);const k=chs.findIndex(x=>x.s===0);if(k>=0){btns[k].classList.add('dim');btns[k].disabled=true}beep('pop')};
+    if(LIM){
+      tnum.textContent=left+'초';
+      tbar.style.transition='none';tbar.style.transform='scaleX(1)';void tbar.offsetWidth;
+      tbar.style.transition=`transform ${LIM}s linear`;tbar.style.transform='scaleX(0)';
+      iv=setInterval(()=>{left--;tnum.textContent=Math.max(left,0)+'초'},1000);
+      tm=setTimeout(()=>pick(-1,true),LIM*1000);
+      TIMER={pause(){clearTimeout(tm);clearInterval(iv);const cs=getComputedStyle(tbar).transform;tbar.style.transition='none';tbar.style.transform=cs==='none'?'scaleX(1)':cs},resume(){if(done)return;const L2=Math.max(left,1);tbar.style.transition=`transform ${L2}s linear`;void tbar.offsetWidth;tbar.style.transform='scaleX(0)';iv=setInterval(()=>{left--;tnum.textContent=Math.max(left,0)+'초'},1000);tm=setTimeout(()=>pick(-1,true),L2*1000)}};
+    }
+    curPick=i=>{if(i>=0&&i<btns.length&&!btns[i].disabled)pick(i,false)};
+    async function pick(i,timeout){
+      if(done)return;done=true;clearTimeout(tm);clearInterval(iv);curPick=null;TIMER=null;
+      btns.forEach(b=>b.disabled=true);hint.disabled=true;
+      if(my!==runId)return resolve('x');
+      const ch=i>=0?chs[i]:null;
+      if(ch)btns[i].classList.add('pick');
+      const s=ch?ch.s:0;
+      await sleep(250);if(my!==runId)return resolve('x');
+      if(ch){addMe(ch);beep('pop')}else{addSys(tp('시간이 지났어요…','时间到了……','Time\'s up…'))}
+      await sleep(450);if(my!==runId)return resolve('x');
+      dockWait();
+      const who=st.to==='class'?'hajun':st.to;
+      run.pts+=s;run.maxpts+=2;run.likes[who]=(run.likes[who]||0)+s;run.max[who]=(run.max[who]||0)+2;sideFriends();sideMiri(s===2?'happy':s===0?'oops':'ok');
+      const key=run.ei+'-'+idx;
+      if(s===2){delete S.notes[key];save();beep('ok')}
+      else{
+        const f=o=>({ko:T(o,'ko'),zh:T(o,'zh'),en:T(o,'en')});
+        const wh=o=>({ko:T({ko:o.why},'ko'),zh:T({ko:o.wz},'ko'),en:T({ko:o.we},'ko')});
+        S.notes[key]={ep:run.ei,q:st.q,picked:ch?f(ch):{ko:'(시간 초과)',zh:'(超时)',en:'(time out)'},best:f(best),why:ch?wh(ch):{ko:'시간 안에 답장을 고르지 못했어요. 천천히 모드도 있어요!',zh:'没能在时间内选择回复。也可以选择慢速模式！',en:'You didn\'t pick a reply in time. There\'s a slower mode too!'}};
+        save();
+      }
+      afterScore(s,st.k==='build'?'🧩 완벽한 문장이에요!':'👍 딱 맞아요!');
+      if(s===2&&st.tip){const tt=st.tip;addSys({ko:'💡 기억해요! '+tt.ko,zh:'💡 记住：'+tt.zh,en:'💡 Remember: '+tt.en}).classList.add('tipl')}
+      await sleep(250);
+      const rc=REACT[who][s];await say({who,ko:rc.ko,zh:rc.zh,en:rc.en});
+      if(my!==runId)return resolve('x');
+      if(s<2){
+        if(s===0){run.hearts--;hearts();beep('bad');['#g-hearts','#sd-hearts'].forEach(q=>{const h=$(q);h.classList.remove('shake');void h.offsetWidth;h.classList.add('shake')})}
+        await coach(ch,best,s,timeout);
+        if(my!==runId)return resolve('x');
+      }
+      if(run.hearts<=0)return resolve('fail');
+      resolve('ok');
+    }
+  })()});
+}
+function doBuild(st,idx){
+  const my=runId;
+  return new Promise(resolve=>{(async()=>{
+    FAST=false;run.asked++;dots();
+    const ans=st.tokens;let pool=shuffle([...st.tokens,...st.extra]).map((t,i)=>({t,i,used:false}));
+    if(pool.slice(0,ans.length).map(p=>p.t).join(' ')===ans.join(' '))pool=pool.reverse();
+    let placed=[],tries=0,done=false,hinted=false;
+    dock.innerHTML=`<div class="bmis"><span>🧩 문장 만들기 미션</span><small>낱말 카드를 순서대로 눌러 문장을 만들어요. 다시 누르면 빠져요.</small></div><div class="tip" id="tip" hidden></div><div class="bline" id="bline"></div><div class="bpool" id="bpool"></div><div class="tools"><button class="pill" id="hint" type="button"></button><span class="bact"><button class="pill" id="bclr" type="button">↺ 다시</button><button class="btn bsend" id="bsend" type="button">보내기 ➤</button></span></div>`;
+    const bline=$('#bline'),bpool=$('#bpool'),tip=$('#tip'),hint=$('#hint'),bsend=$('#bsend');
+    const tgt={ko:ans.join(' '),zh:st.zh,en:st.en};
+    function draw(glow=-1){
+      bline.innerHTML=placed.length?'':'<span class="ph">여기에 문장이 만들어져요</span>';
+      placed.forEach((p,k)=>{const b=el('button','tok on',esc(p.t));b.type='button';b.disabled=done;b.onclick=()=>{if(done)return;p.used=false;placed.splice(k,1);draw()};bline.append(b)});
+      bpool.innerHTML='';
+      pool.forEach(p=>{const b=el('button','tok'+(p.used?' used':'')+(p.i===glow?' glow':''),esc(p.t));b.type='button';b.disabled=p.used||done;b.onclick=()=>{if(done)return;p.used=true;placed.push(p);beep('pop');draw()};bpool.append(b)});
+      bsend.disabled=!placed.length||done;
+    }
+    function hintLabel(){hint.textContent=`🐾 미리 힌트 ×${run.hints}`;hint.disabled=hinted||run.hints<=0||done}
+    hintLabel();draw();
+    hint.onclick=()=>{if(hinted||run.hints<=0||done)return;hinted=true;run.hints--;run.hintsUsed++;hintLabel();showTip(st.tip,tip);sideMiri('think',4000);
+      let k=0;while(k<placed.length&&placed[k].t===ans[k])k++;
+      while(placed.length>k){placed.pop().used=false}
+      const nx=pool.find(p=>!p.used&&p.t===ans[k]);draw(nx?nx.i:-1);beep('pop')};
+    $('#bclr').onclick=()=>{if(done)return;pool.forEach(p=>p.used=false);placed=[];draw()};
+    bsend.onclick=async()=>{
+      if(done||!placed.length)return;
+      const said=placed.map(p=>p.t).join(' ');
+      const ok=said===tgt.ko;
+      if(!ok&&tries===0){tries++;beep('bad');bline.classList.remove('shake');void bline.offsetWidth;bline.classList.add('shake');toast('🧩 순서를 다시 생각해 봐요! (한 번 더)');if(!hinted)showTip(st.tip,tip);sideMiri('think',3000);return}
+      done=true;draw();hint.disabled=true;$('#bclr').disabled=true;
+      const s=ok?(tries===0?2:1):0;
+      await sleep(200);if(my!==runId)return resolve('x');
+      addMe(ok?tgt:{ko:said});beep('pop');
+      await sleep(450);if(my!==runId)return resolve('x');
+      dockWait();
+      const who=st.to;
+      run.pts+=s;run.maxpts+=2;run.likes[who]=(run.likes[who]||0)+s;run.max[who]=(run.max[who]||0)+2;sideFriends();sideMiri(s===2?'happy':s===0?'oops':'ok');
+      const key=run.ei+'-'+idx;
+      const f=o=>({ko:T(o,'ko'),zh:T(o,'zh'),en:T(o,'en')});
+      const why={ko:st.why,zh:st.wz,en:st.we};
+      if(s===2){delete S.notes[key];save();beep('ok')}
+      else{S.notes[key]={ep:run.ei,q:'🧩 '+st.q,picked:{ko:said+(ok?' (두 번째에 맞힘)':''),zh:'',en:''},best:f(tgt),why:f(why)};save()}
+      afterScore(s,st.k==='build'?'🧩 완벽한 문장이에요!':'👍 딱 맞아요!');
+      if(s===2&&st.tip){const tt=st.tip;addSys({ko:'💡 기억해요! '+tt.ko,zh:'💡 记住：'+tt.zh,en:'💡 Remember: '+tt.en}).classList.add('tipl')}
+      await sleep(250);
+      const rc=REACT[who][s];await say({who,ko:rc.ko,zh:rc.zh,en:rc.en});
+      if(my!==runId)return resolve('x');
+      if(s<2){
+        if(s===0){run.hearts--;hearts();beep('bad');['#g-hearts','#sd-hearts'].forEach(q=>{const h=$(q);h.classList.remove('shake');void h.offsetWidth;h.classList.add('shake')})}
+        await coach({why:st.why,wz:st.wz,we:st.we},tgt,s,false);
+        if(my!==runId)return resolve('x');
+      }
+      resolve(run.hearts<=0?'fail':'ok');
+    };
+  })()});
+}
+function coach(ch,best,s,timeout){
+  return new Promise(res=>{
+    const head=timeout?UI.ct:(s===1?UI.c1:UI.c0);
+    const why=ch?{ko:ch.why,zh:ch.wz,en:ch.we}:{ko:'시간 안에 답장을 고르지 못했어요. 괜찮아요, 다음에는 미리 힌트를 써 봐요!',zh:'没能在时间内选择回复。没关系，下次试试用提示！',en:'You didn\'t pick in time. No worries — try a hint next time!'};
+    const r=addRow(`<div style="flex:none;width:44px">${miri(s===1?'ok':'oops',44)}</div><div class="cb"><b class="h">${esc(T(head,'ko'))}</b><div data-o="1" class="wy">${esc(T(why,'ko'))}<span class="tr" hidden></span></div><div class="good"><span class="lbl">${esc(T(UI.better,'ko'))}</span><div data-o="1" class="bs">${esc(T(best,'ko'))}${spk(T(best,'ko'))}<span class="tr" hidden></span></div></div><button class="nx" type="button">다음 ▶</button></div>`,'coach');
+    r.style.animation='pop .3s';
+    r.querySelector('.wy')._o=why;r.querySelector('.bs')._o=best;
+    r.querySelectorAll('[data-o]').forEach(n=>setTr(n,n._o));
+    const bt=r.querySelector('.nx');bt.focus({preventScroll:true});
+    bt.onclick=()=>{bt.disabled=true;bt.style.opacity=.4;res()};
+  });
+}
+
+function overlay(html){const o=$('#ovl');o.hidden=false;o.innerHTML=`<div class="box">${html}</div>`;return o}
+function closeOverlay(){$('#ovl').hidden=true}
+
+async function play(ei){
+  const my=++runId;const ep=EPS[ei];curPick=null;
+  run={ei,hearts:3,asked:0,total:ep.script.filter(s=>s.k==='ask'||s.k==='build').length,hints:2,hintsUsed:0,correct:0,streak:0,best:0,cont:false,pts:0,maxpts:0,likes:{},max:{},min:ep.t0,cast:[...new Set(ep.script.flatMap(x=>x.k==='m'||x.k==='card'?[x.who]:(x.k==='ask'||x.k==='build')&&x.to!=='class'?[x.to]:[]))]};
+  chat.innerHTML='';closeOverlay();FAST=false;dockWait();
+  $('#g-title').textContent=ep.chat;$('#g-sub').textContent=`${LVN[ep.lv]} ${epNo(ei)}. ${ep.title} · ${ep.members}명`;
+  $('#g-lang').textContent=langLabel();$('#g-snd').textContent=S.sound?'🔊':'🔇';
+  hearts();dots();sideMiri('ok',0);sideFriends();show('game');
+  await sleep(300);keyCard(ep);await wait(1400);
+  for(let i=0;i<ep.script.length;i++){
+    if(my!==runId)return;
+    const st=ep.script[i];
+    if(st.k==='sys'){addSys(st);await wait(650)}
+    else if(st.k==='m'){await say(st)}
+    else if(st.k==='card'){await sayCard(st)}
+    else if(st.k==='ask'||st.k==='build'){
+      const r=st.k==='ask'?await doAsk(st,i):await doBuild(st,i);
+      if(my!==runId)return;
+      if(r==='fail'){const c=await failScreen(ei);if(c!=='cont'||my!==runId)return;run.hearts=1;run.cont=true;hearts();addSys(tp('하트 1개로 이어서 해요. (별은 최대 1개)','用1颗爱心继续。（最多1颗星）','Continuing with 1 heart. (Max 1 star)'))}
+      dockWait();await sleep(200);
+    }
+  }
+  if(my!==runId)return;
+  await sleep(700);finish(ei);
+}
+function failScreen(ei){return new Promise(res=>{
+  beep('bad');
+  overlay(`<div style="display:grid;place-items:center">${miri('oops',96)}</div><h3>눈치 하트가 모두 사라졌어요</h3><p>괜찮아요! 오답 노트를 보고 다시 도전해 봐요.<br><small>别担心！看看错题本，再试一次吧。 · No worries — check your notes and try again.</small></p><button class="btn" id="o-retry" type="button">처음부터 다시</button><button class="btn alt" id="o-cont" type="button">❤️ 1개로 이어 하기</button><button class="btn alt" id="o-map" type="button">지도로</button><p style="margin:10px 0 0;font-size:13px">이어 하면 끝까지 볼 수 있지만 별은 1개만 받아요.</p>`);
+  $('#o-retry').onclick=()=>{res('x');play(ei)};$('#o-cont').onclick=()=>{closeOverlay();res('cont')};$('#o-map').onclick=()=>{res('x');runId++;renderMap();show('map')};
+  $('#o-retry').focus();
+})}
+
+function finish(ei){
+  const ep=EPS[ei],r=run;
+  const ratio=r.maxpts?r.pts/r.maxpts:0;
+  const stars=r.cont?1:ratio>=.85?3:ratio>=.6?2:1;
+  const prev=S.stars[ei]||0;S.stars[ei]=Math.max(prev,stars);
+  const gained=[];
+  ep.stickers.forEach(([e,n],k)=>{const id=`${ei}-${k}`;if(!S.stickers.includes(id)){S.stickers.push(id);gained.push([e,n])}});
+  if(stars===3){const id=`${ei}-b`;if(!S.stickers.includes(id)){S.stickers.push(id);gained.push(ep.bonus)}}
+  save();
+  const ends=stars>=2?ep.end.hi:tp('조금 아쉬웠지만 괜찮아요. 오답 노트를 보고 다시 도전해 봐요!','有点可惜，不过没关系。看看错题本再试一次吧！','A little off, but that\'s okay. Check your notes and try again!');
+  const frs=Object.keys(r.max).map(w=>{const n=Math.round(r.likes[w]/r.max[w]*5);return `<div class="frow">${avatar(w,34)}<b>${esc(CH[w].n)}</b><div class="hh">${[0,1,2,3,4].map(i=>`<svg viewBox="0 0 24 24" class="${i<n?'on':''}"><path d="M12 21s-7.5-4.6-9.5-9.2C1 8 3.2 4.5 6.7 4.5c2 0 3.7 1.1 5.3 3 1.6-1.9 3.3-3 5.3-3 3.5 0 5.7 3.5 4.2 7.3C19.5 16.4 12 21 12 21z"/></svg>`).join('')}</div></div>`}).join('');
+  const nextOpen=ei+1<EPS.length;
+  const box=$('#r-box');
+  box.innerHTML=`<h2>${esc(ep.title)} 클리어!</h2><div style="margin:-4px 0">${miri(stars>=2?'happy':'ok',110)}</div><div class="bigstars" aria-label="별 ${stars}개">${[0,1,2].map(i=>`<i class="${i<stars?'on':''}" style="animation-delay:${i*.25}s">★</i>`).join('')}</div>
+  <div class="rcard"><b>${esc(T(ends,'ko'))}</b><span class="tr" ${S.lang==='none'?'hidden':''} style="display:block;font-size:13px;color:var(--mute);margin-top:5px">${S.lang==='none'?'':esc(T(ends,S.lang))}</span></div>
+  <div class="rstat"><div><b>${r.correct}/${r.total}</b><span>딱 맞은 답</span></div><div><b>🔥${r.best}</b><span>최고 연속</span></div><div><b>🐾${r.hintsUsed}</b><span>쓴 힌트</span></div></div>${r.cont?'<div class="empty" style="padding:0">❤️ 이어 하기를 써서 별은 1개예요. 다시 도전해 봐요!</div>':''}
+  <div class="rcard"><h4>📚 오늘 배운 말 · 소리 내어 따라 말해 봐요</h4>${keyList(ep)}</div>
+  <div class="rcard"><h4>친구들의 호감도</h4>${frs}</div>
+  ${gained.length?`<div class="rcard"><h4>새 스티커를 얻었어요!</h4><div class="stks">${gained.map(([e,n],i)=>`<div class="stk"><span style="animation-delay:${i*.2+.5}s">${e}</span>${esc(n)}</div>`).join('')}</div></div>`:''}
+  <div class="rbtns"><button class="btn alt" id="r-again" type="button">다시 하기</button>${nextOpen?'<button class="btn" id="r-next" type="button">다음 대화방 ▶</button>':''}<button class="btn alt" id="r-notes" type="button">📒 오답 노트</button><button class="btn alt" id="r-map" type="button">지도로</button></div>`;
+  $('#r-again').onclick=()=>play(ei);
+  if(nextOpen)$('#r-next').onclick=()=>{S.lvTab=EPS[ei+1].lv;save();play(ei+1)};
+  $('#r-notes').onclick=()=>{renderNotes();show('notes')};
+  $('#r-map').onclick=()=>{renderMap();show('map')};
+  show('result');beep('star');
+  if(stars===3&&!reduce){const cf=el('div','confetti');cf.setAttribute('aria-hidden','true');cf.innerHTML=Array.from({length:22},(_,i)=>`<i style="left:${Math.random()*100}%;animation-delay:${Math.random()*.8}s;animation-duration:${1.8+Math.random()*1.4}s">${['🎉','⭐','💛','✨','🎊'][i%5]}</i>`).join('');$('#s-result').append(cf);setTimeout(()=>cf.remove(),4200)}
+}
+
+/* ---- 오답 노트 / 도감 ---- */
+function backBtn(){return '<button class="pill" data-back type="button">‹ 지도로</button>'}
+function renderNotes(){
+  const ks=Object.keys(S.notes).sort((a,b)=>a.localeCompare(b,undefined,{numeric:true}));
+  const L=S.lang==='none'?'ko':S.lang;
+  const tr=o=>S.lang==='none'||!o[L]?'':`<span class="tr">${esc(o[L]||'')}</span>`;
+  $('#n-box').innerHTML=`<div class="top">${backBtn()}<h2>오답 노트</h2></div><div class="chips" id="n-lang" role="radiogroup" aria-label="도움말 언어"></div>`+
+   (ks.length?ks.map(k=>{const n=S.notes[k];return `<div class="ncard"><span class="ep">${LVN[EPS[n.ep].lv]} ${epNo(n.ep)}. ${esc(EPS[n.ep].title)}</span><div class="q">${esc(n.q)}</div><div class="ans no"><span class="lbl">내가 고른 말</span>${esc(n.picked.ko)}${tr(n.picked)}</div><div class="ans yes"><span class="lbl">더 좋은 말</span>${esc(n.best.ko)}${tr(n.best)}</div><div class="why">🐾 ${esc(n.why.ko)}${tr(n.why)}</div></div>`}).join('')+'<div class="empty" style="padding:6px">같은 상황에서 다시 맞히면 이 노트에서 사라져요.</div>'
+   :`<div class="empty"><div style="display:grid;place-items:center">${miri('happy',96)}</div><br>오답 노트가 비었어요!<br>눈치 만점이에요 👏</div>`);
+  chips($('#n-lang'),LANGS,()=>S.lang,v=>{S.lang=v;renderNotes()});
+  if(ks.length){const rb=el('button','go jua','📝 오답 다시 풀기 ('+ks.length+')');rb.type='button';rb.onclick=()=>review(ks);$('#n-lang').after(rb)}
+  $('#n-box [data-back]').onclick=()=>{renderMap();show('map')};
+}
+function wrongFor(k,n){
+  const [ei,si]=k.split('-').map(Number);const st=EPS[ei]&&EPS[ei].script[si];
+  const bad=x=>!x||x===n.best.ko||x.startsWith('(');
+  let w=n.picked.ko.replace(' (두 번째에 맞힘)','');
+  if(bad(w)&&st&&st.k==='ask'){const z=st.choices.find(c=>c.s===0);w=T(z,'ko')}
+  if(bad(w)&&st&&st.k==='build'){let t=st.tokens.slice();for(let g=0;g<9&&t.join(' ')===st.tokens.join(' ');g++)t=shuffle(t);w=t.join(' ')}
+  return w;
+}
+function review(ks){
+  let i=0,ok=0;const list=shuffle(ks);
+  const box=$('#n-box');
+  function q(){
+    if(i>=list.length){box.innerHTML=`<div class="top">${backBtn()}<h2>오답 다시 풀기</h2></div><div class="empty"><div style="display:grid;place-items:center">${miri(ok===list.length?'happy':'ok',100)}</div><br><b style="font-size:20px">${list.length}문제 중 ${ok}문제를 맞혔어요!</b><br>맞힌 문제는 오답 노트에서 지웠어요.</div><button class="go jua" type="button" id="rv-back">오답 노트로</button>`;$('#rv-back').onclick=()=>renderNotes();box.querySelector('[data-back]').onclick=()=>{renderMap();show('map')};return}
+    const k=list[i],n=S.notes[k];const opts=shuffle([[1,n.best.ko],[0,wrongFor(k,n)]]);
+    box.innerHTML=`<div class="top">${backBtn()}<h2>오답 다시 풀기</h2></div><div class="sec">${i+1} / ${list.length}</div><div class="ncard"><span class="ep">${LVN[EPS[n.ep].lv]} ${epNo(n.ep)}. ${esc(EPS[n.ep].title)}</span><div class="q" style="font-size:16px;color:var(--ink)">${esc(n.q)}</div><div class="rvo"></div><div class="why" hidden></div></div>`;
+    const o=box.querySelector('.rvo'),why=box.querySelector('.why');
+    opts.forEach(([c,t])=>{const b=el('button','opt',`<span class="t">${esc(t)}</span>`);b.type='button';b.onclick=()=>{o.querySelectorAll('button').forEach(x=>x.disabled=true);
+      if(c){ok++;delete S.notes[k];save();beep('ok');b.classList.add('pick');why.innerHTML='👍 정답이에요! 노트에서 지웠어요.'}else{beep('bad');b.classList.add('dim');o.querySelectorAll('button').forEach(x=>{if(x!==b)x.classList.add('pick')});why.innerHTML=`🐾 ${esc(n.why.ko)}<div class="ans yes" style="margin-top:8px"><span class="lbl">더 좋은 말</span>${esc(n.best.ko)}</div>`}
+      why.hidden=false;const nx=el('button','btn','다음 ▶');nx.type='button';nx.onclick=()=>{i++;q()};why.append(nx);nx.focus()};o.append(b)});
+    box.querySelector('[data-back]').onclick=()=>{renderMap();show('map')};
+  }
+  q();
+}
+function renderStk(){
+  $('#k-box').innerHTML=`<div class="top">${backBtn()}<h2>스티커 도감</h2></div>`+EPS.map((ep,i)=>{
+    const all=[...ep.stickers.map((s,k)=>[`${i}-${k}`,s,'']),[`${i}-b`,ep.bonus,'별 3개로 얻어요']];
+    return `<div class="sec">${LVN[ep.lv]} ${epNo(i)}. ${esc(ep.title)}</div><div class="sgrid">${all.map(([id,[e,n],h])=>{const on=S.stickers.includes(id);return `<div class="sk ${on?'':'lock'}"><span>${on?e:'❔'}</span>${on?esc(n):(h||'아직 잠겨 있어요')}</div>`}).join('')}</div>`}).join('')+
+    `<div class="empty">스티커를 모두 모아 봐요!</div>`;
+  $('#k-box [data-back]').onclick=()=>{renderMap();show('map')};
+}
+
+document.addEventListener('keydown',e=>{if(!$('#ovl').hidden)return;if(curPick&&['1','2','3'].includes(e.key))curPick(+e.key-1)});
+document.addEventListener('click',e=>{const b=e.target.closest('.spk');if(b){e.stopPropagation();speak(b.dataset.t)}},true);
+if(!TTS)document.body.classList.add('notts');
+applyLayout();
+renderTitle();
+})();
+</script>
+</body>
+</html>
