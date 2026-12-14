@@ -1,0 +1,531 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>송이의 문장 마법 숲</title>
+<meta name="claude:search" content="고슴도치 송이와 함께 숲속 칸 지도에서 나무 낱말 블록을 밀어 한국어 문장을 만들고, 켜진 문장이 그 판의 규칙이 되는 초급·중급·고급·도전 퍼즐 게임 시제품으로, 걸음 수와 시간 기록, 별 평가, 도움 끄기 모드, 내가 만든 문장을 모아 읽고 복사하는 문장 공책이 있습니다. 받침에 맞게 조사 이/가, 은/는, 을/를을 골라야 문장이 빛나고, 중급에서는 '안'으로 규칙을 뒤집고 열쇠로 문을 여는 문장을, 고급에서는 '-고', '-면', '-지만'으로 이어진 문장을 만들며, 깃발이나 상자를 보물로 바꿔 닿으면 판을 깹니다. 보물에 '보물' 표시, 빈자리 점선 칸, 판 위 규칙 띠가 있고, 풀밭과 이끼 낀 돌담, 떨어지는 나뭇잎, 반짝이는 효과음과 소리 내어 읽기, 중국어·영어 도움말이 있는 태블릿용 화면입니다. 규칙을 밀어서 바꾸는 퍼즐 장르의 한국어 학습판입니다.">
+<link href="../../fonts/fonts.css" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#eef3e4,#0e1711);--ink:light-dark(#22301f,#eef3e4);--soft:light-dark(#5b6b52,#a9b9a0);--card:light-dark(#fffdf6,#18241b);--line:light-dark(#d9e3c8,#2b3b2e);--forest:#1f3b2a;--wood:#7a4a24;--acorn:#ffb627;--pink:#ff8fb1;--yel:#ffd84d;--sky:#86d9f7}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Gowun Dodum",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Jua,"Gowun Dodum",sans-serif;font-weight:400}
+button{font:inherit;cursor:pointer}
+button:focus-visible{outline:3px solid var(--acorn);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+header{background:var(--forest);color:#fff;padding:12px 16px 0;position:relative;overflow:hidden}
+header::before{content:"";position:absolute;inset:auto 0 0 0;height:26px;background:radial-gradient(30px 26px at 30px 26px,#2d5a3c 98%,#0000) 0 0/60px 26px repeat-x;opacity:.9}
+.hd{position:relative;max-width:1240px;margin:0 auto;display:flex;flex-wrap:wrap;gap:6px 20px;align-items:center;justify-content:space-between;padding-bottom:30px}
+.brand{display:flex;align-items:center;gap:12px}
+.brand svg{width:78px;height:78px;flex:none;filter:drop-shadow(0 4px 0 #0004)}
+header h1{margin:0;font-size:clamp(32px,6vw,50px);line-height:1.05;color:#fff}
+header h1 em{font-style:normal;color:var(--acorn)}
+header p{margin:2px 0 0;font-size:16px;color:#d7e8cf}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chip{min-width:46px;min-height:46px;border:0;border-radius:23px 23px 18px 18px;background:#8a5a2e;color:#fff;font-family:Jua;font-size:18px;padding:4px 14px;box-shadow:inset 0 6px 0 #5e3a1a,0 3px 0 #0005}
+.tier{font-family:Jua;color:#d7e8cf;font-size:17px;align-self:center;margin:0 0 0 8px}
+.chip[aria-current=true]{background:var(--acorn);color:#3b2208;box-shadow:inset 0 6px 0 #c9811a,0 3px 0 #0005}
+.chip .st{display:block;color:#fff3a0;font-size:13px;line-height:1;letter-spacing:-1px}
+.chip.nx{animation:nx 1.4s ease-in-out infinite}@keyframes nx{50%{box-shadow:inset 0 6px 0 #5e3a1a,0 0 0 4px #ffd84d88,0 3px 0 #0005}}
+</style>
+<header>
+ <div class="hd">
+  <div class="brand">
+   <svg viewBox="0 0 100 100" aria-hidden="true" id="logoSongi"></svg>
+   <div><h1>송이의 <em>문장 마법</em> 숲</h1><p>낱말 블록을 밀어 문장을 만들면 숲의 규칙이 바뀌어요 · 초급·중급·고급·도전</p></div>
+  </div>
+  <nav class="chips" id="chips" aria-label="판 고르기"></nav>
+ </div>
+</header>
+
+<style>
+main{max-width:1240px;margin:0 auto;padding:16px;display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:18px;align-items:start}
+@media(max-width:900px){main{grid-template-columns:minmax(0,1fr)}}
+.house{background:linear-gradient(#8a5a2e,#6a4220);border-radius:28px;padding:14px;box-shadow:inset 0 0 0 4px #a8743f,0 10px 0 #3e2510,0 18px 30px #0003}
+.screen{background:#173322;border-radius:16px;padding:8px;display:grid;place-items:center;overflow:hidden;box-shadow:inset 0 0 0 3px #3e2510}
+#board{position:relative;touch-action:none;user-select:none;-webkit-user-select:none;overflow:hidden;border-radius:10px}
+#ground{position:absolute;inset:0;width:100%;height:100%}
+#board::after{content:"";position:absolute;inset:0;pointer-events:none;z-index:8;background:radial-gradient(ellipse at 50% 45%,#0000 55%,#0a1a0f88 100%)}
+.o{position:absolute;left:0;top:0;transition:transform .09s ease-out;z-index:2}
+.o.top{z-index:4}
+.sh{position:absolute;left:18%;right:18%;bottom:4%;height:14%;border-radius:50%;background:#0006;filter:blur(1px)}
+.spr{position:absolute;inset:0;transition:transform .12s}
+.spr.flip{transform:scaleX(-1)}
+.bob{position:absolute;inset:4%;display:grid;place-items:center}
+.bob svg{width:100%;height:100%;overflow:visible}
+.o.songi .bob{animation:bob 1.6s ease-in-out infinite}
+.o.fire .bob{animation:flick .5s ease-in-out infinite alternate;transform-origin:50% 90%}
+@keyframes flick{to{transform:scale(1.05,.94) skewX(-3deg)}}
+@keyframes bob{50%{transform:translateY(-4%)}}
+.bob.hop{animation:hop .2s ease-out!important}
+@keyframes hop{45%{transform:translateY(-24%) scaleY(1.05)}100%{transform:none}}
+.you .bob svg{filter:drop-shadow(0 0 4px #fff7) drop-shadow(0 0 8px #ffe06688)}
+.win .bob{animation:float 1.4s ease-in-out infinite}
+.win .bob svg{filter:drop-shadow(0 0 6px #fff3a0) drop-shadow(0 0 14px var(--acorn))}
+@keyframes float{50%{transform:translateY(-6%) scale(1.04)}}
+.wallt svg{width:100%;height:100%;display:block}
+.wallt{transition:opacity .3s,filter .3s}.wallt.ghost{opacity:.3;filter:grayscale(.6)}
+.tag{display:none;position:absolute;left:50%;bottom:96%;transform:translateX(-50%);font-family:Jua;font-weight:400;font-size:max(13px,calc(var(--c)*.27));line-height:1.2;padding:1px 9px;border-radius:10px;white-space:nowrap;z-index:9;pointer-events:none;animation:tagb 1.1s ease-in-out infinite;--tc:#d6336c;background:#fff;color:var(--tc);border:2px solid var(--tc)}
+.tag::after{content:"";position:absolute;left:50%;top:100%;margin-left:-6px;border:6px solid #0000;border-bottom:0;border-top-color:var(--tc)}
+.tag.gem{--tc:#c97a00;background:#ffe9a8}.tag.hp{--tc:#1971c2;background:#e3f2ff}
+@keyframes tagb{50%{transform:translate(-50%,-14%)}}
+.win>.tag.gem,.pointme>.tag.hp{display:block}
+.pro .slot,.pro .tag.hp{display:none!important}
+.pushy .sh{background:#fff3;box-shadow:0 0 0 2px #ffffffb0}
+.keys{margin:10px 0 0;text-align:center;color:#f5e6c8;font-size:14px}
+.rec{color:#ffd84d}
+.slot{position:absolute;left:0;top:0;z-index:1;display:grid;place-items:center;font-family:Jua;color:#fff;border:3px dashed #fffc;border-radius:16%;background:#ffffff1f;animation:slotp 1.3s ease-in-out infinite}
+.slot[hidden]{display:none}
+@keyframes slotp{50%{background:#ffffff40;border-color:#ffe066}}
+.o.no .bob,.o.no .tile{animation:nope .28s!important}
+@keyframes nope{25%{transform:translateX(-9%)}75%{transform:translateX(9%)}}
+.strip{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 8px;min-height:36px}
+@media(max-width:700px){.strip{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;padding-bottom:4px}.strip .pill{flex:none}}
+.pill{cursor:pointer;border:0;text-align:left;font:inherit}
+.hud{display:flex;justify-content:space-between;align-items:center;gap:8px;color:#fff;font-family:Jua;font-size:17px;margin:0 4px 8px}
+.hud .stars{color:#ffd84d;letter-spacing:2px}.hud .stars i{font-style:normal;color:#ffffff40}
+.lock .tile::before{content:"";position:absolute;top:6%;left:50%;width:11%;aspect-ratio:1;margin-left:-5.5%;border-radius:50%;background:#6b4423;box-shadow:inset 0 1px 0 #fff8}
+.j .tile,.loc .tile{border-radius:50%}.c .tile{border-radius:44% 10% 44% 10%}.neg .tile{border-radius:50% 12%}
+.pill{display:flex;align-items:center;flex-wrap:wrap;gap:2px 6px;background:#fffdf6;color:#2a2112;border-radius:14px;padding:3px 10px 3px 3px;font-size:14px;box-shadow:0 3px 0 #3e2510}
+.pill .ic{width:28px;height:28px;border-radius:9px;background:#5e9440;display:grid;place-items:center;overflow:hidden}
+.pill .ic svg{width:26px;height:26px}
+.pill b{font-family:Jua;font-weight:400;font-size:16px}
+.pill em{font-style:normal;font-weight:700;color:#2d5a3c}
+.pill small{flex-basis:100%;padding-left:36px;color:#6b5a40;font-size:13px}
+.pill.x{background:#ffe3e3}.pill.x em{color:#c92a2a}
+.pill.none{padding:6px 12px;color:#6b5a40}
+.tile{position:absolute;inset:5%;border-radius:16%;display:grid;place-items:center;text-align:center;font-family:Jua;color:#3a2210;line-height:1.02;
+ background-image:repeating-linear-gradient(100deg,#0000 0 7px,#00000012 7px 9px),linear-gradient(#ffffff40,#0000 45%,#00000026);
+ box-shadow:inset 0 3px 0 #ffffff70,inset 0 -5px 0 #0003,0 4px 0 #0005;transition:filter .2s,box-shadow .2s}
+.tile span{display:block}
+.neg .tile{background-color:#ffa94d}.c .tile{background-color:#c9a7ff}.loc .tile{background-color:var(--yel)}.cv .tile{background-color:var(--sky)}.v .tile{background-color:var(--sky)}
+.n .tile{background-color:var(--pink)}.j .tile{background-color:var(--yel)}.p .tile{background-color:var(--sky)}
+.off .tile{filter:saturate(.45) brightness(.82)}
+.on .tile{box-shadow:inset 0 3px 0 #ffffffa0,inset 0 -5px 0 #0002,0 0 0 3px #fff6c2,0 0 16px #ffe066,0 4px 0 #0005;animation:glow 1.6s ease-in-out infinite}
+@keyframes glow{50%{box-shadow:inset 0 3px 0 #ffffffa0,inset 0 -5px 0 #0002,0 0 0 3px #fff,0 0 26px #ffe066,0 4px 0 #0005}}
+.bad .tile{background-color:#ff6060;color:#fff;animation:shake .45s}
+@keyframes shake{20%{transform:translateX(-8%) rotate(-4deg)}60%{transform:translateX(8%) rotate(4deg)}}
+#fx,#leaves{position:absolute;inset:0;pointer-events:none}
+#fx{z-index:6}#leaves{z-index:7;overflow:hidden}
+.pt{position:absolute;width:10px;height:10px;margin:-5px 0 0 -5px;border-radius:50%;animation:pt .75s ease-out forwards}
+@keyframes pt{to{transform:translate(var(--dx),var(--dy)) scale(.2);opacity:0}}
+.lf{position:absolute;top:-24px;width:16px;height:10px;border-radius:0 100% 0 100%;opacity:.85;animation:fall linear infinite}
+@keyframes fall{to{transform:translate(var(--sx),calc(var(--bh) + 40px)) rotate(600deg)}}
+.talk{display:flex;gap:10px;align-items:center;margin-top:12px}
+.talk svg{width:64px;height:64px;flex:none;background:#fff3d6;border-radius:50%;border:3px solid var(--acorn);padding:4px}
+.bubble{flex:1;background:#fffdf6;color:#2a2112;border-radius:16px;padding:10px 14px;font-size:17px;position:relative;min-height:52px;display:flex;align-items:center}
+.bubble::before{content:"";position:absolute;left:-9px;top:50%;margin-top:-8px;border:8px solid #0000;border-right-color:#fffdf6;border-left:0}
+.pad{display:grid;grid-template-columns:repeat(3,66px);grid-template-rows:repeat(2,58px);gap:8px;justify-content:center;margin-top:14px}
+.pad button{border:0;border-radius:18px;background:#f5e6c8;color:var(--wood);font-size:26px;box-shadow:0 5px 0 #3e2510}
+.pad button:active{transform:translateY(4px);box-shadow:0 1px 0 #3e2510}
+.pad .u{grid-column:2}.pad .l{grid-column:1;grid-row:2}.pad .d{grid-column:2;grid-row:2}.pad .r{grid-column:3;grid-row:2}
+.tools{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:12px}
+.tools button{min-height:44px;border:0;border-radius:14px;background:#ffffff26;color:#fff;padding:6px 14px;font-family:Jua;font-size:17px}
+</style>
+<main>
+ <section aria-label="게임판">
+  <div class="house">
+   <div class="strip" id="strip" aria-label="지금 켜진 숲의 규칙. 누르면 읽어 줘요."></div>
+   <div class="hud"><span><span id="moves">걸음 0</span> · <span id="timer">0:00</span> <span class="rec" id="best"></span></span><span id="goalStars"></span></div>
+   <div class="screen"><div id="board" role="application" aria-label="숲 퍼즐 판. 방향키나 아래 버튼으로 움직여요."><canvas id="ground"></canvas><div id="fx"></div><div id="leaves"></div></div></div>
+   <div class="talk"><svg viewBox="0 0 100 100" aria-hidden="true" id="faceSongi"></svg><div class="bubble" id="say" aria-live="polite"></div></div>
+   <div class="pad" aria-label="방향 버튼">
+    <button class="u" data-d="0,-1" aria-label="위">▲</button><button class="l" data-d="-1,0" aria-label="왼쪽">◀</button><button class="d" data-d="0,1" aria-label="아래">▼</button><button class="r" data-d="1,0" aria-label="오른쪽">▶</button>
+   </div>
+   <div class="tools"><button id="undo">↶ 되돌리기</button><button id="reset">↻ 다시 하기</button><button id="hintb">💡 힌트</button><button id="snd">🔊 소리 모두</button><button id="pro" aria-pressed="false">🧩 도움 켬</button><button id="nbBtn">📒 문장 공책</button><button id="helpBtn">❓ 처음 안내</button></div>
+   <p class="keys">방향키·WASD 이동 · Z 되돌리기 · R 다시 · H 힌트 · M 소리 · 버튼을 누르고 있으면 계속 움직여요</p>
+  </div>
+ </section>
+
+<style>
+aside{display:grid;gap:14px}
+.card{background:var(--card);border:2px solid var(--line);border-radius:20px;padding:16px}
+.card h2{margin:0 0 4px;font-size:26px;line-height:1.1;color:light-dark(#2d5a3c,#bfe3a8)}
+.card h3{margin:0 0 8px;font-size:19px}
+.goal{margin:0;font-size:17px}
+.tr{color:var(--soft);font-size:15px;margin:2px 0 0}
+.rules{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.rules li{border-radius:12px;padding:8px 10px;background:light-dark(#eaf6df,#1e3222)}
+.rules li.x{background:light-dark(#ffeaea,#3a1f1f)}
+.rules b{font-family:Jua;font-weight:400;font-size:19px}
+.rules small{display:block;color:var(--soft);font-size:14px}
+.lang{display:flex;gap:6px;flex-wrap:wrap}
+.lang button{min-height:44px;border:2px solid var(--line);background:var(--card);color:var(--ink);border-radius:12px;padding:4px 12px}
+.lang button[aria-pressed=true]{background:#2d5a3c;border-color:#2d5a3c;color:#fff}
+.key{display:grid;gap:6px;margin:0;padding:0;list-style:none;font-size:15px}
+.key i{display:inline-block;width:26px;height:20px;border-radius:5px;vertical-align:-4px;margin-right:6px;box-shadow:inset 0 -3px 0 #0002}
+#hint{margin:8px 0 0;font-size:16px}
+</style>
+<aside>
+ <div class="card"><h2 id="lvTitle"></h2><p class="goal" id="lvGoal"></p><p class="tr" id="lvGoalTr"></p><p id="hint" hidden></p></div>
+ <div class="card"><h3>도움말 언어</h3><div class="lang" id="lang"><button data-l="">한국어만</button><button data-l="zh">中文</button><button data-l="en">English</button></div></div>
+ <div class="card"><h3>놀이 방법</h3>
+  <ul class="key">
+   <li><i style="background:var(--pink)"></i>누가·무엇 (송이, 돌, 벽, 깃발…)</li>
+   <li><i style="background:var(--yel)"></i>이/가, 은/는, 을/를 (받침에 따라 골라요)</li>
+   <li><i style="background:var(--sky)"></i>어떻게 돼요 / 해요 (나예요, 멈춰요, 밀어요…)</li>
+   <li><i style="background:#ffa94d"></i>안 (뜻을 반대로 바꿔요)</li>
+   <li><i style="background:#c9a7ff"></i>고 · 면 · 지만 (문장을 이어요)</li>
+   <li><b>고급</b>: [고]·[면]·[지만]이 붙으면 앞 낱말 모양이 바뀌어요. 밀려요 → 밀리고, 닿아요 → 닿으면, 보물이에요 → 보물이지만.</li>
+   <li><b>중급</b>: 은/는은 이/가처럼, 을/를은 "무엇을" 자리에 써요. 받침 있으면 은·을, 없으면 는·를.</li>
+   <li>블록이 왼쪽→오른쪽, 위→아래로 이어져 문장이 되면 반짝 빛나고 숲의 규칙이 돼요.</li>
+   <li><b>나무 규칙판</b>(맨 위): 박혀 있어서 움직일 수 없는 문장이에요.</li>
+   <li><b>머리 위 '보물'</b>: 여기에 닿으면 통과예요.</li>
+   <li><b>별</b>: 적은 걸음으로 깰수록 별이 많아요. 찡쌤 기록보다 적게 걸어 보세요. 문장 띠를 누르면 읽어 줘요.</li>
+   <li><b>도전</b>: 힌트가 거의 없는 어려운 판이에요. 🧩 도움 끔을 누르면 빈칸·화살표 표시 없이 풀 수 있어요.</li>
+   <li><b>점선 ? 칸</b>: 블록이 들어갈 빈자리예요.</li>
+   <li>가고 싶은 쪽을 <b>톡 누르거나 밀어도</b> 움직여요.</li>
+  </ul>
+ </div>
+</aside>
+</main>
+
+<style>
+.modal{position:fixed;inset:0;background:#06120acc;display:grid;place-items:center;padding:16px;z-index:20}
+.modal[hidden]{display:none}
+.mbox{background:var(--card);color:var(--ink);border-radius:28px;padding:22px;max-width:440px;width:100%;text-align:center;border:6px solid var(--acorn);box-shadow:0 12px 0 #0005}
+.mbox svg{width:130px;height:130px;margin-top:-70px;filter:drop-shadow(0 6px 0 #0003)}
+.mbox h2{margin:0;font-size:38px;line-height:1.1;color:light-dark(#2d5a3c,#bfe3a8)}
+.mbox p{font-size:17px;margin:8px 0}
+.wstars{font-size:46px;letter-spacing:6px;color:#ffb627;line-height:1;margin:6px 0}.wstars i{font-style:normal;color:light-dark(#e3dccb,#3a3a2e)}
+.mbox li{cursor:pointer}
+.mbox ul{list-style:none;padding:0;margin:10px 0;display:grid;gap:6px;font-family:Jua;font-size:20px}
+.mbox li{background:light-dark(#eaf6df,#1e3222);border-radius:12px;padding:4px}
+.mbox button{min-height:50px;border:0;border-radius:16px;padding:8px 20px;font-family:Jua;font-size:20px;margin:4px;background:#2d5a3c;color:#fff;box-shadow:0 4px 0 #13281a}
+.mbox button.g{background:var(--line);color:var(--ink);box-shadow:0 4px 0 #0002}
+#hint{white-space:pre-line}
+@media(max-width:600px){header{padding:10px 12px 0}header h1{font-size:30px}.brand svg{width:56px;height:56px}header p{font-size:14px}
+ .hd{padding-bottom:24px}.chips{flex-wrap:nowrap;overflow-x:auto;width:100%;padding:2px 2px 8px;scrollbar-width:none}.chip{flex:none;min-width:44px}.tier{flex:none}
+ main{padding:10px}.house{padding:8px;border-radius:20px}.screen{padding:4px}.hud{font-size:15px;flex-wrap:wrap}.tools button{padding:6px 10px;font-size:16px}}
+.nb{max-height:60vh;overflow:auto;text-align:left;margin:8px 0}.nb h3{margin:10px 0 4px;font-size:17px}.nb ul{margin:0}
+.mbox .row{display:flex;flex-wrap:wrap;justify-content:center;gap:4px}
+footer{text-align:center;color:var(--soft);font-size:14px;padding:12px 16px 28px}
+</style>
+<div class="modal" id="intro" hidden role="dialog" aria-modal="true" aria-labelledby="it"><div class="mbox"><svg viewBox="0 0 100 100" aria-hidden="true" id="introSongi"></svg><h2 id="it">안녕하세요! 나는 고슴도치 송이예요</h2><p>이 숲에서는 <b>낱말 블록으로 만든 문장</b>이 그대로 규칙이 돼요. 블록을 밀어서 문장을 바꾸면 숲에 마법이 일어나요.</p><p>알맞은 낱말과 조사를 골라 문장을 바꾸면서 숲속에 숨은 보물을 찾아 주세요!</p><button id="enter">숲으로 들어가기 🌳</button></div></div>
+<div class="modal" id="win" hidden role="dialog" aria-modal="true" aria-labelledby="wt"><div class="mbox"><svg viewBox="0 0 100 100" aria-hidden="true" id="winSongi"></svg><h2 id="wt">보물을 찾았어요!</h2><div class="wstars" id="wstars"></div><p id="wmoves"></p><p>이번 판에서 켠 마법 문장 (누르면 읽어 줘요)</p><ul id="wlist"></ul><button class="g" id="again">다시 하기</button><button id="next">다음 판 ▶</button></div></div>
+<div class="modal" id="nbm" hidden role="dialog" aria-modal="true" aria-labelledby="nbt"><div class="mbox"><h2 id="nbt">📒 나의 문장 공책</h2><p id="nbsum"></p><div class="nb" id="nbList"></div><p id="nbmsg" aria-live="polite"></p><div class="row"><button id="nbCopy">복사하기</button><button class="g" id="nbClear">기록 지우기</button><button class="g" id="nbClose">닫기</button></div></div></div>
+<footer>초급·중급·고급·도전 14판 · 낱말 블록으로 문장을 만드는 한국어 퍼즐</footer>
+
+<script>
+{
+//ENGINE
+const WORDS={
+ songi:{k:'n',t:'송이',e:'songi',zh:'松伊',en:'Songi'},wall:{k:'n',t:'벽',e:'wall',zh:'墙',en:'Wall'},
+ flag:{k:'n',t:'깃발',e:'flag',zh:'旗子',en:'Flag'},rock:{k:'n',t:'돌',e:'rock',zh:'石头',en:'Rock'},
+ box:{k:'n',t:'상자',e:'box',zh:'箱子',en:'Box'},key:{k:'n',t:'열쇠',e:'key',zh:'钥匙',en:'Key'},door:{k:'n',t:'문',e:'door',zh:'门',en:'Door'},
+ i:{k:'j',t:'이',r:'s'},ga:{k:'j',t:'가',r:'s'},eun:{k:'j',t:'은',r:'s'},neun:{k:'j',t:'는',r:'s'},eul:{k:'j',t:'을',r:'o'},reul:{k:'j',t:'를',r:'o'},
+ an:{k:'neg',t:'안'},
+ you:{k:'p',t:'나예요',p:'YOU',zh:'由我来移动',en:'you move it'},
+ stop:{k:'p',t:'멈춰요',p:'STOP',zh:'不能通过',en:"can't be passed"},
+ push:{k:'p',t:'밀려요',p:'PUSH',zh:'可以推动',en:'can be pushed'},
+ win:{k:'p',t:'보물이에요',p:'WIN',zh:'是宝物，碰到就过关',en:'is treasure: touch it to win'},
+ mil:{k:'v',t:'밀어요',v:'PUSH',zh:'推',en:'pushes'},yeol:{k:'v',t:'열어요',v:'OPEN',zh:'打开',en:'opens'},
+ fire:{k:'n',t:'불',e:'fire',zh:'火',en:'Fire'},ice:{k:'n',t:'얼음',e:'ice',zh:'冰',en:'Ice'},water:{k:'n',t:'물',e:'water',zh:'水',en:'Water'},
+ hot:{k:'p',t:'뜨거워요',p:'HOT',zh:'很烫',en:'is hot'},melt:{k:'p',t:'녹아요',p:'MELT',zh:'会融化',en:'melts'},sink:{k:'p',t:'가라앉아요',p:'SINK',zh:'会沉下去',en:'sinks'},
+ e:{k:'loc',t:'에'},dah:{k:'cv',t:'닿아요'},
+ go:{k:'c',t:'고',c:'go',zh:'而且',en:'and'},myeon:{k:'c',t:'면',c:'myeon',zh:'如果',en:'if'},jiman:{k:'c',t:'지만',c:'jiman',zh:'但是',en:'but'}
+};
+const batchim=s=>{const c=s.charCodeAt(s.length-1)-0xAC00;return c>=0&&c<11172&&c%28!==0};
+function needJ(noun,role,given){const b=batchim(noun);if(role==='o')return b?'eul':'reul';return given==='eun'||given==='neun'?(b?'eun':'neun'):(b?'i':'ga')}
+const LEVELS=[
+ {"par":19,"tier":"초급","name":"1판 · 블록을 바꿔요","goal":"깃발까지 가야 해요. 그런데 지금은 \"깃발이 멈춰요\"여서 깃발에 들어갈 수 없어요.","zh":"去旗子那里。可是现在是“旗子不能通过”！","en":"Reach the flag. But right now the flag can't be passed!","intro":"안녕하세요, 나는 송이예요! 화살표를 누르거나 가고 싶은 쪽을 톡 누르면 내가 움직여요.","slots":[[4,5]],"focus":[7,5],"map":[".............","#############","#...........#","#.P.........#","#...........#","#...........#","#.........F.#","#...........#","#############"],"texts":[[1,0,"songi"],[2,0,"ga"],[3,0,"you"],[9,0,"wall"],[10,0,"i"],[11,0,"stop"],[2,5,"flag"],[3,5,"i"],[4,5,"stop"],[7,5,"win"]],"hints":["지금 켜진 문장이 \"깃발이 멈춰요\"여서 깃발에 들어갈 수 없어요.","깃발에 닿아서 이기려면 [멈춰요] 대신 [보물이에요]가 있어야 해요.","[멈춰요]를 위에서 아래로 밀어서 빼낸 다음, [보물이에요]를 오른쪽에서 왼쪽으로 밀어 넣어 보세요."]},
+ {"par":20,"tier":"초급","name":"2판 · 돌담을 지나가요","goal":"돌담 안에 있는 깃발까지 가 보세요. 깃발 문장도 직접 완성해야 해요.","zh":"走到石墙里的旗子那里。旗子的句子也要自己完成。","en":"Reach the flag inside the walls. You must finish the flag sentence too.","slots":[[10,7]],"focus":[10,4],"map":[".............","#############","#...........#","#......###..#","#.P....#F#..#","#......###..#","#...........#","#...........#","#############"],"texts":[[1,0,"songi"],[2,0,"ga"],[3,0,"you"],[2,6,"wall"],[3,6,"i"],[4,6,"stop"],[9,7,"flag"],[11,7,"win"],[10,4,"i"],[11,3,"ga"]],"hints":["해야 할 일이 두 가지 있어요. 돌담을 지나가는 것과 깃발을 보물로 만드는 것이에요.","돌담을 지나가려면 \"벽이 멈춰요\"를 깨야 해요. \"깃발\"은 받침이 있어서 뒤에 무엇을 써야 할까요?","[벽]이나 [멈춰요]를 밀어서 문장을 깬 다음, [이]를 위에서 아래로 밀어 빈칸에 넣으세요."]},
+ {"par":39,"tier":"초급","name":"3판 · 이? 가? 무엇이에요?","goal":"상자를 보물로 바꿔 보세요. 조사 \"이/가\"와 그 뒤에 올 말을 둘 다 골라야 해요.","zh":"把箱子变成宝物。“이/가”和后面的词都要自己选。","en":"Make the box the treasure. Choose 이/가 AND the word after it.","slots":[[3,4],[4,4]],"focus":[9,6],"map":[".............","#############","#...........#","#.P......B..#","#...........#","#...........#","#...........#","#...........#","#############"],"texts":[[1,0,"songi"],[2,0,"ga"],[3,0,"you"],[9,0,"wall"],[10,0,"i"],[11,0,"stop"],[2,4,"box"],[4,6,"win"],[6,2,"stop"],[6,6,"i"],[9,6,"ga"]],"hints":["\"상자__ ____\" 문장에는 빈칸이 두 개 있어요.","\"상자\"는 받침이 없어서 [가]를 써요. 상자를 보물로 만들려면 [멈춰요]가 아니라 [보물이에요]를 넣어야 해요.","[가]를 위로 한 번 밀고 왼쪽으로 밀어서 빈칸 아래에 놓은 다음 위로 밀어요. [보물이에요]는 아래에서 위로 두 번 밀면 돼요."]},
+ {"par":14,"tier":"초급","name":"4판 · 돌도 나예요","goal":"송이가 돌담 안에 갇혀서 나갈 수 없어요. \"돌__ ___\" 문장을 완성해서 돌을 움직여 보세요.","zh":"松伊被关在石墙里了。完成“石头……”的句子，让石头动起来。","en":"Songi is trapped. Finish the rock sentence and move the rock.","slots":[[2,5],[3,5]],"focus":[2,3],"map":[".............","#############","#....#......#","#....#......#","#....#...R..#","#....#......#","#.P..#....F.#","#....#......#","#############"],"texts":[[0,0,"flag"],[1,0,"i"],[2,0,"win"],[4,0,"songi"],[5,0,"ga"],[6,0,"you"],[8,0,"wall"],[9,0,"i"],[10,0,"stop"],[1,5,"rock"],[4,3,"ga"],[2,3,"i"],[3,4,"you"]],"hints":["깃발 가까이에 돌이 있어요. 돌이 \"나\"가 되면 어떻게 될까요?","\"돌\"은 받침이 있어서 [이]를 써요. 빈칸 두 개에 [이]와 [나예요]를 차례대로 넣어 보세요.","먼저 [이]를 아래로 두 번 밀고, 그다음에 [나예요]를 아래로 한 번 밀어요. 그러고 나서 돌을 깃발까지 옮기세요!"]},
+ {"par":27,"tier":"중급","name":"1판 · 은? 는? 을?","goal":"\"은/는\"도 \"이/가\"처럼 문장의 주어 자리에 올 수 있어요. 알맞은 조사를 골라 깃발을 보물로 만들어 보세요.","zh":"“은/는”也可以像“이/가”一样用。把旗子变成宝物。","en":"은/는 works like 이/가. Make the flag the treasure.","intro":"위에 있는 \"송이는 나예요\", \"벽은 멈춰요\"를 읽어 보세요. 은/는으로도 규칙 문장을 만들 수 있어요!","slots":[[3,5]],"focus":[8,6],"map":["...............","###############","#.............#","#.P...........#","#.............#","#.............#","#...........F.#","#.............#","###############"],"texts":[[1,0,"songi"],[2,0,"neun"],[3,0,"you"],[10,0,"wall"],[11,0,"eun"],[12,0,"stop"],[2,5,"flag"],[4,5,"win"],[3,4,"neun"],[8,6,"eun"],[6,4,"eul"]],"hints":["깃발 문장에 빈칸이 있는데, [는]·[은]·[을] 중에서 무엇이 알맞을까요?","[을]은 \"무엇을\"에 해당하는 자리에 쓰기 때문에 여기에는 맞지 않아요. \"깃발\"은 받침이 있으니까 [은]을 써야 해요.","[은]을 왼쪽으로 밀어서 빈칸 바로 아래에 둔 다음 위로 밀어 넣으세요. [는]이 먼저 들어갔다면 다시 밀어내면 돼요."]},
+ {"par":22,"tier":"중급","name":"2판 · 송이는 돌을 밀어요","goal":"돌이 길을 막고 있어서 지나갈 수 없어요. \"송이__ 돌__ 밀어요\"를 완성하면 돌을 밀 수 있게 돼요.","zh":"石头挡住了路。完成“松伊推石头”的句子。","en":"A rock blocks the way. Finish \"Songi pushes the rock\".","slots":[[3,6],[5,6]],"focus":[3,3],"map":["...............","###############","#........#....#","#P.......#....#","#........R..F.#","#........#....#","#........#....#","#........#....#","###############"],"texts":[[0,0,"songi"],[1,0,"ga"],[2,0,"you"],[4,0,"flag"],[5,0,"i"],[6,0,"win"],[8,0,"wall"],[9,0,"i"],[10,0,"stop"],[12,0,"rock"],[13,0,"i"],[14,0,"stop"],[2,6,"songi"],[4,6,"rock"],[6,6,"mil"],[3,3,"neun"],[5,3,"eul"],[7,3,"reul"],[6,4,"i"]],"hints":["빈칸이 두 개 있어요. 미는 쪽은 누구이고, 밀리는 것은 무엇일까요?","\"송이\"처럼 받침이 없는 주어 뒤에는 가나 는을, \"돌\"처럼 받침이 있는 목적어 뒤에는 을을 써요.","[는]과 [을]을 위에서 아래로 밀어 넣어 \"송이는 돌을 밀어요\"를 만든 뒤, 돌을 오른쪽으로 밀어서 길을 여세요."]},
+ {"par":27,"tier":"중급","name":"3판 · 벽은 안 멈춰요","goal":"돌담 안에 있는 깃발까지 가야 해요. 서술어 앞에 \"안\"을 넣으면 뜻이 반대로 바뀌어요.","zh":"走到石墙里的旗子那里。加上“안”，意思就相反了。","en":"Reach the flag inside the walls. 안 turns a rule around.","slots":[[3,6],[4,6]],"focus":[3,3],"map":["...............","###############","#.............#","#P.......######","#........#.F.##","#........######","#.............#","#.............#","###############"],"texts":[[0,0,"songi"],[1,0,"ga"],[2,0,"you"],[4,0,"flag"],[5,0,"i"],[6,0,"win"],[9,0,"wall"],[10,0,"i"],[11,0,"stop"],[2,6,"wall"],[5,6,"stop"],[7,5,"an"],[3,3,"eun"],[5,3,"neun"]],"hints":["\"벽__ __ 멈춰요\"에 있는 빈칸 두 개를 채워야 해요.","\"벽\"은 받침이 있기 때문에 [은]을 써요. 여기에 [안]까지 넣으면 \"벽은 안 멈춰요\"가 되어서 벽을 지나갈 수 있어요.","[은]은 위에서 아래로 밀어 넣고, [안]은 왼쪽으로 세 번 민 다음에 위에서 아래로 밀어 넣으세요."]},
+ {"par":19,"tier":"중급","name":"4판 · 열쇠로 문을 열어요","goal":"문이 잠겨 있어서 깃발에 갈 수 없어요. \"을\"과 \"를\"을 알맞은 자리에 넣어 문을 열어 보세요.","zh":"门锁着。把“을”和“를”放到正确的位置，打开门。","en":"The door is locked. Put 을 and 를 in the right places.","slots":[[4,3],[5,8]],"focus":[4,5],"map":["...............","...............","###############","#.........#...#","#.P.......#...#","#.........#.F.#","#.......K.D...#","#.........#...#","#.........#...#","###############"],"texts":[[0,0,"songi"],[1,0,"ga"],[2,0,"you"],[4,0,"flag"],[5,0,"i"],[6,0,"win"],[8,0,"wall"],[9,0,"i"],[10,0,"stop"],[12,0,"door"],[13,0,"i"],[14,0,"stop"],[1,3,"key"],[2,3,"ga"],[3,3,"door"],[5,3,"yeol"],[2,8,"songi"],[3,8,"ga"],[4,8,"key"],[6,8,"mil"],[4,5,"eul"],[5,5,"reul"]],"hints":["완성해야 하는 문장이 두 개 있어요: \"열쇠가 문__ 열어요\"와 \"송이가 열쇠__ 밀어요\"예요.","\"문\"은 받침이 있으니까 을을 쓰고, \"열쇠\"는 받침이 없으니까 를을 써야 해요.","[을]은 아래에서 위로 밀어 \"문을\"을, [를]은 위에서 아래로 밀어 \"열쇠를\"을 만들어요. 그런 다음 열쇠를 문까지 밀어 보세요!"]},
+ {"par":15,"tier":"고급","name":"1판 · 밀리고 뜨거워요","goal":"얼음벽 너머에 있는 깃발에 가야 해요. 불이 밀리는 동시에 뜨거워야 얼음을 녹일 수 있어요.","zh":"越过冰墙去旗子那里。火要能推动又要烫，才能融化冰。","en":"Get past the ice wall. The fire must be pushable AND hot.","intro":"[고] 블록이 붙으면 앞에 있는 낱말의 모양이 바뀌어요. 예를 들어 \"밀려요\"는 \"밀리고\"가 돼요!","slots":[[5,8]],"focus":[5,5],"map":["...............","...............","###############","#.........I...#","#.P.......I...#","#.........I.F.#","#......H..I...#","#.........I...#","#.........I...#","###############"],"texts":[[0,0,"songi"],[1,0,"ga"],[2,0,"you"],[4,0,"flag"],[5,0,"i"],[6,0,"win"],[8,0,"wall"],[9,0,"i"],[10,0,"stop"],[12,0,"ice"],[13,0,"i"],[14,0,"stop"],[0,1,"ice"],[1,1,"i"],[2,1,"melt"],[2,8,"fire"],[3,8,"i"],[4,8,"push"],[6,8,"hot"],[5,5,"go"],[7,3,"myeon"],[7,7,"jiman"]],"hints":["\"불이 밀려요\"는 이미 켜져 있지만, 불이 뜨겁지 않아서 얼음이 녹지 않아요.","두 가지 내용을 나란히 이을 때는 [고]를 써서 \"불이 밀리고 뜨거워요\"라고 해요. [지만]은 서로 반대되는 내용을 이을 때만 쓸 수 있어요.","[고]를 아래로 밀어 빈칸에 넣고 나서, 불을 오른쪽 얼음벽까지 밀어 보세요."]},
+ {"par":23,"tier":"고급","name":"2판 · 닿으면 가라앉아요","goal":"물이 길을 막고 있어서 건너갈 수 없어요. 돌을 물에 빠뜨려 다리를 놓아 보세요.","zh":"水挡住了路。把石头推进水里做成桥。","en":"Water blocks the way. Sink the rock to make a bridge.","intro":"\"-면\"은 어떤 일이 일어나는 조건을 나타내요. \"닿아요\"에 [면]이 붙으면 \"닿으면\"으로 바뀌어요.","slots":[[2,8],[6,8]],"focus":[6,4],"map":["...............","...............","###############","#.........W...#","#.P.......W...#","#.........W.F.#","#......R..W...#","#.........W...#","#.........W...#","###############"],"texts":[[0,0,"songi"],[1,0,"ga"],[2,0,"you"],[4,0,"flag"],[5,0,"i"],[6,0,"win"],[8,0,"wall"],[9,0,"i"],[10,0,"stop"],[12,0,"water"],[13,0,"i"],[14,0,"stop"],[0,1,"rock"],[1,1,"i"],[2,1,"push"],[1,8,"rock"],[3,8,"water"],[4,8,"e"],[5,8,"dah"],[7,8,"sink"],[2,6,"i"],[3,4,"ga"],[6,4,"myeon"],[8,4,"go"]],"hints":["\"돌__ 물에 닿아요 __ 가라앉아요\"에는 빈칸이 두 개 있어요.","\"돌\"은 받침이 있으므로 [이]를 써요. 조건을 나타낼 때는 [면]을 붙여 \"닿으면\"이라고 해야 해요.","[이]를 아래로 밀어 넣고 [면]을 아래로 네 번 밀어 넣은 다음, 돌을 오른쪽 물속으로 밀어 넣으세요."]},
+ {"par":17,"tier":"고급","name":"3판 · 벽은 보물이지만","goal":"이번 판에는 깃발이 없어요! 벽이 보물로 빛나는데도 왜 닿을 수 없는지 생각해 보세요.","zh":"没有旗子！这次墙是宝物。可是为什么碰不到呢？","en":"No flag! The wall is the treasure. But why can't you touch it?","intro":"곧 벽이 보물이 될 거예요. 그런데 보물이 된 벽에 정말 닿을 수 있을까요?","slots":[[3,7],[5,7]],"focus":[5,4],"map":[".............","#############","#...........#","#.P.........#","#...........#","#...........#","#...........#","#...........#","#############"],"texts":[[1,0,"songi"],[2,0,"ga"],[3,0,"you"],[8,0,"wall"],[9,0,"i"],[10,0,"stop"],[2,7,"wall"],[4,7,"win"],[6,7,"an"],[7,7,"stop"],[3,4,"eun"],[5,4,"jiman"],[8,5,"neun"],[9,4,"myeon"]],"hints":["\"벽__ 보물이__ 안 멈춰요\"에는 빈칸이 두 개 있어요.","\"벽\"은 받침이 있으므로 [은]을 써요. 서로 반대되는 두 가지 내용을 이을 때는 [지만]이 알맞아요.","[은]과 [지만]을 위에서 아래로 밀어 넣어 \"벽은 보물이지만 안 멈춰요\"를 완성한 뒤, 아무 벽으로나 걸어 들어가 보세요."]},
+ {"par":22,"tier":"고급","name":"4판 · 불을 조심해요","goal":"불을 밀어서 얼음을 녹여야 해요. 하지만 그 전에 위에 있는 문장을 꼼꼼히 읽어 보세요!","zh":"推火融化冰。但是要好好读上面的句子！","en":"Push the fire to melt the ice. But read the top rule carefully!","intro":"위 문장은 \"송이가 불에 닿으면 녹아요\"예요. 불을 밀 수 없는 상태에서 불에 들어가면 송이가 녹아 버려요!","slots":[[3,7],[6,9]],"focus":[3,4],"map":["...............","...............","###############","#.........I...#","#.P.......I...#","#.........I...#","#......H..I.F.#","#.........I...#","#.........I...#","#.........I...#","###############"],"texts":[[0,0,"songi"],[1,0,"ga"],[2,0,"you"],[4,0,"flag"],[5,0,"i"],[6,0,"win"],[8,0,"wall"],[9,0,"i"],[10,0,"stop"],[12,0,"ice"],[13,0,"i"],[14,0,"stop"],[0,1,"songi"],[1,1,"ga"],[2,1,"fire"],[3,1,"e"],[4,1,"dah"],[5,1,"myeon"],[6,1,"melt"],[1,7,"fire"],[2,7,"i"],[1,9,"ice"],[2,9,"i"],[3,9,"fire"],[4,9,"e"],[5,9,"dah"],[7,9,"melt"],[3,4,"push"],[6,5,"myeon"],[8,4,"go"],[8,8,"jiman"]],"hints":["빈칸은 \"불이 __\"와 \"얼음이 불에 닿아요 __ 녹아요\", 두 곳에 있어요.","먼저 \"불이 밀려요\"를 만들어야 불에 들어가지 않고 밀 수 있어요. 그다음 [면]을 넣어 \"얼음이 불에 닿으면 녹아요\"를 완성하세요.","[밀려요]는 아래로 세 번, [면]은 아래로 네 번 밀어 넣으세요. 불을 오른쪽으로 밀면 얼음이 녹으면서 길이 열려요."]},
+ {"par":44,"tier":"도전","name":"1판 · 보물은 어디에?","goal":"깃발은 닫힌 벽 안에 있어서 닿을 수 없어요. 이길 수 있는 다른 방법을 찾아보세요.","zh":"旗子被关在墙里。想想别的办法赢。","en":"The flag is walled in. Find another way to win.","slots":[],"map":["...........","###########","#......####","#......#F##","#......####","#.........#","#P........#","#.........#","###########"],"texts":[[0,0,"songi"],[1,0,"ga"],[2,0,"you"],[4,0,"wall"],[5,0,"i"],[6,0,"stop"],[3,5,"flag"],[4,5,"i"],[5,5,"win"],[8,6,"songi"],[2,3,"ga"]],"hints":["보물이 꼭 깃발이어야 한다는 법은 없어요.","\"송이가 보물이에요\"라는 문장이 켜지면 송이 자신이 곧 보물이 돼요!","[송이]·[가]·[보물이에요] 세 블록을 가로나 세로로 한 줄에 모아 보세요. 블록을 구석으로 밀어 넣으면 다시 꺼낼 수 없으니 조심하세요!"]},
+ {"par":32,"tier":"도전","name":"2판 · 하나뿐인 \"이\"","goal":"벽도 지나가야 하고 깃발도 보물로 만들어야 하는데, \"이\"는 하나밖에 없어요!","zh":"要穿过墙，还要让旗子变成宝物。可是“이”只有一个！","en":"Pass the walls AND make the flag treasure, with only one 이!","slots":[],"map":[".............","#############","#........####","#.....P..#F##","#........####","#...........#","#...........#","#...........#","#...........#","#############"],"texts":[[1,0,"songi"],[2,0,"ga"],[3,0,"you"],[8,0,"wall"],[9,0,"i"],[10,0,"stop"],[3,5,"wall"],[4,5,"i"],[2,4,"flag"],[2,6,"win"],[5,7,"an"],[8,5,"stop"]],"hints":["\"벽이 안 멈춰요\"와 \"깃발이 보물이에요\", 이렇게 문장이 두 개 필요해요.","블록은 가로로도, 세로로도 읽을 수 있기 때문에 [이] 하나를 두 문장이 함께 쓸 수 있어요!","가로로는 \"벽 이 안 멈춰요\", 세로로는 \"깃발 · 이 · 보물이에요\"가 되도록 [이]를 가운데에 두세요."]}
+];
+function load(L){const objs=[];let id=0;const E={'#':'wall',P:'songi',F:'flag',R:'rock',B:'box',K:'key',D:'door',H:'fire',I:'ice',W:'water'};
+ L.map.forEach((r,y)=>[...r].forEach((ch,x)=>{if(E[ch])objs.push({id:id++,type:E[ch],x,y,gone:false})}));
+ const fw=L.map.findIndex(r=>/^#+$/.test(r));
+ L.texts.forEach(([x,y,w])=>objs.push({id:id++,type:'txt',w,x,y,gone:false,lock:y<fw}));
+ return{W:L.map[0].length,H:L.map.length,fw,objs,vanish:[],vmsg:''}}
+function rules(st){const m=new Map();for(const o of st.objs)if(o.type==='txt'&&!o.gone)m.set(o.x+','+o.y,o.w);
+ const ok=[],bad=[];
+ for(const o of st.objs){if(o.type!=='txt'||o.gone||WORDS[o.w].k!=='n')continue;
+  for(const[dx,dy]of[[1,0],[0,1]]){const at=i=>m.get((o.x+dx*i)+','+(o.y+dy*i)),K=i=>{const w=at(i);return w?WORDS[w].k:''};
+   const cells=n=>Array.from({length:n},(_,i)=>[o.x+dx*i,o.y+dy*i]);
+   if(K(1)!=='j')continue;const j=at(1);let r=null;
+   if(K(2)==='n'){
+    if(K(3)==='j'&&K(4)==='v')r={kind:'t',n:o.w,j,o:at(2),jo:at(3),v:at(4),cells:cells(5)};
+    else if(K(3)==='loc'&&K(4)==='cv'&&K(5)==='c'&&K(6)==='p')r={kind:'cond',n:o.w,j,o:at(2),cv:at(4),c:at(5),p:at(6),cells:cells(7),cOk:at(5)==='myeon'};}
+   else if(K(2)==='p'){
+    if(K(3)==='c'&&K(4)==='p')r={kind:'join',n:o.w,j,p:at(2),c:at(3),p2:at(4),neg2:false,cells:cells(5),cOk:at(3)==='go'};
+    else if(K(3)==='c'&&K(4)==='neg'&&K(5)==='p')r={kind:'join',n:o.w,j,p:at(2),c:at(3),p2:at(5),neg2:true,cells:cells(6),cOk:at(3)!=='myeon'};
+    else r={kind:'a',n:o.w,j,p:at(2),cells:cells(3)};}
+   else if(K(2)==='neg'&&K(3)==='p')r={kind:'neg',n:o.w,j,p:at(3),cells:cells(4)};
+   if(!r)continue;
+   r.need=needJ(WORDS[o.w].t,'s',j);if(r.kind==='t')r.oNeed=needJ(WORDS[r.o].t,'o',r.jo);
+   const good=j===r.need&&(r.kind!=='t'||r.jo===r.oNeed)&&r.cOk!==false;
+   (good?ok:bad).push(r)}}
+ return{ok,bad}}
+function props(ok){const P={},N={},open=[],cond=[];const add=(T,e,k)=>(T[e]=T[e]||new Set()).add(k);
+ for(const r of ok){const e=WORDS[r.n].e;
+  if(r.kind==='a')add(P,e,WORDS[r.p].p);else if(r.kind==='neg')add(N,e,WORDS[r.p].p);
+  else if(r.kind==='join'){add(P,e,WORDS[r.p].p);add(r.neg2?N:P,e,WORDS[r.p2].p)}
+  else if(r.kind==='cond')cond.push([e,WORDS[r.o].e,WORDS[r.p].p]);
+  else{const oe=WORDS[r.o].e,v=WORDS[r.v].v;if(v==='PUSH')add(P,oe,'PUSH');else if(v==='OPEN')open.push([e,oe])}}
+ for(const e in N)if(P[e])for(const k of N[e])P[e].delete(k);
+ Object.defineProperty(P,'open',{value:open,enumerable:false});Object.defineProperty(P,'cond',{value:cond,enumerable:false});return P}
+const has=(P,o,k)=>o.type!=='txt'&&!o.gone&&!!P[o.type]&&P[o.type].has(k);
+const ig_=w=>batchim(w)?'이':'가';
+function step(st,dx,dy){const P=props(rules(st).ok),live=st.objs.filter(o=>!o.gone);st.vanish=[];st.vmsg='';
+ const opens=(a,b)=>P.open.some(([s,t])=>s===a&&t===b);
+ const conds=(a,b)=>P.cond.some(([s,t,f])=>(f==='MELT'||f==='SINK')&&((s===a&&t===b)||(s===b&&t===a)));
+ const melts=(a,b)=>(has(P,a,'HOT')&&has(P,b,'MELT'))||(has(P,a,'MELT')&&has(P,b,'HOT'));
+ const isPush=o=>(o.type==='txt'&&!o.lock)||has(P,o,'PUSH'),isStop=o=>has(P,o,'STOP');
+ const at=(x,y)=>live.filter(o=>o.x===x&&o.y===y);
+ const can=(o,seen)=>{const nx=o.x+dx,ny=o.y+dy;if(nx<0||ny<0||nx>=st.W||ny>=st.H)return false;
+  for(const q of at(nx,ny)){if(q===o)continue;if(q.lock)return false;
+   if(isPush(q)){if(seen.has(q.id))return false;seen.add(q.id);if(!can(q,seen))return false}
+   else if(isStop(q)&&!opens(o.type,q.type)&&!conds(o.type,q.type)&&!melts(o,q))return false}return true};
+ const moved=new Set();
+ const go=o=>{for(const q of at(o.x+dx,o.y+dy))if(q!==o&&isPush(q)&&!moved.has(q.id))go(q);o.x+=dx;o.y+=dy;moved.add(o.id)};
+ const movers=live.filter(o=>has(P,o,'YOU')).sort((a,b)=>(b.x*dx+b.y*dy)-(a.x*dx+a.y*dy));
+ for(const o of movers){if(moved.has(o.id))continue;if(can(o,new Set()))go(o)}
+ const kill=(o,msg)=>{if(o.gone)return;o.gone=true;st.vanish.push(o.id);if(!st.vmsg)st.vmsg=msg};
+ const same=(a,b)=>a!==b&&!a.gone&&!b.gone&&a.x===b.x&&a.y===b.y;
+ for(const[s,t]of P.open)for(const a of live)if(a.type===s)for(const b of live)if(b.type===t&&same(a,b)){kill(b,'철컥! 열쇠가 닿자 문이 열렸어요!');kill(a,'')}
+ for(const a of live)if(has(P,a,'MELT'))for(const b of live)if(has(P,b,'HOT')&&same(a,b)){const w=WORDS[a.type].t;kill(a,w+ig_(w)+' 녹았어요!')}
+ for(const[s,t,f]of P.cond)for(const a of live)if(a.type===s)for(const b of live)if(b.type===t&&same(a,b)){const w=WORDS[s].t,v=WORDS[t].t;
+  if(f==='MELT')kill(a,w+ig_(w)+' '+v+'에 닿아서 녹았어요!');else if(f==='SINK'){kill(a,'풍덩! '+w+ig_(w)+' '+v+'에 가라앉았어요!');kill(b,'')}}
+ return moved}
+function status(st){const P=props(rules(st).ok);const you=st.objs.filter(o=>has(P,o,'YOU')),win=st.objs.filter(o=>has(P,o,'WIN'));
+ const w=you.find(a=>win.some(b=>b.x===a.x&&b.y===a.y));return{you:you.length,won:!!w,at:w}}
+//END-ENGINE
+
+const SONGI='<path d="M30 44 L32 20 L42 34 L46 10 L54 28 L62 10 L66 30 L78 16 L76 38 L92 30 L84 50 L97 56 L85 64 L95 78 L80 78 L80 92 L30 90Z" fill="#6e4422" stroke="#3a210c" stroke-width="3" stroke-linejoin="round"/><path d="M40 44 L44 28 L50 38 L56 22 L60 38 L70 26 L70 42 L82 40 L76 54 L86 62 L74 66 L80 80 L40 80Z" fill="#9a6538"/><circle cx="70" cy="28" r="6.5" fill="#e8413c" stroke="#8a1c1c" stroke-width="2"/><path d="M70 22 q4 -6 9 -4 q-3 5 -9 4Z" fill="#3fa65a"/><ellipse cx="40" cy="64" rx="25" ry="23" fill="#f5dcb4" stroke="#3a210c" stroke-width="3"/><ellipse cx="17" cy="68" rx="11" ry="8" fill="#f5dcb4" stroke="#3a210c" stroke-width="3"/><circle cx="7.5" cy="67" r="4.6" fill="#2b170a"/><circle cx="6.4" cy="65.6" r="1.4" fill="#fff"/><circle cx="52" cy="44" r="6" fill="#f5dcb4" stroke="#3a210c" stroke-width="2.6"/><circle cx="52" cy="44" r="2.6" fill="#ffb9a8"/><circle cx="27" cy="57" r="4.8" fill="#24150a"/><circle cx="43" cy="56" r="4.8" fill="#24150a"/><circle cx="28.6" cy="55.4" r="1.7" fill="#fff"/><circle cx="44.6" cy="54.4" r="1.7" fill="#fff"/><circle cx="22" cy="70" r="4" fill="#ff8a8a" opacity=".7"/><circle cx="50" cy="68" r="4" fill="#ff8a8a" opacity=".7"/><path d="M24 74 Q30 78 35 73" stroke="#3a210c" stroke-width="2.4" fill="none" stroke-linecap="round"/><path d="M24 80 Q40 88 58 80 L52 90 L42 84 L33 91Z" fill="#3fa65a" stroke="#1d5a2c" stroke-width="2"/><ellipse cx="30" cy="92" rx="7" ry="4" fill="#8a5a2e" stroke="#3a210c" stroke-width="2.4"/><ellipse cx="52" cy="92" rx="7" ry="4" fill="#8a5a2e" stroke="#3a210c" stroke-width="2.4"/>';
+const SVG={
+ songi:SONGI,
+ flag:'<rect x="27" y="10" width="6" height="82" rx="3" fill="#8a5a2e" stroke="#4a2c12" stroke-width="2"/><circle cx="30" cy="9" r="5" fill="#ffb627" stroke="#8a5a12" stroke-width="2"/><path d="M33 14 C50 8 64 22 84 16 L84 46 C64 52 50 38 33 44Z" fill="#ff5252" stroke="#8a1c1c" stroke-width="2.5"/><path d="M50 24 l3 6 6 1 -4.5 4 1 6 -5.5 -3 -5.5 3 1 -6 -4.5 -4 6 -1Z" fill="#ffe066"/>',
+ rock:'<defs><radialGradient id="rg" cx=".35" cy=".3"><stop offset="0" stop-color="#d7dadd"/><stop offset=".6" stop-color="#9aa0a6"/><stop offset="1" stop-color="#5f656b"/></radialGradient></defs><path d="M14 76 Q8 46 32 28 Q52 14 74 30 Q94 46 88 72 Q82 88 50 88 Q20 88 14 76Z" fill="url(#rg)" stroke="#43484d" stroke-width="3.5"/><path d="M34 42 Q46 34 58 40" stroke="#eef0f2" stroke-width="4.5" fill="none" stroke-linecap="round"/><path d="M62 62 L70 70 M66 58 L72 62" stroke="#4d5257" stroke-width="2.5" stroke-linecap="round"/><path d="M20 78 Q30 70 38 80" fill="#5c9b3c"/>',
+ fire:'<ellipse cx="50" cy="88" rx="26" ry="6" fill="#5a3214"/><path d="M50 6 C66 26 82 38 78 62 C76 80 64 90 50 90 C36 90 24 80 22 64 C20 48 32 40 36 24 C42 36 46 40 50 42 C52 30 50 18 50 6Z" fill="#ff6a2b" stroke="#b8340a" stroke-width="3"/><path d="M50 34 C60 48 66 56 64 70 C62 82 56 86 50 86 C42 86 36 80 36 70 C36 60 44 56 46 46 C48 52 50 54 52 56 C54 48 52 42 50 34Z" fill="#ffd84d"/>',
+ key:'<circle cx="30" cy="50" r="17" fill="none" stroke="#8a5a12" stroke-width="13"/><circle cx="30" cy="50" r="17" fill="none" stroke="#f2b632" stroke-width="8"/><path d="M46 44 H88 V56 H84 V68 H76 V56 H70 V64 H62 V56 H46Z" fill="#f2b632" stroke="#8a5a12" stroke-width="3" stroke-linejoin="round"/><path d="M22 40 Q28 36 34 38" stroke="#fff3c4" stroke-width="4" fill="none" stroke-linecap="round"/>',
+ door:'<rect x="2" y="2" width="96" height="96" rx="5" fill="#6d665d"/><path d="M16 98 V42 Q16 12 50 12 Q84 12 84 42 V98Z" fill="#9a6232" stroke="#3e2510" stroke-width="4"/><path d="M38 18 V98 M62 18 V98" stroke="#6e4220" stroke-width="3"/><path d="M16 50 H84 M16 78 H84" stroke="#3e2510" stroke-width="5"/><circle cx="50" cy="60" r="7" fill="#f2b632" stroke="#8a5a12" stroke-width="2"/><path d="M48 62 H52 L53 72 H47Z" fill="#2b170a"/><circle cx="50" cy="60" r="2.6" fill="#2b170a"/>',
+ box:'<rect x="12" y="22" width="76" height="64" rx="6" fill="#c78442" stroke="#5a3214" stroke-width="4"/><path d="M12 42 H88 M12 64 H88" stroke="#8a5424" stroke-width="3"/><path d="M14 24 L86 84 M86 24 L14 84" stroke="#a5652e" stroke-width="5" opacity=".7"/><rect x="12" y="22" width="76" height="64" rx="6" fill="none" stroke="#5a3214" stroke-width="4"/><circle cx="20" cy="30" r="3" fill="#ddd"/><circle cx="80" cy="30" r="3" fill="#ddd"/><circle cx="20" cy="78" r="3" fill="#ddd"/><circle cx="80" cy="78" r="3" fill="#ddd"/>'
+};
+const WALL='<svg viewBox="0 0 100 100" preserveAspectRatio="none"><rect width="100" height="100" fill="#6d665d"/><rect x="2" y="4" width="54" height="44" rx="6" fill="#8f877c"/><rect x="60" y="4" width="38" height="44" rx="6" fill="#857d72"/><rect x="2" y="52" width="34" height="44" rx="6" fill="#857d72"/><rect x="40" y="52" width="58" height="44" rx="6" fill="#958d82"/><path d="M6 10 H50 M64 10 H94 M44 58 H94" stroke="#b5ada1" stroke-width="4" stroke-linecap="round"/><path d="M0 0 H100 V14 Q80 22 62 12 Q44 24 24 12 Q10 20 0 12Z" fill="#4f8f36"/><circle cx="30" cy="10" r="4" fill="#6fb34a"/><circle cx="76" cy="8" r="4" fill="#6fb34a"/></svg>';
+const ICE='<svg viewBox="0 0 100 100" preserveAspectRatio="none"><rect width="100" height="100" fill="#8fd3f4"/><rect x="4" y="4" width="92" height="92" rx="8" fill="#bfe8fb" stroke="#5aa9d6" stroke-width="4"/><path d="M14 20 L40 14 M14 34 L28 30 M62 70 L86 62" stroke="#fff" stroke-width="6" stroke-linecap="round"/><path d="M50 40 L60 56 L46 62" stroke="#7cc3e8" stroke-width="3" fill="none"/></svg>';
+const WATER='<svg viewBox="0 0 100 100" preserveAspectRatio="none"><rect width="100" height="100" fill="#2f7fc1"/><path d="M0 24 Q12 16 25 24 T50 24 T75 24 T100 24 M0 56 Q12 48 25 56 T50 56 T75 56 T100 56 M0 86 Q12 78 25 86 T50 86 T75 86 T100 86" stroke="#7cc6ff" stroke-width="5" fill="none"/></svg>';
+const svgWrap=s=>'<svg viewBox="0 0 100 100">'+s+'</svg>';
+['logoSongi','faceSongi','introSongi','winSongi'].forEach(id=>document.getElementById(id).innerHTML=SONGI);
+
+const $=s=>document.querySelector(s);
+const board=$('#board'),ground=$('#ground'),fx=$('#fx');
+let save={};try{save=JSON.parse(localStorage.getItem('songi-forest-v1')||'{}')}catch(e){}
+const persist=()=>{try{localStorage.setItem('songi-forest-v1',JSON.stringify(save))}catch(e){}};
+save.clear=save.clear||{};
+let lang=save.lang||'',sm=save.sm!=null?save.sm:(save.sound===false?2:0),pro=!!save.pro,tStart=null;save.bm=save.bm||{};save.bt=save.bt||{};
+let lv=0,st,hist=[],nodes={},cell=48,lock=false,hintStep=0,prevOk=new Set(),prevBad=new Set(),face=1,moves=0,init=null,idle=0,nudged=false;
+save.best=save.best||{};
+
+const W_=k=>WORDS[k].t;
+const STEM={you:['나이'],stop:['멈추'],push:['밀리'],win:['보물이'],hot:['뜨겁','뜨거우'],melt:['녹','녹으'],sink:['가라앉','가라앉으'],dah:['닿','닿으']};
+const stem=(w,c)=>{const S=STEM[w];return S?(c==='myeon'&&S[1]?S[1]:S[0]):W_(w)};
+const sentence=r=>{const NJ=W_(r.n)+W_(r.j)+' ';
+ if(r.kind==='t')return NJ+W_(r.o)+W_(r.jo)+' '+W_(r.v);
+ if(r.kind==='neg')return NJ+'안 '+W_(r.p);
+ if(r.kind==='join')return NJ+stem(r.p,r.c)+W_(r.c)+' '+(r.neg2?'안 ':'')+W_(r.p2);
+ if(r.kind==='cond')return NJ+W_(r.o)+'에 '+stem(r.cv,r.c)+W_(r.c)+' '+W_(r.p);
+ return NJ+W_(r.p)};
+const trOf=r=>{if(!lang)return'';const L=k=>WORDS[k][lang],c=lang==='zh'?'：':': ';
+ if(r.kind==='t')return L(r.n)+' '+L(r.v)+' '+L(r.o);
+ if(r.kind==='join')return L(r.n)+c+L(r.p)+(lang==='zh'?'，'+L(r.c)+(r.neg2?'不':''):' '+L(r.c)+(r.neg2?' not ':' '))+L(r.p2);
+ if(r.kind==='cond')return lang==='zh'?L(r.n)+'碰到'+L(r.o)+'就'+L(r.p):'If '+L(r.n).toLowerCase()+' touches '+L(r.o).toLowerCase()+', it '+L(r.p);
+ if(r.kind==='neg')return L(r.n)+c+(lang==='zh'?'不再“'+L(r.p)+'”':'no longer "'+L(r.p)+'"');
+ return L(r.n)+c+L(r.p)};
+const eun=w=>batchim(w)?'은':'는',ig=w=>batchim(w)?'이':'가',eul=w=>batchim(w)?'을':'를';
+function speak(t,force){if(sm!==0&&!force)return;try{const u=new SpeechSynthesisUtterance(t);u.lang='ko-KR';u.rate=.9;speechSynthesis.cancel();speechSynthesis.speak(u)}catch(e){}}
+let ac;
+function sfx(kind){if(sm>=2)return;try{ac=ac||new(window.AudioContext||window.webkitAudioContext)();if(ac.state==='suspended')ac.resume();const t=ac.currentTime;
+ const note=(f,s,d,type,v)=>{const o=ac.createOscillator(),g=ac.createGain();o.type=type||'triangle';o.frequency.setValueAtTime(f,t+s);g.gain.setValueAtTime(0,t+s);g.gain.linearRampToValueAtTime(v||.1,t+s+.01);g.gain.exponentialRampToValueAtTime(.001,t+s+d);o.connect(g);g.connect(ac.destination);o.start(t+s);o.stop(t+s+d+.03)};
+ const S={open:()=>{note(300,0,.08,'square',.06);note(200,.08,.12,'square',.06);[784,988,1319].forEach((f,i)=>note(f,.2+i*.08,.3,'triangle',.09))},thud:()=>{note(120,0,.14,'sine',.14);note(80,.02,.16,'triangle',.08)},step:()=>note(600,0,.05,'sine',.04),push:()=>{note(130,0,.1,'square',.05);note(90,.03,.12,'sine',.08)},on:()=>[660,880,1175,1568].forEach((f,i)=>note(f,i*.07,.3,'triangle',.09)),off:()=>{note(440,0,.15,'sine',.06);note(330,.1,.2,'sine',.06)},bad:()=>{note(220,0,.14,'sawtooth',.05);note(185,.13,.2,'sawtooth',.05)},win:()=>[523,659,784,1047,784,1047,1319].forEach((f,i)=>note(f,i*.09,.32,'triangle',.11))};
+ (S[kind]||(()=>{}))()}catch(e){}}
+function say(t){$('#say').textContent=t}
+const EFF={YOU:'내가 움직일 수 있어요',STOP:'지나갈 수 없어요',PUSH:'밀어서 옮길 수 있어요',WIN:'닿으면 이겨요!',HOT:'닿는 얼음을 녹여요',MELT:'뜨거운 것에 닿으면 녹아 버려요',SINK:'물에 가라앉아요'};
+const NEFF={YOU:'움직일 수 없어요',STOP:'막지 않아서 지나갈 수 있어요',PUSH:'밀어도 움직이지 않아요',WIN:'보물이 아니에요',HOT:'뜨겁지 않아요',MELT:'녹지 않아요',SINK:'가라앉지 않아요'};
+function effOf(r){if(r.kind==='a')return EFF[WORDS[r.p].p];if(r.kind==='neg')return NEFF[WORDS[r.p].p];
+ if(r.kind==='join')return EFF[WORDS[r.p].p]+' + '+(r.neg2?NEFF:EFF)[WORDS[r.p2].p];
+ if(r.kind==='cond'){const a=W_(r.n),b=W_(r.o);return WORDS[r.p].p==='SINK'?b+'에 빠지면 '+a+ig(a)+' '+b+'을 메워요':b+'에 닿으면 '+a+ig(a)+' 사라져요'}
+ const a=W_(r.n),b=W_(r.o);return WORDS[r.v].v==='PUSH'?a+ig(a)+' '+b+eul(b)+' 밀 수 있어요':a+ig(a)+' 닿으면 '+b+ig(b)+' 열려요'}
+function badMsg(r){if(r.j===r.need&&r.cOk===false)return r.kind==='cond'?'조건을 나타낼 때는 "-면"을 붙여서 "닿으면"이라고 해야 해요':r.c==='jiman'?'"-지만"은 서로 반대되는 내용을 이을 때 써요 (예: 보물이지만 안 멈춰요)':'두 가지 내용을 나란히 이을 때는 "-고"를 써야 해요';
+ const sw=r.j!==r.need,n=sw?W_(r.n):W_(r.o),given=sw?r.j:r.jo,need=sw?r.need:r.oNeed;
+ if(WORDS[given].r!==(sw?'s':'o'))return sw?`"${n}"${eun(n)} 주어 자리에 있으므로 "이/가"나 "은/는"을 써야 해요`:`"${n}"${eun(n)} 목적어 자리에 있으므로 "을/를"을 써야 해요`;
+ return`"${n}"${eun(n)} 받침이 ${batchim(n)?'있어서':'없어서'} "${W_(need)}"${batchim(W_(need))?'을':'를'} 써야 해요`}
+const FULL={wall:()=>WALL,ice:()=>ICE,water:()=>WATER};
+const icon=e=>FULL[e]?FULL[e]():svgWrap(SVG[e]);
+const tileHTML=t=>{if(t.length<4)return t;const k=Math.ceil(t.length/2);return'<span>'+t.slice(0,k)+'</span><span>'+t.slice(k)+'</span>'};
+const tileFS=t=>(t.length===1?.5:t.length===2?.38:t.length===3?.27:.27)*cell+'px';
+let slots=[],focusId=-1;
+
+function burst(cx,cy,colors,n,spread){for(let k=0;k<n;k++){const p=document.createElement('i');p.className='pt';const a=Math.random()*6.283,r=(.4+Math.random()*.8)*spread;
+ p.style.left=cx+'px';p.style.top=cy+'px';p.style.background=colors[k%colors.length];p.style.setProperty('--dx',Math.cos(a)*r+'px');p.style.setProperty('--dy',Math.sin(a)*r+'px');
+ fx.appendChild(p);setTimeout(()=>p.remove(),800)}}
+const mid=(x,y)=>[(x+.5)*cell,(y+.5)*cell];
+
+function leaves(){const L=$('#leaves');L.innerHTML='';const cs=['#e9a23b','#d9622b','#8fbf4a','#f2c14e'];
+ for(let k=0;k<7;k++){const s=document.createElement('i');s.className='lf';s.style.left=(Math.random()*95)+'%';s.style.background=cs[k%4];
+  s.style.animationDuration=(9+Math.random()*8)+'s';s.style.animationDelay=(-Math.random()*15)+'s';s.style.setProperty('--sx',(Math.random()*120-60)+'px');L.appendChild(s)}}
+function rnd(seed){let s=seed*9301+49297;return()=>{s=(s*9301+49297)%233280;return s/233280}}
+function drawGround(){const dpr=Math.min(2,window.devicePixelRatio||1),w=cell*st.W,h=cell*st.H;
+ ground.width=w*dpr;ground.height=h*dpr;const g=ground.getContext('2d');g.setTransform(dpr,0,0,dpr,0,0);const R=rnd(lv+3);
+ for(let y=0;y<st.H;y++)for(let x=0;x<st.W;x++){g.fillStyle=(x+y)%2?'#5e9440':'#66a045';if(y<st.fw)g.fillStyle=(y%2)?'#7a4a24':'#86532a';g.fillRect(x*cell,y*cell,cell,cell)}
+ g.lineCap='round';
+ for(let k=0;k<st.W*st.H*3;k++){const x=R()*w,y=st.fw*cell+R()*(h-st.fw*cell);g.strokeStyle=R()<.5?'#86c25a':'#3f7a2c';g.lineWidth=Math.max(1,cell/28);g.beginPath();g.moveTo(x,y);g.lineTo(x+(R()-.5)*cell*.12,y-cell*(.08+R()*.1));g.stroke()}
+ const fl=['#fff6c9','#ffd1e0','#c9e6ff','#ffe066'];
+ for(let k=0;k<st.W*st.H*.35;k++){const x=R()*w,y=(st.fw+1)*cell+R()*(h-(st.fw+1)*cell),c=fl[k%4],r=cell*.05;g.fillStyle=c;for(let a=0;a<5;a++){g.beginPath();g.arc(x+Math.cos(a*1.257)*r,y+Math.sin(a*1.257)*r,r*.8,0,7);g.fill()}g.fillStyle='#e8a317';g.beginPath();g.arc(x,y,r*.6,0,7);g.fill()}
+ g.strokeStyle='#5a3418';g.lineWidth=2;for(let y=1;y<st.fw;y++){g.beginPath();g.moveTo(0,y*cell);g.lineTo(w,y*cell);g.stroke()}g.fillStyle='#3e2510';g.fillRect(0,st.fw*cell-4,w,4)}
+
+const starsFor=(m,par)=>m<=par+2?3:m<=Math.round(par*1.5)+2?2:1;
+const starStr=n=>'★'.repeat(n)+'<i>'+'★'.repeat(3-n)+'</i>';
+const fmt=ms=>{const t=Math.floor(ms/1000);return Math.floor(t/60)+':'+String(t%60).padStart(2,'0')};
+function hud(){const par=LEVELS[lv].par;$('#moves').textContent='걸음 '+moves;const n=starsFor(moves,par);
+ $('#best').textContent=save.bm[lv]?'· 내 최고 '+save.bm[lv]+'걸음 '+fmt(save.bt[lv]):'';if(!tStart)$('#timer').textContent='0:00';
+ $('#goalStars').innerHTML=`<span class="stars">${starStr(n)}</span> ${n===3?par+2+'걸음 안에 깨면 별 3개':n===2?'별 2개 도전 중':'천천히 해도 괜찮아요'} · 찡쌤 기록 ${par}`}
+const HZ=[["现在的句子是“旗子不能通过”，所以进不去。", "把[멈춰요]拿走，换成[보물이에요]。", "从上往下推走[멈춰요]，再从右往左推入[보물이에요]。"], ["要做两件事：穿过石墙，把旗子变成宝物。", "打破“墙不能通过”。“깃발”有收音，后面用什么？", "推开[벽]或[멈춰요]打破句子，再从上往下把[이]推进空格。"], ["箱子句子有两个空格。", "“상자”没有收音 → [가]。要变成宝物，用[보물이에요]，不是[멈춰요]！", "把[가]向上推一次，再向左推到空格下面，然后向上推。[보물이에요]也从下往上推两次。"], ["旗子旁边有石头。让石头变成“我”吧？", "“돌”有收音 → [이]。在两个空格里放[이]和[나예요]。", "先把[이]往下推两次，再把[나예요]往下推一次。然后把石头推到旗子那里！"], ["旗子的句子有空格。[는]、[은]、[을]选哪个？", "[을]用在“什么”的位置。“깃발”有收音，所以用[은]！", "把[은]向左推到空格正下方，再往上推。如果[는]进去了，就把它推出来。"], ["有两个空格。谁推？推什么？", "“송이”后面用이/가或은/는（没收音→가、는），“돌”后面用을/를（有收音→을）。", "从上往下推入[는]和[을]，做成“송이는 돌을 밀어요”，再把石头往右推。"], ["填好“벽__ __ 멈춰요”的两个空格。", "“벽”有收音 → [은]。再加上[안]：“墙不停住”！", "从上往下推入[은]；把[안]向左推三次，再从上往下推进去。"], ["有两个句子：“열쇠가 문__ 열어요”、“송이가 열쇠__ 밀어요”", "“문”有收音 → 을。“열쇠”没有收音 → 를。", "把[을]从下往上推成“문을”，把[를]从上往下推成“열쇠를”。然后把钥匙推到门那里！"], ["“火可以推动”已经亮了，可是火不烫。", "同时说两件事用[고]：“불이 밀리고 뜨거워요”。[지만]用来连接相反的内容。", "把[고]往下推进空格，再把火推到右边的冰墙。"], ["“돌__ 물에 닿아요 __ 가라앉아요”有两个空格。", "“돌”有收音 → [이]。说条件用[면]：“닿으면”！", "把[이]推进去，把[면]往下推四次，再把石头推进右边的水里。"], ["“벽__ 보물이__ 안 멈춰요”有两个空格。", "“벽”有收音 → [은]。连接相反的两件事用[지만]！", "从上往下推入[은]和[지만]，做成“벽은 보물이지만 안 멈춰요”，然后走进任何一面墙。"], ["有两个空格：“불이 __”和“얼음이 불에 닿아요 __ 녹아요”", "先做“불이 밀려요”。条件用[면]：“얼음이 불에 닿으면 녹아요”！", "把[밀려요]往下推三次，把[면]往下推四次。把火往右推，冰就会融化。"], ["宝物一定要是旗子吗？", "变成“송이가 보물이에요”，松伊自己就是宝物！", "把[송이]、[가]、[보물이에요]三个块排成一横行或一竖行。推进角落就拿不出来了！"], ["需要两个句子：“벽이 안 멈춰요”和“깃발이 보물이에요”", "块可以横着读，也可以竖着读。两个句子共用一个[이]！", "横：벽 이 안 멈춰요 / 竖：깃발 · 이 · 보물이에요。[이]在中间相遇。"]],HE=[["The sentence now says the flag can't be passed, so you can't enter it.", "Take out [멈춰요] and put [보물이에요] in its place.", "Push [멈춰요] down out of the row, then push [보물이에요] in from the right."], ["Two jobs: get through the walls, and make the flag the treasure.", "Break the wall rule. 깃발 ends in a consonant: what goes after it?", "Push [벽] or [멈춰요] to break the rule, then push [이] down into the gap."], ["The box sentence has two gaps.", "상자 has no final consonant → [가]. To make it treasure, use [보물이에요], not [멈춰요]!", "Push [가] up once, left until it's under the gap, then up. Push [보물이에요] up twice too."], ["There's a rock near the flag. Make the rock 'me'?", "돌 ends in a consonant → [이]. Fill the two gaps with [이] and [나예요].", "Push [이] down twice, then [나예요] down once. Then move the rock to the flag!"], ["The flag sentence has a gap. [는], [은] or [을]?", "[을] marks the object. 깃발 ends in a consonant, so [은]!", "Push [은] left until it's under the gap, then up. If [는] got in, push it out."], ["Two gaps: who pushes? What is pushed?", "After 송이: 가 or 는 (no final consonant). After 돌: 을 (final consonant).", "Push [는] and [을] down to make 송이는 돌을 밀어요, then push the rock right."], ["Fill the two gaps in 벽__ __ 멈춰요.", "벽 ends in a consonant → [은]. Add [안]: the wall no longer stops you!", "Push [은] down into place; push [안] left three times, then down."], ["Two sentences: 열쇠가 문__ 열어요 and 송이가 열쇠__ 밀어요.", "문 ends in a consonant → 을. 열쇠 doesn't → 를.", "Push [을] up to make 문을, push [를] down to make 열쇠를. Then push the key into the door!"], ["The fire can be pushed, but it isn't hot.", "Use [고] to say two things together: 불이 밀리고 뜨거워요. [지만] joins opposite ideas.", "Push [고] down into the gap, then push the fire right to the ice wall."], ["Two gaps in 돌__ 물에 닿아요 __ 가라앉아요.", "돌 ends in a consonant → [이]. Conditions use [면]: 닿으면!", "Push [이] down, push [면] down four times, then push the rock right into the water."], ["Two gaps in 벽__ 보물이__ 안 멈춰요.", "벽 ends in a consonant → [은]. Join opposite ideas with [지만]!", "Push [은] and [지만] down to make 벽은 보물이지만 안 멈춰요, then walk into any wall."], ["Two gaps: 불이 __ and 얼음이 불에 닿아요 __ 녹아요.", "Make 불이 밀려요 first. Conditions use [면]: 얼음이 불에 닿으면 녹아요!", "Push [밀려요] down three times and [면] down four times. Push the fire right to melt the ice."], ["Does the treasure have to be the flag?", "If 송이가 보물이에요 is on, Songi herself is the treasure!", "Line up [송이], [가], [보물이에요] across or down. Blocks pushed into corners are stuck!"], ["You need two sentences: 벽이 안 멈춰요 and 깃발이 보물이에요.", "Blocks read across and down. Both sentences can share one [이]!", "Across: 벽 이 안 멈춰요 / Down: 깃발 · 이 · 보물이에요. They meet at [이]."]];
+function chips(){const g=t=>`<span class="tier">${t}</span>`+LEVELS.map((L,i)=>L.tier!==t?'':`<button class="chip" data-i="${i}" aria-current="${i===lv}" aria-label="${t} ${L.name}">${LEVELS.slice(0,i+1).filter(x=>x.tier===t).length}${save.clear[i]?'<span class="st">'+'★'.repeat(save.best[i]||1)+'</span>':''}</button>`).join('');
+ $('#chips').innerHTML=g('초급')+g('중급')+g('고급')+g('도전');const nx=LEVELS.findIndex((L,i)=>!save.clear[i]);if(nx>=0&&nx!==lv){const b=$('#chips').querySelector(`[data-i="${nx}"]`);if(b)b.classList.add('nx')}
+ const cur=$('#chips').querySelector('[aria-current="true"]'),cw=$('#chips');if(cur&&cw.scrollWidth>cw.clientWidth)cw.scrollLeft=cur.offsetLeft-cw.clientWidth/2}
+function size(){const wrap=board.parentElement.clientWidth-16;const byH=(innerHeight-300)/st.H;
+ cell=Math.max(16,Math.min(64,Math.floor(Math.min(wrap/st.W,byH>30?byH:64))));
+ board.style.width=cell*st.W+'px';board.style.height=cell*st.H+'px';board.style.setProperty('--bh',cell*st.H+'px');board.style.setProperty('--c',cell+'px');
+ for(const s of slots){s.d.style.width=s.d.style.height=cell*.86+'px';s.d.style.fontSize=cell*.42+'px'}
+ for(const o of st.objs){const n=nodes[o.id];n.style.width=n.style.height=cell+'px';
+  if(o.type==='txt')n.firstChild.style.fontSize=tileFS(n._t)}
+ drawGround();place()}
+function start(i){lv=i;st=load(LEVELS[i]);hist=[];hintStep=0;lock=false;face=1;moves=0;tStart=null;nudged=false;init=st.objs.map(o=>[o.x,o.y,o.gone]);
+ board.querySelectorAll('.o,.slot').forEach(n=>n.remove());fx.innerHTML='';nodes={};
+ for(const o of st.objs){const n=document.createElement('div');
+  if(o.type==='txt'){const W=WORDS[o.w];n.className='o '+W.k;if(o.lock)n.classList.add('lock');n._t=W.t;n.innerHTML='<div class="tile">'+tileHTML(W.t)+'</div><b class="tag hp">이 블록!</b>'}
+  else if(FULL[o.type]){n.className='o wallt';n.innerHTML=FULL[o.type]()}
+  else{n.className='o '+o.type;n.innerHTML='<div class="sh"></div><div class="spr"><div class="bob">'+svgWrap(SVG[o.type])+'</div></div><b class="tag gem">보물</b>'}
+  board.insertBefore(n,fx);nodes[o.id]=n}
+ const L=LEVELS[i];
+ slots=(L.slots||[]).map(([x,y])=>{const d=document.createElement('div');d.className='slot';d.textContent='?';board.insertBefore(d,board.firstChild.nextSibling);return{x,y,d}});
+ const f=L.focus&&st.objs.find(o=>o.type==='txt'&&o.x===L.focus[0]&&o.y===L.focus[1]);focusId=f?f.id:-1;$('#lvTitle').textContent=L.tier+' '+L.name;$('#lvGoal').textContent=L.goal;$('#lvGoalTr').textContent=lang?L[lang]:'';
+ $('#hint').hidden=true;$('#win').hidden=true;say(L.intro||L.goal);idle=Date.now();hud();
+ const r=rules(st);prevOk=new Set(r.ok.map(sentence));prevBad=new Set(r.bad.map(sentence));
+ chips();size();panel()}
+function place(){const r=rules(st),P=props(r.ok);
+ const cm=new Map();for(const o of st.objs)if(o.type==='txt'&&!o.gone&&WORDS[o.w].k==='c')cm.set(o.x+','+o.y,o.w);const cAt=(x,y)=>cm.get(x+','+y);
+ const on=new Set(r.ok.flatMap(x=>x.cells.map(c=>c+''))),bad=new Set(r.bad.flatMap(x=>x.cells.map(c=>c+'')));
+ for(const o of st.objs){const n=nodes[o.id];n.style.transform=`translate(${o.x*cell}px,${o.y*cell}px)`;n.style.display=o.gone?'none':'';
+  if(o.type==='txt'){const k=o.x+','+o.y;
+   if(STEM[o.w]){const c=cAt(o.x+1,o.y)||cAt(o.x,o.y+1),t=c?stem(o.w,c):WORDS[o.w].t;if(n._t!==t){n._t=t;n.firstChild.innerHTML=tileHTML(t);n.firstChild.style.fontSize=tileFS(t)}}n.classList.toggle('on',on.has(k));n.classList.toggle('bad',bad.has(k));n.classList.toggle('off',!on.has(k)&&!bad.has(k))}
+  else if(FULL[o.type])n.classList.toggle('ghost',!has(P,o,'STOP'));
+  else{const y=has(P,o,'YOU');n.classList.toggle('pushy',!y&&has(P,o,'PUSH'));n.classList.toggle('you',y);n.classList.toggle('top',y);n.classList.toggle('win',has(P,o,'WIN'));
+   if(o.type==='songi')n.querySelector('.spr').classList.toggle('flip',face>0)}}
+ for(const s of slots){s.d.hidden=st.objs.some(o=>o.type==='txt'&&o.x===s.x&&o.y===s.y);s.d.style.transform=`translate(${(s.x+.07)*cell}px,${(s.y+.07)*cell}px)`}}
+function panel(){const r=rules(st);
+ const ok=r.ok.map(x=>`<span class="pill" role="button" tabindex="0" data-say="${sentence(x)}"><span class="ic">${icon(WORDS[x.n].e)}</span><b>${sentence(x)}</b><em>→ ${effOf(x)}</em>${lang?`<small>${trOf(x)}</small>`:''}</span>`);
+ const bad=r.bad.map(x=>`<span class="pill x" role="button" tabindex="0" data-say="${sentence(x)}"><b>✗ ${sentence(x)}</b><em>${badMsg(x)}</em></span>`);
+ $('#strip').innerHTML=ok.concat(bad).join('')||'<span class="pill none">켜진 문장이 없어요</span>'}
+
+function move(dx,dy){if(lock)return;const snap={s:st.objs.map(o=>[o.x,o.y,o.gone]),m:moves};idle=Date.now();
+ if(dx)face=dx;
+ const P=props(rules(st).ok);const moved=step(st,dx,dy);
+ if(!moved.size){place();blocked(P,dx,dy);return}
+ hist.push(snap);if(hist.length>300)hist.shift();moves++;if(!tStart)tStart=Date.now();
+ let pushed=false;
+ for(const o of st.objs){if(!moved.has(o.id))continue;
+  if(has(P,o,'YOU')){const b=nodes[o.id].querySelector('.bob');if(b){b.classList.remove('hop');void b.offsetWidth;b.classList.add('hop')}}
+  else{pushed=true;const[cx,cy]=mid(o.x-dx,o.y-dy);burst(cx-dx*cell*.4,cy-dy*cell*.4,['#e8d9b8','#c9b48a'],5,cell*.35)}}
+ sfx(pushed?'push':'step');after();
+ if(st.vanish.length&&!lock){const v=st.objs.find(o=>o.id===st.vanish[0]);const[a,b]=mid(v.x,v.y);burst(a,b,['#ffd84d','#f2b632','#ffffff','#c9b48a'],24,cell*1.4);sfx('open');say(st.vmsg+(status(st).you?'':' 되돌리기를 눌러 다시 해 보세요.'))}}
+function blocked(P,dx,dy){const me=st.objs.filter(o=>has(P,o,'YOU'));
+ if(!me.length){say('앗, 움직일 수 있는 "나"가 없어졌어요! 되돌리기를 눌러 보세요.');return}
+ const o=me[0],nx=o.x+dx,ny=o.y+dy;let why='앞이 막혀 있어서 블록이 더 이상 밀리지 않아요.';
+ if(nx<0||ny<0||nx>=st.W||ny>=st.H)why='숲의 끝이라서 더 이상 갈 수 없어요.';
+ else if(st.objs.some(q=>q.lock&&q.x===nx&&q.y===ny))why='나무 규칙판에 박혀 있는 문장은 움직일 수 없어요.';
+ else{const so=st.objs.find(q=>q.x===nx&&q.y===ny&&q.type!=='txt'&&has(P,q,'STOP')&&!has(P,q,'PUSH'));
+  if(so){const w=WORDS[so.type].t;why=`"${w}${batchim(w)?'이':'가'} 멈춰요"라는 규칙이 있어서 지나갈 수 없어요.`}}
+ me.forEach(q=>{const n=nodes[q.id];n.classList.remove('no');void n.offsetWidth;n.classList.add('no');setTimeout(()=>n.classList.remove('no'),300)});
+ sfx('thud');say(why)}
+function after(){place();panel();hud();const r=rules(st);
+ const okNow=new Set(r.ok.map(sentence)),badNow=new Set(r.bad.map(sentence));
+ const fresh=r.ok.filter(x=>!prevOk.has(sentence(x))),freshBad=r.bad.filter(x=>!prevBad.has(sentence(x)));
+ const gone=[...prevOk].filter(s=>!okNow.has(s));
+ if(fresh.length){say('마법 문장이 완성되었어요! "'+fresh.map(sentence).join('", "')+'"');speak(fresh.map(sentence).join('. '));sfx('on');
+  fresh.forEach(x=>x.cells.forEach(([cx,cy])=>{const[a,b]=mid(cx,cy);burst(a,b,['#fff3a0','#ffd84d','#ffffff','#ffb627'],10,cell*.9)}))}
+ else if(freshBad.length){say('어? 문장이 완성되지 않았어요. '+badMsg(freshBad[0])+'.');sfx('bad')}
+ else if(gone.length){say('문장이 깨지는 바람에 "'+gone.join('", "')+'" 규칙이 사라졌어요.');sfx('off')}
+ prevOk=okNow;prevBad=badNow;
+ const s=status(st);
+ if(s.won){lock=true;const sn=starsFor(moves,LEVELS[lv].par),el=Date.now()-(tStart||Date.now()),rec=!save.bm[lv]||moves<save.bm[lv]||(moves===save.bm[lv]&&el<save.bt[lv]);if(rec){save.bm[lv]=moves;save.bt[lv]=el}save.notes=save.notes||{};save.notes[lv]=r.ok.filter(x=>!x.cells.every(([cx,cy])=>cy<st.fw)).map(sentence);const beat=moves<LEVELS[lv].par;save.clear[lv]=1;save.best[lv]=Math.max(save.best[lv]||0,sn);persist();chips();say('찾았어요! 보물이에요!');
+  const[a,b]=mid(s.at.x,s.at.y);burst(a,b,['#ffd84d','#ff8fb1','#86d9f7','#ffffff','#7ccf5a'],36,cell*2.4);sfx('win');
+  setTimeout(()=>{$('#wstars').innerHTML=starStr(sn);$('#wmoves').textContent=`${moves}걸음 · ${fmt(el)} 만에 성공!`+(beat?' 찡쌤 기록을 깼어요!':rec?' 새 기록!':` (별 3개: ${LEVELS[lv].par+2}걸음 안에)`);$('#wlist').innerHTML=r.ok.map(x=>`<li role="button" tabindex="0">${sentence(x)}</li>`).join('');$('#next').textContent=lv<LEVELS.length-1?'다음 판 ▶':'처음부터 ▶';$('#win').hidden=false;$('#next').focus();const all=LEVELS.every((L,i)=>save.clear[i]);if(all){const tot=LEVELS.reduce((a,L,i)=>a+(save.best[i]||0),0);$('#wmoves').textContent+=` 🎉 모든 판을 깼어요! 별 ${tot} / ${LEVELS.length*3}`}speak(all?'모든 판을 깼어요! 정말 대단해요!':'보물을 찾았어요!')},450)}
+ else if(!s.you)say('앗, 움직일 수 있는 "나"가 없어졌어요! 되돌리기를 눌러 보세요.');
+ else if(!fresh.length&&!freshBad.length&&!gone.length){const P=props(r.ok);const me=st.objs.filter(o=>has(P,o,'YOU'));
+  const t=st.objs.find(q=>(q.type==='flag'||q.type==='box')&&!has(P,q,'WIN')&&me.some(m=>m.x===q.x&&m.y===q.y));
+  if(t){const w=WORDS[t.type].t;say(`어? ${w}${batchim(w)?'은':'는'} 아직 보물이 아니에요. 먼저 "${w}${batchim(w)?'이':'가'} 보물이에요" 문장을 만들어야 해요!`)}}}
+function restore(a){st.objs.forEach((o,i)=>{o.x=a[i][0];o.y=a[i][1];o.gone=a[i][2]})}
+function undo(){if(lock||!hist.length)return;const snap=hist.pop();restore(snap.s);moves=snap.m;after();say('한 걸음 되돌렸어요.')}
+function reset(){if(lock)return;if(!moves){say('이미 처음 모습이에요.');return}hist.push({s:st.objs.map(o=>[o.x,o.y,o.gone]),m:moves});restore(init);moves=0;face=1;after();say('처음 상태로 돌아왔어요. 실수로 눌렀다면 되돌리기를 누르면 돼요.')}
+
+document.addEventListener('keydown',e=>{
+ if(!$('#nbm').hidden){if(e.key==='Escape')$('#nbClose').click();return}
+ if(!$('#intro').hidden){if(e.key==='Enter'||e.key==='Escape'||e.key===' '){e.preventDefault();$('#enter').click()}return}
+ if(!$('#win').hidden){if(e.key==='Enter'||e.key===' '||e.key==='n'){e.preventDefault();$('#next').click()}else if(e.key==='r')$('#again').click();return}
+ if(e.key==='h'){$('#hintb').click();return}if(e.key==='m'){cycleSnd();return}
+ const m={ArrowUp:[0,-1],ArrowDown:[0,1],ArrowLeft:[-1,0],ArrowRight:[1,0],w:[0,-1],s:[0,1],a:[-1,0],d:[1,0]}[e.key];
+ if(m){e.preventDefault();move(...m)}else if(e.key==='z'||e.key==='Backspace'){e.preventDefault();undo()}else if(e.key==='r')reset()});
+function holdable(b,act){let t1,t2,acted=false;const stop=()=>{clearTimeout(t1);clearInterval(t2)};
+ b.addEventListener('pointerdown',e=>{e.preventDefault();acted=true;act();stop();t1=setTimeout(()=>{t2=setInterval(act,115)},300)});
+ ['pointerup','pointerleave','pointercancel'].forEach(k=>b.addEventListener(k,stop));
+ b.addEventListener('click',()=>{if(acted){acted=false;return}act()})}
+document.querySelectorAll('.pad button').forEach(b=>holdable(b,()=>move(...b.dataset.d.split(',').map(Number))));
+let sx=null,sy=0;
+board.addEventListener('pointerdown',e=>{sx=e.clientX;sy=e.clientY});
+board.addEventListener('pointerup',e=>{if(sx===null)return;const dx=e.clientX-sx,dy=e.clientY-sy;sx=null;
+ if(Math.max(Math.abs(dx),Math.abs(dy))>=24){Math.abs(dx)>Math.abs(dy)?move(Math.sign(dx),0):move(0,Math.sign(dy));return}
+ const R=board.getBoundingClientRect(),k=R.width/(cell*st.W),tx=(e.clientX-R.left)/k/cell,ty=(e.clientY-R.top)/k/cell;
+ const P=props(rules(st).ok),me=st.objs.find(o=>has(P,o,'YOU'));if(!me)return;
+ const ax=tx-(me.x+.5),ay=ty-(me.y+.5);if(Math.max(Math.abs(ax),Math.abs(ay))<.5)return;
+ Math.abs(ax)>Math.abs(ay)?move(Math.sign(ax),0):move(0,Math.sign(ay))});
+holdable($('#undo'),undo);$('#reset').onclick=reset;
+const sayEl=e=>{const t=e.target.closest('[data-say],li');if(!t)return;speak(t.dataset.say||t.textContent,true)};
+$('#strip').addEventListener('click',sayEl);$('#wlist').addEventListener('click',sayEl);
+setInterval(()=>{if(!st||lock||nudged||!$('#win').hidden||!$('#intro').hidden)return;if(!pro&&Date.now()-idle>45000){nudged=true;say('어디에서 막혔나요? 💡 힌트를 누르면 송이가 차근차근 도와줄게요.')}},5000);
+$('#hintb').onclick=()=>{const h=LEVELS[lv].hints;const el=$('#hint');el.hidden=false;el.textContent=`💡 힌트 ${hintStep+1}: `+h[hintStep]+(lang?'\n'+(lang==='zh'?HZ:HE)[lv][hintStep]:'');say(h[hintStep]);if(focusId>=0)nodes[focusId].classList.add('pointme');hintStep=Math.min(hintStep+1,h.length-1)};
+const SM=['🔊 소리 모두','🎵 효과음만','🔇 소리 끔'];const sndLabel=()=>$('#snd').textContent=SM[sm];sndLabel();
+const cycleSnd=()=>{sm=(sm+1)%3;save.sm=sm;persist();sndLabel();if(sm<2)sfx('on');if(sm===0)speak('소리를 모두 켰어요')};$('#snd').onclick=cycleSnd;
+const proSet=()=>{document.body.classList.toggle('pro',pro);$('#pro').textContent=pro?'🧩 도움 끔':'🧩 도움 켬';$('#pro').setAttribute('aria-pressed',String(pro))};proSet();
+$('#pro').onclick=()=>{pro=!pro;save.pro=pro;persist();proSet();say(pro?'도움 표시를 껐어요. 이제 빈칸 표시와 화살표 없이 스스로 풀어 보세요!':'도움 표시를 다시 켰어요.')};
+setInterval(()=>{if(st&&tStart&&!lock)$('#timer').textContent=fmt(Date.now()-tStart)},500);
+$('#chips').addEventListener('click',e=>{const b=e.target.closest('.chip');if(b)start(+b.dataset.i)});
+const langBtns=()=>document.querySelectorAll('#lang button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.l===lang)));langBtns();
+$('#lang').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;lang=b.dataset.l;save.lang=lang;persist();langBtns();$('#lvGoalTr').textContent=lang?LEVELS[lv][lang]:'';panel()});
+$('#again').onclick=()=>start(lv);
+function openNb(){const n=save.notes||{};let h='',cnt=0;LEVELS.forEach((L,i)=>{const a=n[i];if(!a||!a.length)return;cnt+=a.length;h+=`<h3>${L.tier} ${L.name} ${'★'.repeat(save.best[i]||0)}</h3><ul>${a.map(t=>`<li role="button" tabindex="0">${t}</li>`).join('')}</ul>`});
+ const tot=LEVELS.reduce((a,L,i)=>a+(save.best[i]||0),0),cl=LEVELS.filter((L,i)=>save.clear[i]).length;
+ $('#nbsum').textContent=`깬 판 ${cl} / ${LEVELS.length} · 별 ${tot} / ${LEVELS.length*3} · 내가 만든 문장 ${cnt}개 (누르면 읽어 줘요)`;
+ $('#nbList').innerHTML=h||'<p>아직 깬 판이 없어요. 판을 깨면 내가 만든 문장이 여기에 모여요.</p>';$('#nbmsg').textContent='';$('#nbClear').dataset.k='';$('#nbClear').textContent='기록 지우기';$('#nbm').hidden=false;$('#nbClose').focus()}
+$('#nbBtn').onclick=openNb;$('#nbClose').onclick=()=>{$('#nbm').hidden=true};$('#nbList').addEventListener('click',sayEl);
+$('#nbCopy').onclick=()=>{const t=[...$('#nbList').querySelectorAll('h3,li')].map(e=>(e.tagName==='H3'?'\n':'- ')+e.textContent).join('\n').trim();
+ try{navigator.clipboard.writeText(t).then(()=>{$('#nbmsg').textContent='복사했어요. 활동지나 공책에 붙여 넣어 써 보세요.'},()=>{$('#nbmsg').textContent='복사가 안 돼요. 문장을 길게 눌러 직접 복사해 주세요.'})}catch(e){$('#nbmsg').textContent='복사가 안 돼요. 문장을 길게 눌러 직접 복사해 주세요.'}};
+$('#nbClear').onclick=()=>{const b=$('#nbClear');if(b.dataset.k!=='1'){b.dataset.k='1';b.textContent='정말 지울까요? 한 번 더 누르세요';return}
+ save={lang,sm,pro,clear:{},best:{},bm:{},bt:{},notes:{},seen:1};persist();chips();openNb();$('#nbmsg').textContent='기록을 모두 지웠어요.'};
+$('#helpBtn').onclick=()=>{$('#intro').hidden=false;$('#enter').focus()};
+$('#next').onclick=()=>start(lv<LEVELS.length-1?lv+1:0);
+$('#enter').onclick=()=>{$('#intro').hidden=true;save.seen=1;persist();sfx('on');speak('안녕하세요! 나는 고슴도치 송이예요.')};
+const ro=new ResizeObserver(()=>st&&size());ro.observe(board.parentElement);
+leaves();start(0);
+if(!save.seen){$('#intro').hidden=false;$('#enter').focus()}
+}
+</script>
+</body>
+</html>
