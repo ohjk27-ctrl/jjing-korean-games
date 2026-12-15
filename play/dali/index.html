@@ -1355,7 +1355,7 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&ov.innerHTML){ov.in
 app.addEventListener('input',e=>{if(e.target.id==='nm')Tmp.name=e.target.value;if(e.target.id==='cfgSchool'){CFG.school=e.target.value.trim();saveCfg()}if(e.target.id==='cfgTeacher'){CFG.teacher=e.target.value.trim();saveCfg()}});
 app.addEventListener('change',e=>{if(e.target.id!=='bkFile')return;const f=e.target.files&&e.target.files[0];if(!f)return;const rd=new FileReader();rd.onload=()=>bkAsk(bkParse(String(rd.result||'')));rd.onerror=()=>toast('파일을 읽지 못했어요');rd.readAsText(f)});
 let OFF='wait';
-try{if('serviceWorker' in navigator&&/^https?:$/.test(location.protocol)){navigator.serviceWorker.register('sw.js').then(r=>{OFF='ok';if(V.view==='teacher')render()}).catch(()=>{OFF='no';if(V.view==='teacher')render()})}else OFF='no'}catch(e){OFF='no'}
+try{if('serviceWorker' in navigator&&/^https?:$/.test(location.protocol)){navigator.serviceWorker.register('../../sw.js',{scope:'../../'}).then(r=>{OFF='ok';if(V.view==='teacher')render()}).catch(()=>{OFF='no';if(V.view==='teacher')render()})}else OFF='no'}catch(e){OFF='no'}
 render();
 }
 </script>

@@ -1292,7 +1292,7 @@ function home(){C=null;lastKey='';try{speechSynthesis.cancel()}catch(e){}stepsEl
 
   <p class="credit"><button type="button" class="lnk" id="tOpen2">선생님 공간 (안내·학생 기록)</button></p>`}
 home();
-try{if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{})}catch(e){}
+try{if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('../../sw.js',{scope:'../../'}).catch(()=>{})}catch(e){}
 }
 </script>
 </body>
