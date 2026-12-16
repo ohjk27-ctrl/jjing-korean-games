@@ -2,7 +2,7 @@
    화면(html)은 인터넷이 되면 항상 새 것을 먼저 받고, 끊기면 보관본을 써요.
    그림·글꼴·소리 같은 파일은 보관본을 바로 쓰고 뒤에서 새 것으로 바꿔 둬요.
    인쇄용 PDF는 크기가 커서 보관하지 않아요. */
-const CACHE='jjing-games-v6';
+const CACHE='jjing-games-v7';
 const CORE=['./','index.html','fonts/fonts.css','fonts/Jua-Regular.woff2','fonts/GowunDodum-Regular.woff2',
 'img/box.webp','img/fishing.webp','img/kongi.webp','img/gyuli.webp','img/dali.webp','img/nuri.webp','img/defense.webp','img/ttori.webp','img/songi.webp','img/miri.webp',
 'img/box-icon.svg','img/fishing-icon.svg','img/kongi-icon.svg','img/gyuli-icon.svg','img/dali-icon.svg','img/nuri-icon.svg','img/defense-icon.svg','img/ttori-icon.svg','img/songi-icon.svg','img/miri-icon.svg','img/ksl-icon.svg'];
