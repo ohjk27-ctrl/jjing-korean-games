@@ -308,11 +308,11 @@ const SHEET={kongi:['sheets/kongi-sheets.pdf','자모 블록 카드·글자 만�
 const pbx=s=>`<button type="button" class="pdfb" data-pdf="${s[0]}" data-name="${s[2]}"><i>PDF</i>활동지·정답지</button>`;
 const G=[
  {id:'box',play:'play/box/index.html',no:1,name:'한국어 보드게임 세트',short:'보드게임 세트',c:'#bfe6d3',t:'#3a3550',d:'#8fcfb1',h:'100%',area:'class',kind:'인쇄해서 하는 보드게임',
-  badge:'처음이라면 여기부터',tag:'교실 보드게임 · 16주',
+  badge:'처음이라면 여기부터',tag:'교실 보드게임 · 16종',
   desc:'학교, 친구, 집, 마트, 몸과 마음, 시간, 직업, 축제… 아이들이 매일 만나는 장면을 한 바퀴씩 돌며 한국어로 말하는 보드게임 16종이에요. 게임판·규칙서·카드를 PDF로 내려받아 바로 인쇄해 써요.',
   chips:['학교생활','친구·안전','집·동네','마트','몸과 마음','세계 여러 나라'],
   meta:'16종 · 카드 1,728장 · 2~4명 · 한 판 20~35분',
-  facts:[['어떤 게임','주사위로 말을 옮기고, 칸과 같은 색 카드를 뽑아 한국어로 말하는 모둠 보드게임'],['수준','카드마다 ★ 쉬움 ~ ★★★ 어려움, 학생마다 말하기 성공 기준을 달리 정해요'],['인원·시간','2~4명 · 한 판 20~35분'],['도움 글씨','카드에 중국어·영어 뜻'],['준비물','게임판·규칙서·카드 양면 PDF(무료 인쇄), 말과 주사위'],['쓰는 순서','1주부터 16주까지 추천 순서가 있어요']],
+  facts:[['어떤 게임','주사위로 말을 옮기고, 칸과 같은 색 카드를 뽑아 한국어로 말하는 모둠 보드게임'],['수준','카드마다 ★ 쉬움 ~ ★★★ 어려움, 학생마다 말하기 성공 기준을 달리 정해요'],['인원·시간','2~4명 · 한 판 20~35분'],['도움 글씨','카드에 중국어·영어 뜻'],['준비물','게임판·규칙서·카드 양면 PDF(무료 인쇄), 말과 주사위']],
   learn:[['장면 16가지','한국 학교, 사이좋게 안전하게, 우리 집, 마트 장보기, 음식, 교통, 직업, 축제, 세계 여러 나라, 공공 기관, 교과서 말 등'],['말하기','"이렇게 말해요" 문장 읽기 → 그 낱말로 내 문장 만들기'],['함께 놀기','바꾸기·골라 가기 찬스, 듣는 사람 역할, 협동 놀이']],
   steps:['주사위를 굴려 나온 수만큼 말을 옮겨요.','칸과 같은 색 카드를 2장 뽑아 말하고 싶은 1장을 골라요.','질문에 답하고 "이렇게 말해요" 문장을 읽으면 성공이에요.','미션 카드를 다 채우고 출발 칸으로 먼저 돌아오면 이겨요.'],
   tips:['16종 모두 규칙과 카드 모양이 같아서 한 번 익히면 다음 게임은 설명 없이 시작해요.','처음 온 학생은 "한국 학교 한 바퀴"부터 시작해요.','세트 안에서 카드 낱말로 게임을 찾을 수 있어요.','게임판·카드 PDF는 왼쪽 메뉴의 「인쇄 자료」에서도 한꺼번에 내려받을 수 있어요.'],
@@ -537,7 +537,7 @@ function printPage(){
   <div class="dlr" style="--k:#ffe49a"><b>한국어 여권 · 수료증<span class="wk2">게임을 마칠 때마다 도장</span></b>${pb('passport','여권·수료증','한국어여권_수료증.pdf')}</div>
   <div class="dlr" style="--k:#bfe5ee"><b>수업 기록지<span class="wk2">한 판마다 시간·막힌 장면·협동 횟수 기록</span></b>${pb('pilot-record','기록지','한국어보드게임세트_수업_기록지.pdf')}</div></div>
   <h2 class="sec">태블릿 게임 활동지·정답지</h2><div class="dlgrid">${['fishing','kongi','songi','gyuli','miri','dali','nuri','defense','ttori'].map(id=>{const g=byId(id);return `<div class="dlr" style="--k:${g.c}"><b>${esc(g.name)}<span class="wk2">${esc(SHEET[id][1])}</span></b>${pbx(SHEET[id])}</div>`}).join('')}</div>
-  <h2 class="sec">보드게임 게임별 자료 <small>16종 · 추천 주 순서</small></h2><div class="dlgrid">${BOX.map(b=>`<div class="dlr" style="--k:${b[3]}"><b>${esc(b[1])}<span class="wk2">${b[2]} 추천</span></b>${pb(b[0]+'-kit','규칙서·게임판',b[1]+'_규칙서·게임판.pdf')}${pb(b[0]+'-cards','카드 양면',b[1]+'_카드_양면.pdf')}</div>`).join('')}</div>
+  <h2 class="sec">보드게임 게임별 자료 <small>16종</small></h2><div class="dlgrid">${BOX.map(b=>`<div class="dlr" style="--k:${b[3]}"><b>${esc(b[1])}</b>${pb(b[0]+'-kit','규칙서·게임판',b[1]+'_규칙서·게임판.pdf')}${pb(b[0]+'-cards','카드 양면',b[1]+'_카드_양면.pdf')}</div>`).join('')}</div>
   <p class="subl" style="margin-top:22px">카드 그림은 Microsoft Fluent Emoji(MIT 라이선스)를 썼어요. 자료는 CC BY-NC 4.0으로 나눠요. 수업·연수·교내 복사는 자유롭고, 다시 나눌 때는 출처를 밝혀 주세요.</p></div>`;
 }
 let DL;try{DL=(window.claude&&claude.use)?Promise.race([claude.use('downloads'),new Promise(r=>setTimeout(()=>r(null),8000))]):Promise.resolve(null)}catch(e){DL=Promise.resolve(null)}
