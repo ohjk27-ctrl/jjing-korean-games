@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>두리의 숨은 낱말 맞히기</title>
+<meta name="claude:search" content="색깔 블록 뒤에 숨은 그림이 블록이 하나씩 벗겨지면서 드러나는 동안, 네 개의 낱말 중에서 알맞은 한국어 낱말을 고르는 초급 한국어 낱말 맞히기 게임입니다. 블록이 많이 남았을 때 맞힐수록 별을 더 받고, 정답 낱말과 고른 도움말 언어(중국어·영어·베트남어·러시아어 중 하나) 뜻을 보여 주고 소리로 읽어 주며, 틀린 낱말만 다시 풀 수 있습니다. 보기마다 듣기 단추가 있고, 블록 속도를 천천히·보통·빠르게 고르며, 연속 정답을 칭찬하고, 숫자 키 1~4로도 고를 수 있습니다. 3단계로 묶은 18가지 주제(인사·기분, 학교, 숫자·색깔, 시간·요일, 가족·집, 몸·건강, 음식, 과일·채소, 옷, 우리 동네, 탈것, 생활 물건, 동물, 곤충·바다 생물, 날씨·자연, 운동·놀이, 직업, 명절·행사)(주제마다 낱말 20개 이상)에서 도움말 없이 한국어만 보고 풀 수도 있으며, 주제를 먼저 고르고 문제 수를 정하며, 낱말 446개가 매번 다른 순서로 나옵니다, 하늘과 잔디, 흙으로 된 배경에, 모든 그림은 Microsoft Fluent Emoji로 그려진 땅속에서 고개를 내민 두더지 친구 두리가 말을 거는 퀴즈 게임 화면으로, 나무 틀 안의 흙 블록과 네 가지 색·모양의 보기 단추, 별 점수판, 정답일 때 터지는 색종이 효과가 있습니다.">
+<link href="../../fonts/fonts.css" rel="stylesheet">
+<style>
+/* 디자인: 하늘색 놀이터 + 굵은 먹색 외곽선의 만화풍 UI(모바일 퍼즐 게임 느낌) · 사탕 블록 · 퀴즈 게임처럼 네 가지 색·모양 보기 단추 */
+:root{--ink:#2b2140;--line:#2b2140;--soft:#6c6590;--card:#fffaf0;--soil1:#c98b4e;--soil2:#a5683a;--soil3:#7a4a26;--grass:#6fcf5a;--carrot:#ff8a2b;--sky1:#7fd0ff;--sky2:#d6f3ff;--sun:#ffcf3d;--pink:#ff8fb3;--blue:#4f9dff;--green:#3fcf7a;--orange:#ff9a3d;--purple:#a989ff;--red:#ff5c6c;--A:#ff5c6c;--B:#4f8dff;--C:#ffb21c;--D:#31c06d}
+*{box-sizing:border-box;min-width:0}
+html{background:#ddb784}
+body{margin:0;color:var(--ink);font:17px/1.55 "Gowun Dodum","Noto Sans KR",system-ui,sans-serif;word-break:keep-all;overflow-wrap:anywhere;overflow-x:clip;min-height:100vh;background:radial-gradient(circle at 15% 10%,#fff8 0 54px,transparent 55px),radial-gradient(circle at 84% 18%,#fff7 0 40px,transparent 41px),linear-gradient(var(--sky1) 0,var(--sky2) 230px,#9fe07f 230px,#7fd065 262px,#e7c79b 262px,#ddb784 100%);background-attachment:scroll;position:relative}
+body::before{content:"";position:absolute;left:0;right:0;top:262px;bottom:0;pointer-events:none;z-index:-1;opacity:.5;background-image:radial-gradient(#b98a55 2.2px,transparent 2.6px),radial-gradient(#f3dcb9 1.6px,transparent 2px);background-size:46px 40px,30px 34px;background-position:0 0,15px 18px}
+h1,h2,h3{font-family:Jua,"Gowun Dodum",sans-serif;font-weight:400;margin:0}
+button{font:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
+button:focus-visible{outline:4px solid #fff;outline-offset:3px;box-shadow:0 0 0 8px var(--line)}
+[hidden]{display:none!important}
+.out{-webkit-text-stroke:5px var(--line);paint-order:stroke fill}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:54px;padding:10px 26px;border:4px solid var(--line);border-radius:18px;background:#fff;color:var(--ink);font-family:Jua;font-size:21px;box-shadow:inset 0 -6px 0 #0001,0 5px 0 var(--line);transition:transform .08s}
+.btn:active{transform:translateY(4px);box-shadow:inset 0 -3px 0 #0001,0 1px 0 var(--line)}
+.btn.go{background:linear-gradient(#ffb15c,var(--orange));color:#fff;text-shadow:0 2px 0 #b35a00}.btn.ok{background:linear-gradient(#6ee39c,var(--green));color:#fff;text-shadow:0 2px 0 #1d7d45}.btn.sm{min-height:46px;font-size:17px;padding:6px 16px;border-radius:14px}
+.pk{display:flex;flex-wrap:wrap;gap:12px;justify-content:center}
+.hint{margin:8px 0 0;font-size:15px;color:var(--soft)}
+img.em{width:1.15em;height:1.15em;vertical-align:-0.22em;object-fit:contain;user-select:none;-webkit-user-drag:none}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+header{max-width:1200px;margin:0 auto;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 16px;padding:14px 16px 6px}
+.brand{display:flex;align-items:center;gap:12px}
+.brand svg{width:78px;height:78px;flex:none;filter:drop-shadow(0 5px 0 #2b214055);animation:bob 2.4s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-6px) rotate(-3deg)}}
+.logo small{display:block;font-family:Jua;font-size:20px;color:#fff;-webkit-text-stroke:4px var(--line);paint-order:stroke fill;line-height:1}
+.logo h1{font-size:clamp(30px,5.6vw,50px);line-height:1.05;color:#fff;-webkit-text-stroke:7px var(--line);paint-order:stroke fill;text-shadow:0 5px 0 var(--line);letter-spacing:.5px}
+.logo h1 em{font-style:normal;color:var(--carrot)}
+.hbtn{min-height:46px;padding:6px 16px;border:4px solid var(--line);border-radius:999px;background:#fff;color:var(--ink);font-family:Jua;font-size:17px;box-shadow:0 4px 0 var(--line)}
+main{max-width:1200px;margin:0 auto;padding:10px 16px 40px}
+</style>
+<header>
+ <div class="brand">
+  <svg viewBox="0 0 100 100" aria-hidden="true"><g stroke="#2b2140" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"><path d="M24 80V46a26 26 0 0 1 52 0v34z" fill="#9b6b4a"/><ellipse cx="50" cy="58" rx="15" ry="11" fill="#f1d2b0" stroke-width="3"/><ellipse cx="50" cy="53" rx="7" ry="5.5" fill="#ff8fb3" stroke-width="3"/><path d="M6 90q5-14 19-12q7-10 17-5q8-7 17 0q11-5 18 5q15-2 17 12z" fill="#c98b4e"/><path d="M27 74q-9 0-10 8h12zM73 74q9 0 10 8H71z" fill="#f1d2b0" stroke-width="3"/></g><circle cx="40" cy="38" r="3.8" fill="#2b2140"/><circle cx="60" cy="38" r="3.8" fill="#2b2140"/><circle cx="41.3" cy="36.6" r="1.3" fill="#fff"/><circle cx="61.3" cy="36.6" r="1.3" fill="#fff"/><circle cx="31" cy="48" r="4" fill="#ff8fb3" opacity=".75"/><circle cx="69" cy="48" r="4" fill="#ff8fb3" opacity=".75"/><path d="M36 56l-13-2M36 60l-12 3M64 56l13-2M64 60l12 3" stroke="#2b2140" stroke-width="2" stroke-linecap="round"/><path d="M45 62q5 5 10 0" fill="none" stroke="#2b2140" stroke-width="2.8" stroke-linecap="round"/><circle cx="20" cy="87" r="2.4" fill="#8a5a2e"/><circle cx="56" cy="91" r="2" fill="#8a5a2e"/><circle cx="82" cy="86" r="2.2" fill="#8a5a2e"/><path d="M44 21q-3-8 3-11" fill="none" stroke="#2b2140" stroke-width="2.8" stroke-linecap="round"/></svg>
+  <div class="logo"><small>두리의</small><h1>숨은 <em>낱말</em> 맞히기</h1></div>
+ </div>
+ <button class="hbtn" id="snd" aria-pressed="true" title="소리 켜고 끄기">🔊 소리 켬</button>
+</header>
+<main>
+<style>
+#setup{display:grid;gap:18px;max-width:860px;margin:0 auto}
+.panel{position:relative;background:var(--card);border:4px solid var(--line);border-radius:28px;padding:22px 22px 20px;box-shadow:0 7px 0 var(--line)}
+.panel h2{font-size:24px;margin-bottom:12px;display:flex;align-items:center;gap:10px}
+.no{display:inline-grid;place-items:center;width:40px;height:40px;border:4px solid var(--line);border-radius:12px;background:var(--sun);color:var(--ink);font-size:22px;box-shadow:0 3px 0 var(--line);transform:rotate(-6deg);flex:none}
+.ph{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;justify-content:space-between;margin-bottom:14px}.ph h2{margin:0}
+.how{margin:0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px}
+.how li{display:grid;grid-template-columns:auto 1fr;gap:8px;align-items:center;background:#fbefdc;border-radius:16px;padding:10px 12px;font-size:16px;line-height:1.4}
+.how li i{font-style:normal;font-size:28px}
+.seg{display:flex;flex-wrap:wrap;gap:10px}
+.seg button{min-height:50px;min-width:64px;padding:6px 18px;border:4px solid var(--line);border-radius:16px;background:#fff;color:var(--ink);font-family:Jua;font-size:19px;box-shadow:0 4px 0 var(--line);transition:transform .08s}
+.seg button:active{transform:translateY(3px);box-shadow:0 1px 0 var(--line)}
+.seg button[aria-pressed=true]{background:linear-gradient(#ffe27a,var(--sun));transform:translateY(2px);box-shadow:0 2px 0 var(--line)}
+.seg button:disabled{opacity:.35;cursor:not-allowed;box-shadow:none;transform:none}
+.seg.sm button{min-height:44px;font-size:16px;padding:4px 14px;border-width:3px;box-shadow:0 3px 0 var(--line)}
+.grp+.grp{margin-top:16px}
+.gh{display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px;margin-bottom:10px}
+.gh .lv{font-family:Jua;font-size:15px;color:#fff;background:var(--soil2);border:3px solid var(--line);border-radius:999px;padding:0 10px}
+.gh b{font-family:Jua;font-weight:400;font-size:20px}.gh small{color:var(--soft);font-size:14px;flex:1}
+.gsel{min-height:40px;padding:2px 12px;border:3px solid var(--line);border-radius:12px;background:#fff;color:var(--ink);font-family:Jua;font-size:15px;box-shadow:0 3px 0 var(--line)}.gsel[aria-pressed=true]{background:#f6e3c4}
+.topics{display:grid;grid-template-columns:repeat(auto-fill,minmax(118px,1fr));gap:10px}
+.topics button{position:relative;display:grid;justify-items:center;gap:2px;padding:12px 6px 10px;border:4px solid var(--line);border-radius:20px;background:#fff;color:var(--ink);box-shadow:0 5px 0 var(--line);transition:transform .1s}
+.topics button:active{transform:translateY(4px);box-shadow:0 1px 0 var(--line)}
+.topics .e{font-size:38px;line-height:1.25;margin-bottom:2px;filter:drop-shadow(0 3px 0 #0002)}
+.topics b{font-family:Jua;font-weight:400;font-size:19px;line-height:1.2}.topics small{font-size:13px;color:var(--soft)}
+.topics button[aria-pressed=true]{background:linear-gradient(#fff3b8,#ffd95a)}
+.topics button[aria-pressed=true]::after{content:"✓";position:absolute;top:-10px;right:-8px;width:30px;height:30px;border:3px solid var(--line);border-radius:50%;background:var(--green);color:#fff;font-family:Jua;font-size:18px;display:grid;place-items:center;line-height:1}
+.go-wrap{display:flex;justify-content:center;padding-top:4px}
+#start{min-height:70px;font-size:28px;padding:10px 48px;border-radius:24px;animation:pulse 1.6s ease-in-out infinite}
+@keyframes pulse{50%{transform:scale(1.05)}}
+#start:disabled{background:#e6e2f2;color:var(--soft);text-shadow:none;animation:none;cursor:not-allowed}
+</style>
+<section id="setup">
+ <div class="panel"><h2>🎮 이렇게 놀아요</h2>
+  <ol class="how"><li><i>🕳️</i><span>두리가 그림을 흙 블록 뒤에 숨겼어요. <b>흙이 하나씩 파져요.</b></span></li><li><i>👆</i><span>무엇인지 알면 <b>네 낱말 중에서 골라요.</b></span></li><li><i>⭐</i><span>블록이 많이 남았을 때 맞히면 <b>별 3개!</b></span></li><li><i>🔊</i><span>보기의 🔊를 누르면 <b>낱말을 들을 수 있어요.</b> 정답도 소리 내어 읽어요.</span></li></ol></div>
+ <div class="panel"><div class="ph"><h2><span class="no">1</span>주제를 골라요</h2><div class="seg sm"><button type="button" id="cAll">모두 고르기</button><button type="button" id="cNone">모두 빼기</button></div></div><div id="sC"></div><p class="hint" id="cHint"></p></div>
+ <div class="panel"><h2><span class="no">2</span>몇 문제 풀어요?</h2><div class="seg" id="sQ"></div><p class="hint" id="qHint"></p><h2 style="margin-top:16px"><span class="no">3</span>흙 블록 속도</h2><div class="seg" id="sV"></div><p class="hint">처음에는 「천천히」를 권해요. 익숙해지면 빠르게 바꿔 보세요.</p></div>
+ <div class="panel"><h2>🌏 우리 말 도움말</h2><div class="seg" id="sL"></div><p class="hint" id="lHint"></p></div>
+ <div class="go-wrap"><button class="btn go" id="start">▶ 놀이 시작!</button></div>
+</section>
+<style>
+#play{display:grid;grid-template-columns:minmax(0,1fr) 360px;gap:18px;align-items:start}
+@media(max-width:960px){#play{grid-template-columns:minmax(0,1fr)}}
+.hud{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;justify-content:space-between;background:#fff;border:4px solid var(--line);border-radius:20px;padding:8px 14px;box-shadow:0 5px 0 var(--line)}
+.pips{display:flex;flex-wrap:wrap;gap:5px;flex:1 1 160px}
+@media(max-width:560px){.hud{display:grid;grid-template-columns:auto 1fr auto;gap:8px}.pips i{width:13px;height:13px;border-width:2px}.starbox{font-size:22px;min-height:40px}}
+.pips i{width:16px;height:16px;border-radius:50%;border:3px solid var(--line);background:#efe3cf}
+.pips i.now{background:var(--sun);transform:scale(1.25)}.pips i.ok{background:var(--green)}.pips i.no{background:var(--red)}
+.tops{flex-basis:100%;grid-column:1/-1;display:flex;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:thin;align-items:center;gap:6px;padding-bottom:6px;border-bottom:3px dashed #e8dcc6}
+.tops>b{flex:none;font-family:Jua;font-weight:400;font-size:16px;color:var(--soft);margin-right:2px}
+.tops span{flex:none;white-space:nowrap;display:inline-flex;align-items:center;gap:4px;font-family:Jua;font-size:16px;background:#fbefdc;border:3px solid var(--line);border-radius:999px;padding:0 10px;min-height:32px}
+.tops span.on{background:linear-gradient(#ffe27a,var(--sun))}
+.tag{position:absolute;top:10px;left:10px;z-index:6;display:inline-flex;align-items:center;gap:6px;font-family:Jua;font-size:clamp(15px,2vw,19px);background:#fff;border:3px solid var(--line);border-radius:999px;padding:2px 12px 2px 8px;box-shadow:0 3px 0 var(--line);pointer-events:none}
+.qn{font-family:Jua;font-size:19px;white-space:nowrap}
+.starbox{display:flex;align-items:center;gap:6px;font-family:Jua;font-size:26px;background:linear-gradient(#fff3b8,#ffd95a);border:4px solid var(--line);border-radius:999px;padding:0 16px 0 8px;min-height:46px}
+.starbox .st{font-size:28px;display:inline-block}.starbox.bump .st{animation:bump .5s}
+@keyframes bump{40%{transform:scale(1.6) rotate(20deg)}}
+.board{position:relative;background:linear-gradient(#b87a45,#8f5a30);border:5px solid var(--line);border-radius:30px;padding:22px 14px 14px;box-shadow:inset 0 6px 0 #fff3,inset 0 -8px 0 #0002,0 8px 0 var(--line)}
+.board::before{content:"";position:absolute;left:18px;right:18px;top:-14px;height:22px;background:radial-gradient(circle at 10px 22px,var(--grass) 9px,transparent 10px) 0 0/22px 22px repeat-x;filter:drop-shadow(0 -2px 0 var(--line)) drop-shadow(2px 0 0 var(--line)) drop-shadow(-2px 0 0 var(--line))}.board::after{content:"";position:absolute;inset:8px 10px auto;height:6px;border-radius:3px;background:repeating-linear-gradient(90deg,#0000 0 30px,#0002 30px 34px)}
+.cv{position:relative;border:4px solid var(--line);border-radius:18px;overflow:hidden;aspect-ratio:8/5;background:#fff3d6}
+.rays{position:absolute;inset:-50%;background:repeating-conic-gradient(from 0deg,#fff3d6 0 12deg,#ffe3b0 12deg 24deg);animation:spin 40s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.pic{position:absolute;inset:0;display:grid;place-items:center}
+.pic span{font-size:min(34vw,300px);line-height:1;user-select:none;filter:drop-shadow(0 8px 0 #0002)}
+.blocks{position:absolute;inset:0;display:grid;grid-template-columns:repeat(5,1fr);grid-template-rows:repeat(4,1fr);gap:5px;padding:5px}
+.blk{position:relative;border-radius:14px;border:4px solid var(--line);display:grid;place-items:center;font-family:Jua;font-size:clamp(22px,3.6vw,38px);color:#fff4dd;-webkit-text-stroke:4px var(--line);paint-order:stroke fill;background:radial-gradient(circle at 24% 70%,#0002 0 4px,transparent 5px),radial-gradient(circle at 78% 34%,#0002 0 3px,transparent 4px),radial-gradient(circle at 62% 80%,#fff3 0 3px,transparent 4px),linear-gradient(170deg,color-mix(in srgb,var(--c) 70%,#fff) 0 16%,var(--c) 17% 100%);box-shadow:inset 0 5px 0 #fff5,inset 0 -7px 0 #0003;transition:transform .38s cubic-bezier(.5,-.6,.7,1.3),opacity .38s}
+.blk.top::before{content:"";position:absolute;left:-4px;right:-4px;top:-4px;height:30%;border:4px solid var(--line);border-bottom-width:0;border-radius:14px 14px 0 0;background:radial-gradient(circle at 8px 100%,#5cc049 7px,transparent 8px) 0 100%/16px 100% repeat-x,linear-gradient(#8fe07a,var(--grass));z-index:0}.blk.top{color:#fff4dd}
+.blk.off{transform:scale(.1) rotate(35deg) translateY(-30%);opacity:0}
+.spark{position:absolute;width:11px;height:11px;border:3px solid var(--line);border-radius:50%;pointer-events:none;animation:fly .6s ease-out forwards;z-index:4}
+@keyframes fly{to{transform:translate(var(--x),var(--y)) rotate(200deg) scale(.3);opacity:0}}
+.conf{position:absolute;top:-12px;width:12px;height:18px;border-radius:3px;pointer-events:none;z-index:6;animation:fall 1.4s cubic-bezier(.3,.6,.6,1) forwards}
+@keyframes fall{to{transform:translate(var(--x),520px) rotate(var(--r));opacity:.2}}
+.timer{margin-top:12px;height:22px;border:4px solid var(--line);border-radius:999px;background:#2b214033;overflow:hidden}
+.timer i{display:block;height:100%;width:100%;transform-origin:left;background:repeating-linear-gradient(-45deg,#3fcf7a 0 14px,#5fe394 14px 28px);background-size:40px 100%;animation:slide 1s linear infinite;transition:background .3s}
+@keyframes slide{to{background-position:40px 0}}
+.timer.low i{background:repeating-linear-gradient(-45deg,#ff5c6c 0 14px,#ff8590 14px 28px);background-size:40px 100%}
+.side{display:grid;gap:14px}
+.bubble{position:relative;background:#fff;border:4px solid var(--line);border-radius:20px;padding:10px 14px 10px 70px;text-align:left;font-family:Jua;font-size:19px;text-align:center;min-height:52px;display:flex;flex-wrap:wrap;gap:2px 8px;justify-content:flex-start;align-items:center;box-shadow:0 4px 0 var(--line)}
+.bubble::after{content:"";position:absolute;left:50%;bottom:-14px;width:20px;height:20px;background:#fff;border-right:4px solid var(--line);border-bottom:4px solid var(--line);transform:translateX(-50%) rotate(45deg)}
+.bubble b{color:var(--orange);font-weight:400}
+.bubble .me{position:absolute;left:4px;bottom:-6px;width:62px;height:62px}.bubble .me svg{width:100%;height:100%;animation:none}
+.bubble.happy .me svg{animation:hopm .5s 2}.bubble.oops .me svg{animation:nope .4s}
+@keyframes hopm{50%{transform:translateY(-12px)}}@keyframes nope{25%{transform:rotate(-10deg)}75%{transform:rotate(10deg)}}
+.peek{position:absolute;right:14px;bottom:-6px;width:min(22%,150px);aspect-ratio:1;z-index:7;transform:translateY(105%);transition:transform .35s cubic-bezier(.3,1.6,.6,1);pointer-events:none}.peek svg{width:100%;height:100%}.peek.up{transform:translateY(0)}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.opt{position:relative;min-height:96px;border:4px solid var(--line);border-radius:20px;background:var(--k);color:#fff;padding:8px 8px 8px 8px;box-shadow:inset 0 5px 0 #fff5,inset 0 -8px 0 #0002,0 6px 0 var(--line);display:grid;justify-items:center;align-content:center;transition:transform .08s}
+.ow{position:relative;display:grid}.ow:nth-child(1){--k:var(--A)}.ow:nth-child(2){--k:var(--B)}.ow:nth-child(3){--k:var(--C)}.ow:nth-child(4){--k:var(--D)}
+.lis{position:absolute;top:-8px;right:-6px;width:40px;height:40px;border:3px solid var(--line);border-radius:50%;background:#fff;font-size:18px;line-height:1;box-shadow:0 3px 0 var(--line);z-index:2;padding:0}.lis:active{transform:translateY(2px);box-shadow:0 1px 0 var(--line)}
+.opt:active{transform:translateY(5px);box-shadow:inset 0 5px 0 #fff5,inset 0 -8px 0 #0002,0 1px 0 var(--line)}
+.opt .sh{position:absolute;top:6px;left:8px;font-size:15px;opacity:.85}
+.opt .k{font-family:Jua;font-size:clamp(22px,2.6vw,30px);line-height:1.1;-webkit-text-stroke:5px var(--line);paint-order:stroke fill}
+.opt .m{font-size:13px;line-height:1.25;color:#fff;opacity:.95;text-shadow:0 1px 0 #0005}
+.opt:disabled{filter:grayscale(1) brightness(.85);opacity:.55;box-shadow:none;transform:translateY(5px);cursor:not-allowed}
+.opt.wrong{animation:shake .4s}
+@keyframes shake{20%,60%{transform:translateX(-8px)}40%,80%{transform:translateX(8px)}}
+.opt.right{filter:none;opacity:1;animation:win .6s;box-shadow:0 0 0 5px #fff,0 0 0 9px var(--line),0 6px 0 9px var(--line)}
+@keyframes win{40%{transform:scale(1.1) rotate(-3deg)}}
+.tools{display:flex;gap:10px;justify-content:center}
+.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--line);color:#fff;padding:10px 20px;border-radius:999px;z-index:30;font-family:Jua}
+</style>
+<section id="play" hidden>
+ <div class="hud"><div class="tops" id="tops"></div><span class="qn" id="turn"></span><div class="pips" id="pips" aria-hidden="true"></div><div class="starbox" id="score"><span class="st">⭐</span><span id="stars">0</span></div></div>
+ <div>
+  <div class="board">
+   <div class="cv"><div class="rays"></div><div class="tag" id="tag"></div><div class="pic"><span id="soloE" aria-hidden="true"></span></div><div class="blocks" id="blocks" aria-hidden="true"></div><div id="fx"></div><div class="peek" id="peek" aria-hidden="true"></div></div>
+   <div class="timer" id="timer"><i></i></div>
+   <div class="ov" id="ov" hidden></div>
+  </div>
+ </div>
+ <aside class="side">
+  <div class="bubble" id="bub"><span class="me" id="me" aria-hidden="true"></span><span id="say" aria-live="polite"></span></div>
+  <div class="opts" id="opts"></div>
+  <div class="tools"><button class="btn sm" id="giveup">🤔 모르겠어요</button><button class="btn sm" id="quit">그만하기</button></div>
+ </aside>
+</section>
+<style>
+.ov{position:absolute;inset:0;border-radius:26px;background:#2b2140cc;display:grid;place-items:center;padding:14px;z-index:8;overflow:auto;animation:fade .2s}
+@keyframes fade{from{opacity:0}}
+.ov.flow{position:relative;inset:auto;background:transparent;padding:30px 0 6px;overflow:visible}
+.card{position:relative;width:min(100%,560px);background:var(--card);border:5px solid var(--line);border-radius:28px;padding:44px 18px 20px;text-align:center;display:grid;gap:10px;justify-items:center;box-shadow:0 8px 0 var(--line);animation:pop .35s cubic-bezier(.3,1.6,.6,1)}
+@keyframes pop{from{transform:scale(.6);opacity:0}}
+.ribbon{position:absolute;top:-24px;left:50%;transform:translateX(-50%);min-width:70%;padding:6px 34px;background:var(--rb,var(--green));border:5px solid var(--line);font-family:Jua;font-size:clamp(24px,4vw,32px);color:#fff;-webkit-text-stroke:5px var(--line);paint-order:stroke fill;clip-path:polygon(0 0,100% 0,94% 50%,100% 100%,0 100%,6% 50%);white-space:nowrap}
+.card.bad .ribbon{--rb:var(--blue)}.card.end .ribbon{--rb:var(--orange)}
+.big3{display:flex;gap:6px;font-size:44px;line-height:1}.big3 span{animation:sp .45s cubic-bezier(.3,1.8,.6,1) both}.big3 span:nth-child(2){animation-delay:.12s}.big3 span:nth-child(3){animation-delay:.24s}.big3 .dim{filter:grayscale(1);opacity:.35}
+@keyframes sp{from{transform:scale(0) rotate(-90deg)}}
+.disc{width:150px;height:150px;border-radius:50%;border:5px solid var(--line);background:radial-gradient(#fff,#ffe9a0);display:grid;place-items:center;font-size:88px;line-height:1;box-shadow:0 6px 0 var(--line)}
+.wko{font-family:Jua;font-size:clamp(40px,8vw,62px);line-height:1.1;color:#fff;-webkit-text-stroke:8px var(--line);paint-order:stroke fill;text-shadow:0 5px 0 var(--line)}
+.mean{display:flex;flex-wrap:wrap;gap:6px 10px;justify-content:center;font-size:18px}.mean span{background:#fbefdc;border:3px solid var(--line);border-radius:999px;padding:2px 12px}.mean b{font-family:Jua;font-weight:400;color:var(--soil2);margin-right:6px;font-size:14px}
+.cal{width:1.25em;height:1em;vertical-align:middle;filter:none}
+.endc svg{width:96px;height:96px;animation:bob 1.4s ease-in-out infinite}
+.score2{font-family:Jua;font-size:40px;line-height:1}.score2 small{font-size:22px;color:var(--soft)}
+.miss{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}.miss span{background:#fff;border:3px solid var(--line);border-radius:14px;padding:2px 12px;font-family:Jua;font-size:18px;box-shadow:0 3px 0 var(--line)}
+</style>
+<style>.credit{max-width:860px;margin:26px auto 0;text-align:center;font-size:13px;color:#6b5636;line-height:1.6}.credit a{color:inherit}</style>
+<p class="credit">낱말 그림: <a href="LICENSE-fluent-emoji.txt" target="_blank" rel="noopener">Microsoft Fluent Emoji (MIT 라이선스)</a> · 글·낱말·두리 캐릭터: CC BY-NC 4.0</p>
+</main>
+<div class="toast" id="toast" hidden></div>
+<script src="emoji.js"></script>
+<script>
+(()=>{
+'use strict';
+const $=s=>document.querySelector(s);
+/* 낱말: [한국어, 그림, 중국어, 영어, 베트남어, 러시아어, 주제] */
+const CATS=[['feel','👋','인사·기분','1'],['school','🏫','학교','1'],['numcol','🎨','숫자·색깔','1'],['time','🕐','시간·요일','1'],['family','🏠','가족·집','1'],['body','🩹','몸·건강','1'],['food','🍚','음식','2'],['fruit','🍓','과일·채소','2'],['clothes','👕','옷','2'],['place','🏪','우리 동네','2'],['ride','🚗','탈것','2'],['thing','🎒','생활 물건','2'],['animal','🐶','동물','3'],['bug','🦋','곤충·바다 생물','3'],['nature','🌈','날씨·자연','3'],['sport','⚽','운동·놀이','3'],['job','🧑‍🍳','직업','3'],['festival','🎉','명절·행사','3']];
+const GROUPS=[["1", "처음 배워요", "학교에 처음 온 친구에게 먼저 권해요"], ["2", "생활 낱말", "날마다 쓰는 낱말이에요"], ["3", "더 넓혀요", "교과와 문화로 넓혀요"]];
+const W=[
+['기뻐요','😀','开心','happy','vui','радостно','feel'],['슬퍼요','😭','难过','sad','buồn','грустно','feel'],['화나요','😠','生气','angry','tức giận','злюсь','feel'],['무서워요','😱','害怕','scared','sợ','страшно','feel'],['놀랐어요','😲','吃惊','surprised','ngạc nhiên','удивлён','feel'],['졸려요','😪','困','sleepy','buồn ngủ','хочу спать','feel'],['자요','😴','睡觉','sleeping','ngủ','сплю','feel'],['아파요','🤒','生病了','sick','ốm','болею','feel'],['피곤해요','😩','累','tired','mệt','устал','feel'],['부끄러워요','😳','害羞','shy','xấu hổ','стесняюсь','feel'],['웃겨요','😂','好笑','funny','buồn cười','смешно','feel'],['걱정돼요','😟','担心','worried','lo lắng','волнуюсь','feel'],['좋아요','😍','喜欢','I like it','thích','нравится','feel'],['싫어요','😒','讨厌','I don’t like it','ghét','не нравится','feel'],['추워요','🥶','冷','cold','lạnh','холодно','feel'],['더워요','🥵','热','hot','nóng','жарко','feel'],['어지러워요','😵','头晕','dizzy','chóng mặt','кружится голова','feel'],['조용히 해요','🤫','请安静','be quiet','hãy im lặng','тише','feel'],['생각해요','🤔','想一想','thinking','suy nghĩ','думаю','feel'],['심심해요','😑','无聊','bored','chán','скучно','feel'],['맛있어요','😋','好吃','delicious','ngon','вкусно','feel'],['괜찮아요','👌','没关系','it’s okay','không sao','всё в порядке','feel'],['고마워요','🙏','谢谢','thank you','cảm ơn','спасибо','feel'],['안녕하세요','👋','你好','hello','xin chào','здравствуйте','feel'],['네','🙆','是','yes','vâng','да','feel'],['아니요','🙅','不是','no','không','нет','feel'],['몰라요','🤷','不知道','I don’t know','không biết','не знаю','feel'],['미안해요','🙇','对不起','sorry','xin lỗi','извините','feel'],['도와주세요','🆘','请帮帮我','help me','giúp tôi với','помогите','feel'],
+['학교','🏫','学校','school','trường học','школа','school'],['책','📖','书','book','sách','книга','school'],['연필','✏️','铅笔','pencil','bút chì','карандаш','school'],['가방','🎒','书包','bag','cặp sách','рюкзак','school'],['시계','⏰','时钟','clock','đồng hồ','часы','school'],['선생님','🧑‍🏫','老师','teacher','giáo viên','учитель','school'],['가위','✂️','剪刀','scissors','cái kéo','ножницы','school'],['공책','📓','笔记本','notebook','quyển vở','тетрадь','school'],['자','📏','尺子','ruler','thước kẻ','линейка','school'],['크레파스','🖍️','蜡笔','crayon','bút sáp màu','мелки','school'],['펜','🖊️','笔','pen','bút bi','ручка','school'],['붓','🖌️','画笔','paintbrush','cọ vẽ','кисть','school'],['종','🔔','铃','bell','chuông','звонок','school'],['컴퓨터','💻','电脑','computer','máy tính','компьютер','school'],['클립','📎','回形针','paper clip','kẹp giấy','скрепка','school'],['달력','📅','日历','calendar','lịch','календарь','school'],['메달','🏅','奖牌','medal','huy chương','медаль','school'],['학생','🧑‍🎓','学生','student','học sinh','ученик','school'],['의자','🪑','椅子','chair','ghế','стул','school'],['화장실','🚻','卫生间','restroom','nhà vệ sinh','туалет','school'],
+['하나','1️⃣','一','one','một','один','numcol'],['둘','2️⃣','二','two','hai','два','numcol'],['셋','3️⃣','三','three','ba','три','numcol'],['넷','4️⃣','四','four','bốn','четыре','numcol'],['다섯','5️⃣','五','five','năm','пять','numcol'],['여섯','6️⃣','六','six','sáu','шесть','numcol'],['일곱','7️⃣','七','seven','bảy','семь','numcol'],['여덟','8️⃣','八','eight','tám','восемь','numcol'],['아홉','9️⃣','九','nine','chín','девять','numcol'],['열','🔟','十','ten','mười','десять','numcol'],['빨간색','🔴','红色','red','màu đỏ','красный','numcol'],['주황색','🟠','橙色','orange','màu cam','оранжевый','numcol'],['노란색','🟡','黄色','yellow','màu vàng','жёлтый','numcol'],['초록색','🟢','绿色','green','màu xanh lá','зелёный','numcol'],['파란색','🔵','蓝色','blue','màu xanh dương','синий','numcol'],['보라색','🟣','紫色','purple','màu tím','фиолетовый','numcol'],['갈색','🟤','棕色','brown','màu nâu','коричневый','numcol'],['검은색','⚫','黑色','black','màu đen','чёрный','numcol'],['흰색','⚪','白色','white','màu trắng','белый','numcol'],['색깔','🎨','颜色','colors','màu sắc','цвета','numcol'],
+['한 시','🕐','一点','one o\'clock','một giờ','час','time'],['두 시','🕑','两点','two o\'clock','hai giờ','два часа','time'],['세 시','🕒','三点','three o\'clock','ba giờ','три часа','time'],['네 시','🕓','四点','four o\'clock','bốn giờ','четыре часа','time'],['다섯 시','🕔','五点','five o\'clock','năm giờ','пять часов','time'],['여섯 시','🕕','六点','six o\'clock','sáu giờ','шесть часов','time'],['일곱 시','🕖','七点','seven o\'clock','bảy giờ','семь часов','time'],['여덟 시','🕗','八点','eight o\'clock','tám giờ','восемь часов','time'],['아홉 시','🕘','九点','nine o\'clock','chín giờ','девять часов','time'],['열 시','🕙','十点','ten o\'clock','mười giờ','десять часов','time'],['열한 시','🕚','十一点','eleven o\'clock','mười một giờ','одиннадцать часов','time'],['열두 시','🕛','十二点','twelve o\'clock','mười hai giờ','двенадцать часов','time'],['일요일','cal:0','星期日','Sunday','Chủ nhật','воскресенье','time'],['월요일','cal:1','星期一','Monday','thứ Hai','понедельник','time'],['화요일','cal:2','星期二','Tuesday','thứ Ba','вторник','time'],['수요일','cal:3','星期三','Wednesday','thứ Tư','среда','time'],['목요일','cal:4','星期四','Thursday','thứ Năm','четверг','time'],['금요일','cal:5','星期五','Friday','thứ Sáu','пятница','time'],['토요일','cal:6','星期六','Saturday','thứ Bảy','суббота','time'],['주말','cal:we','周末','weekend','cuối tuần','выходные','time'],['아침','🌅','早上','morning','buổi sáng','утро','time'],['저녁','🌆','傍晚','evening','buổi tối','вечер','time'],['밤','🌃','夜晚','night','ban đêm','ночь','time'],
+['가족','👪','家人','family','gia đình','семья','family'],['엄마','👩','妈妈','mom','mẹ','мама','family'],['아빠','👨','爸爸','dad','bố','папа','family'],['아기','👶','宝宝','baby','em bé','малыш','family'],['할머니','👵','奶奶','grandma','bà','бабушка','family'],['할아버지','👴','爷爷','grandpa','ông','дедушка','family'],['남자아이','👦','男孩','boy','bé trai','мальчик','family'],['여자아이','👧','女孩','girl','bé gái','девочка','family'],['집','🏠','家','house','nhà','дом','family'],['아파트','🏢','公寓','apartment','chung cư','многоквартирный дом','family'],['문','🚪','门','door','cửa','дверь','family'],['창문','🪟','窗户','window','cửa sổ','окно','family'],['소파','🛋️','沙发','sofa','ghế sofa','диван','family'],['침대','🛏️','床','bed','giường','кровать','family'],['텔레비전','📺','电视','TV','tivi','телевизор','family'],['거울','🪞','镜子','mirror','gương','зеркало','family'],['변기','🚽','马桶','toilet','bồn cầu','унитаз','family'],['욕조','🛁','浴缸','bathtub','bồn tắm','ванна','family'],['샤워기','🚿','淋浴喷头','shower','vòi sen','душ','family'],['칫솔','🪥','牙刷','toothbrush','bàn chải đánh răng','зубная щётка','family'],['비누','🧼','肥皂','soap','xà phòng','мыло','family'],['휴지','🧻','卫生纸','toilet paper','giấy vệ sinh','туалетная бумага','family'],['빗자루','🧹','扫帚','broom','chổi','веник','family'],['쓰레기통','🗑️','垃圾桶','trash can','thùng rác','мусорное ведро','family'],['선물','🎁','礼物','gift','quà','подарок','family'],
+['눈','👁️','眼睛','eye','mắt','глаз','body'],['코','👃','鼻子','nose','mũi','нос','body'],['입','👄','嘴','mouth','miệng','рот','body'],['귀','👂','耳朵','ear','tai','ухо','body'],['손','✋','手','hand','bàn tay','кисть руки','body'],['발','🦶','脚','foot','bàn chân','ступня','body'],['이(치아)','🦷','牙齿','tooth','răng','зуб','body'],['혀','👅','舌头','tongue','lưỡi','язык','body'],['다리','🦵','腿','leg','chân','нога','body'],['팔','💪','胳膊','arm','cánh tay','рука','body'],['뼈','🦴','骨头','bone','xương','кость','body'],['심장','🫀','心脏','heart','tim','сердце','body'],['손가락','☝️','手指','finger','ngón tay','палец','body'],['엄지','👍','大拇指','thumb','ngón cái','большой палец','body'],['입술','💋','嘴唇','lips','môi','губы','body'],['땀','💦','汗','sweat','mồ hôi','пот','body'],['재채기','🤧','喷嚏','sneeze','hắt hơi','чихание','body'],['약','💊','药','medicine','thuốc','лекарство','body'],['반창고','🩹','创可贴','bandage','băng cá nhân','пластырь','body'],['체온계','🌡️','体温计','thermometer','nhiệt kế','градусник','body'],['마스크','😷','口罩','face mask','khẩu trang','маска','body'],
+['밥','🍚','米饭','rice','cơm','рис','food'],['빵','🍞','面包','bread','bánh mì','хлеб','food'],['우유','🥛','牛奶','milk','sữa','молоко','food'],['물','💧','水','water','nước','вода','food'],['달걀','🥚','鸡蛋','egg','trứng','яйцо','food'],['라면','🍜','方便面','ramen','mì gói','лапша','food'],['케이크','🎂','蛋糕','cake','bánh kem','торт','food'],['주먹밥','🍙','饭团','rice ball','cơm nắm','рисовый шарик','food'],['피자','🍕','披萨','pizza','pizza','пицца','food'],['햄버거','🍔','汉堡','hamburger','bánh hamburger','гамбургер','food'],['치킨','🍗','炸鸡','fried chicken','gà rán','жареная курица','food'],['스파게티','🍝','意大利面','spaghetti','mì Ý','спагетти','food'],['도시락','🍱','便当','lunch box','cơm hộp','ланч-бокс','food'],['아이스크림','🍦','冰淇淋','ice cream','kem','мороженое','food'],['사탕','🍬','糖果','candy','kẹo','конфета','food'],['초콜릿','🍫','巧克力','chocolate','sô-cô-la','шоколад','food'],['쿠키','🍪','饼干','cookie','bánh quy','печенье','food'],['주스','🧃','果汁','juice','nước ép','сок','food'],['치즈','🧀','奶酪','cheese','phô mai','сыр','food'],['고기','🥩','肉','meat','thịt','мясо','food'],['만두','🥟','饺子','dumpling','bánh xếp','пельмени','food'],['감자튀김','🍟','薯条','french fries','khoai tây chiên','картофель фри','food'],['팝콘','🍿','爆米花','popcorn','bỏng ngô','попкорн','food'],['소금','🧂','盐','salt','muối','соль','food'],['꿀','🍯','蜂蜜','honey','mật ong','мёд','food'],['핫도그','🌭','热狗','hot dog','xúc xích kẹp bánh mì','хот-дог','food'],['떡꼬치','🍡','年糕串','rice cake skewer','bánh gạo xiên','рисовые клёцки на шпажке','food'],['국','🥣','汤','soup','canh','суп','food'],
+['사과','🍎','苹果','apple','táo','яблоко','fruit'],['바나나','🍌','香蕉','banana','chuối','банан','fruit'],['포도','🍇','葡萄','grapes','nho','виноград','fruit'],['딸기','🍓','草莓','strawberry','dâu tây','клубника','fruit'],['수박','🍉','西瓜','watermelon','dưa hấu','арбуз','fruit'],['귤','🍊','橘子','tangerine','quýt','мандарин','fruit'],['복숭아','🍑','桃子','peach','đào','персик','fruit'],['레몬','🍋','柠檬','lemon','chanh','лимон','fruit'],['파인애플','🍍','菠萝','pineapple','dứa','ананас','fruit'],['체리','🍒','樱桃','cherry','anh đào','вишня','fruit'],['멜론','🍈','甜瓜','melon','dưa lưới','дыня','fruit'],['키위','🥝','猕猴桃','kiwi','kiwi','киви','fruit'],['망고','🥭','芒果','mango','xoài','манго','fruit'],['코코넛','🥥','椰子','coconut','dừa','кокос','fruit'],['토마토','🍅','西红柿','tomato','cà chua','помидор','fruit'],['당근','🥕','胡萝卜','carrot','cà rốt','морковь','fruit'],['감자','🥔','土豆','potato','khoai tây','картофель','fruit'],['옥수수','🌽','玉米','corn','ngô','кукуруза','fruit'],['가지','🍆','茄子','eggplant','cà tím','баклажан','fruit'],['오이','🥒','黄瓜','cucumber','dưa chuột','огурец','fruit'],['고추','🌶️','辣椒','chili pepper','ớt','перец чили','fruit'],['마늘','🧄','大蒜','garlic','tỏi','чеснок','fruit'],['양파','🧅','洋葱','onion','hành tây','лук','fruit'],['버섯','🍄','蘑菇','mushroom','nấm','гриб','fruit'],['브로콜리','🥦','西兰花','broccoli','súp lơ xanh','брокколи','fruit'],['고구마','🍠','红薯','sweet potato','khoai lang','батат','fruit'],['땅콩','🥜','花生','peanut','đậu phộng','арахис','fruit'],['피망','🫑','青椒','bell pepper','ớt chuông','болгарский перец','fruit'],['아보카도','🥑','牛油果','avocado','bơ','авокадо','fruit'],
+['티셔츠','👕','T恤','T-shirt','áo phông','футболка','clothes'],['바지','👖','裤子','pants','quần','брюки','clothes'],['원피스','👗','连衣裙','dress','váy liền','платье','clothes'],['양말','🧦','袜子','socks','tất','носки','clothes'],['장갑','🧤','手套','gloves','găng tay','перчатки','clothes'],['목도리','🧣','围巾','scarf','khăn quàng cổ','шарф','clothes'],['외투','🧥','外套','coat','áo khoác','пальто','clothes'],['모자','🧢','帽子','cap','mũ','кепка','clothes'],['운동화','👟','运动鞋','sneakers','giày thể thao','кроссовки','clothes'],['안경','👓','眼镜','glasses','kính','очки','clothes'],['선글라스','🕶️','太阳镜','sunglasses','kính râm','солнцезащитные очки','clothes'],['넥타이','👔','领带','necktie','cà vạt','галстук','clothes'],['수영복','🩱','泳衣','swimsuit','đồ bơi','купальник','clothes'],['반바지','🩳','短裤','shorts','quần đùi','шорты','clothes'],['구두','👞','皮鞋','dress shoes','giày da','туфли','clothes'],['하이힐','👠','高跟鞋','high heels','giày cao gót','туфли на каблуке','clothes'],['부츠','👢','靴子','boots','ủng','сапоги','clothes'],['왕관','👑','王冠','crown','vương miện','корона','clothes'],['반지','💍','戒指','ring','nhẫn','кольцо','clothes'],['리본','🎀','蝴蝶结','ribbon','nơ','бант','clothes'],['핸드백','👜','手提包','handbag','túi xách','сумочка','clothes'],['지갑','👛','钱包','purse','ví','кошелёк','clothes'],['안전 조끼','🦺','安全背心','safety vest','áo phản quang','светоотражающий жилет','clothes'],['슬리퍼','🩴','拖鞋','flip-flops','dép tông','шлёпанцы','clothes'],
+['병원','🏥','医院','hospital','bệnh viện','больница','place'],['은행','🏦','银行','bank','ngân hàng','банк','place'],['우체국','🏤','邮局','post office','bưu điện','почта','place'],['편의점','🏪','便利店','convenience store','cửa hàng tiện lợi','магазин у дома','place'],['도서관','📚','图书馆','library','thư viện','библиотека','place'],['공원','🏞️','公园','park','công viên','парк','place'],['놀이공원','🎡','游乐园','amusement park','công viên giải trí','парк аттракционов','place'],['호텔','🏨','酒店','hotel','khách sạn','гостиница','place'],['공장','🏭','工厂','factory','nhà máy','завод','place'],['경기장','🏟️','体育场','stadium','sân vận động','стадион','place'],['주유소','⛽','加油站','gas station','trạm xăng','заправка','place'],['신호등','🚦','红绿灯','traffic light','đèn giao thông','светофор','place'],['정류장','🚏','公交车站','bus stop','trạm xe buýt','остановка','place'],['분수','⛲','喷泉','fountain','đài phun nước','фонтан','place'],['회전목마','🎠','旋转木马','carousel','vòng quay ngựa gỗ','карусель','place'],['마트','🛒','超市','supermarket','siêu thị','супермаркет','place'],['우체통','📮','邮筒','mailbox','hòm thư','почтовый ящик','place'],['영화관','🎬','电影院','movie theater','rạp chiếu phim','кинотеатр','place'],['미용실','💈','理发店','hair salon','tiệm cắt tóc','парикмахерская','place'],['빵집','🥐','面包店','bakery','tiệm bánh','пекарня','place'],['꽃집','💐','花店','flower shop','tiệm hoa','цветочный магазин','place'],['공항','🛫','机场','airport','sân bay','аэропорт','place'],['기차역','🚉','火车站','train station','ga tàu','вокзал','place'],['백화점','🏬','百货商店','department store','trung tâm thương mại','универмаг','place'],
+['자동차','🚗','汽车','car','ô tô','машина','ride'],['버스','🚌','公共汽车','bus','xe buýt','автобус','ride'],['기차','🚆','火车','train','tàu hỏa','поезд','ride'],['비행기','✈️','飞机','airplane','máy bay','самолёт','ride'],['자전거','🚲','自行车','bicycle','xe đạp','велосипед','ride'],['배','🚢','船','boat','tàu thủy','корабль','ride'],['오토바이','🏍️','摩托车','motorcycle','xe máy','мотоцикл','ride'],['헬리콥터','🚁','直升机','helicopter','trực thăng','вертолёт','ride'],['택시','🚕','出租车','taxi','taxi','такси','ride'],['트럭','🚚','卡车','truck','xe tải','грузовик','ride'],['구급차','🚑','救护车','ambulance','xe cứu thương','скорая помощь','ride'],['소방차','🚒','消防车','fire truck','xe cứu hỏa','пожарная машина','ride'],['경찰차','🚓','警车','police car','xe cảnh sát','полицейская машина','ride'],['지하철','🚇','地铁','subway','tàu điện ngầm','метро','ride'],['로켓','🚀','火箭','rocket','tên lửa','ракета','ride'],['트랙터','🚜','拖拉机','tractor','máy kéo','трактор','ride'],['킥보드','🛴','滑板车','kick scooter','xe trượt scooter','самокат','ride'],['스케이트보드','🛹','滑板','skateboard','ván trượt','скейтборд','ride'],['돛단배','⛵','帆船','sailboat','thuyền buồm','парусник','ride'],['보트','🚤','快艇','speedboat','xuồng máy','моторная лодка','ride'],['케이블카','🚡','缆车','cable car','cáp treo','канатная дорога','ride'],['고속열차','🚄','高铁','bullet train','tàu cao tốc','скоростной поезд','ride'],
+['우산','☂️','雨伞','umbrella','ô','зонт','thing'],['휴대폰','📱','手机','mobile phone','điện thoại di động','мобильный телефон','thing'],['전화기','☎️','电话','telephone','điện thoại bàn','телефон','thing'],['열쇠','🔑','钥匙','key','chìa khóa','ключ','thing'],['자물쇠','🔒','锁','lock','ổ khóa','навесной замок','thing'],['카메라','📷','相机','camera','máy ảnh','фотоаппарат','thing'],['전구','💡','灯泡','light bulb','bóng đèn','лампочка','thing'],['손전등','🔦','手电筒','flashlight','đèn pin','фонарик','thing'],['양초','🕯️','蜡烛','candle','nến','свеча','thing'],['풍선','🎈','气球','balloon','bóng bay','воздушный шар','thing'],['돈','💵','钱','money','tiền','деньги','thing'],['동전','🪙','硬币','coin','đồng xu','монета','thing'],['편지','✉️','信','letter','thư','письмо','thing'],['상자','📦','箱子','box','hộp','коробка','thing'],['망치','🔨','锤子','hammer','búa','молоток','thing'],['모래시계','⌛','沙漏','hourglass','đồng hồ cát','песочные часы','thing'],['배터리','🔋','电池','battery','pin','батарейка','thing'],['컵','🥤','杯子','cup','cốc','стакан','thing'],['숟가락','🥄','勺子','spoon','thìa','ложка','thing'],['젓가락','🥢','筷子','chopsticks','đũa','палочки для еды','thing'],['칼','🔪','刀','knife','dao','нож','thing'],['접시','🍽️','盘子','plate','đĩa','тарелка','thing'],['프라이팬','🍳','平底锅','frying pan','chảo','сковорода','thing'],['마이크','🎤','麦克风','microphone','micro','микрофон','thing'],['헤드폰','🎧','耳机','headphones','tai nghe','наушники','thing'],['기타','🎸','吉他','guitar','đàn ghi-ta','гитара','thing'],['피아노','🎹','钢琴','piano','đàn piano','пианино','thing'],['북','🥁','鼓','drum','trống','барабан','thing'],['바이올린','🎻','小提琴','violin','vĩ cầm','скрипка','thing'],
+['개','🐶','狗','dog','chó','собака','animal'],['고양이','🐱','猫','cat','mèo','кошка','animal'],['새','🐦','鸟','bird','chim','птица','animal'],['물고기','🐟','鱼','fish','cá','рыба','animal'],['토끼','🐰','兔子','rabbit','thỏ','кролик','animal'],['소','🐮','牛','cow','bò','корова','animal'],['돼지','🐷','猪','pig','lợn','свинья','animal'],['호랑이','🐯','老虎','tiger','hổ','тигр','animal'],['사자','🦁','狮子','lion','sư tử','лев','animal'],['곰','🐻','熊','bear','gấu','медведь','animal'],['원숭이','🐵','猴子','monkey','khỉ','обезьяна','animal'],['말','🐴','马','horse','ngựa','лошадь','animal'],['양','🐑','羊','sheep','cừu','овца','animal'],['염소','🐐','山羊','goat','dê','коза','animal'],['닭','🐔','鸡','chicken','gà','курица','animal'],['병아리','🐤','小鸡','chick','gà con','цыплёнок','animal'],['오리','🦆','鸭子','duck','vịt','утка','animal'],['쥐','🐭','老鼠','mouse','chuột','мышь','animal'],['코끼리','🐘','大象','elephant','voi','слон','animal'],['기린','🦒','长颈鹿','giraffe','hươu cao cổ','жираф','animal'],['판다','🐼','熊猫','panda','gấu trúc','панда','animal'],['여우','🦊','狐狸','fox','cáo','лиса','animal'],['늑대','🐺','狼','wolf','sói','волк','animal'],['얼룩말','🦓','斑马','zebra','ngựa vằn','зебра','animal'],['뱀','🐍','蛇','snake','rắn','змея','animal'],['개구리','🐸','青蛙','frog','ếch','лягушка','animal'],['펭귄','🐧','企鹅','penguin','chim cánh cụt','пингвин','animal'],['낙타','🐫','骆驼','camel','lạc đà','верблюд','animal'],['부엉이','🦉','猫头鹰','owl','cú mèo','сова','animal'],['다람쥐','🐿️','松鼠','squirrel','sóc','белка','animal'],['공룡','🦖','恐龙','dinosaur','khủng long','динозавр','animal'],
+['나비','🦋','蝴蝶','butterfly','bướm','бабочка','bug'],['벌','🐝','蜜蜂','bee','ong','пчела','bug'],['개미','🐜','蚂蚁','ant','kiến','муравей','bug'],['무당벌레','🐞','瓢虫','ladybug','bọ rùa','божья коровка','bug'],['거미','🕷️','蜘蛛','spider','nhện','паук','bug'],['달팽이','🐌','蜗牛','snail','ốc sên','улитка','bug'],['모기','🦟','蚊子','mosquito','muỗi','комар','bug'],['파리','🪰','苍蝇','fly','ruồi','муха','bug'],['애벌레','🐛','毛毛虫','caterpillar','sâu','гусеница','bug'],['귀뚜라미','🦗','蟋蟀','cricket','dế','сверчок','bug'],['지렁이','🪱','蚯蚓','earthworm','giun đất','дождевой червь','bug'],['거북이','🐢','乌龟','turtle','rùa','черепаха','bug'],['문어','🐙','章鱼','octopus','bạch tuộc','осьминог','bug'],['고래','🐳','鲸鱼','whale','cá voi','кит','bug'],['게','🦀','螃蟹','crab','cua','краб','bug'],['상어','🦈','鲨鱼','shark','cá mập','акула','bug'],['돌고래','🐬','海豚','dolphin','cá heo','дельфин','bug'],['새우','🦐','虾','shrimp','tôm','креветка','bug'],['오징어','🦑','鱿鱼','squid','mực','кальмар','bug'],['소라','🐚','海螺','conch shell','ốc biển','морская раковина','bug'],['열대어','🐠','热带鱼','tropical fish','cá nhiệt đới','тропическая рыба','bug'],['물개','🦭','海豹','seal','hải cẩu','тюлень','bug'],
+['해','☀️','太阳','sun','mặt trời','солнце','nature'],['달','🌙','月亮','moon','mặt trăng','луна','nature'],['별','⭐','星星','star','ngôi sao','звезда','nature'],['비','🌧️','雨','rain','mưa','дождь','nature'],['구름','☁️','云','cloud','mây','облако','nature'],['꽃','🌼','花','flower','hoa','цветок','nature'],['나무','🌳','树','tree','cây','дерево','nature'],['산','⛰️','山','mountain','núi','гора','nature'],['무지개','🌈','彩虹','rainbow','cầu vồng','радуга','nature'],['불','🔥','火','fire','lửa','огонь','nature'],['눈송이','❄️','雪花','snowflake','bông tuyết','снежинка','nature'],['눈사람','⛄','雪人','snowman','người tuyết','снеговик','nature'],['번개','⚡','闪电','lightning','tia chớp','молния','nature'],['바람','🌬️','风','wind','gió','ветер','nature'],['파도','🌊','海浪','wave','sóng','волна','nature'],['화산','🌋','火山','volcano','núi lửa','вулкан','nature'],['지구','🌏','地球','Earth','Trái Đất','Земля','nature'],['선인장','🌵','仙人掌','cactus','xương rồng','кактус','nature'],['해바라기','🌻','向日葵','sunflower','hoa hướng dương','подсолнух','nature'],['장미','🌹','玫瑰','rose','hoa hồng','роза','nature'],['튤립','🌷','郁金香','tulip','hoa tulip','тюльпан','nature'],['단풍잎','🍁','枫叶','maple leaf','lá phong','кленовый лист','nature'],['새싹','🌱','嫩芽','sprout','mầm cây','росток','nature'],['야자수','🌴','椰子树','palm tree','cây dừa','пальма','nature'],['돌','🪨','石头','rock','hòn đá','камень','nature'],['섬','🏝️','岛','island','hòn đảo','остров','nature'],['사막','🏜️','沙漠','desert','sa mạc','пустыня','nature'],['안개','🌫️','雾','fog','sương mù','туман','nature'],
+['축구','⚽','足球','soccer','bóng đá','футбол','sport'],['농구','🏀','篮球','basketball','bóng rổ','баскетбол','sport'],['야구','⚾','棒球','baseball','bóng chày','бейсбол','sport'],['배구','🏐','排球','volleyball','bóng chuyền','волейбол','sport'],['테니스','🎾','网球','tennis','quần vợt','теннис','sport'],['탁구','🏓','乒乓球','table tennis','bóng bàn','настольный теннис','sport'],['배드민턴','🏸','羽毛球','badminton','cầu lông','бадминтон','sport'],['볼링','🎳','保龄球','bowling','bowling','боулинг','sport'],['골프','⛳','高尔夫','golf','golf','гольф','sport'],['수영','🏊','游泳','swimming','bơi','плавание','sport'],['달리기','🏃','跑步','running','chạy bộ','бег','sport'],['태권도','🥋','跆拳道','taekwondo','taekwondo','тхэквондо','sport'],['스키','⛷️','滑雪','skiing','trượt tuyết','лыжи','sport'],['스케이트','⛸️','滑冰','ice skating','trượt băng','коньки','sport'],['자전거 타기','🚴','骑自行车','cycling','đạp xe','езда на велосипеде','sport'],['낚시','🎣','钓鱼','fishing','câu cá','рыбалка','sport'],['권투','🥊','拳击','boxing','quyền anh','бокс','sport'],['역도','🏋️','举重','weightlifting','cử tạ','тяжёлая атлетика','sport'],['서핑','🏄','冲浪','surfing','lướt sóng','сёрфинг','sport'],['체조','🤸','体操','gymnastics','thể dục dụng cụ','гимнастика','sport'],['연날리기','🪁','放风筝','flying a kite','thả diều','запуск воздушного змея','sport'],['주사위','🎲','骰子','dice','xúc xắc','игральный кубик','sport'],['퍼즐','🧩','拼图','puzzle','trò ghép hình','пазл','sport'],['게임','🎮','电子游戏','video game','trò chơi điện tử','видеоигра','sport'],['요요','🪀','悠悠球','yo-yo','yo-yo','йо-йо','sport'],['썰매','🛷','雪橇','sled','xe trượt tuyết','санки','sport'],['트로피','🏆','奖杯','trophy','cúp','кубок','sport'],
+['경찰관','👮','警察','police officer','cảnh sát','полицейский','job'],['의사','🧑‍⚕️','医生','doctor','bác sĩ','врач','job'],['소방관','🧑‍🚒','消防员','firefighter','lính cứu hỏa','пожарный','job'],['요리사','🧑‍🍳','厨师','cook','đầu bếp','повар','job'],['농부','🧑‍🌾','农民','farmer','nông dân','фермер','job'],['가수','🧑‍🎤','歌手','singer','ca sĩ','певец','job'],['화가','🧑‍🎨','画家','painter','họa sĩ','художник','job'],['우주비행사','🧑‍🚀','宇航员','astronaut','phi hành gia','космонавт','job'],['비행기 조종사','🧑‍✈️','飞行员','pilot','phi công','пилот','job'],['과학자','🧑‍🔬','科学家','scientist','nhà khoa học','учёный','job'],['정비사','🧑‍🔧','修理工','mechanic','thợ sửa máy','механик','job'],['회사원','🧑‍💼','公司职员','office worker','nhân viên văn phòng','офисный работник','job'],['건설 노동자','👷','建筑工人','construction worker','công nhân xây dựng','строитель','job'],['프로그래머','🧑‍💻','程序员','programmer','lập trình viên','программист','job'],['공장 노동자','🧑‍🏭','工厂工人','factory worker','công nhân nhà máy','рабочий','job'],['댄서','💃','舞者','dancer','vũ công','танцовщица','job'],['배달원','🛵','快递员','delivery worker','người giao hàng','курьер','job'],['미용사','💇','美发师','hairdresser','thợ cắt tóc','парикмахер','job'],['통역사','🗣️','翻译','interpreter','phiên dịch viên','переводчик','job'],['작가','✍️','作家','writer','nhà văn','писатель','job'],
+['크리스마스','🎄','圣诞节','Christmas','Giáng sinh','Рождество','festival'],['산타클로스','🎅','圣诞老人','Santa Claus','ông già Noel','Санта-Клаус','festival'],['파티','🎉','派对','party','bữa tiệc','вечеринка','festival'],['불꽃놀이','🎆','烟花','fireworks','pháo hoa','фейерверк','festival'],['폭죽','🧨','鞭炮','firecracker','pháo','петарда','festival'],['세뱃돈','🧧','红包','New Year money','tiền lì xì','деньги в красном конверте','festival'],['등불','🏮','灯笼','lantern','đèn lồng','фонарь','festival'],['보름달','🌕','满月','full moon','trăng tròn','полная луна','festival'],['결혼식','💒','婚礼','wedding','đám cưới','свадьба','festival'],['신부','👰','新娘','bride','cô dâu','невеста','festival'],['신랑','🤵','新郎','groom','chú rể','жених','festival'],['박수','👏','鼓掌','clapping','vỗ tay','аплодисменты','festival'],['색종이 조각','🎊','彩纸','confetti','hoa giấy','конфетти','festival'],['졸업식','🎓','毕业典礼','graduation','lễ tốt nghiệp','выпускной','festival'],['생일 축하','🥳','生日快乐','happy birthday','chúc mừng sinh nhật','с днём рождения','festival'],['별똥별','🌠','流星','shooting star','sao băng','падающая звезда','festival'],['떡국','🍲','年糕汤','rice cake soup','canh bánh gạo','суп с рисовыми клёцками','festival'],['월병','🥮','月饼','mooncake','bánh trung thu','лунный пряник','festival'],['등잔','🪔','油灯','oil lamp','đèn dầu','масляная лампа','festival'],['서커스','🎪','马戏团','circus','rạp xiếc','цирк','festival'],['탈','🎭','面具','mask','mặt nạ','маска','festival'],['사진 찍기','📸','拍照','taking photos','chụp ảnh','фотографировать','festival'],['노래','🎶','歌','song','bài hát','песня','festival'],['용','🐉','龙','dragon','rồng','дракон','festival']
+];
+const cfg={q:10,cats:new Set(),lang:'',spd:'slow'};
+try{const v=localStorage.getItem('duri.speed');if(v==='slow'||v==='mid'||v==='fast')cfg.spd=v}catch(e){}
+const SPEED={slow:[1.2,'🐢 천천히'],mid:[0.8,'🐇 보통'],fast:[0.55,'⚡ 빠르게']};
+const LANGS={zh:['中','중국어',2],en:['EN','영어',3],vi:['VI','베트남어',4],ru:['RU','러시아어',5]};
+/* 게임 마당의 「설정 → 도움말 언어」를 먼저 따르고, 이 게임에서 고른 언어는 그다음이에요 */
+try{let M=null;try{M=JSON.parse(localStorage.getItem('madang.set')||'null')}catch(e){}const H=localStorage.getItem('duri.help'),hub=M&&M.lang;
+ cfg.lang=hub&&(hub==='off'||LANGS[hub])?hub:hub?'en':(H&&(H==='off'||LANGS[H]))?H:'zh'}catch(e){cfg.lang='zh'}
+const LHINT=()=>cfg.lang==='off'?'도움말 없이 한국어 낱말만 보고 골라요. 한국어에 자신 있는 친구에게 좋아요.':`보기와 정답에 ${LANGS[cfg.lang][1]} 뜻이 함께 나와요. 학생이 잘 아는 말 하나를 골라요.`;
+let sound=true,S=null,tm=null;
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+/* ───── 소리 ───── */
+let AC=null;
+function beep(f,d,t,v){if(!sound)return;try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();const o=AC.createOscillator(),g=AC.createGain();o.type=t||'sine';o.frequency.value=f;g.gain.value=v||.08;o.connect(g);g.connect(AC.destination);o.start();g.gain.exponentialRampToValueAtTime(.0001,AC.currentTime+d);o.stop(AC.currentTime+d)}catch(e){}}
+const sfx={ok(){[660,880,1175].forEach((f,i)=>setTimeout(()=>beep(f,.16,'triangle',.09),i*90))},no(){beep(180,.22,'square',.05)},pop(){beep(600+Math.random()*300,.07,'triangle',.04)},end(){beep(520,.12);setTimeout(()=>beep(390,.25),130)},fan(){[523,659,784,1047].forEach((f,i)=>setTimeout(()=>beep(f,.2,'triangle',.09),i*120))}};
+function speak(t){if(!sound)return;t=String(t).replace(/\(.*?\)/g,'');try{const u=new SpeechSynthesisUtterance(t);u.lang='ko-KR';u.rate=.85;speechSynthesis.cancel();speechSynthesis.speak(u)}catch(e){}}
+$('#snd').onclick=function(){sound=!sound;this.setAttribute('aria-pressed',sound);this.textContent=sound?'🔊 소리 켬':'🔇 소리 끔';if(!sound)try{speechSynthesis.cancel()}catch(e){}};
+function toast(t){const e=$('#toast');e.textContent=t;e.hidden=false;clearTimeout(toast.t);toast.t=setTimeout(()=>e.hidden=true,2200)}
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+/* 요일은 이모지가 없어서, 한국 달력처럼 일요일(빨강)부터 토요일(파랑)까지 한 줄 칸을 그리고 해당 칸을 칠해요 */
+function pic(w){const e=w[1];if(!e.startsWith('cal:'))return esc(e);const d=e.slice(4),on=i=>d==='we'?(i===0||i===6):+d===i;
+ let r='';for(let i=0;i<7;i++){const x=8+i*15.2,base=i===0?'#ffd9d9':i===6?'#d9e8ff':'#f1eff7',dot=i===0?'#ff5c6c':i===6?'#4f8dff':'#b9b3cc';
+  r+=`<rect x="${x}" y="40" width="12.6" height="44" rx="3" fill="${on(i)?'#ffcf3d':base}" stroke="#2b2140" stroke-width="${on(i)?3.2:1.6}"/><circle cx="${x+6.3}" cy="48" r="2.6" fill="${dot}"/>`+(on(i)?`<path transform="translate(${x+6.3} 66)" d="M0-6.5 1.9-2 6.6-1.6 3-1.5 4 6.3 0 3.4-4 6.3-3-1.5-6.6-1.6-1.9-2z" fill="#ff9a3d" stroke="#2b2140" stroke-width="1.4" stroke-linejoin="round"/>`:'')}
+ return `<svg class="cal" viewBox="0 0 120 96" aria-hidden="true"><rect x="3" y="10" width="114" height="82" rx="10" fill="#fff" stroke="#2b2140" stroke-width="3"/><path d="M3 20a10 10 0 0 1 10-10h94a10 10 0 0 1 10 10v12H3z" fill="#ff5c6c" stroke="#2b2140" stroke-width="3"/><rect x="30" y="3" width="6" height="16" rx="3" fill="#fff" stroke="#2b2140" stroke-width="2.4"/><rect x="84" y="3" width="6" height="16" rx="3" fill="#fff" stroke="#2b2140" stroke-width="2.4"/>${r}</svg>`}
+function meanHTML(w){const L=LANGS[cfg.lang];return L?`<span><b>${L[0]}</b>${esc(w[L[2]])}</span>`:''}
+function shortM(w){const L=LANGS[cfg.lang];return L?w[L[2]]:''}
+/* ───── 처음 설정 ───── */
+function seg(id,items,cur,on){const el=$(id);el.innerHTML=items.map(i=>`<button type="button" data-v="${i[0]}" aria-pressed="${cur===i[0]}">${i[1]}</button>`).join('');el.onclick=e=>{const b=e.target.closest('button');if(b)on(b.dataset.v)}}
+function drawSetup(){
+ const cnt=k=>W.filter(w=>w[6]===k).length,pool=W.filter(w=>cfg.cats.has(w[6])).length;
+ $('#sC').innerHTML=GROUPS.map(g=>{const cs=CATS.filter(c=>c[3]===g[0]),all=cs.every(c=>cfg.cats.has(c[0]));return `<div class="grp"><div class="gh"><span class="lv">${g[0]}단계</span><b>${g[1]}</b><small>${g[2]}</small><button type="button" class="gsel" data-g="${g[0]}" aria-pressed="${all}">${all?'단계 빼기':'이 단계 모두'}</button></div><div class="topics">${cs.map(c=>`<button type="button" data-v="${c[0]}" aria-pressed="${cfg.cats.has(c[0])}"><span class="e" aria-hidden="true">${c[1]}</span><b>${c[2]}</b><small>낱말 ${cnt(c[0])}개</small></button>`).join('')}</div></div>`}).join('');
+ $('#cHint').textContent=cfg.cats.size?`고른 주제 ${cfg.cats.size}개 · 낱말 ${pool}개`:'하고 싶은 주제를 하나 이상 눌러요. 여러 개 골라도 돼요.';
+ const Q=[5,10,15,20];if(pool&&cfg.q!=='all'&&cfg.q>pool)cfg.q=Q.filter(n=>n<=pool).pop()||'all';
+ $('#sQ').innerHTML=Q.map(n=>`<button type="button" data-v="${n}" aria-pressed="${cfg.q===n}"${pool&&n>pool?' disabled':''}>${n}문제</button>`).join('')+`<button type="button" data-v="all" aria-pressed="${cfg.q==='all'}">전부${pool?` (${pool})`:''}</button>`;
+ $('#qHint').textContent=pool?'':'주제를 먼저 골라요.';
+ seg('#sV',Object.entries(SPEED).map(([k,v])=>[k,v[1]]),cfg.spd,v=>{cfg.spd=v;try{localStorage.setItem('duri.speed',v)}catch(e){}drawSetup()});
+ const st=$('#start');st.disabled=!pool;st.textContent=pool?'▶ 놀이 시작!':'주제를 먼저 골라요';
+ seg('#sL',[['off','🙈 도움말 없이'],['zh','中 중국어'],['en','EN 영어'],['vi','VI 베트남어'],['ru','RU 러시아어']],cfg.lang,v=>{cfg.lang=v;try{localStorage.setItem('duri.help',v);if(v==='vi'||v==='ru')localStorage.setItem('madang.helpLang',v)}catch(e){}drawSetup()});
+ $('#lHint').textContent=LHINT();
+}
+$('#sC').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.g){const cs=CATS.filter(c=>c[3]===b.dataset.g),all=cs.every(c=>cfg.cats.has(c[0]));cs.forEach(c=>all?cfg.cats.delete(c[0]):cfg.cats.add(c[0]));sfx.pop();drawSetup();return}const v=b.dataset.v;cfg.cats.has(v)?cfg.cats.delete(v):cfg.cats.add(v);sfx.pop();drawSetup()};
+$('#sQ').onclick=e=>{const b=e.target.closest('button');if(!b||b.disabled)return;cfg.q=b.dataset.v==='all'?'all':+b.dataset.v;drawSetup()};
+$('#cAll').onclick=()=>{CATS.forEach(c=>cfg.cats.add(c[0]));drawSetup()};$('#cNone').onclick=()=>{cfg.cats.clear();drawSetup()};
+
+drawSetup();
+/* ───── 블록 벗기기 ───── */
+const CUBE=document.querySelector('.brand svg').outerHTML; /* 두리 그림 */
+$('#me').innerHTML=CUBE;$('#peek').innerHTML=CUBE;
+function mood(c){const b=$('#bub');b.classList.remove('happy','oops');void b.offsetWidth;if(c)b.classList.add(c);$('#peek').classList.toggle('up',c==='happy')}
+const NB=20;let STEP=0.8,TOTAL=NB*STEP+2;
+const BC=['#c98b4e','#b97b44','#a5683a','#d89a5c','#b8834f','#9c6436'];
+const SH=['▲','◆','●','■'];
+function setOv(html,flow,cls){const o=$('#ov');o.classList.toggle('flow',!!flow);$('.cv').hidden=!!flow;$('#timer').hidden=!!flow;if(!html){o.hidden=true;o.innerHTML='';return}o.hidden=false;o.innerHTML=`<div class="card ${cls||''}">${html}</div>`}
+function setTimer(r){const t=$('#timer');t.firstElementChild.style.transform=`scaleX(${Math.max(0,r)})`;t.classList.toggle('low',r<.25)}
+/* 그림만 보고 둘 다 정답처럼 보일 수 있는 낱말은 같은 문제의 보기에 함께 내지 않아요 */
+const CONF=[['미용실','미용사'],['오토바이','배달원'],['컵','주스'],['컵','우유'],['물','땀'],['아파요','재채기'],['아파요','마스크'],['아파요','체온계'],['자요','졸려요'],['피곤해요','졸려요'],['세뱃돈','돈'],['세뱃돈','동전'],['파티','색종이 조각'],['파티','생일 축하'],['생일 축하','케이크'],['불꽃놀이','폭죽'],['아침','해'],['밤','달'],['밤','별'],['저녁','밤'],['보름달','달'],['별똥별','별'],['트로피','메달'],['선물','상자'],['리본','선물'],['가족','엄마'],['가족','아빠'],['가족','아기'],['남자아이','학생'],['여자아이','학생'],['학교','학생'],['학교','선생님'],['집','아파트'],['책','공책'],['책','도서관'],['연필','펜'],['크레파스','연필'],['붓','화가'],['요리사','프라이팬'],['소방관','소방차'],['경찰관','경찰차'],['의사','병원'],['구급차','병원'],['약','병원'],['우산','비'],['구름','비'],['구름','안개'],['파도','물'],['배','돛단배'],['배','보트'],['보트','돛단배'],['기차','고속열차'],['기차','지하철'],['버스','정류장'],['비행기','공항'],['비행기 조종사','비행기'],['우주비행사','로켓'],['댄서','파티'],['노래','가수'],['노래','마이크'],['박수','고마워요'],['네','괜찮아요'],['고마워요','미안해요'],['기뻐요','좋아요'],['기뻐요','웃겨요'],['슬퍼요','걱정돼요'],['무서워요','놀랐어요'],['화나요','싫어요'],['심심해요','싫어요'],['추워요','눈송이'],['추워요','눈사람'],['더워요','땀'],['맛있어요','좋아요'],['사진 찍기','카메라'],['전화기','휴대폰'],['양초','등잔'],['등불','등잔'],['꽃','꽃집'],['꽃','해바라기'],['꽃','장미'],['꽃','튤립'],['꽃집','장미'],['빵','빵집'],['나무','야자수'],['나무','단풍잎'],['산','화산'],['섬','야자수'],['고기','치킨'],['밥','도시락'],['밥','주먹밥'],['라면','국'],['떡국','국'],['떡국','라면'],['물고기','열대어'],['고래','돌고래'],['새','부엉이'],['새','병아리'],['닭','병아리'],['소','염소'],['양','염소'],['애벌레','나비'],['지렁이','애벌레'],['자전거','자전거 타기'],['수영','수영복'],['스키','썰매'],['스케이트','스케이트보드'],['티셔츠','옷'],['반바지','바지'],['구두','하이힐'],['구두','운동화'],['부츠','운동화'],['핸드백','지갑'],['안경','선글라스'],['손','손가락'],['손가락','엄지'],['입','입술'],['입','혀'],['이(치아)','입'],['칫솔','이(치아)'],['신부','결혼식'],['신랑','결혼식'],['졸업식','학생'],['산타클로스','크리스마스']];
+const confSet=new Set(CONF.map(p=>p.join('|')));
+const bare=k=>k.replace(/\(.*?\)/g,'');
+function conf(a,b){const x=bare(a[0]),y=bare(b[0]);if(x.includes(y)||y.includes(x))return true;if(confSet.has(a[0]+'|'+b[0])||confSet.has(b[0]+'|'+a[0]))return true;
+ const tm=w=>w[6]==='time'&&w[0].endsWith(' 시');if((tm(a)&&(b[0]==='시계'||tm(b)&&false))||(tm(b)&&a[0]==='시계'))return true;
+ const day=w=>w[1].startsWith('cal:');if((a[0]==='주말'&&(b[0]==='일요일'||b[0]==='토요일'))||(b[0]==='주말'&&(a[0]==='일요일'||a[0]==='토요일')))return true;
+ if((day(a)&&b[0]==='달력')||(day(b)&&a[0]==='달력'))return true;return false}
+function options(){const w=S.w,others=shuffle(W.filter(x=>x[0]!==w[0]&&!conf(w,x)&&x[1]!==w[1]));const same=others.filter(x=>x[6]===w[6]).slice(0,1);const rest=others.filter(x=>!same.includes(x));const pick=[];for(const x of rest){if(pick.length>=3-same.length)break;if(!pick.some(y=>conf(x,y))&&!same.some(y=>conf(x,y)))pick.push(x)}return shuffle([w,...same,...pick])}
+function side(bump){$('#stars').textContent=S.stars;if(bump){const b=$('#score');b.classList.remove('bump');void b.offsetWidth;b.classList.add('bump')}
+ $('#turn').textContent=S.state==='end'?'끝!':`${S.t+1} / ${S.words.length}`;
+ $('#pips').innerHTML=S.words.map((_,i)=>`<i class="${i<S.t||(S.state==='end'&&i in S.res)?(S.res[i]?'ok':'no'):i===S.t&&S.state!=='end'?'now':''}"></i>`).join('')}
+function makeBlocks(){S.order=shuffle([...Array(NB).keys()]);S.open=0;const off=Math.floor(Math.random()*6);$('#blocks').innerHTML=Array.from({length:NB},(_,i)=>`<div class="blk${i<5?' top':''}" style="--c:${BC[(i*7+Math.floor(i/5)*3+off)%BC.length]}">?</div>`).join('')}
+function sparks(b){if(RM)return;const fx=$('#fx'),cv=$('.cv').getBoundingClientRect(),r=b.getBoundingClientRect(),cx=r.left-cv.left+r.width/2,cy=r.top-cv.top+r.height/2;
+ for(let k=0;k<6;k++){const d=document.createElement('i');d.className='spark';const a=Math.random()*6.28,dist=40+Math.random()*50;d.style.cssText=`left:${cx}px;top:${cy}px;background:${b.style.getPropertyValue('--c')};--x:${Math.cos(a)*dist}px;--y:${Math.sin(a)*dist}px`;fx.appendChild(d);setTimeout(()=>d.remove(),650)}}
+function confetti(){if(RM)return;const fx=$('#fx'),w=$('.cv').clientWidth;for(let k=0;k<36;k++){const d=document.createElement('i');d.className='conf';d.style.cssText=`left:${Math.random()*w}px;background:${['#ffcf3d','#ff8fb3','#4f9dff','#3fcf7a','#ff8a2b','#a989ff'][k%6]};--x:${(Math.random()-.5)*160}px;--r:${Math.random()*720}deg;animation-delay:${Math.random()*.3}s`;fx.appendChild(d);setTimeout(()=>d.remove(),1900)}}
+function openTo(n){const b=$('#blocks').children;while(S.open<Math.min(n,NB)){const el=b[S.order[S.open]];el.classList.add('off');sparks(el);S.open++;sfx.pop()}}
+function openAll(){[...$('#blocks').children].forEach(b=>b.classList.add('off'));S.open=NB}
+function start(list){
+ const pool=W.filter(w=>cfg.cats.has(w[6]));
+ if(!list&&!pool.length)return;const q=cfg.q==='all'?pool.length:Math.min(cfg.q,pool.length);
+ /* 늘 새롭게: 최근에 나온 낱말은 뒤로 미루고, 순서·보기·블록도 매번 섞어요 */
+ let recent=[];try{recent=JSON.parse(localStorage.getItem('duri.recent')||'[]')}catch(e){}
+ const fresh=shuffle(pool.filter(w=>!recent.includes(w[0]))),old=shuffle(pool.filter(w=>recent.includes(w[0])));
+ const words=list||shuffle(fresh.concat(old).slice(0,q));
+ if(!list){recent=recent.filter(k=>!words.some(w=>w[0]===k)).concat(words.map(w=>w[0])).slice(-200);try{localStorage.setItem('duri.recent',JSON.stringify(recent))}catch(e){}}
+ STEP=SPEED[cfg.spd][0];TOTAL=NB*STEP+2;
+ S={words,t:0,state:'',stars:0,miss:[],got:0,res:[],streak:0,best:0};
+ const used=CATS.filter(c=>words.some(w=>w[6]===c[0]));S.used=used;
+ $('#tops').innerHTML='<b>주제</b>'+used.map(c=>`<span data-c="${c[0]}"><span aria-hidden="true" style="all:unset">${c[1]}</span>${esc(c[2])}</span>`).join('');
+ $('#setup').hidden=true;$('#play').hidden=false;scrollTo({top:0});next()}
+function next(){clearInterval(tm);mood('');S.gave=0;
+ {const c=CATS.find(c=>c[0]===S.words[S.t][6]);$('#tag').innerHTML=`<span aria-hidden="true">${c[1]}</span>${esc(c[2])}`;document.querySelectorAll('#tops>span').forEach(e=>{e.classList.toggle('on',e.dataset.c===c[0]);if(e.dataset.c===c[0]){const t=$('#tops');t.scrollLeft=e.offsetLeft-t.offsetLeft-40}})}S.w=S.words[S.t];S.wrong=0;S.state='q';S.opt=options();
+ setOv('');side();$('#soloE').innerHTML=pic(S.w);makeBlocks();setTimer(1);$('#giveup').hidden=false;
+ $('#opts').innerHTML=S.opt.map((o,i)=>`<div class="ow"><button type="button" class="opt" data-i="${i}" aria-label="${i+1}번 ${esc(o[0])}"><span class="sh" aria-hidden="true">${SH[i]} ${i+1}</span><span class="k">${esc(o[0])}</span><span class="m">${esc(shortM(o))}</span></button><button type="button" class="lis" data-s="${i}" aria-label="${esc(o[0])} 듣기">🔊</button></div>`).join('');
+ if(who()&&S.t===0){S.msg=1;setTimeout(()=>S&&(S.msg=0),2200)}
+ $('#say').innerHTML=`${who()&&S.t===0?esc(who())+', 안녕! ':''}흙 블록 뒤에 내가 숨긴 그림은? <b>남은 블록 ${NB}개</b>`;
+ const t0=Date.now();
+ tm=setInterval(()=>{const el=(Date.now()-t0)/1000,left=Math.max(0,TOTAL-el);setTimer(left/TOTAL);openTo(1+Math.floor(el/STEP));if(S.state==='q'&&!S.msg)$('#say').innerHTML=`알면 바로 골라 봐! <b>남은 흙 블록 ${NB-S.open}개</b>`;if(left<=0){clearInterval(tm);done(false)}},100)}
+$('#opts').onclick=e=>{const l=e.target.closest('.lis');if(l&&S){speak(S.opt[+l.dataset.s][0]);return}const b=e.target.closest('.opt');if(!b||!S||S.state!=='q'||b.disabled)return;const o=S.opt[+b.dataset.i];
+ if(o[0]===S.w[0]){b.classList.add('right');sfx.ok();confetti();mood('happy');done(true)}
+ else{b.disabled=true;b.classList.add('wrong');S.wrong++;sfx.no();mood('oops');S.msg=1;$('#say').innerHTML='앗, 아니야! <b>다시 골라 봐</b>';setTimeout(()=>S&&(S.msg=0),1200)}};
+function done(ok){clearInterval(tm);S.state='res';if(ok){S.streak++;S.best=Math.max(S.best,S.streak)}else S.streak=0;if(!ok)mood('oops');$('#giveup').hidden=true;const lb=NB-S.open;openAll();
+ const w=S.w;let st=0;if(ok){st=Math.max(1,(lb>=12?3:lb>=6?2:1)-S.wrong);S.stars+=st;S.got++}else sfx.end();
+ S.res[S.t]=ok;record(w,ok,st);if((!ok||S.wrong)&&!S.miss.includes(w))S.miss.push(w);
+ $('#opts').querySelectorAll('.opt').forEach((b,i)=>{b.disabled=true;if(S.opt[i][0]===w[0]){b.classList.add('right');b.disabled=false}});
+ S.t++;side(ok);S.t--;$('#say').innerHTML=ok?(S.streak>=3?`🔥 <b>${S.streak}번 연속 정답!</b>`:'🎉 <b>정답이야!</b>'):(S.open>=NB&&!S.gave?'시간이 다 됐어! 정답은…':'괜찮아! 정답은…');const last=S.t+1>=S.words.length;
+ setTimeout(()=>{if(S&&S.state==='res'&&S.w===w){
+  setOv(`<div class="ribbon">${ok?'맞아요!':'정답은…'}</div>${ok?`<div class="big3">${[0,1,2].map(i=>`<span class="${i<st?'':'dim'}">⭐</span>`).join('')}</div>`:''}<div class="disc">${pic(w)}</div><div class="wko">${esc(w[0])}</div><div class="mean">${meanHTML(w)}</div><div class="pk"><button class="btn sm" id="hear">🔊 듣기</button><button class="btn ok" id="nx">${last?'🏆 결과 보기':'다음 그림 ▶'}</button></div><p class="hint">소리 내어 따라 읽어요!</p>`,false,ok?'':'bad');
+  $('#hear').onclick=()=>speak(w[0]);$('#nx').onclick=()=>{if(last)end();else{S.t++;next()}};speak(w[0])}},ok?900:600)}
+function end(){S.state='end';recordEnd();clearInterval(tm);side();$('#opts').innerHTML='';$('#say').innerHTML='🏆 <b>다 찾았어! 고마워!</b>';$('#giveup').hidden=true;sfx.fan();
+ const max=S.words.length*3,miss=S.miss.slice(),r=S.stars/max,msg=r>=.8?'최고예요!':r>=.5?'아주 잘했어요!':'잘했어요!';
+ setOv(`<div class="ribbon">${msg}</div><div class="endc">${CUBE}</div><div class="score2">⭐ ${S.stars} <small>/ ${max}</small></div><p style="margin:0">${S.words.length}개 중 <b>${S.got}개</b>를 맞혔어요.${S.best>=3?` 🔥 최고 ${S.best}번 연속!`:''}</p>${miss.length?`<p class="hint">다시 보면 좋은 낱말</p><div class="miss">${miss.map(w=>`<span>${pic(w)} ${esc(w[0])}</span>`).join('')}</div>`:'<p>🎉 하나도 안 틀렸어요!</p>'}<div class="pk">${miss.length?'<button class="btn go" id="redo">🔁 틀린 낱말만 다시</button>':''}<button class="btn${miss.length?'':' go'}" id="again">새 문제로 또 하기</button><button class="btn" id="home">설정으로 가기</button></div>`,true,'end');
+ if(miss.length)$('#redo').onclick=()=>start(shuffle(miss));$('#again').onclick=()=>start();$('#home').onclick=toSetup}
+function toSetup(){clearInterval(tm);S=null;setOv('');$('#play').hidden=true;$('#setup').hidden=false;drawSetup()}
+$('#start').onclick=()=>start();
+$('#giveup').onclick=()=>{if(S&&S.state==='q'){S.gave=1;done(false)}};
+let qc=0;$('#quit').onclick=function(){if(qc){qc=0;this.textContent='그만하기';toSetup();return}qc=1;this.textContent='정말 그만할까요?';setTimeout(()=>{qc=0;this.textContent='그만하기'},2500)};
+addEventListener('keydown',e=>{if(!S||$('#play').hidden)return;if(S.state==='q'&&/^[1-4]$/.test(e.key)){const b=document.querySelector(`.opt[data-i="${+e.key-1}"]`);if(b)b.click()}else if((e.key==='Enter'||e.key===' ')&&S.state==='res'){const n=$('#nx');if(n){e.preventDefault();n.click()}}});
+/* 모든 이모지 글자를 Fluent Emoji 그림으로 바꿔요: 기기마다 그림이 달라지거나 빈 네모로 보이지 않게 */
+const EMR=/(?:[0-9]\uFE0F?\u20E3|\p{Extended_Pictographic}\uFE0F?(?:\u200D\p{Extended_Pictographic}\uFE0F?)*)/gu,EMU={};
+function emURL(k){if(!(k in EMU)){const v=(window.EMO||{})[k];EMU[k]=v?'data:image/svg+xml;charset=utf-8,'+encodeURIComponent(v):''}return EMU[k]}
+function emojify(root){if(!window.EMO)return;const tw=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,{acceptNode:n=>n.parentNode&&!n.parentNode.closest('svg,script,style,textarea')&&/[\p{Extended_Pictographic}\u20E3]/u.test(n.nodeValue)?1:2}),list=[];while(tw.nextNode())list.push(tw.currentNode);
+ for(const n of list){const t=n.nodeValue;EMR.lastIndex=0;let m,last=0,f=document.createDocumentFragment(),hit=0;while((m=EMR.exec(t))){const u=emURL(m[0].replace(/\uFE0F/g,''));if(!u)continue;hit=1;if(m.index>last)f.append(t.slice(last,m.index));const im=document.createElement('img');im.className='em';im.src=u;im.alt='';im.draggable=false;f.append(im);last=m.index+m[0].length}
+  if(hit){if(last<t.length)f.append(t.slice(last));n.replaceWith(f)}}}
+emojify(document.body);new MutationObserver(ms=>{for(const m of ms){if(m.type==='characterData'){m.target.parentNode&&emojify(m.target.parentNode)}else m.addedNodes.forEach(n=>{if(n.nodeType===1)emojify(n);else if(n.nodeType===3&&n.parentNode)emojify(n.parentNode)})}}).observe(document.body,{childList:true,subtree:true,characterData:true});
+/* 학생 기록: 게임 마당의 「학생 고르기」로 고른 학생 이름으로 쌓여요 (이 기기·이 브라우저에만 저장) */
+const RK='duri-words-v1';
+function who(){try{return JSON.parse(localStorage.getItem('madang.cur')||'""')||''}catch(e){return ''}}
+function record(w,ok,st){try{const D=JSON.parse(localStorage.getItem(RK)||'{}');D.p=D.p||{};const n=who()||'(이름 없음)',p=D.p[n]=D.p[n]||{plays:0,stars:0,best:0,right:{},miss:{},at:0};
+ if(ok){p.right[w[0]]=(p.right[w[0]]||0)+1;p.stars+=st}else p.miss[w[0]]=(p.miss[w[0]]||0)+1;p.at=Date.now();localStorage.setItem(RK,JSON.stringify(D))}catch(e){}}
+function recordEnd(){try{const D=JSON.parse(localStorage.getItem(RK)||'{}');D.p=D.p||{};const n=who()||'(이름 없음)',p=D.p[n];if(!p)return;p.plays++;p.best=Math.max(p.best||0,S.best||0);localStorage.setItem(RK,JSON.stringify(D))}catch(e){}}
+window.__draw={get S(){return S}};
+})();
+</script>
+</body>
+</html>
