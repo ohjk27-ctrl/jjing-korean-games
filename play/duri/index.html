@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>두리의 숨은 낱말 맞히기</title>
-<meta name="claude:search" content="색깔 블록 뒤에 숨은 그림이 블록이 하나씩 벗겨지면서 드러나는 동안, 네 개의 낱말 중에서 알맞은 한국어 낱말을 고르는 초급 한국어 낱말 맞히기 게임입니다. 블록이 많이 남았을 때 맞힐수록 별을 더 받고, 정답 낱말과 고른 도움말 언어(중국어·영어·베트남어·러시아어 중 하나) 뜻을 보여 주고 소리로 읽어 주며, 틀린 낱말만 다시 풀 수 있습니다. 보기마다 듣기 단추가 있고, 블록 속도를 천천히·보통·빠르게 고르며, 연속 정답을 칭찬하고, 숫자 키 1~4로도 고를 수 있습니다. 3단계로 묶은 18가지 주제(인사·기분, 학교, 숫자·색깔, 시간·요일, 가족·집, 몸·건강, 음식, 과일·채소, 옷, 우리 동네, 탈것, 생활 물건, 동물, 곤충·바다 생물, 날씨·자연, 운동·놀이, 직업, 명절·행사)(주제마다 낱말 20개 이상)에서 도움말 없이 한국어만 보고 풀 수도 있으며, 주제를 먼저 고르고 문제 수를 정하며, 낱말 446개가 매번 다른 순서로 나옵니다, 하늘과 잔디, 흙으로 된 배경에, 모든 그림은 Microsoft Fluent Emoji로 그려진 땅속에서 고개를 내민 두더지 친구 두리가 말을 거는 퀴즈 게임 화면으로, 나무 틀 안의 흙 블록과 네 가지 색·모양의 보기 단추, 별 점수판, 정답일 때 터지는 색종이 효과가 있습니다.">
+<meta name="claude:search" content="색깔 블록 뒤에 숨은 그림이 블록이 하나씩 벗겨지면서 드러나는 동안, 네 개의 낱말 중에서 알맞은 한국어 낱말을 고르는 초급 한국어 낱말 맞히기 게임입니다. 블록이 많이 남았을 때 맞힐수록 별을 더 받고, 정답 낱말과 고른 도움말 언어(중국어·영어·베트남어·러시아어 중 하나) 뜻을 보여 주고 소리로 읽어 주며, 틀린 낱말만 다시 풀 수 있습니다. 숨은 그림 활동지와 5개 언어 그림 낱말 사전 PDF를 내려받을 수 있습니다. 보기마다 듣기 단추가 있고, 블록 속도를 천천히·보통·빠르게 고르며, 연속 정답을 칭찬하고, 숫자 키 1~4로도 고를 수 있습니다. 3단계로 묶은 18가지 주제(인사·기분, 학교, 숫자·색깔, 시간·요일, 가족·집, 몸·건강, 음식, 과일·채소, 옷, 우리 동네, 탈것, 생활 물건, 동물, 곤충·바다 생물, 날씨·자연, 운동·놀이, 직업, 명절·행사)(주제마다 낱말 20개 이상)에서 도움말 없이 한국어만 보고 풀 수도 있으며, 주제를 먼저 고르고 문제 수를 정하며, 낱말 446개가 매번 다른 순서로 나옵니다, 하늘과 잔디, 흙으로 된 배경에, 모든 그림은 Microsoft Fluent Emoji로 그려진 땅속에서 고개를 내민 두더지 친구 두리가 말을 거는 퀴즈 게임 화면으로, 나무 틀 안의 흙 블록과 네 가지 색·모양의 보기 단추, 별 점수판, 정답일 때 터지는 색종이 효과가 있습니다.">
 <link href="../../fonts/fonts.css" rel="stylesheet">
 <style>
 /* 디자인: 하늘색 놀이터 + 굵은 먹색 외곽선의 만화풍 UI(모바일 퍼즐 게임 느낌) · 사탕 블록 · 퀴즈 게임처럼 네 가지 색·모양 보기 단추 */
@@ -75,6 +75,7 @@ main{max-width:1200px;margin:0 auto;padding:10px 16px 40px}
 .topics button[aria-pressed=true]{background:linear-gradient(#fff3b8,#ffd95a)}
 .topics button[aria-pressed=true]::after{content:"✓";position:absolute;top:-10px;right:-8px;width:30px;height:30px;border:3px solid var(--line);border-radius:50%;background:var(--green);color:#fff;font-family:Jua;font-size:18px;display:grid;place-items:center;line-height:1}
 .go-wrap{display:flex;justify-content:center;padding-top:4px}
+.pdfp{display:grid;gap:10px;justify-items:start}.pdfp a{text-decoration:none}
 #start{min-height:70px;font-size:28px;padding:10px 48px;border-radius:24px;animation:pulse 1.6s ease-in-out infinite}
 @keyframes pulse{50%{transform:scale(1.05)}}
 #start:disabled{background:#e6e2f2;color:var(--soft);text-shadow:none;animation:none;cursor:not-allowed}
@@ -86,6 +87,7 @@ main{max-width:1200px;margin:0 auto;padding:10px 16px 40px}
  <div class="panel"><h2><span class="no">2</span>몇 문제 풀어요?</h2><div class="seg" id="sQ"></div><p class="hint" id="qHint"></p><h2 style="margin-top:16px"><span class="no">3</span>흙 블록 속도</h2><div class="seg" id="sV"></div><p class="hint">처음에는 「천천히」를 권해요. 익숙해지면 빠르게 바꿔 보세요.</p></div>
  <div class="panel"><h2>🌏 우리 말 도움말</h2><div class="seg" id="sL"></div><p class="hint" id="lHint"></p></div>
  <div class="go-wrap"><button class="btn go" id="start">▶ 놀이 시작!</button></div>
+ <div class="panel pdfp"><h2>🖨️ 인쇄 자료</h2><p class="hint" style="margin-top:0">숨은 그림 맞히기 활동지(1단계 6주제), 내 말 낱말 카드, 낱말 점검표, 그림 낱말 사전(낱말 446개, 5개 언어), 정답지가 들어 있어요. A4 27쪽이에요.</p><a class="btn" id="pdf" href="../../sheets/duri-sheets.pdf" data-name="두리의 숨은 낱말 맞히기_활동지·정답지.pdf" target="_blank" rel="noopener">📄 활동지·정답지 PDF 받기</a></div>
 </section>
 <style>
 #play{display:grid;grid-template-columns:minmax(0,1fr) 360px;gap:18px;align-items:start}
@@ -184,6 +186,10 @@ main{max-width:1200px;margin:0 auto;padding:10px 16px 40px}
 <p class="credit">낱말 그림: <a href="LICENSE-fluent-emoji.txt" target="_blank" rel="noopener">Microsoft Fluent Emoji (MIT 라이선스)</a> · 글·낱말·두리 캐릭터: CC BY-NC 4.0</p>
 </main>
 <div class="toast" id="toast" hidden></div>
+<script>
+/* 게임 마당 안에서 열렸을 때: PDF 단추를 누르면 바깥 사이트가 내려받기를 맡아요 */
+document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href$=".pdf"]');if(!a||window.parent===window)return;e.preventDefault();try{window.parent.postMessage({type:'kb-pdf',url:new URL(a.getAttribute('href'),location.href).href,name:a.getAttribute('data-name')||a.getAttribute('href').split('/').pop()},'*')}catch(err){}},true);
+</script>
 <script src="emoji.js"></script>
 <script>
 (()=>{
