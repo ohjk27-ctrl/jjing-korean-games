@@ -316,7 +316,7 @@ const szl=v=>v==null?'':v<1?Math.round(v*1024)+'KB':v.toFixed(1)+'MB';
 const SZX={"sheets/fishing-sheets.pdf":1.0,"sheets/miri-sheets.pdf":0.97,"sheets/duri-sheets.pdf":3.1,"sheets/gyuli-sheets.pdf":0.58,"sheets/nuri-sheets.pdf":1.1,"sheets/defense-sheets.pdf":1.7,"sheets/dali-sheets.pdf":0.41,"sheets/kongi-sheets.pdf":0.43,"sheets/ttori-sheets.pdf":1.5,"sheets/songi-sheets.pdf":0.55};
 const pbx=s=>`<button type="button" class="pdfb" data-pdf="${s[0]}" data-name="${s[2]}"><i>PDF</i>활동지·정답지${SZX[s[0]]!=null?`<small>${szl(SZX[s[0]])}</small>`:''}</button>`;
 const G=[
- {id:'box',play:'play/box/index.html',no:1,name:'한국어 보드게임 세트',short:'보드게임 세트',c:'#bfe6d3',t:'#3a3550',d:'#8fcfb1',h:'100%',area:'class',kind:'인쇄해서 하는 보드게임',
+ {id:'box',play:'play/box/index.html?v=20261222',no:1,name:'한국어 보드게임 세트',short:'보드게임 세트',c:'#bfe6d3',t:'#3a3550',d:'#8fcfb1',h:'100%',area:'class',kind:'인쇄해서 하는 보드게임',
   badge:'처음이라면 여기부터',tag:'교실 보드게임 · 16종',
   desc:'학교, 친구, 집, 마트, 몸과 마음, 시간, 직업, 축제… 아이들이 매일 만나는 장면을 한 바퀴씩 돌며 한국어로 말하는 보드게임 16종이에요. 게임판·규칙서·카드를 PDF로 내려받아 바로 인쇄해 써요.',
   chips:['학교생활','친구·안전','집·동네','마트','몸과 마음','세계 여러 나라'],

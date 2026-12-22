@@ -2,7 +2,7 @@
    화면(html)은 인터넷이 되면 항상 새 것을 먼저 받고, 끊기면 보관본을 써요.
    그림·글꼴·소리 같은 파일은 보관본을 바로 쓰고 뒤에서 새 것으로 바꿔 둬요.
    인쇄용 PDF는 크기가 커서 보관하지 않아요. */
-const CACHE='jjing-games-v11';
+const CACHE='jjing-games-v12';
 const CORE=['./','index.html','fonts/fonts.css','fonts/Jua-Regular.woff2','fonts/GowunDodum-Regular.woff2',
 'img/box.webp','img/fishing.webp','img/kongi.webp','img/gyuli.webp','img/dali.webp','img/nuri.webp','img/defense.webp','img/ttori.webp','img/songi.webp','img/miri.webp','img/duri.webp',
 'img/box-icon.svg','img/fishing-icon.svg','img/kongi-icon.svg','img/gyuli-icon.svg','img/dali-icon.svg','img/nuri-icon.svg','img/defense-icon.svg','img/ttori-icon.svg','img/songi-icon.svg','img/miri-icon.svg','img/duri-icon.svg','img/ksl-icon.svg'];
@@ -16,7 +16,7 @@ self.addEventListener('fetch',e=>{
   const isPage=r.mode==='navigate'||r.destination==='document'||r.destination==='iframe'||/\.html?$|\/$/.test(u.pathname);
   if(isPage){
     e.respondWith((async()=>{const c=await caches.open(CACHE);
-      try{const res=await Promise.race([fetch(r),timeout(4000)]);if(res&&res.ok)c.put(r,res.clone());return res}
+      try{const res=await Promise.race([fetch(r,{cache:'no-cache'}),timeout(4000)]);if(res&&res.ok)c.put(r,res.clone());return res}
       catch(x){const hit=await c.match(r,{ignoreSearch:true});if(hit)return hit;const f=await fetch(r).catch(()=>null);return f||new Response('<meta charset=utf-8><p style="font:18px sans-serif;padding:24px">인터넷이 끊겨서 이 화면을 열 수 없어요. 이 기기에서 한 번도 열지 않은 화면이에요.</p>',{status:503,headers:{'Content-Type':'text/html;charset=utf-8'}})}})());
     return;
   }
