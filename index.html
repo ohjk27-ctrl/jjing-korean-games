@@ -573,8 +573,8 @@ function printPage(){
   <div class="dlr" style="--k:#ffe49a"><b>한국어 여권 · 수료증<span class="wk2">게임을 마칠 때마다 도장</span></b>${pb('passport','여권·수료증','한국어여권_수료증.pdf')}</div>
   <div class="dlr" style="--k:#bfe5ee"><b>수업 기록지<span class="wk2">한 판마다 시간·막힌 장면·협동 횟수 기록</span></b>${pb('pilot-record','기록지','한국어보드게임세트_수업_기록지.pdf')}</div></div>
   <h2 class="sec">태블릿 게임 활동지·정답지</h2><div class="dlgrid">${['fishing','duri','kongi','songi','gyuli','miri','dali','nuri','defense','ttori'].map(id=>{const g=byId(id);return `<div class="dlr" style="--k:${g.c}"><b>${esc(g.name)}<span class="wk2">${esc(SHEET[id][1])}</span></b>${pbx(SHEET[id])}</div>`}).join('')}</div>
-  <h2 class="sec">중급 도전 보드게임</h2><div class="dlgrid"><div class="dlr" style="--k:#f9cfd3"><b>별이의 세계 한 바퀴<span class="wk2">게임판은 A4와 A3 가운데 하나만 뽑아요 · 빈 카드는 우리 도시를 만들 때만</span></b>${byBtns()}</div></div>
   <h2 class="sec">보드게임 세트 게임별 자료 <small>16종</small></h2><div class="dlgrid">${BOX.map(b=>`<div class="dlr" style="--k:${b[3]}"><b>${esc(b[1])}</b>${pb(b[0]+'-kit','규칙서·게임판',b[1]+'_규칙서·게임판.pdf')}${pb(b[0]+'-cards','카드 양면',b[1]+'_카드_양면.pdf')}</div>`).join('')}</div>
+  <h2 class="sec">세계 보드게임 자료</h2><div class="dlgrid"><div class="dlr" style="--k:#f9cfd3"><b>별이의 세계 한 바퀴<span class="wk2">게임판은 A4와 A3 가운데 하나만 뽑아요 · 빈 카드는 우리 도시를 만들 때만</span></b>${byBtns()}</div></div>
   <p class="subl" style="margin-top:22px">카드 그림은 Microsoft Fluent Emoji(MIT 라이선스)를 썼어요. 자료는 CC BY-NC 4.0으로 나눠요. 수업·연수·교내 복사는 자유롭고, 다시 나눌 때는 출처를 밝혀 주세요.</p></div>`;
 }
 let DL;try{DL=(window.claude&&claude.use)?Promise.race([claude.use('downloads'),new Promise(r=>setTimeout(()=>r(null),8000))]):Promise.resolve(null)}catch(e){DL=Promise.resolve(null)}
