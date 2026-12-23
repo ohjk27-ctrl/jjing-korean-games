@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>찡쌤의 한국어 게임</title>
-<meta name="claude:search" content="이주배경학생 한국어학급에서 쓰는 한국어 학습 게임 열한 가지를 한곳에 모은 안내 사이트예요. 인쇄용 보드게임 세트와 태블릿 게임 일곱 가지를 게임별로 살펴보고, 수준과 학습 내용을 비교하고, 바로 시작할 수 있어요. 나무 선반에 꽂힌 보드게임 세트처럼 색깔 상자가 늘어선 교실 자료실 모양이에요.">
+<meta name="claude:search" content="이주배경학생 한국어학급에서 쓰는 한국어 학습 게임 열두 가지를 한곳에 모은 안내 사이트예요. 인쇄용 보드게임 세트와 중급 보드게임 「별이의 세계 한 바퀴」, 태블릿 게임 열 가지를 게임별로 살펴보고, 수준과 학습 내용을 비교하고, 바로 시작할 수 있어요. 나무 선반에 꽂힌 보드게임 세트처럼 색깔 상자가 늘어선 교실 자료실 모양이에요.">
 <meta name="theme-color" content="#ece7fb">
 <meta name="description" content="이주배경학생 한국어학급에서 쓰는 한국어 학습 게임 모음. 인쇄용 보드게임 세트와 태블릿 게임을 수준별로 골라 바로 시작해요. 무료, 설치·가입 없이.">
 <link rel="canonical" href="https://ohjk27-ctrl.github.io/jjing-korean-games/">
@@ -17,13 +17,13 @@
 <meta property="og:image" content="https://ohjk27-ctrl.github.io/jjing-korean-games/img/og.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="나무 선반에 꽂힌 열한 개의 색깔 게임 상자와 찡쌤의 한국어 게임 제목">
+<meta property="og:image:alt" content="나무 선반에 꽂힌 열두 개의 색깔 게임 상자와 찡쌤의 한국어 게임 제목">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="img/box-icon.svg">
 <link href="fonts/fonts.css" rel="stylesheet">
 <style>
 /* VOICE: 선생님을 위한 다정하고 믿음직한 게임 자료실 — 설렘은 색으로, 정돈은 여백과 정렬로
-   IDEA: 교실 뒤 나무 선반에 꽂힌 게임 상자 열한 개. 상자 옆면 색 = 그 게임의 색이 카드·버튼·상세 화면까지 이어져요
+   IDEA: 교실 뒤 나무 선반에 꽂힌 게임 상자 열두 개. 상자 옆면 색 = 그 게임의 색이 카드·버튼·상세 화면까지 이어져요
    PICTURE: 첫 화면의 나무 선반(누르면 그 게임 안내로), 게임마다 실제 첫 화면 그림
    COLOUR and TYPE: 크림 바탕 + 부드러운 먹색 글자, 라벤더 메뉴, 게임별 파스텔 6색, 연한 나무 선반, 파스텔 노랑 형광펜. Jua 제목 + Gowun Dodum 본문
    LAYOUT: 찡쌤의 한국어교실처럼 왼쪽 메뉴 + 오른쪽 본문(처음 화면 / 게임 안내 / 게임 하기 화면 / 사용 가이드 / 만든 이야기). 게임은 이 사이트 안에서 열려요 */
@@ -315,6 +315,8 @@ const SHEET={duri:['sheets/duri-sheets.pdf','숨은 그림 맞히기 6쪽·내 �
 const szl=v=>v==null?'':v<1?Math.round(v*1024)+'KB':v.toFixed(1)+'MB';
 const SZX={"sheets/fishing-sheets.pdf":1.0,"sheets/miri-sheets.pdf":0.97,"sheets/duri-sheets.pdf":3.1,"sheets/gyuli-sheets.pdf":0.58,"sheets/nuri-sheets.pdf":1.1,"sheets/defense-sheets.pdf":1.7,"sheets/dali-sheets.pdf":0.41,"sheets/kongi-sheets.pdf":0.43,"sheets/ttori-sheets.pdf":1.5,"sheets/songi-sheets.pdf":0.55};
 const pbx=s=>`<button type="button" class="pdfb" data-pdf="${s[0]}" data-name="${s[2]}"><i>PDF</i>활동지·정답지${SZX[s[0]]!=null?`<small>${szl(SZX[s[0]])}</small>`:''}</button>`;
+const BYP=[["kit", "규칙서·게임판(A4)", "별이의 세계 한 바퀴_규칙서·게임판 A4.pdf", 1.33], ["board-a3", "게임판(A3)", "별이의 세계 한 바퀴_게임판 A3.pdf", 0.69], ["cards", "카드 양면", "별이의 세계 한 바퀴_카드 양면.pdf", 1.79], ["parts", "놀이 돈·말·깃발", "별이의 세계 한 바퀴_놀이 돈·말·깃발.pdf", 0.34], ["sheets", "활동지·정답지", "별이의 세계 한 바퀴_활동지·정답지.pdf", 0.24], ["blank", "빈 카드", "별이의 세계 한 바퀴_빈 카드.pdf", 0.15]];
+const byBtns=()=>BYP.map(p=>`<button type="button" class="pdfb" data-pdf="play/byeori/pdf/byeori-${p[0]}.pdf" data-name="${p[2]}"><i>PDF</i>${p[1]}<small>${szl(p[3])}</small></button>`).join('');
 const G=[
  {id:'box',play:'play/box/index.html?v=20261222',no:1,name:'한국어 보드게임 세트',short:'보드게임 세트',c:'#bfe6d3',t:'#3a3550',d:'#8fcfb1',h:'100%',area:'class',kind:'인쇄해서 하는 보드게임',
   badge:'처음이라면 여기부터',tag:'교실 보드게임 · 16종',
@@ -425,7 +427,17 @@ const G=[
   learn:[['1 조사','그림을 눌러 단서를 찾아요'],['2 추리','증언을 듣고 증거를 이어요'],['3 해결','추리 보고서로 사건을 풀어요']],
   steps:['탐정 이름을 정하고 수준을 골라요.','오늘의 사건 파일을 열어요.','증언을 읽고 들으며 단서를 모아요.','추리 보고서를 완성해 사건을 해결해요.'],
   tips:['듣기가 약한 학생은 초급(글자 먼저)부터, 듣기를 기르려면 중급을 권해요.','모둠 대결을 켜면 반 전체 활동으로 쓸 수 있어요.','다음 추천 사건이 화면에 나와서 차례대로 이어 가기 좋아요.'],
-  words:'탐정 추리 사건 증언 단서 듣기 읽기 거짓말 부엉이 보고서 모둠 대결 학교'}
+  words:'탐정 추리 사건 증언 단서 듣기 읽기 거짓말 부엉이 보고서 모둠 대결 학교'},
+ {id:'byeori',play:'play/byeori/index.html',no:12,name:'별이의 세계 한 바퀴',short:'별이 세계',c:'#f9cfd3',t:'#3a3550',d:'#e8a0a9',h:'90%',area:'class',kind:'인쇄해서 하는 중급 보드게임',
+  badge:'중급 도전 보드게임',tag:'중급 도전 · 세계 도시 34곳',
+  desc:'노란 비행기를 탄 아기 여우 별이와 함께 한국에서 출발해 세계 도시 34곳을 돌아요. 빈 도시에 안내소를 열고, 친구 안내소에 가면 묻고 대답해요. 한국어로 한 문장 말하면 5만 원, 두 문장 말하면 10만 원을 받는 중급 말하기 보드게임이에요.',
+  chips:['까닭 말하기','계획 말하기','비교하기','경험 말하기','이어 말하기','세계 도시'],
+  meta:'게임판 42칸 · 카드 63장 · 2~4명 · 한 판 40~50분',
+  facts:[['어떤 게임','주사위 2개로 세계를 돌며 도시에 안내소를 열고, 카드의 말을 완성하거나 질문에 대답하는 모둠 보드게임'],['수준','중급: 두 문장을 이어 말하는 연습. 한 문장, 두 문장, 내 이야기로 목표를 달리해요'],['인원·시간','2~4명(3명 추천) · 한 판 40~50분, 짧은 판 약 25분'],['도움 글씨','도시 카드에 중국어·영어 뜻'],['카드','도시 카드 34장(29개 나라) · 별 카드 29장 · 우리 도시를 만드는 빈 카드 9장'],['준비물','아래 PDF 자료(무료 인쇄), 주사위 2개, 가위, 풀']],
+  learn:[['까닭 말하기','-아/어서, -(으)니까, 왜냐하면 … -기 때문이에요'],['계획 말하기','-(으)면, -(으)ㄹ 거예요'],['비교하기','○○보다 더, 제일'],['경험 말하기','-아/어 봤어요, -(으)ㄴ 적이 있어요 · 경험이 없으면 "아직 못 해 봤어요. 하지만 …고 싶어요."']],
+  steps:['도시 카드를 2장씩 나눠 갖고, 그 도시에 내 깃발을 놓고 시작해요.','주사위 2개를 굴려 말을 옮겨요.','도시에 오면 먼저 한국어로 말하고 돈을 받아요. 친구 안내소라면 친구의 질문에 대답해요.','빈 도시에는 여는 값을 내고 안내소를 열어요. 친구 안내소에서는 안내비를 내요.','한 사람이 출발을 두 번 지나면 끝나요. 돈과 안내소 값을 더해 가장 많은 사람이 이겨요.'],
+  tips:['「한국어 보드게임 세트」를 해 본 학생이 다음으로 도전하기 좋아요.','첫날에는 바람, 네 가지 색, 기억하기 규칙 없이 시작해도 돼요.','게임판은 A3 한 장이나 A4 두 장 가운데 하나만 뽑아요. 카드는 양면, 긴 쪽 넘김, 실제 크기로 인쇄해요.','안내소 여는 값은 도시에 사는 사람 수로 정했어요. 좋은 도시의 순위가 아니라고 알려 주세요.'],
+  words:'보드게임 인쇄 카드 세계 도시 여행 나라 안내소 별이 여우 비행기 주사위 중급 까닭 계획 비교 경험 두 문장 모둠 PDF'}
 ];
 const AREAS=[['all','전체 '+G.length],['class','교실 보드게임'],['hangul','한글·듣기'],['school','학교생활'],['life','동네·생활'],['culture','한국 문화'],['study','교과 낱말'],['grammar','문장 만들기']];
 const PICK=[
@@ -435,9 +447,10 @@ const PICK=[
  {q:'듣기·읽기를 더 길러야 하는 학생',why:'소리를 듣고 물고기를 낚으며 받침·비슷한 소리를 구별하고, 증언을 먼저 듣는 탐정 놀이로 듣기를 늘려요.',ids:['fishing','ttori','nuri']},
  {q:'친구·선생님과 톡이나 대화가 어려운 학생',why:'반 단톡방 이야기에서 상황에 맞는 답장을 골라요. 반말과 존댓말, 부탁·거절·사과하는 말을 익혀요.',ids:['miri','nuri']},
  {q:'조사·문장 만들기가 헷갈리는 학생',why:'낱말 블록을 밀어 문장을 만들며 받침에 맞는 이/가·은/는·을/를, 「안」, 이어 주는 말(-고·-면·-지만)을 익혀요.',ids:['songi','defense']},
+ {q:'한 문장은 말하지만 길게 말하기 어려운 학생',why:'까닭, 계획, 비교, 경험을 두 문장으로 이어 말해요. 말할수록 놀이 돈을 받아서 자꾸 더 말하고 싶어져요.',ids:['byeori','miri']},
  {q:'교과 수업을 따라가기 힘든 학생',why:'학년·과목별 교과서 낱말을 소리, 뜻, 문장 순서로 익혀요.',ids:['defense']},
  {q:'명절·문화 수업을 하는 주',why:'한국 명절을 배우고 내 나라 문화와 같은 점, 다른 점을 말해요.',ids:['dali','box']},
- {q:'반 친구들과 함께하는 시간',why:'모둠 보드게임, 한 화면 협동, 모둠 대결로 함께 말해요.',ids:['box','nuri','ttori']}
+ {q:'반 친구들과 함께하는 시간',why:'모둠 보드게임, 한 화면 협동, 모둠 대결로 함께 말해요.',ids:['box','byeori','nuri','ttori']}
 ];
 const $=i=>document.getElementById(i);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -445,8 +458,8 @@ const byId=id=>G.find(g=>g.id===id);
 const cv=g=>`--c:${g.c};--t:${g.t};--d:${g.d}`;
 const ic=g=>`img/${g.id}-icon.svg`;
 const ALL3=['초급','중급','고급'];
-const LV={box:['초급','중급'],fishing:ALL3,kongi:ALL3,songi:ALL3,gyuli:ALL3,miri:ALL3,dali:['초급','중급'],nuri:ALL3,defense:ALL3,ttori:ALL3,duri:['초급']};
-const TGT={box:'초등 전 학년',nuri:'초등 3~6학년',gyuli:'초등 전 학년',ttori:'초등 3~6학년',dali:'초등 전 학년',defense:'초등 1~6학년',kongi:'초등 전 학년(한글 첫걸음)',fishing:'초등 전 학년',songi:'초등 2~6학년(한글을 읽는 학생)',miri:'초등 3~6학년',duri:'초등 전 학년(초급 낱말)'};
+const LV={box:['초급','중급'],fishing:ALL3,kongi:ALL3,songi:ALL3,gyuli:ALL3,miri:ALL3,dali:['초급','중급'],nuri:ALL3,defense:ALL3,ttori:ALL3,duri:['초급'],byeori:['중급']};
+const TGT={box:'초등 전 학년',nuri:'초등 3~6학년',gyuli:'초등 전 학년',ttori:'초등 3~6학년',dali:'초등 전 학년',defense:'초등 1~6학년',kongi:'초등 전 학년(한글 첫걸음)',fishing:'초등 전 학년',songi:'초등 2~6학년(한글을 읽는 학생)',miri:'초등 3~6학년',duri:'초등 전 학년(초급 낱말)',byeori:'초등 3~6학년(한국어 중급)'};
 let area='all',query='',lvf='all';let VIEW='full';try{VIEW=localStorage.getItem('madang.view')==='compact'?'compact':'full'}catch(e){}
 function nav(r){
   let h=`<a class="item${r==='home'?' on':''}" href="#home"><span>🏠</span><span>처음 화면</span></a><a class="item${r==='passport'?' on':''}" href="#passport"><span>🛂</span><span>한국어 여권</span></a><div class="grp">한국어 게임 <span class="gn">${G.length}</span></div>`;
@@ -467,16 +480,16 @@ function list(){
 function gridHTML(){const l=list();return l.length?`<div class="grid${VIEW==='compact'?' compact':''}">${l.map(card).join('')}</div>`:`<div class="empty">찾는 게임이 아직 없어요. 다른 말로 찾아보세요.</div>`}
 function home(){
   return `<div class="page"><p class="kicker">한국어학급 · 이주배경학생 · 초등 한국어 첫걸음부터 교과 낱말까지</p>
-  <h1 class="h1">놀다 보면 <em>말이 트이는</em> 한국어 게임 열한 가지</h1>
-  <p class="lead">교실에서 모둠으로 하는 보드게임 세트부터, 태블릿으로 혼자서도 이어 하는 게임 열 가지까지 한곳에 모았어요. 소리를 듣고 낱말 물고기를 낚고, 흙 블록 뒤에 숨은 그림을 맞히며 생활 낱말을 넓히고, 자음·모음 블록으로 글자를 쌓고, 낱말 블록을 밀어 문장을 만들어요. 동네 심부름을 다녀오고, 반 단톡방에서 알맞은 답장을 고르고, 사계절 명절을 여행하고, 학교 방탈출과 사건 추리로 말을 풀어요. 교과서 낱말은 디펜스 게임으로 지켜요. 게임마다 초급부터 고급까지 수준을 고르고, 학생의 말로 된 도움말을 켤 수 있어요.</p>
+  <h1 class="h1">놀다 보면 <em>말이 트이는</em> 한국어 게임 열두 가지</h1>
+  <p class="lead">교실에서 모둠으로 하는 보드게임 세트부터, 태블릿으로 혼자서도 이어 하는 게임 열 가지까지 한곳에 모았어요. 소리를 듣고 낱말 물고기를 낚고, 흙 블록 뒤에 숨은 그림을 맞히며 생활 낱말을 넓히고, 자음·모음 블록으로 글자를 쌓고, 낱말 블록을 밀어 문장을 만들어요. 동네 심부름을 다녀오고, 반 단톡방에서 알맞은 답장을 고르고, 사계절 명절을 여행하고, 학교 방탈출과 사건 추리로 말을 풀어요. 교과서 낱말은 디펜스 게임으로 지켜요. 말이 늘면 별이와 세계 도시를 돌며 두 문장으로 이어 말하는 중급 보드게임에 도전해요. 태블릿 게임은 수준을 고르고, 학생의 말로 된 도움말을 켤 수 있어요.</p>
   <div class="shelf" style="--n:${G.length}" aria-label="게임 상자 선반, 누르면 그 게임 안내로 가요"><div class="row">${G.map(g=>`<a class="spine" href="#game-${g.id}" style="${cv(g)};--h:${g.h}"><span class="no">${g.no}</span><img src="${ic(g)}" alt="" width="46" height="46"><span class="vt">${esc(g.short)}</span><span class="sr">${esc(g.name)}</span></a>`).join('')}</div><div class="board"></div></div>
   <p class="note"><span class="mobi">옆으로 밀면 상자가 더 있어요. </span>상자를 누르면 그 게임 안내로 가요.</p>
-  <nav class="quick" aria-label="바로가기"><a class="qb" href="#passport"><b>🛂 한국어 여권</b><span>모든 게임 도장 모으기</span></a><a class="qb" href="#guide"><b>🧭 사용 가이드</b><span>우리 반 학생에게 맞는 게임 고르기</span></a><a class="qb" href="#print"><b>🖨️ 인쇄 자료</b><span>게임판·카드·활동지 PDF 44개</span></a><a class="qb" href="#records"><b>📒 학생 기록</b><span>게임별로 학생 기록 한눈에 보기</span></a><a class="qb" href="#story"><b>✏️ 만든 이야기</b><span>이 게임들을 만든 까닭</span></a></nav>
+  <nav class="quick" aria-label="바로가기"><a class="qb" href="#passport"><b>🛂 한국어 여권</b><span>모든 게임 도장 모으기</span></a><a class="qb" href="#guide"><b>🧭 사용 가이드</b><span>우리 반 학생에게 맞는 게임 고르기</span></a><a class="qb" href="#print"><b>🖨️ 인쇄 자료</b><span>게임판·카드·활동지 PDF 51개</span></a><a class="qb" href="#records"><b>📒 학생 기록</b><span>게임별로 학생 기록 한눈에 보기</span></a><a class="qb" href="#story"><b>✏️ 만든 이야기</b><span>이 게임들을 만든 까닭</span></a></nav>
   <h2 class="sec" id="all">게임 고르기 <small>${G.length}가지</small></h2><p class="subl">학생 상황에 맞게 골라 쓰세요.</p>
   <div class="fbar"><div class="filters" role="group" aria-label="배우는 내용으로 걸러 보기">${AREAS.map(a=>`<button type="button" data-a="${a[0]}" aria-pressed="${area===a[0]}">${esc(a[1])}</button>`).join('')}</div><div class="filters lvfs" role="group" aria-label="수준으로 걸러 보기"><span class="flab">수준</span>${[['all','모든 수준'],...ALL3.map(l=>[l,l])].map(a=>`<button type="button" data-l="${a[0]}" aria-pressed="${lvf===a[0]}">${a[1]}</button>`).join('')}</div>
   <div class="vtog" role="group" aria-label="보기 방식"><button type="button" data-vw="full" aria-pressed="${VIEW==='full'}">▤ 설명까지 보기</button><button type="button" data-vw="compact" aria-pressed="${VIEW==='compact'}">▦ 제목만 보기</button></div></div>
   <p class="found" id="found" aria-live="polite"></p><div id="grid">${gridHTML()}</div>
-  <section class="faqs" id="faq"><h2 class="sec">자주 묻는 질문</h2><p class="subl">찡쌤의 한국어 게임 11가지를 쓰는 선생님들이 가장 먼저 묻는 다섯 가지예요.</p><div class="faq"><details><summary>한국어를 거의 못 하는 학생이나 중국어권이 아닌 학생도 할 수 있나요?</summary><p>네. 그림을 가리키거나 따라 말해도 성공으로 해 주세요. 보드게임 세트는 ★ 카드만 고르고 한국어를 잘하는 짝과 한 팀이 되면 부담 없이 시작해요. 태블릿 게임은 중국어·영어·베트남어·러시아어 등 학생의 말로 된 도움말을 켤 수 있어요.</p></details><details><summary>학생 수와 시간은 어떻게 맞춰요?</summary><p>보드게임 한 판은 2~4명이 20~35분쯤이에요. 학생이 한 명이면 선생님이 상대가 되고, 많으면 게임판을 화면에 띄워 모둠 팀전으로 해요. 시간이 짧으면 ★ 카드만 쓰거나 4칸 대신 3칸만 모으게 하세요. 태블릿 게임은 혼자서도 한 차시 안에 놀 수 있어요.</p></details><details><summary>우리 반 학생에게 어떤 게임부터 시키면 좋을까요?</summary><p>글자를 배우는 단계면 토리 낚시왕과 콩이 블록 쌓기, 막 읽기 시작했으면 송이 문장 숲·귤이 심부름·누리 방탈출, 친구와 생활 말이 필요하면 미리 단톡방과 보드게임 세트, 그림으로 생활 낱말을 넓히려면 두리 숨은 낱말, 한국 문화는 달이 사계절 여행, 교과 수업을 따라가려면 낱말 디펜스와 똘이 탐정단이 맞아요. 게임마다 초급·중급·고급이 있어 수준에 맞게 골라요.</p></details><details><summary>학생이 한 활동은 어떻게 기록하고 평가해요?</summary><p>시험보다는 관찰 기록에 좋아요. 보드게임은 「수업 기록지」에 한 판마다 막힌 장면을 적고, 태블릿 게임은 위쪽 「학생 고르기」에서 이름을 고르면 기록이 학생별로 쌓여 「학생 기록」에서 보고 엑셀 파일로 저장할 수 있어요. 기록은 그 기기의 브라우저에만 저장되니 같은 기기를 쓰게 해 주세요.</p></details><details><summary>자료를 고쳐 쓰거나 다른 선생님과 나눠도 되나요?</summary><p>네. 무료이고 CC BY-NC 4.0으로 나눠요. 수업·연수·교내 복사와 고쳐 쓰기 모두 괜찮아요. 출처를 밝혀 주시고 판매는 하지 말아 주세요. 사이트 주소를 알려 주시면 언제든 최신 판을 받을 수 있고, 한 번 열어 본 게임은 인터넷이 끊겨도 열려요.</p></details></div></section>
+  <section class="faqs" id="faq"><h2 class="sec">자주 묻는 질문</h2><p class="subl">찡쌤의 한국어 게임 12가지를 쓰는 선생님들이 가장 먼저 묻는 다섯 가지예요.</p><div class="faq"><details><summary>한국어를 거의 못 하는 학생이나 중국어권이 아닌 학생도 할 수 있나요?</summary><p>네. 그림을 가리키거나 따라 말해도 성공으로 해 주세요. 보드게임 세트는 ★ 카드만 고르고 한국어를 잘하는 짝과 한 팀이 되면 부담 없이 시작해요. 태블릿 게임은 중국어·영어·베트남어·러시아어 등 학생의 말로 된 도움말을 켤 수 있어요.</p></details><details><summary>학생 수와 시간은 어떻게 맞춰요?</summary><p>보드게임 세트 한 판은 2~4명이 20~35분쯤, 별이의 세계 한 바퀴는 40~50분쯤이에요. 학생이 한 명이면 선생님이 상대가 되고, 많으면 게임판을 화면에 띄워 모둠 팀전으로 해요. 시간이 짧으면 ★ 카드만 쓰거나 4칸 대신 3칸만 모으게 하세요. 태블릿 게임은 혼자서도 한 차시 안에 놀 수 있어요.</p></details><details><summary>우리 반 학생에게 어떤 게임부터 시키면 좋을까요?</summary><p>글자를 배우는 단계면 토리 낚시왕과 콩이 블록 쌓기, 막 읽기 시작했으면 송이 문장 숲·귤이 심부름·누리 방탈출, 친구와 생활 말이 필요하면 미리 단톡방과 보드게임 세트, 그림으로 생활 낱말을 넓히려면 두리 숨은 낱말, 한국 문화는 달이 사계절 여행, 교과 수업을 따라가려면 낱말 디펜스와 똘이 탐정단, 두 문장으로 길게 말하는 연습에는 별이 세계 한 바퀴가 맞아요. 수준 단추로 초급·중급·고급에 맞는 게임을 골라 볼 수 있어요.</p></details><details><summary>학생이 한 활동은 어떻게 기록하고 평가해요?</summary><p>시험보다는 관찰 기록에 좋아요. 보드게임은 「수업 기록지」에 한 판마다 막힌 장면을 적고, 태블릿 게임은 위쪽 「학생 고르기」에서 이름을 고르면 기록이 학생별로 쌓여 「학생 기록」에서 보고 엑셀 파일로 저장할 수 있어요. 기록은 그 기기의 브라우저에만 저장되니 같은 기기를 쓰게 해 주세요.</p></details><details><summary>자료를 고쳐 쓰거나 다른 선생님과 나눠도 되나요?</summary><p>네. 무료이고 CC BY-NC 4.0으로 나눠요. 수업·연수·교내 복사와 고쳐 쓰기 모두 괜찮아요. 출처를 밝혀 주시고 판매는 하지 말아 주세요. 사이트 주소를 알려 주시면 언제든 최신 판을 받을 수 있고, 한 번 열어 본 게임은 인터넷이 끊겨도 열려요.</p></details></div></section>
   <section class="pilots" id="pilot"><h2 class="sec">함께 다듬어 주세요</h2><p class="subl">교실에서 놀아 본 이야기가 다음 판을 더 좋게 만들어요.</p>
   <div class="pcard"><b>의견 보내기</b><p>잘못된 낱말, 학생들이 어려워한 장면, 새 게임 주제까지 무엇이든 알려 주세요. 메일 양식이 미리 채워져 열려요.</p><div class="ctas"><a class="btn solid" href="mailto:ohjk27@gmail.com?subject=%5B%EC%B0%A1%EC%8C%A4%EC%9D%98%20%ED%95%9C%EA%B5%AD%EC%96%B4%20%EA%B2%8C%EC%9E%84%5D%20%EC%9D%98%EA%B2%AC&body=%EA%B2%8C%EC%9E%84%20%EC%9D%B4%EB%A6%84%3A%0A%ED%95%99%EB%85%84%EA%B3%BC%20%ED%95%99%EC%83%9D%20%EC%88%98%3A%0A%ED%95%9C%20%ED%8C%90%EC%97%90%20%EA%B1%B8%EB%A6%B0%20%EC%8B%9C%EA%B0%84%3A%0A%ED%95%99%EC%83%9D%EB%93%A4%EC%9D%B4%20%EB%A7%89%ED%9E%8C%20%EC%9E%A5%EB%A9%B4%3A%0A%EC%A2%8B%EC%95%98%EB%8D%98%20%EC%A0%90%3A%0A%EA%B3%A0%EC%B9%98%EB%A9%B4%20%EC%A2%8B%EC%9D%84%20%EC%A0%90%3A%0A">✉️ 의견 메일 보내기</a></div><p class="small">보내 주신 의견은 다음 판을 고칠 때 반영해요.</p></div></section></div>`;
 }
@@ -488,28 +501,29 @@ function gamePage(g){
   <table class="facts"><tbody>${g.facts.map(f=>`<tr><th scope="row">${esc(f[0])}</th><td>${esc(f[1])}</td></tr>`).join('')}</tbody></table>
   <div class="two"><div class="box"><h2>무엇을 배워요?</h2><ul class="learn">${g.learn.map(l=>`<li><b>${esc(l[0])}</b>${esc(l[1])}</li>`).join('')}</ul></div>
   <div class="box"><h2>이렇게 놀아요</h2><ol class="steps">${g.steps.map(s=>`<li>${esc(s)}</li>`).join('')}</ol></div></div>
+  ${g.id==='byeori'?`<div class="box" style="margin-top:22px"><h2>인쇄 자료 PDF</h2><p style="margin:0 0 12px;color:var(--soft)">규칙서·게임판(A4)이나 게임판(A3), 카드 양면, 놀이 돈·말·깃발을 뽑으면 바로 시작해요. 활동지에는 계산서·문장 만들기·정답지가 있고, 빈 카드는 우리 도시를 만들 때 써요.</p><div style="display:flex;flex-wrap:wrap;gap:10px">${byBtns()}</div></div>`:''}
   ${SHEET[g.id]?`<div class="box" style="margin-top:22px"><h2>함께 쓰는 자료</h2><p style="margin:0 0 12px;color:var(--soft)">${esc(SHEET[g.id][1])}</p>${pbx(SHEET[g.id])}</div>`:''}
   <div class="tip"><b>선생님께</b><ul>${g.tips.map(t=>`<li>${esc(t)}</li>`).join('')}</ul></div>
   <div class="pn"><a class="btn" href="#game-${p.id}">← ${esc(p.short)}</a><a class="btn" href="#game-${n.id}">${esc(n.short)} →</a></div></div>`;
 }
 function guide(){
-  const rows=[['대상',g=>TGT[g.id]],['하는 방법',g=>g.kind],['수준',g=>g.id==='box'?'카드 ★~★★★':g.id==='duri'?'3단계 18주제 · 블록 속도 3가지':g.id==='kongi'?'초급·중급·고급 9단계':g.id==='fishing'?'연못·강·바다 9단계':(LV[g.id]||ALL3).join('·')],['도움 언어',g=>({box:'중국어·영어(카드)',nuri:'영·중·베·러·몽',gyuli:'중·영·베·러',ttori:'중·영·베·러',dali:'중·영·베·러',defense:'8개 언어',kongi:'낱말 뜻 9개 언어',fishing:'중·영·베·러',songi:'중·영·베·러',miri:'중·영·베·러',duri:'중·영·베·러 중 하나'})[g.id]],['함께 하기',g=>({box:'모둠 2~4명',nuri:'2~3명 한 화면',gyuli:'혼자',ttori:'모둠 대결',dali:'혼자·반 전체',defense:'혼자',kongi:'혼자',fishing:'혼자',songi:'혼자',miri:'혼자',duri:'혼자·반 전체 퀴즈'})[g.id]]];
+  const rows=[['대상',g=>TGT[g.id]],['하는 방법',g=>g.kind],['수준',g=>g.id==='box'?'카드 ★~★★★':g.id==='byeori'?'중급 · 한 문장~두 문장':g.id==='duri'?'3단계 18주제 · 블록 속도 3가지':g.id==='kongi'?'초급·중급·고급 9단계':g.id==='fishing'?'연못·강·바다 9단계':(LV[g.id]||ALL3).join('·')],['도움 언어',g=>({box:'중국어·영어(카드)',byeori:'중국어·영어(카드)',nuri:'영·중·베·러·몽',gyuli:'중·영·베·러',ttori:'중·영·베·러',dali:'중·영·베·러',defense:'8개 언어',kongi:'낱말 뜻 9개 언어',fishing:'중·영·베·러',songi:'중·영·베·러',miri:'중·영·베·러',duri:'중·영·베·러 중 하나'})[g.id]],['함께 하기',g=>({box:'모둠 2~4명',byeori:'모둠 2~4명',nuri:'2~3명 한 화면',gyuli:'혼자',ttori:'모둠 대결',dali:'혼자·반 전체',defense:'혼자',kongi:'혼자',fishing:'혼자',songi:'혼자',miri:'혼자',duri:'혼자·반 전체 퀴즈'})[g.id]]];
   return `<div class="page"><h1 class="h1" style="font-size:clamp(34px,4.4vw,50px)">우리 반 학생은 <em>어떤 게임부터?</em></h1><p class="lead">학생의 지금 모습에 맞는 게임을 눌러 안내를 보세요.</p>
   <h2 class="sec" style="margin-top:36px">상황별 추천</h2><div class="pick">${PICK.map(k=>`<div class="pk"><b>${esc(k.q)}</b><p>${esc(k.why)}</p><div class="pchips">${k.ids.map(id=>{const g=byId(id);return `<a class="pchip" style="${cv(g)}" href="#game-${g.id}"><img src="${ic(g)}" alt="">${g.no}. ${esc(g.name)}</a>`}).join('')}</div></div>`).join('')}</div>
   <h2 class="sec" id="guide-table">한눈에 비교</h2><p class="subl">게임 이름을 누르면 자세한 안내로 가요.</p>
   <table class="cmp stack"><thead><tr><th>게임</th>${rows.map(r=>`<th>${r[0]}</th>`).join('')}</tr></thead><tbody>${G.map(g=>`<tr style="${cv(g)}"><td><i></i><a href="#game-${g.id}">${esc(g.name)}</a></td>${rows.map(r=>`<td data-l="${r[0]}">${esc(r[1](g))}</td>`).join('')}</tr>`).join('')}</tbody></table>
   <h2 class="sec">쓰기 전에 알아 두세요</h2><div class="two" style="margin-top:0">
-  <div class="box" style="--c:#c9c0f2"><h2>소리가 잘 나는지 확인해요</h2>${sndBox()}<ul class="learn" style="margin-top:12px"><li>태블릿 게임은 크롬이나 엣지에서 가장 잘 돌아가요.</li><li>보드게임 세트는 카드 PDF를 양면(긴 쪽 넘김), 실제 크기로 인쇄해요.</li></ul></div>
+  <div class="box" style="--c:#c9c0f2"><h2>소리가 잘 나는지 확인해요</h2>${sndBox()}<ul class="learn" style="margin-top:12px"><li>태블릿 게임은 크롬이나 엣지에서 가장 잘 돌아가요.</li><li>보드게임은 카드 PDF를 양면(긴 쪽 넘김), 실제 크기로 인쇄해요.</li></ul></div>
   <div class="box" style="--c:#ffe49a"><h2>학생 기록</h2><ul class="learn"><li>기록은 게임마다 그 기기의 브라우저에 저장돼요. 다른 기기와 이어지지 않아요.</li><li>위쪽 <b>👤 학생 고르기</b>에서 한 번 고르면 모든 게임이 그 학생 기록으로 열려요.</li><li>이름은 실명 대신 번호나 별칭을 써 주세요. 학생이 바뀌면 다시 골라요.</li></ul></div></div></div>`;
 }
 function story(){
   return `<div class="page"><h1 class="h1" style="font-size:clamp(34px,4.4vw,50px)">놀이가 <em>말이 되는</em> 교실</h1>
   <div class="why" style="margin-top:24px"><p>새로 온 아이들은 한국어가 낯설어 입을 닫기 쉬워요. 그런데 게임을 할 때는 다르더라고요. 주사위를 굴리고, 자물쇠를 풀고, 몬스터를 친구로 만들고 싶어서 아이들이 먼저 한국어로 말을 꺼내요.</p>
   <p>그래서 교실에서 모둠으로 하는 <b>한국어 보드게임 세트</b>를 먼저 만들고, 혼자서도 이어 연습할 수 있는 태블릿 게임을 하나씩 더했어요. 한국어를 처음 만나는 날부터 교과 수업을 따라가기까지, 아이들이 걷는 길의 순서대로 놓았어요.</p>
-  <p><b>토리의 한국어 낚시왕</b>에서 소리를 듣고, <b>두리의 숨은 낱말 맞히기</b>에서 흙 블록 뒤에 숨은 그림을 맞히며 생활 낱말을 넓히고, <b>콩이의 한글 블록 쌓기</b>로 글자를 쌓고, <b>송이의 문장 마법 숲</b>에서 문장을 만들어요. <b>귤이의 우리 동네 심부름</b>으로 동네 심부름을, <b>미리의 단톡방 생존기</b>로 반 단톡방 답장을 연습하고, <b>달이의 한국 사계절 여행</b>으로 명절을 여행해요. <b>누리와 학교 방탈출</b>로 학교 곳곳을 익히고, <b>교과서 낱말 디펜스</b>로 교과서 낱말을 지키고, <b>똘이의 한국어 탐정단</b>에서 읽고 추리하는 힘을 길러요.</p>
-  <p>모든 게임은 초급부터 고급까지 수준을 고를 수 있고, 학생의 말로 된 도움말을 켤 수 있어요. 따로 설치하거나 가입하지 않고 바로 열어 쓸 수 있게 가볍게 만들었어요.</p>
+  <p><b>토리의 한국어 낚시왕</b>에서 소리를 듣고, <b>두리의 숨은 낱말 맞히기</b>에서 흙 블록 뒤에 숨은 그림을 맞히며 생활 낱말을 넓히고, <b>콩이의 한글 블록 쌓기</b>로 글자를 쌓고, <b>송이의 문장 마법 숲</b>에서 문장을 만들어요. <b>귤이의 우리 동네 심부름</b>으로 동네 심부름을, <b>미리의 단톡방 생존기</b>로 반 단톡방 답장을 연습하고, <b>달이의 한국 사계절 여행</b>으로 명절을 여행해요. <b>누리와 학교 방탈출</b>로 학교 곳곳을 익히고, <b>교과서 낱말 디펜스</b>로 교과서 낱말을 지키고, <b>똘이의 한국어 탐정단</b>에서 읽고 추리하는 힘을 길러요. 그리고 다시 모둠으로 둘러앉아 <b>별이의 세계 한 바퀴</b>에서 세계 도시에 안내소를 열고, 까닭과 계획, 비교와 경험을 두 문장으로 이어 말해요.</p>
+  <p>태블릿 게임은 학생에게 맞는 수준을 고르고 학생의 말로 된 도움말을 켤 수 있어요. 보드게임 카드에는 중국어·영어 뜻을 넣었어요. 따로 설치하거나 가입하지 않고 바로 열어 쓸 수 있게 가볍게 만들었어요.</p>
   <p>한 게임에 모든 것을 담기보다, 우리 반에 지금 필요한 게임을 골라 쓸 수 있도록 한곳에 모았어요. 쓰시다가 고칠 점이나 필요한 게임이 있으면 메일로 알려 주세요. 현장의 목소리로 계속 고쳐 나갈게요.</p></div>
-  <h2 class="sec" style="margin-top:32px">이 사이트는</h2><div class="why"><p>교실에서 인쇄해 쓰는 보드게임 세트와 태블릿으로 하는 한국어 게임 열 가지를 한곳에 모았어요. 게임은 모두 이 사이트 안에서 설치나 가입 없이 바로 열려요. 학생 기록은 각 게임이 그 기기의 브라우저에 저장해요.</p><p>게임 소개에 쓴 그림은 각 게임의 첫 화면이에요. 보드게임 세트 자료는 CC BY-NC 4.0으로 나눠요. 수업·연수·교내 복사는 자유롭고, 다시 나눌 때는 출처(서울영림초등학교 오증교)를 밝혀 주세요. 콩이의 한글 블록 쌓기, 토리의 한국어 낚시왕, 두리의 숨은 낱말 맞히기의 낱말 그림은 <a href="https://github.com/microsoft/fluentui-emoji" target="_blank" rel="noopener">Microsoft Fluent Emoji</a>(MIT 라이선스)를 썼어요.</p></div>
+  <h2 class="sec" style="margin-top:32px">이 사이트는</h2><div class="why"><p>교실에서 인쇄해 쓰는 보드게임 두 가지(보드게임 세트, 별이의 세계 한 바퀴)와 태블릿으로 하는 한국어 게임 열 가지, 모두 열두 가지를 한곳에 모았어요. 게임은 모두 이 사이트 안에서 설치나 가입 없이 바로 열려요. 학생 기록은 각 게임이 그 기기의 브라우저에 저장해요.</p><p>게임 소개에 쓴 그림은 각 게임의 첫 화면이에요. 보드게임 세트와 별이의 세계 한 바퀴 자료는 CC BY-NC 4.0으로 나눠요. 수업·연수·교내 복사는 자유롭고, 다시 나눌 때는 출처(서울영림초등학교 오증교)를 밝혀 주세요. 콩이의 한글 블록 쌓기, 토리의 한국어 낚시왕, 두리의 숨은 낱말 맞히기의 낱말 그림과 별이의 세계 한 바퀴의 별 카드 그림은 <a href="https://github.com/microsoft/fluentui-emoji" target="_blank" rel="noopener">Microsoft Fluent Emoji</a>(MIT 라이선스)를 썼어요.</p></div>
   <div class="yt" style="background:#dff1ea;margin-bottom:14px"><div><b style="color:#2f7a5a;display:inline-flex;align-items:center;gap:8px"><img src="img/ksl-icon.svg" alt="" width="26" height="26" style="border-radius:7px">찡쌤의 한국어교실</b><p>한글, 학교생활, 교과 낱말, 문화까지 이주배경학생 한국어 학습 프로그램을 모은 짝꿍 사이트예요. 낱말 디펜스는 「교과서 낱말 배움터」와 같은 낱말을 써요.</p></div><a class="btn" href="${KSL}" target="_blank" rel="noopener">찡쌤의 한국어교실 바로가기 ↗</a></div>
   <div class="yt"><div><b>▶ 찡쌤의 한국어교실 유튜브</b><p>다문화 교육으로 모두의 꿈을 잇는 유튜브 채널이에요. 교실 이야기와 게임 활용법을 나눠요.</p></div><a class="btn" href="https://www.youtube.com/@jjingssaem" target="_blank" rel="noopener">유튜브 채널 바로가기 ↗</a></div></div>`;
 }
@@ -552,14 +566,15 @@ const BOX=[['school','한국 학교 한 바퀴','1주','#bfe6d3'],['safe','사�
 const SZ={"pilot-record":0.12,"passport":1.1,"common-rules":0.56,"family-kit":1.3,"study-kit":1.3,"school-kit":1.3,"village-kit":1.3,"time-kit":1.3,"body-kit":1.3,"home-kit":1.3,"food-kit":1.3,"traffic-kit":1.3,"world-kit":1.4,"jobs-kit":1.4,"nature-kit":1.4,"public-kit":1.4,"fest-kit":1.4,"safe-kit":1.4,"mart-kit":2.4,"time-cards":3.9,"public-cards":4.1,"study-cards":4.2,"world-cards":4.2,"village-cards":4.2,"food-cards":4.3,"mart-cards":4.3,"traffic-cards":4.3,"family-cards":4.3,"home-cards":4.3,"jobs-cards":4.3,"safe-cards":4.3,"school-cards":4.4,"nature-cards":4.4,"body-cards":4.4,"fest-cards":4.4};
 const pb=(f,label,name)=>`<button type="button" class="pdfb" data-pdf="play/box/pdf/${f}.pdf" data-name="${esc(name)}"><i>PDF</i>${esc(label)}<small>${szl(SZ[f])}</small></button>`;
 function printPage(){
-  return `<div class="page"><h1 class="h1" style="font-size:clamp(34px,4.4vw,50px)">인쇄해서 바로 쓰는 <em>보드게임 자료</em></h1><p class="lead">보드게임 세트 16종의 규칙서·게임판과 카드, 태블릿 게임 활동지·정답지 PDF를 여기서 내려받아요. 단추를 누르면 저장할지 묻는 창이 떠요.</p>
+  return `<div class="page"><h1 class="h1" style="font-size:clamp(34px,4.4vw,50px)">인쇄해서 바로 쓰는 <em>보드게임 자료</em></h1><p class="lead">보드게임 세트 16종과 별이의 세계 한 바퀴의 규칙서·게임판·카드, 태블릿 게임 활동지·정답지 PDF를 여기서 내려받아요. 단추를 누르면 저장할지 묻는 창이 떠요.</p>
   <div class="tip" style="--c:#ffe49a;margin-top:24px"><b>인쇄할 때</b><ul><li>카드는 <b>양면, 긴 쪽 넘김, 실제 크기(100%)</b>로 인쇄해요. 먼저 한 장만 시험 인쇄해 앞뒤가 맞는지 확인해요.</li><li>게임판은 A3로 크게 인쇄하거나 A4 두 장을 이어 붙여요.</li><li>말과 주사위는 교실에 있는 것을 써요.</li></ul></div>
   <h2 class="sec" style="margin-top:36px">모든 게임에 함께 쓰는 자료</h2><div class="dlgrid">
   <div class="dlr" style="--k:#c9c0f2"><b>함께 더 재미있게 · 공통 규칙<span class="wk2">찬스·협동 놀이·작은 덱</span></b>${pb('common-rules','공통 규칙 1쪽','함께더재미있게_공통규칙.pdf')}</div>
   <div class="dlr" style="--k:#ffe49a"><b>한국어 여권 · 수료증<span class="wk2">게임을 마칠 때마다 도장</span></b>${pb('passport','여권·수료증','한국어여권_수료증.pdf')}</div>
   <div class="dlr" style="--k:#bfe5ee"><b>수업 기록지<span class="wk2">한 판마다 시간·막힌 장면·협동 횟수 기록</span></b>${pb('pilot-record','기록지','한국어보드게임세트_수업_기록지.pdf')}</div></div>
   <h2 class="sec">태블릿 게임 활동지·정답지</h2><div class="dlgrid">${['fishing','duri','kongi','songi','gyuli','miri','dali','nuri','defense','ttori'].map(id=>{const g=byId(id);return `<div class="dlr" style="--k:${g.c}"><b>${esc(g.name)}<span class="wk2">${esc(SHEET[id][1])}</span></b>${pbx(SHEET[id])}</div>`}).join('')}</div>
-  <h2 class="sec">보드게임 게임별 자료 <small>16종</small></h2><div class="dlgrid">${BOX.map(b=>`<div class="dlr" style="--k:${b[3]}"><b>${esc(b[1])}</b>${pb(b[0]+'-kit','규칙서·게임판',b[1]+'_규칙서·게임판.pdf')}${pb(b[0]+'-cards','카드 양면',b[1]+'_카드_양면.pdf')}</div>`).join('')}</div>
+  <h2 class="sec">중급 도전 보드게임</h2><div class="dlgrid"><div class="dlr" style="--k:#f9cfd3"><b>별이의 세계 한 바퀴<span class="wk2">게임판은 A4와 A3 가운데 하나만 뽑아요 · 빈 카드는 우리 도시를 만들 때만</span></b>${byBtns()}</div></div>
+  <h2 class="sec">보드게임 세트 게임별 자료 <small>16종</small></h2><div class="dlgrid">${BOX.map(b=>`<div class="dlr" style="--k:${b[3]}"><b>${esc(b[1])}</b>${pb(b[0]+'-kit','규칙서·게임판',b[1]+'_규칙서·게임판.pdf')}${pb(b[0]+'-cards','카드 양면',b[1]+'_카드_양면.pdf')}</div>`).join('')}</div>
   <p class="subl" style="margin-top:22px">카드 그림은 Microsoft Fluent Emoji(MIT 라이선스)를 썼어요. 자료는 CC BY-NC 4.0으로 나눠요. 수업·연수·교내 복사는 자유롭고, 다시 나눌 때는 출처를 밝혀 주세요.</p></div>`;
 }
 let DL;try{DL=(window.claude&&claude.use)?Promise.race([claude.use('downloads'),new Promise(r=>setTimeout(()=>r(null),8000))]):Promise.resolve(null)}catch(e){DL=Promise.resolve(null)}
@@ -640,7 +655,7 @@ $('view').addEventListener('input',e=>{if(e.target.id!=='rq')return;rq=e.target.
 const ST={get(k,d){try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}},del(k){try{localStorage.removeItem(k)}catch(e){}}};
 const LANGS=[['off','한국어만'],['zh','中文'],['en','English'],['vi','Tiếng Việt'],['ru','Русский'],['mn','Монгол'],['uz','Oʻzbekcha'],['ja','日本語'],['tl','Filipino']];
 const SIZES=[['m','보통',1],['l','크게',1.12],['xl','아주 크게',1.25]],RATES=[['slow','천천히',.75],['norm','보통',1],['fast','조금 빠르게',1.15]];
-const SUP={zh:'모든 게임',en:'모든 게임',vi:'토리·두리·콩이·송이·귤이·미리·달이·누리·낱말 디펜스·똘이',ru:'토리·두리·콩이·송이·귤이·미리·달이·누리·낱말 디펜스·똘이',mn:'누리·낱말 디펜스·콩이',uz:'낱말 디펜스·콩이(낱말 뜻)',ja:'낱말 디펜스·콩이(낱말 뜻)',tl:'낱말 디펜스·콩이(낱말 뜻)',off:'열한 게임 모두(똘이는 중국어·영어로 남아요)'};
+const SUP={zh:'모든 게임',en:'모든 게임',vi:'토리·두리·콩이·송이·귤이·미리·달이·누리·낱말 디펜스·똘이',ru:'토리·두리·콩이·송이·귤이·미리·달이·누리·낱말 디펜스·똘이',mn:'누리·낱말 디펜스·콩이',uz:'낱말 디펜스·콩이(낱말 뜻)',ja:'낱말 디펜스·콩이(낱말 뜻)',tl:'낱말 디펜스·콩이(낱말 뜻)',off:'열두 게임 모두(똘이는 중국어·영어로 남아요)'};
 let SET=Object.assign({lang:'zh',size:'m',rate:'norm'},ST.get('madang.set',{}));
 const CUR=()=>ST.get('madang.cur','');
 const STUS=()=>ST.get('madang.students',[]);
@@ -674,7 +689,7 @@ function applyAll(){
   try{ /* 달이 */ const P=ST.get('ksl-four-seasons-profiles',null);if(P&&P.list){if(N){const x=P.list.find(y=>y.name===N);P.cur=x?x.id:null}const d=P.cur&&P.data&&P.data[P.cur];if(d){if(['zh','en','vi','ru','off'].includes(L))d.help=L;d.slow=slow}ST.set('ksl-four-seasons-profiles',P)}}catch(e){}
 }
 function voiceCheck(w){const b=$('vwarn');if(!b)return;b.hidden=true;
-  if($('frame').dataset.g==='box')return;try{if(sessionStorage.getItem('madang.vw'))return}catch(e){}
+  if(['box','byeori'].includes($('frame').dataset.g))return;try{if(sessionStorage.getItem('madang.vw'))return}catch(e){}
   const ss=w&&w.speechSynthesis;const warn=()=>{if(document.body.classList.contains('playing'))b.hidden=false};
   if(!ss){warn();return}
   const judge=()=>{let v=[];try{v=ss.getVoices()}catch(e){}if(!v.some(x=>/^ko/i.test(x.lang)))warn()};
@@ -721,7 +736,7 @@ function sndTest(box){const st=box&&box.querySelector('[data-st]');const say=m=>
   const rep=()=>{const v=speechSynthesis.getVoices(),ko=v.filter(x=>/^ko/i.test(x.lang));say(ko.length?`한국어 음성을 찾았어요(${ko.length}개). 소리가 안 들리면 볼륨과 음소거를 확인해요.`:(v.length?'한국어 음성을 찾지 못했어요. 아래 방법으로 한국어 음성을 설치해 주세요.':'음성을 찾지 못했어요. 아래 방법을 확인해 주세요.'))};
   if(speechSynthesis.getVoices().length)rep();else{say('음성을 찾는 중이에요…');let done=0;speechSynthesis.onvoiceschanged=()=>{if(!done){done=1;rep()}};setTimeout(()=>{if(!done){done=1;rep()}},1800)}}
 stuChip();
-/* ---------- 한국어 여권 (열한 게임 도장) ---------- */
+/* ---------- 한국어 여권 (열두 게임 도장) ---------- */
 function progFor(n){
   const o={};
   try{const P=LS.get('ksl-detective-profiles')||{},s=((P.list||{})[n]||{}).saved||{};o.ttori=Object.values(s).filter(x=>+x>0).length}catch(e){o.ttori=0}
@@ -750,20 +765,21 @@ const PASS=[
  {id:'dali',title:'달이의 한국 사계절 여행',list:o=>['첫 번째 섬','두 번째 섬','세 번째 섬','네 번째 섬'].map((l,i)=>({l,on:o.dali>i,need:`여권 스탬프 ${o.dali}/${i+1}`}))},
  {id:'nuri',title:'누리와 학교 방탈출',list:o=>[{l:'장소 4곳',on:o.nuri.done>=4,need:`장소 ${o.nuri.done}/4`},{l:'장소 8곳',on:o.nuri.done>=8,need:`장소 ${o.nuri.done}/8`},{l:'학교 탈출',on:o.nuri.end||o.nuri.done>=12,need:'교문 암호 풀기'}]},
  {id:'defense',title:'교과서 낱말 디펜스',list:o=>[20,50,100].map(n=>({l:`낱말 친구 ${n}`,on:o.defense>=n,need:`낱말 친구 ${o.defense}/${n}`}))},
- {id:'ttori',title:'똘이의 한국어 탐정단',list:o=>[{l:'사건 4개',on:o.ttori>=4,need:`사건 ${o.ttori}/4`},{l:'사건 8개',on:o.ttori>=8,need:`사건 ${o.ttori}/8`},{l:'졸업 사건',on:o.ttori>=13,need:`사건 ${o.ttori}/13`}]}
+ {id:'ttori',title:'똘이의 한국어 탐정단',list:o=>[{l:'사건 4개',on:o.ttori>=4,need:`사건 ${o.ttori}/4`},{l:'사건 8개',on:o.ttori>=8,need:`사건 ${o.ttori}/8`},{l:'졸업 사건',on:o.ttori>=13,need:`사건 ${o.ttori}/13`}]},
+ {id:'byeori',title:'별이의 세계 한 바퀴',hint:'교실에서 놀이하고 선생님이 도장을 눌러 줘요.',list:o=>[['by1','한 판 끝까지'],['by2','두 문장 말하기'],['by3','네 가지 색 말하기']].map(([k,l])=>({l,on:!!o.box[k],k}))}
 ];
 function passCount(n){const o=progFor(n);let got=0,all=0;PASS.forEach(p=>p.list(o).forEach(s=>{all++;if(s.on)got++}));return {got,all,o}}
 function allNames(){const s=new Set(STUS());try{Object.keys((LS.get('ksl-detective-profiles')||{}).list||{}).forEach(x=>s.add(x));Object.keys((LS.get('nuri-escape-v2')||{}).profiles||{}).forEach(x=>s.add(x));((LS.get('ksl-four-seasons-profiles')||{}).list||[]).forEach(x=>s.add(x.name));Object.values((LS.get('ksl-word-defense-v1')||{}).profiles||{}).forEach(x=>x&&s.add(x.name))}catch(e){}s.delete('탐정');return [...s].filter(Boolean)}
 function passportPage(){
   const n=CUR();
-  let h=`<div class="page"><h1 class="h1" style="font-size:clamp(34px,4.4vw,50px)">열한 가지 게임을 도는 <em>한국어 여권</em></h1><p class="lead">게임을 하면서 한국어로 해낸 만큼 도장이 쌓여요. 태블릿 게임 도장은 기록을 보고 저절로 찍히고, 보드게임 세트 도장은 선생님이 눌러 줘요.</p>`;
+  let h=`<div class="page"><h1 class="h1" style="font-size:clamp(34px,4.4vw,50px)">열두 가지 게임을 도는 <em>한국어 여권</em></h1><p class="lead">게임을 하면서 한국어로 해낸 만큼 도장이 쌓여요. 태블릿 게임 도장은 기록을 보고 저절로 찍히고, 보드게임 도장은 선생님이 눌러 줘요.</p>`;
   if(!n){const L=allNames();return h+`<div class="pp"><div class="pphead"><div class="seal">🛂</div><div><h2>누구의 여권을 볼까요?</h2><p>학생을 고르면 그 학생의 여권이 열려요.</p></div></div><div class="who">${L.length?L.map(x=>`<button type="button" class="btn" data-pp="${esc(x)}">👤 ${esc(x)}</button>`).join(''):'<p class="hint">아직 학생이 없어요. 위쪽 「👤 학생 고르기」에서 학생을 추가해요.</p>'}</div></div></div>`}
   const {got,all,o}=passCount(n),done=PASS.every(p=>p.list(o).some(s=>s.on));
   h+=`<div class="pp"><div class="pphead"><div class="seal">🛂</div><div><h2>${esc(n)}의 한국어 여권</h2><p>Korean Passport · 찡쌤의 한국어 게임</p></div><div class="tot"><b>${got} / ${all}</b>모은 도장</div></div><div class="ppbar" role="img" aria-label="도장 ${got}개 / ${all}개"><i style="width:${Math.round(got/all*100)}%"></i></div>
   <div class="pages">${PASS.map(p=>{const g=byId(p.id),L=p.list(o),k=L.filter(s=>s.on).length,nx=L.find(s=>!s.on);return `<section class="pgx" style="${cv(g)}"><h3><img src="${ic(g)}" alt="">${esc(p.title)}<small>${k}/${L.length}</small></h3>
-    <div class="stamps${p.id==='box'?' box':''}">${L.map(s=>p.id==='box'?`<button type="button" class="stp${s.on?' on':''}" data-boxst="${s.k}" aria-pressed="${s.on}"><i>✓</i>${esc(s.l)}</button>`:`<span class="stp${s.on?' on':''}"><i>✓</i>${esc(s.l)}</span>`).join('')}</div>
-    <p class="nextup">${p.hint?esc(p.hint):nx?'다음 도장까지: '+esc(nx.need):'🎉 이 게임 도장을 모두 모았어요!'}</p>${p.id!=='box'?`<a class="btn" style="margin-top:10px;min-height:42px;padding:6px 16px;font-size:16px" href="#play-${p.id}">▶ 이어서 하기</a>`:''}</section>`}).join('')}</div>
-  ${done?`<div class="grad"><b>🎓 모든 게임 첫 도장 완료!</b>${esc(n)} 학생은 열한 게임에서 모두 도장을 받았어요. 종이 수료증은 인쇄 자료의 「한국어 여권·수료증」 PDF로 만들어 줘요.</div>`:`<p class="note" style="margin-top:14px">모든 게임에서 도장을 하나씩 받으면 수료 표시가 나와요.</p>`}</div>
+    <div class="stamps${p.id==='box'?' box':''}">${L.map(s=>p.hint?`<button type="button" class="stp${s.on?' on':''}" data-boxst="${s.k}" aria-pressed="${s.on}"><i>✓</i>${esc(s.l)}</button>`:`<span class="stp${s.on?' on':''}"><i>✓</i>${esc(s.l)}</span>`).join('')}</div>
+    <p class="nextup">${p.hint?esc(p.hint):nx?'다음 도장까지: '+esc(nx.need):'🎉 이 게임 도장을 모두 모았어요!'}</p>${!p.hint?`<a class="btn" style="margin-top:10px;min-height:42px;padding:6px 16px;font-size:16px" href="#play-${p.id}">▶ 이어서 하기</a>`:''}</section>`}).join('')}</div>
+  ${done?`<div class="grad"><b>🎓 모든 게임 첫 도장 완료!</b>${esc(n)} 학생은 열두 게임에서 모두 도장을 받았어요. 종이 수료증은 인쇄 자료의 「한국어 여권·수료증」 PDF로 만들어 줘요.</div>`:`<p class="note" style="margin-top:14px">모든 게임에서 도장을 하나씩 받으면 수료 표시가 나와요.</p>`}</div>
   <p class="subl" style="margin-top:16px">도장 기준은 게임 마당이 각 게임 기록을 보고 정해요. 기록은 이 기기·이 브라우저에만 있어요. 종이 여권은 인쇄 자료의 「한국어 여권·수료증」 PDF를 써요.</p></div>`;
   return h;
 }
