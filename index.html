@@ -501,7 +501,7 @@ function gamePage(g){
   <table class="facts"><tbody>${g.facts.map(f=>`<tr><th scope="row">${esc(f[0])}</th><td>${esc(f[1])}</td></tr>`).join('')}</tbody></table>
   <div class="two"><div class="box"><h2>무엇을 배워요?</h2><ul class="learn">${g.learn.map(l=>`<li><b>${esc(l[0])}</b>${esc(l[1])}</li>`).join('')}</ul></div>
   <div class="box"><h2>이렇게 놀아요</h2><ol class="steps">${g.steps.map(s=>`<li>${esc(s)}</li>`).join('')}</ol></div></div>
-  ${g.id==='byeori'?`<div class="box" style="margin-top:22px"><h2>인쇄 자료 PDF</h2><p style="margin:0 0 12px;color:var(--soft)">규칙서·게임판(A4)이나 게임판(A3), 카드 양면, 놀이 돈·말·깃발을 뽑으면 바로 시작해요. 활동지에는 계산서·문장 만들기·정답지가 있고, 빈 카드는 우리 도시를 만들 때 써요.</p><div style="display:flex;flex-wrap:wrap;gap:10px">${byBtns()}</div></div>`:''}
+  ${g.id==='byeori'?`<div class="box" style="margin-top:22px"><h2>인쇄 자료 PDF</h2><p style="margin:0 0 12px;color:var(--soft)">규칙서·게임판(A4), 카드 양면, 놀이 돈·말·깃발을 뽑으면 바로 시작해요. A3로 뽑을 수 있으면 게임판은 A3 파일을 쓰고, A4 파일에서는 규칙서 1~3쪽만 뽑아요. 활동지에는 계산서·문장 만들기·정답지가 있고, 빈 카드는 우리 도시를 만들 때 써요.</p><div style="display:flex;flex-wrap:wrap;gap:10px">${byBtns()}</div></div>`:''}
   ${SHEET[g.id]?`<div class="box" style="margin-top:22px"><h2>함께 쓰는 자료</h2><p style="margin:0 0 12px;color:var(--soft)">${esc(SHEET[g.id][1])}</p>${pbx(SHEET[g.id])}</div>`:''}
   <div class="tip"><b>선생님께</b><ul>${g.tips.map(t=>`<li>${esc(t)}</li>`).join('')}</ul></div>
   <div class="pn"><a class="btn" href="#game-${p.id}">← ${esc(p.short)}</a><a class="btn" href="#game-${n.id}">${esc(n.short)} →</a></div></div>`;
