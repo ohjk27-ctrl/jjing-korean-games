@@ -118,18 +118,43 @@ background-image:radial-gradient(circle at 20% 18%,rgba(255,255,255,.18) 0 1.6em
   .rulesheet .rules h3{font-size:15pt;margin:2.5mm 0 1mm}
   .rulesheet .boxed{border-radius:3mm;padding:2.5mm 4mm;background:#fff;border-color:#e6e1d3}
 }
+
+/* 화면: 「별이의 세계 한 바퀴」와 같은 형식 (인쇄 모양은 위 규칙 그대로) */
+@media screen{
+.hero2{display:flex;gap:28px;align-items:center;justify-content:space-between}.hero2 .pic0{width:clamp(120px,20vw,230px);aspect-ratio:1;object-fit:contain;flex:none;filter:drop-shadow(0 10px 16px rgba(0,0,0,.22))}
+.lead2{max-width:36em;margin:12px 0 0;font-size:18px}
+.dls{display:flex;flex-wrap:wrap;gap:10px;margin:18px 0 0}.dls a{display:inline-flex;align-items:center;min-height:48px;padding:8px 18px;border-radius:999px;background:var(--btn,#ffc53d);color:var(--btnt,#1d2440);text-decoration:none;font-family:Jua,sans-serif;font-size:17px}.dls a:hover,.dls a:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.steps{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(100%,430px),1fr))}
+.st{align-content:start;background:var(--panel);border:1.5px solid var(--line);border-radius:18px;padding:16px 18px;display:grid;grid-template-columns:auto 1fr;gap:6px 14px;align-items:start}
+.st .n{width:2.1em;height:2.1em;border-radius:50%;background:var(--k);color:#fff;display:grid;place-items:center;font-family:Jua,sans-serif;font-size:1.25em}
+.st h3{font-size:1.4em;align-self:center}.st .b{grid-column:1/-1}.st p{margin:0 0 .4em}
+.q{display:inline-block;background:light-dark(#fff3cf,#40371c);border-radius:.6em;padding:.05em .5em}
+.tb{width:100%;border-collapse:collapse}.tb td,.tb th{padding:6px 8px;border-top:1px solid var(--line);text-align:start;vertical-align:top;font-weight:400}.tb th{font-family:Jua,sans-serif;white-space:nowrap}
+.cols{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(100%,360px),1fr))}
+.bx{background:var(--panel);border:1.5px solid var(--line);border-radius:18px;padding:16px 20px}.bx h3{font-size:1.35em;margin:0 0 .45em}.bx ul,.bx ol{margin:0;padding-inline-start:1.2em}.bx li{margin:3px 0}.bx p{margin:0 0 .4em}.bx.w{grid-column:1/-1}.bx .talk{margin:0}
+.t3{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))}
+.g4{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))}.g4>div{background:var(--k);color:#fff;border-radius:16px;padding:12px 16px}.g4 b{font-family:Jua,sans-serif;font-weight:400;font-size:1.25em;display:block}.g4 span{display:block}.g4 i{font-style:normal;display:block;margin-top:4px}
+.deal{display:flex;flex-wrap:wrap;gap:6px 22px;align-items:baseline;background:#ffc53d;color:#1d2440;border-radius:14px;padding:12px 18px;margin:0 0 14px}.deal b{font-family:Jua,sans-serif;font-weight:400;font-size:1.2em;white-space:nowrap;color:#8f2a0d;margin-inline-end:.4em}
+.sh{font-size:1.6em;margin:28px 0 14px}.gap{height:14px}
+.gallery{grid-template-columns:repeat(auto-fill,minmax(min(100%,225px),1fr))}.gallery .card{font-size:13.5px}
+.note a{color:inherit}
+}
+@media screen and (max-width:620px){.hero2{flex-direction:column;align-items:flex-start}.hero2 .pic0{width:130px;order:-1}}
 </style>
 </head>
 <body>
 <div class="screen" style="background:#1f2330;color:#fff;font:15px/1.4 'Gowun Dodum',sans-serif"><div style="max-width:1240px;margin:0 auto;padding:10px max(5vw,16px);display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap"><a href="../../index.html" style="color:#fff;text-decoration:none;display:inline-flex;align-items:center;gap:8px;min-height:44px;font-family:Jua,sans-serif;font-size:18px">← 한국어 보드게임 세트 홈</a></div></div><a href="../../index.html" class="screen" style="position:fixed;right:14px;bottom:14px;z-index:20;background:#1f2330;color:#fff;font:16px/1 Jua,sans-serif;padding:14px 18px;border-radius:999px;text-decoration:none;box-shadow:0 4px 14px rgba(0,0,0,.25)">← 홈으로</a>
 <div class="screen">
-<header class="band"><div class="wrap">
+<header class="band"><div class="wrap hero2"><div>
   <h1>세계 여러 나라 한 바퀴</h1>
-  <div class="meta"><span>한국어학급 보드게임</span><span>2~4명</span><span>20~35분</span><span>초등 한국어 초급~중급</span><span>세계 카드 90장(6색) + 이벤트 10장 + 세계 여행 여권 8장</span></div>
-</div></header>
+  <div class="meta"><span>한국어 보드게임 세트</span><span>2~4명</span><span>20~35분</span><span>초등 한국어 초급~중급</span><span>카드 108장</span></div>
+  <p class="lead2">인천공항에서 출발해 베이징, 하노이, 파리, 뉴욕을 돌며 나라 이름과 국기, 세계의 인사말, 나라마다 다른 몸짓과 예절, 동물과 명소를 만나요. "어느 나라에서 왔어요?"로 서로의 나라를 소개해요.</p>
+  <div class="dls"><a href="../../pdf/world-kit.pdf" data-name="세계 여러 나라 한 바퀴_규칙서·게임판.pdf">규칙서·게임판</a><a href="../../pdf/world-cards.pdf" data-name="세계 여러 나라 한 바퀴_카드_양면.pdf">카드 양면</a></div>
+</div><img class="pic0" src="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMzIiIGhlaWdodD0iMzIiIHZpZXdCb3g9IjAgMCAzMiAzMiIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KPHBhdGggZD0iTTE2IDMwQzIzLjczMiAzMCAzMCAyMy43MzIgMzAgMTZDMzAgOC4yNjgwMSAyMy43MzIgMiAxNiAyQzguMjY4MDEgMiAyIDguMjY4MDEgMiAxNkMyIDIzLjczMiA4LjI2ODAxIDMwIDE2IDMwWiIgZmlsbD0iIzAwNzRCQSIvPgo8cGF0aCBkPSJNMy45NjEwMSAyMy4xNTAyTDQuNTUwMDEgMjIuNDkwMkM0LjgzMDAxIDIyLjE4MDIgNC45OTAwMSAyMS43NzAyIDQuOTkwMDEgMjEuMzUwMlYxOS41OTAyQzQuOTkwMDEgMTkuMjYwMiA1LjI1MDAxIDE5LjAwMDIgNS41ODAwMSAxOS4wMDAyQzUuODEwMDEgMTkuMDAwMiA1Ljk5MDAxIDE4LjgyMDIgNS45OTAwMSAxOC41OTAyVjE4LjAwMDJDNS45OTAwMSAxNy40NTAyIDUuNTQwMDEgMTcuMDAwMiA0Ljk5MDAxIDE3LjAwMDJDNC40NDAwMSAxNy4wMDAyIDMuOTkwMDEgMTYuNTUwMiAzLjk5MDAxIDE2LjAwMDJWMTUuNDkwMkMzLjk5MDAxIDE1LjIyMDIgNC4yMTAwMSAxNS4wMDAyIDQuNDgwMDEgMTUuMDAwMkM0Ljc2MDAxIDE1LjAwMDIgNS4wMDAwMSAxNS4yMzAyIDQuOTgwMDEgMTUuNTEwMkM0Ljk4MDAxIDE1Ljc4MDIgNS4yMDAwMSAxNi4wMDAyIDUuNDcwMDEgMTYuMDAwMkg2LjA3MDAxQzYuNTgwMDEgMTYuMDAwMiA2Ljk5MDAxIDE1LjU5MDIgNi45OTAwMSAxNS4wODAyVjE0LjUwMDJDNi45OTAwMSAxNC4yMjAyIDcuMjEwMDEgMTQuMDAwMiA3LjQ5MDAxIDE0LjAwMDJDNy43NzAwMSAxNC4wMDAyIDcuOTkwMDEgMTQuMjIwMiA3Ljk5MDAxIDE0LjUwMDJWMTUuNDUwMkM3Ljk5MDAxIDE1Ljc2MDIgOC4yNDAwMSAxNi4wMDAyIDguNTQwMDEgMTYuMDAwMkM4Ljc5MDAxIDE2LjAwMDIgOC45OTAwMSAxNi4yMDAyIDguOTkwMDEgMTYuNDUwMlYxNy4zODAyQzguOTkwMDEgMTcuNzIwMiA5LjI3MDAxIDE4LjAwMDIgOS42MTAwMSAxOC4wMDAyQzkuODUwMDEgMTguMDAwMiAxMC4wNiAxNy44NzAyIDEwLjE3IDE3LjY2MDJMMTEuNzkgMTQuNDEwMkMxMS45MiAxNC4xNjAyIDEyLjE4IDE0LjAwMDIgMTIuNDYgMTQuMDAwMkMxMi43OCAxNC4wMDAyIDEzLjA2IDE0LjIxMDIgMTMuMTcgMTQuNTEwMkwxMy44NyAxNi42MDAyQzEzLjk1IDE2Ljg0MDIgMTQuMTcgMTcuMDAwMiAxNC40MiAxNy4wMDAyQzE0Ljc0IDE3LjAwMDIgMTUgMTYuNzQwMiAxNSAxNi40MjAyVjE0LjUwMDJDMTUgMTQuMjIwMiAxNS4yMiAxNC4wMDAyIDE1LjUgMTQuMDAwMkMxNS43OCAxNC4wMDAyIDE2IDEzLjc4MDIgMTYgMTMuNTAwMlYxMi4wNjAyQzE2IDExLjQ4MDIgMTYuNDcgMTEuMDAwMiAxNy4wNiAxMS4wMDAyQzE3LjU4IDExLjAwMDIgMTggMTAuNTgwMiAxNy45OSAxMC4wNjAyVjkuOTQwMkMxNy45OSA5LjQyMDIgMTcuNTcgOS4wMDAyIDE3LjA1IDkuMDAwMkgxNi40OUMxNi4yMSA5LjAwMDIgMTUuOTkgOC43ODAyIDE1Ljk5IDguNTAwMkMxNS45OSA4LjIyMDIgMTYuMjEgOC4wMDAyIDE2LjQ5IDguMDAwMkgxOC4xMkMxOC42IDguMDAwMiAxOC45OSA4LjM5MDIgMTguOTkgOC44NzAyVjkuNTAwMkMxOC45OSA5Ljc4MDIgMTkuMjEgMTAuMDAwMiAxOS40OSAxMC4wMDAyQzE5Ljc3IDEwLjAwMDIgMTkuOTkgOS43ODAyIDE5Ljk5IDkuNTAwMlY4LjkyMDJDMTkuOTkgNy44NjAyIDIwLjg1IDcuMDAwMiAyMS45MSA3LjAwMDJIMjMuNDlDMjMuNzcgNy4wMDAyIDIzLjk5IDYuNzgwMiAyMy45OSA2LjUwMDJDMjMuOTkgNi4yMjAyIDIzLjc3IDYuMDAwMiAyMy40OSA2LjAwMDJIMjAuNTlDMjAuMjYgNi4wMDAyIDE5Ljk5IDUuNzMwMiAxOS45OSA1LjQwMDJDMTkuOTkgNS4xODAyIDE5LjgxIDUuMDAwMiAxOS41OSA1LjAwMDJIMTUuMDZDMTQuMzcgNS4wMDAyIDEzLjY5IDQuNzkwMiAxMy4xMiA0LjQwMDJMMTAuOTUwNCAyLjkzODQ4QzUuNzEzOCA0Ljk2NDMxIDIgMTAuMDQ4NSAyIDE2LjAwMDFDMiAxOC42MTIzIDIuNzE1NDIgMjEuMDU3NCAzLjk2MTAxIDIzLjE1MDJaTTE4IDE4LjY0MDFWMTcuNzEwMUMxOCAxNy4zMjAxIDE4LjMxIDE3LjAwMDEgMTguNzEgMTYuOTgwMUMxOC45IDE2Ljk4MDEgMTkuMDggMTcuMDYwMSAxOS4yMSAxNy4xOTAxTDIwLjggMTguNzgwMUMyMC45NCAxOC45MTAxIDIxLjAxIDE5LjA5MDEgMjEuMDEgMTkuMjgwMUMyMS4wMSAxOS42NzAxIDIwLjY5IDE5Ljk5MDEgMjAuMyAxOS45OTAxSDIwLjE2QzIwLjA2IDE5Ljk5MDEgMTkuOTYgMTkuOTcwMSAxOS44NyAxOS45MzAxTDE4LjQyIDE5LjI4MDFDMTguMTYgMTkuMTcwMSAxOCAxOC45MjAxIDE4IDE4LjY0MDFaTTE1LjQ3IDE4LjAwMDFIMTQuNTJDMTQuMjMgMTguMDAwMSAxMy45OSAxOC4yNDAxIDEzLjk5IDE4LjUzMDFWMTkuNDgwMUMxMy45OSAxOS43NzAxIDE0LjIzIDIwLjAxMDEgMTQuNTIgMjAuMDEwMUgxNS40N0MxNS43NiAyMC4wMTAxIDE2IDE5Ljc3MDEgMTYgMTkuNDgwMVYxOC41MzAxQzE2IDE4LjI0MDEgMTUuNzYgMTguMDAwMSAxNS40NyAxOC4wMDAxWk0xMiAxOS41MDAxQzEyIDE5Ljc4MDEgMTIuMjIgMjAuMDAwMSAxMi41IDIwLjAwMDFDMTIuNzcgMjAuMDAwMSAxMyAxOS43ODAxIDEzIDE5LjUwMDFWMTguNTAwMUMxMyAxOC4yMjAxIDEyLjc4IDE4LjAwMDEgMTIuNSAxOC4wMDAxQzEyLjIyIDE4LjAwMDEgMTIgMTguMjIwMSAxMiAxOC41MDAxVjE5LjUwMDFaTTE4Ljc5IDExLjIxMDFMMTcuMiAxMi44MDAxQzE3LjA3IDEyLjkzMDEgMTYuOTkgMTMuMTEwMSAxNi45OSAxMy4zMDAxQzE2Ljk5IDEzLjY5MDEgMTcuMzEgMTQuMDEwMSAxNy43IDE0LjAxMDFDMTcuODkgMTQuMDEwMSAxOC4wNyAxMy45NDAxIDE4LjIgMTMuODAwMUwxOS43OSAxMi4yMTAxQzE5LjkyIDEyLjA4MDEgMjAgMTEuOTAwMSAyMCAxMS43MTAxQzIwIDExLjMyMDEgMTkuNjggMTEuMDAwMSAxOS4yOSAxMS4wMDAxQzE5LjEgMTEuMDAwMSAxOC45MiAxMS4wNzAxIDE4Ljc5IDExLjIxMDFaTTIyLjIgMjUuODAwMUwyMy43OSAyNC4yMTAxQzIzLjkyIDI0LjA3MDEgMjQuMSAyNC4wMDAxIDI0LjI5IDI0LjAwMDFDMjQuNjggMjQuMDAwMSAyNSAyNC4zMjAxIDI1IDI0LjcxMDFDMjUgMjQuOTAwMSAyNC45MiAyNS4wODAxIDI0Ljc5IDI1LjIxMDFMMjMuMiAyNi44MDAxQzIzLjA3IDI2Ljk0MDEgMjIuODkgMjcuMDEwMSAyMi43IDI3LjAxMDFDMjIuMzEgMjcuMDEwMSAyMS45OSAyNi42OTAxIDIxLjk5IDI2LjMwMDFDMjEuOTkgMjYuMTEwMSAyMi4wNyAyNS45MzAxIDIyLjIgMjUuODAwMVpNMTUgMjIuNzQwMlYyMy45NzAyQzE1IDI0LjU0MDIgMTUuNDYgMjUuMDAwMiAxNi4wMyAyNS4wMDAySDE3LjU2QzE3LjgzIDI1LjAwMDIgMTguMDkgMjUuMTEwMiAxOC4yOCAyNS4zMDAyTDE4LjY5IDI1LjcxMDJDMTguODggMjUuOTAwMiAxOS4xNCAyNi4wMTAyIDE5LjQxIDI2LjAxMDJIMjAuMzVDMjAuNzQgMjYuMDEwMiAyMS4xIDI1Ljc5MDIgMjEuMjcgMjUuNDQwMkwyMS44OCAyNC4yMzAyQzIxLjk1IDI0LjA5MDIgMjEuOTkgMjMuOTMwMiAyMS45OSAyMy43NzAyVjIyLjY1MDJDMjEuOTkgMjIuMjYwMiAyMS43NyAyMS45MDAyIDIxLjQyIDIxLjczMDJMMjAuMjEgMjEuMTIwMkMyMC4wNyAyMS4wNTAyIDE5LjkxIDIxLjAxMDIgMTkuNzUgMjEuMDEwMkgxOC4xNkMxOC4wNSAyMS4wMTAyIDE3Ljk0IDIxLjAzMDIgMTcuODMgMjEuMDYwMkwxNS42OSAyMS43NzAyQzE1LjI4IDIxLjkxMDIgMTUgMjIuMzAwMiAxNSAyMi43NDAyWiIgZmlsbD0iIzAwRDI2QSIvPgo8L3N2Zz4K" alt=""></div></header>
 <div class="boardwrap"><div id="board"></div></div>
-<nav class="scroll" aria-label="바로 가기"><a href="#rules">규칙서</a><a href="#cards">카드 108장</a><a href="#print">인쇄 안내</a></nav>
-<section class="band" id="rules"><div class="wrap"><h2>규칙서</h2><div id="rulesScreen"></div></div></section>
+<nav class="scroll" aria-label="바로 가기"><a href="#rules">준비</a><a href="#play">놀이 방법</a><a href="#cards">카드 108장</a><a href="#teach">선생님 안내</a><a href="#print">인쇄 안내</a></nav>
+<section class="band" id="rules"><div class="wrap"><h2>준비해요</h2><div class="cols"><div class="bx"><h3>준비물</h3><ul><li>게임판 1장, 세계 카드 90장(6가지 × 15장), 이벤트 카드 10장, 세계 여행 여권 8장</li><li>주사위 1개, 말(지우개·병뚜껑 등) 사람 수만큼, 연필</li></ul></div><div class="bx"><h3>준비해요</h3><ol><li>카드를 색깔별로 섞어서, 뒷면이 위로 오게 게임판 가운데에 놓아요.</li><li>세계 여행 여권을 1장씩 뽑아요. 거기에 있는 <b>4가지 색 카드를 1장씩</b> 모아야 해요.</li><li>말을 <b>인천공항</b>에 놓고, 가위바위보로 순서를 정해요.</li></ol></div></div></div></section>
+<section class="band" id="play" style="background:color-mix(in srgb,var(--hero) 9%,var(--bg))"><div class="wrap"><h2>내 차례에는 이렇게 해요</h2><div class="deal"><span><b>처음 ★</b>그림을 가리키며 낱말을 말하거나 따라 말해요.</span><span><b>문장 ★★</b>"이렇게 말해요" 문장을 끝까지 읽어요.</span><span><b>도전 ★★★</b>그 낱말로 내 문장을 하나 만들어요.</span></div><div class="steps"><div class="st" style="--k:#c4431f"><span class="n">1</span><h3>주사위를 굴려요</h3><div class="b"><p>주사위를 굴려서 나온 수만큼 앞으로 가요.</p></div></div><div class="st" style="--k:#1f6fb2"><span class="n">2</span><h3>같은 색 카드를 골라요</h3><div class="b"><p>멈춘 칸과 <b>같은 색 카드를 2장</b> 뽑아, 말하고 싶은 1장을 골라요. 남은 카드는 맨 아래에 넣어요.</p></div></div><div class="st" style="--k:#24804a"><span class="n">3</span><h3>한국어로 말해요</h3><div class="b"><p>카드 위의 질문에 답하고 "<b>이렇게 말해요</b>" 문장을 읽어요. 우리 나라 이야기로 내 문장을 하나 더 만들면 <b>1칸 더</b> 가요.</p><p><span class="q">한국에서는 "안녕하세요?" 하고 인사해요.</span></p></div></div><div class="st" style="--k:#1d2a5e"><span class="n">4</span><h3>카드를 모아요</h3><div class="b"><p>여권에 있는 색이고 아직 모으지 않은 색이면 카드를 가져요. 여권 칸에 이름을 써요.</p><p>필요 없는 카드는 맨 아래에 다시 넣어요.</p></div></div></div><div class="gap"></div><div class="cols"><div class="bx"><h3>꼭 알아 둬요</h3><ul><li>어려우면 "<b>도와줘!</b>" 하고 말해요. 친구와 같이 말하면 그것도 성공이에요.</li><li><b>바꾸기</b>: 말하기에 성공한 차례에 한 번, "이 카드랑 바꿔 줄래?" 하고 물어 친구와 카드 1장을 바꿀 수 있어요. 친구가 "좋아!" 하면 바꿔요.</li><li><b>이벤트 칸</b>: 세계 인사 릴레이, 국기 퀴즈처럼 신나는 일이에요. 적힌 대로 해요.</li><li><b>직항 비행기 · 시차 적응</b>: 칸에 적힌 대로 해요.</li></ul></div><div class="bx"><h3>어떻게 이겨요?</h3><p>4장을 다 모으면 <b>인천공항</b>으로 가요. 멈추거나 지나가면 멈추고, "<b>다녀왔습니다!</b>" 하고 가장 기억에 남는 나라를 말하면 이겨요.</p></div></div><h2 class="sh">카드 색마다 말하기가 달라요</h2><div class="g4"><div style="--k:#c04530"><b>나라와 국기</b><span>어디에 있는 나라예요? 아는 것을 말해요.</span><i>“한국 국기는 태극기예요.”</i></div><div style="--k:#2b6cd4"><b>세계의 인사말</b><span>따라서 인사해 봐요!</span><i>한국에서는 "안녕하세요?" 하고 인사해요.</i></div><div style="--k:#9c5c11"><b>몸짓과 예절</b><span>몸으로 해 봐요. 우리 나라는 어때요?</span><i>“한국과 일본에서는 고개를 숙여 인사해요.”</i></div><div style="--k:#2c7738"><b>동물과 명소</b><span>어느 나라에서 볼 수 있어요?</span><i>“판다는 중국의 산에 살아요.”</i></div><div style="--k:#bd3a69"><b>세계의 생활</b><span>우리 나라는 어때요?</span><i>“한국의 전통 옷은 한복이에요.”</i></div><div style="--k:#7b4cc0"><b>세계를 잇는 말</b><span>친구에게 묻고 대답해요!</span><i>"어느 나라에서 왔어요?"</i></div></div><h2 class="sh">다르게 놀아요</h2><div class="t3"><div class="bx"><h3>우리 나라 소개</h3><p>나라 카드를 뽑으면 그 나라에서 온 친구가 있는지 물어보고, 있으면 그 친구가 한 가지를 소개해요.</p></div><div class="bx"><h3>인사말 배우기</h3><p>인사말 카드를 뽑으면 모두 따라 말하고, 그 나라 말을 아는 친구가 발음을 알려 줘요.</p></div><div class="bx"><h3>같아요·달라요</h3><p>몸짓과 예절 카드를 뽑으면 "우리 나라도 같아요." 또는 "우리 나라는 달라요."로 비교해 말해요.</p></div></div></div></section>
 <section class="band" id="cards" style="background:light-dark(#f6f2e6,#1b1d23)"><div class="wrap">
   <h2>카드 108장</h2>
   <div class="filters" id="deckF" role="group" aria-label="카드 종류"></div>
@@ -138,20 +163,21 @@ background-image:radial-gradient(circle at 20% 18%,rgba(255,255,255,.18) 0 1.6em
   <div class="gallery" id="gallery"></div>
 </div></section>
 
+<section class="band" id="teach"><div class="wrap"><h2>선생님 안내</h2><div class="cols"><div class="bx"><h3>수준에 맞게 말해요</h3><table class="tb"><tr><th>처음 ★</th><td>그림을 가리키며 낱말을 말하거나 따라 말해요.</td></tr><tr><th>문장 ★★</th><td>"이렇게 말해요" 문장을 끝까지 읽어요.</td></tr><tr><th>도전 ★★★</th><td>그 낱말로 내 문장을 하나 만들어요.</td></tr></table><p style="margin-top:8px">학생마다 수준에 맞는 기준을 정해요. 친구와 함께 말해도 성공이에요.</p></div><div class="bx"><h3>카드 수준</h3><table class="tb"><tr><th>★☆☆</th><td>나라 이름, 쉬운 인사말, "어느 나라에서 왔어요?"</td></tr><tr><th>★★☆</th><td>국기 설명, 비교하는 말(같아요·달라요)</td></tr><tr><th>★★★</th><td>시차, 우기, "그리워요", "존중해요"처럼 조금 어려운 말.</td></tr></table><p style="margin-top:8px">처음에는 ★ 카드만 골라서 시작해요.</p></div><div class="bx w"><h3>선생님께</h3><p>나라와 문화는 서로 비교해 순위를 매기지 않고, "다르다"를 존중하는 말로 이야기하게 해 주세요. 학생이 자기 나라를 소개할 때 정답은 그 학생의 경험이에요. 카드에 없는 나라에서 온 학생이 있으면 종이에 그 나라 국기와 인사말을 그려 카드를 한 장 더 만들어도 좋아요. 중국어·영어 뜻은 익숙해지면 가리고 해요.</p><p>협동 놀이와 작은 덱처럼 모든 게임에 함께 쓰는 방법은 <a href="../../pdf/common-rules.pdf" data-name="함께더재미있게_공통규칙.pdf" style="color:inherit">공통 규칙 PDF</a>에 있어요.</p></div></div></div></section>
 <section class="band" id="print" style="background:light-dark(#f6f2e6,#1b1d23)"><div class="wrap">
   <h2>인쇄 안내</h2>
-  <div class="rules">
-    <div><h3>무엇을 인쇄하나요</h3><ul>
+  <div class="cols">
+    <div class="bx"><h3>무엇을 인쇄하나요</h3><ul>
       <li><b>규칙서·게임판 PDF</b>: 규칙서 1쪽, 게임판 1쪽(가로). 단면으로 인쇄하세요. 게임판은 A3로 확대하면 모둠 책상에 딱 맞아요.</li>
       <li><b>카드 PDF</b>: 앞면과 뒷면이 번갈아 들어 있어요(24쪽). <b>양면 인쇄 · 긴 쪽으로 넘기기</b>로 인쇄하세요.</li>
     </ul></div>
-    <div><h3>만들 때 팁</h3><ul>
+    <div class="bx"><h3>만들 때 팁</h3><ul>
       <li>카드는 200g 이상 두꺼운 종이가 좋아요. 점선을 따라 자르세요.</li>
       <li>세계 여행 여권은 코팅하고 보드마커로 쓰면 계속 쓸 수 있어요.</li>
       <li>준비물: 주사위 1개, 말(지우개·병뚜껑 등) 사람 수만큼.</li>
     </ul></div>
   </div>
-  <p class="note" style="margin-top:18px">카드 그림: Microsoft Fluent Emoji (MIT 라이선스).<br><a href="../../pdf/world-kit.pdf" data-name="세계 여러 나라 한 바퀴_규칙서·게임판.pdf">규칙서·게임판 PDF 받기</a> · <a href="../../pdf/world-cards.pdf" data-name="세계 여러 나라 한 바퀴_카드_양면.pdf">카드 PDF 받기</a></p>
+  <p class="note" style="margin-top:18px">카드 그림: Microsoft Fluent Emoji (MIT 라이선스). 국기, 한복·아오자이, 에펠탑·피라미드·만리장성은 같은 그림체로 직접 그린 그림이에요.<br><a href="../../pdf/world-kit.pdf" data-name="세계 여러 나라 한 바퀴_규칙서·게임판.pdf">규칙서·게임판 PDF 받기</a> · <a href="../../pdf/world-cards.pdf" data-name="세계 여러 나라 한 바퀴_카드_양면.pdf">카드 PDF 받기</a></p>
 </div></section>
 </div>
 <div class="print" id="printRoot"></div>
@@ -251,7 +277,7 @@ const RULES=`<div class="rules">
 
 /* 화면 */
 document.getElementById('board').innerHTML=boardSVG();
-document.getElementById('rulesScreen').innerHTML=RULES;
+
 let fd='all',fl=0;
 const deckF=document.getElementById('deckF'),lvF=document.getElementById('lvF'),gal=document.getElementById('gallery'),cnt=document.getElementById('count');
 deckF.innerHTML=[['all','전체'],...['ct','lg','gs','an','lv','tr','ev','ls'].map(k=>[k,CATS[k][0]])].map(([v,l])=>`<button type="button" data-v="${v}" aria-pressed="${v==='all'}">${l}</button>`).join('');

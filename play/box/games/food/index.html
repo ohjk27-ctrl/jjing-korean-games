@@ -118,18 +118,43 @@ background-image:radial-gradient(circle at 20% 18%,rgba(255,255,255,.18) 0 1.6em
   .rulesheet .rules h3{font-size:15pt;margin:2.5mm 0 1mm}
   .rulesheet .boxed{border-radius:3mm;padding:2.5mm 4mm;background:#fff;border-color:#e6e1d3}
 }
+
+/* 화면: 「별이의 세계 한 바퀴」와 같은 형식 (인쇄 모양은 위 규칙 그대로) */
+@media screen{
+.hero2{display:flex;gap:28px;align-items:center;justify-content:space-between}.hero2 .pic0{width:clamp(120px,20vw,230px);aspect-ratio:1;object-fit:contain;flex:none;filter:drop-shadow(0 10px 16px rgba(0,0,0,.22))}
+.lead2{max-width:36em;margin:12px 0 0;font-size:18px}
+.dls{display:flex;flex-wrap:wrap;gap:10px;margin:18px 0 0}.dls a{display:inline-flex;align-items:center;min-height:48px;padding:8px 18px;border-radius:999px;background:var(--btn,#ffc53d);color:var(--btnt,#1d2440);text-decoration:none;font-family:Jua,sans-serif;font-size:17px}.dls a:hover,.dls a:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.steps{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(100%,430px),1fr))}
+.st{align-content:start;background:var(--panel);border:1.5px solid var(--line);border-radius:18px;padding:16px 18px;display:grid;grid-template-columns:auto 1fr;gap:6px 14px;align-items:start}
+.st .n{width:2.1em;height:2.1em;border-radius:50%;background:var(--k);color:#fff;display:grid;place-items:center;font-family:Jua,sans-serif;font-size:1.25em}
+.st h3{font-size:1.4em;align-self:center}.st .b{grid-column:1/-1}.st p{margin:0 0 .4em}
+.q{display:inline-block;background:light-dark(#fff3cf,#40371c);border-radius:.6em;padding:.05em .5em}
+.tb{width:100%;border-collapse:collapse}.tb td,.tb th{padding:6px 8px;border-top:1px solid var(--line);text-align:start;vertical-align:top;font-weight:400}.tb th{font-family:Jua,sans-serif;white-space:nowrap}
+.cols{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(100%,360px),1fr))}
+.bx{background:var(--panel);border:1.5px solid var(--line);border-radius:18px;padding:16px 20px}.bx h3{font-size:1.35em;margin:0 0 .45em}.bx ul,.bx ol{margin:0;padding-inline-start:1.2em}.bx li{margin:3px 0}.bx p{margin:0 0 .4em}.bx.w{grid-column:1/-1}.bx .talk{margin:0}
+.t3{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))}
+.g4{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))}.g4>div{background:var(--k);color:#fff;border-radius:16px;padding:12px 16px}.g4 b{font-family:Jua,sans-serif;font-weight:400;font-size:1.25em;display:block}.g4 span{display:block}.g4 i{font-style:normal;display:block;margin-top:4px}
+.deal{display:flex;flex-wrap:wrap;gap:6px 22px;align-items:baseline;background:#ffc53d;color:#1d2440;border-radius:14px;padding:12px 18px;margin:0 0 14px}.deal b{font-family:Jua,sans-serif;font-weight:400;font-size:1.2em;white-space:nowrap;color:#8f2a0d;margin-inline-end:.4em}
+.sh{font-size:1.6em;margin:28px 0 14px}.gap{height:14px}
+.gallery{grid-template-columns:repeat(auto-fill,minmax(min(100%,225px),1fr))}.gallery .card{font-size:13.5px}
+.note a{color:inherit}
+}
+@media screen and (max-width:620px){.hero2{flex-direction:column;align-items:flex-start}.hero2 .pic0{width:130px;order:-1}}
 </style>
 </head>
 <body>
 <div class="screen" style="background:#1f2330;color:#fff;font:15px/1.4 'Gowun Dodum',sans-serif"><div style="max-width:1240px;margin:0 auto;padding:10px max(5vw,16px);display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap"><a href="../../index.html" style="color:#fff;text-decoration:none;display:inline-flex;align-items:center;gap:8px;min-height:44px;font-family:Jua,sans-serif;font-size:18px">← 한국어 보드게임 세트 홈</a></div></div><a href="../../index.html" class="screen" style="position:fixed;right:14px;bottom:14px;z-index:20;background:#1f2330;color:#fff;font:16px/1 Jua,sans-serif;padding:14px 18px;border-radius:999px;text-decoration:none;box-shadow:0 4px 14px rgba(0,0,0,.25)">← 홈으로</a>
 <div class="screen">
-<header class="band"><div class="wrap">
+<header class="band"><div class="wrap hero2"><div>
   <h1>냠냠 음식 한 바퀴</h1>
-  <div class="meta"><span>한국어학급 보드게임</span><span>2~4명</span><span>20~35분</span><span>초등 한국어 초급~중급</span><span>음식 카드 90장(6색) + 이벤트 10장 + 오늘의 요리 8장</span></div>
-</div></header>
+  <div class="meta"><span>한국어 보드게임 세트</span><span>2~4명</span><span>20~35분</span><span>초등 한국어 초급~중급</span><span>카드 108장</span></div>
+  <p class="lead2">한국 음식과 세계 음식, 간식, 요리 도구, 맛을 나타내는 말까지. 학생 나라의 음식을 소개하며 이야기를 나눠요.</p>
+  <div class="dls"><a href="../../pdf/food-kit.pdf" data-name="냠냠 음식 한 바퀴_규칙서·게임판.pdf">규칙서·게임판</a><a href="../../pdf/food-cards.pdf" data-name="냠냠 음식 한 바퀴_카드_양면.pdf">카드 양면</a></div>
+</div><img class="pic0" src="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMzIiIGhlaWdodD0iMzIiIHZpZXdCb3g9IjAgMCAzMiAzMiIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KPHBhdGggZD0iTTI3LjkgMi4wMDQ1M0wxMS4yNiAzLjY5NDUzQzEwLjc4IDMuNzQ0NTMgMTAuNDIgNC4xNzQ1MyAxMC40NiA0LjY1NDUzQzEwLjUgNS4xNDQ1MyAxMC45MiA1LjUwNDUzIDExLjQgNS40NzQ1M0wyOC4xIDQuNjE0NTNDMjguNiA0LjU4NDUzIDI4Ljk5IDQuMTU0NTMgMjguOTUgMy42NTQ1M0wyOC44OCAyLjgyNDUzQzI4Ljg0IDIuMzI0NTMgMjguNCAxLjk1NDUzIDI3LjkgMi4wMDQ1M1oiIGZpbGw9IiNFMzlEODkiLz4KPHBhdGggZD0iTTEyLjQ5IDMuMzM0NDdDMTIuNzY2MSAzLjMzNDQ3IDEyLjk5IDMuNTU4MzMgMTIuOTkgMy44MzQ0N1YxOC4zNjQ1QzEyLjk5IDE4LjY0MDYgMTIuNzY2MSAxOC44NjQ1IDEyLjQ5IDE4Ljg2NDVDMTIuMjEzOCAxOC44NjQ1IDExLjk5IDE4LjY0MDYgMTEuOTkgMTguMzY0NVYzLjgzNDQ3QzExLjk5IDMuNTU4MzMgMTIuMjEzOCAzLjMzNDQ3IDEyLjQ5IDMuMzM0NDdaIiBmaWxsPSIjRkNENTNGIi8+CjxwYXRoIGQ9Ik0yOC4wOSA3LjM4NDQzTDExLjM4IDcuMDE0NDNDMTAuODkgNi45OTQ0MyAxMC40OCA3LjM3NDQzIDEwLjQ2IDcuODY0NDNDMTAuNDQgOC4zNDQ0MyAxMC44MSA4Ljc2NDQzIDExLjI5IDguNzk0NDNMMjcuOTcgOS45OTQ0M0MyOC40NyAxMC4wMzQ0IDI4LjkxIDkuNjQ0NDMgMjguOTMgOS4xNDQ0M0wyOC45NyA4LjMxNDQzQzI4Ljk5IDcuODE0NDMgMjguNTkgNy4zOTQ0MyAyOC4wOSA3LjM4NDQzWiIgZmlsbD0iI0UzOUQ4OSIvPgo8cGF0aCBkPSJNMTQuOTcgNy4xMjQ1MUMxNC45NyA2Ljg0ODM3IDE0Ljc0NjEgNi42MjQ1MSAxNC40NyA2LjYyNDUxQzE0LjE5MzggNi42MjQ1MSAxMy45NyA2Ljg0ODM3IDEzLjk3IDcuMTI0NTFWMTguNTk0NUMxMy45NyAxOC44NzA3IDE0LjE5MzggMTkuMDk0NSAxNC40NyAxOS4wOTQ1QzE0Ljc0NjEgMTkuMDk0NSAxNC45NyAxOC44NzA3IDE0Ljk3IDE4LjU5NDVWNy4xMjQ1MVoiIGZpbGw9IiNGQ0Q1M0YiLz4KPHBhdGggZD0iTTE3IDcuMTI0NTFDMTcgNi44NDgzNyAxNi43NzYxIDYuNjI0NTEgMTYuNSA2LjYyNDUxQzE2LjIyMzggNi42MjQ1MSAxNiA2Ljg0ODM3IDE2IDcuMTI0NTFWMTMuNDc0NUMxNiAxMy43NTA3IDE2LjIyMzggMTMuOTc0NSAxNi41IDEzLjk3NDVDMTYuNzc2MSAxMy45NzQ1IDE3IDEzLjc1MDcgMTcgMTMuNDc0NVY3LjEyNDUxWiIgZmlsbD0iI0ZDRDUzRiIvPgo8cGF0aCBkPSJNMjEuMTYgMjUuM0g4LjcwOTk4TDcuNzE5OTggMjguODVDNy41NTk5OCAyOS40MyA3Ljk4OTk4IDMwIDguNTk5OTggMzBIMjEuMjhDMjEuODggMzAgMjIuMzIgMjkuNDMgMjIuMTYgMjguODVMMjEuMTYgMjUuM1oiIGZpbGw9IiNDQTBCNEEiLz4KPHBhdGggZD0iTTE3LjcyIDI3LjIxNDZIMTIuMTRDNy4wOSAyNy4yMTQ2IDMgMjMuMTE0NiAzIDE4LjA2NDZWMTYuNDA0NkMzIDE2LjAyNDYgMy4zMSAxNS43MTQ2IDMuNjkgMTUuNzE0NkgyNi4xOUMyNi41NyAxNS43MTQ2IDI2Ljg4IDE2LjAyNDYgMjYuODggMTYuNDA0NlYxOC4wNjQ2QzI2Ljg3IDIzLjExNDYgMjIuNzggMjcuMjE0NiAxNy43MiAyNy4yMTQ2WiIgZmlsbD0iI0Y4MzEyRiIvPgo8L3N2Zz4K" alt=""></div></header>
 <div class="boardwrap"><div id="board"></div></div>
-<nav class="scroll" aria-label="바로 가기"><a href="#rules">규칙서</a><a href="#cards">카드 108장</a><a href="#print">인쇄 안내</a></nav>
-<section class="band" id="rules"><div class="wrap"><h2>규칙서</h2><div id="rulesScreen"></div></div></section>
+<nav class="scroll" aria-label="바로 가기"><a href="#rules">준비</a><a href="#play">놀이 방법</a><a href="#cards">카드 108장</a><a href="#teach">선생님 안내</a><a href="#print">인쇄 안내</a></nav>
+<section class="band" id="rules"><div class="wrap"><h2>준비해요</h2><div class="cols"><div class="bx"><h3>준비물</h3><ul><li>게임판 1장, 음식 카드 90장(6가지 × 15장), 이벤트 카드 10장, 오늘의 요리 8장</li><li>주사위 1개, 말(지우개·병뚜껑 등) 사람 수만큼, 연필</li></ul></div><div class="bx"><h3>준비해요</h3><ol><li>카드를 색깔별로 섞어서, 뒷면이 위로 오게 게임판 가운데에 놓아요.</li><li>오늘의 요리 카드를 1장씩 뽑아요. 거기에 있는 <b>4가지 색 카드를 1장씩</b> 모아야 해요.</li><li>말을 <b>식탁</b>에 놓고, 가위바위보로 순서를 정해요.</li></ol></div></div></div></section>
+<section class="band" id="play" style="background:color-mix(in srgb,var(--hero) 9%,var(--bg))"><div class="wrap"><h2>내 차례에는 이렇게 해요</h2><div class="deal"><span><b>처음 ★</b>그림을 가리키며 낱말을 말하거나 따라 말해요.</span><span><b>문장 ★★</b>"이렇게 말해요" 문장을 끝까지 읽어요.</span><span><b>도전 ★★★</b>그 낱말로 내 문장을 하나 만들어요.</span></div><div class="steps"><div class="st" style="--k:#c4431f"><span class="n">1</span><h3>주사위를 굴려요</h3><div class="b"><p>주사위를 굴려서 나온 수만큼 앞으로 가요.</p></div></div><div class="st" style="--k:#1f6fb2"><span class="n">2</span><h3>같은 색 카드를 골라요</h3><div class="b"><p>멈춘 칸과 <b>같은 색 카드를 2장</b> 뽑아, 말하고 싶은 1장을 골라요. 남은 카드는 맨 아래에 넣어요.</p></div></div><div class="st" style="--k:#24804a"><span class="n">3</span><h3>한국어로 말해요</h3><div class="b"><p>카드의 "<b>이렇게 말해요</b>" 문장을 소리 내어 읽어요. 그 음식을 먹어 본 이야기나 내 문장을 하나 더 하면 <b>1칸 더</b> 가요.</p><p><span class="q">“짜장면은 한국식 중국 음식이에요.”</span></p></div></div><div class="st" style="--k:#1d2a5e"><span class="n">4</span><h3>카드를 모아요</h3><div class="b"><p>오늘의 요리에 있는 색이고 아직 모으지 않은 색이면 카드를 가져요. 이름을 써요.</p><p>필요 없는 카드는 맨 아래에 다시 넣어요.</p></div></div></div><div class="gap"></div><div class="cols"><div class="bx"><h3>꼭 알아 둬요</h3><ul><li>어려우면 "<b>도와줘!</b>" 하고 말해요. 친구와 같이 말하면 그것도 성공이에요.</li><li><b>바꾸기</b>: 말하기에 성공한 차례에 한 번, "이 카드랑 바꿔 줄래?" 하고 물어 친구와 카드 1장을 바꿀 수 있어요. 친구가 "좋아!" 하면 바꿔요.</li><li><b>이벤트 칸</b>: 앗 탔어요, 맛보기, 명절 음식처럼 요리할 때 생기는 일이에요. 적힌 대로 해요.</li><li><b>텃밭 · 쉼터</b>: 칸에 적힌 대로 해요.</li></ul></div><div class="bx"><h3>어떻게 이겨요?</h3><p>4장을 다 모으면 <b>식탁</b>으로 가요. 멈추거나 지나가면 멈추고, "<b>잘 먹겠습니다!</b>" 하고 모은 카드로 요리를 소개하면 이겨요.</p></div></div><h2 class="sh">카드 색마다 말하기가 달라요</h2><div class="g4"><div style="--k:#c04530"><b>한국 음식</b><span>먹어 본 적 있어요?</span><i>“밥을 꼭꼭 씹어 먹어요.”</i></div><div style="--k:#2b6cd4"><b>세계 음식</b><span>어느 나라 음식이에요?</span><i>“짜장면은 한국식 중국 음식이에요.”</i></div><div style="--k:#bd3a69"><b>간식·디저트</b><span>언제 먹고 싶어요?</span><i>“호떡 안에 달콤한 꿀이 있어요.”</i></div><div style="--k:#2c7738"><b>요리 재료</b><span>무엇을 만들 때 써요?</span><i>“쌀을 씻어서 밥을 지어요.”</i></div><div style="--k:#9c5c11"><b>요리 도구</b><span>요리할 때 어떻게 써요?</span><i>“냄비에 물을 끓여요.”</i></div><div style="--k:#7b4cc0"><b>맛·요리 말</b><span>표정과 몸짓으로 해 봐요!</span><i>“음~ 정말 맛있어요!”</i></div></div><h2 class="sh">다르게 놀아요</h2><div class="t3"><div class="bx"><h3>우리 나라 음식 소개</h3><p>세계 음식 카드를 보고 "우리 나라에도 ○○이/가 있어요."라고 말해요.</p></div><div class="bx"><h3>맛 표정 퀴즈</h3><p>맛·요리 말 카드를 보여 주지 않고 표정으로만 표현해요. 친구가 맞혀요.</p></div><div class="bx"><h3>요리 순서 말하기</h3><p>재료·도구·요리 말 카드로 "달걀을 깨요. 섞어요. 프라이팬에 볶아요."처럼 순서대로 말해요.</p></div></div></div></section>
 <section class="band" id="cards" style="background:light-dark(#f6f2e6,#1b1d23)"><div class="wrap">
   <h2>카드 108장</h2>
   <div class="filters" id="deckF" role="group" aria-label="카드 종류"></div>
@@ -138,20 +163,21 @@ background-image:radial-gradient(circle at 20% 18%,rgba(255,255,255,.18) 0 1.6em
   <div class="gallery" id="gallery"></div>
 </div></section>
 
+<section class="band" id="teach"><div class="wrap"><h2>선생님 안내</h2><div class="cols"><div class="bx"><h3>수준에 맞게 말해요</h3><table class="tb"><tr><th>처음 ★</th><td>그림을 가리키며 낱말을 말하거나 따라 말해요.</td></tr><tr><th>문장 ★★</th><td>"이렇게 말해요" 문장을 끝까지 읽어요.</td></tr><tr><th>도전 ★★★</th><td>그 낱말로 내 문장을 하나 만들어요.</td></tr></table><p style="margin-top:8px">학생마다 수준에 맞는 기준을 정해요. 친구와 함께 말해도 성공이에요.</p></div><div class="bx"><h3>카드 수준</h3><table class="tb"><tr><th>★☆☆</th><td>음식 이름과 "맛있어요, 매워요"</td></tr><tr><th>★★☆</th><td>언제 먹는지, 어떻게 만드는지 말하는 문장</td></tr><tr><th>★★★</th><td>나라 이름, 요리 도구처럼 조금 어려운 말.</td></tr></table><p style="margin-top:8px">처음에는 ★ 카드만 골라서 시작해요.</p></div><div class="bx w"><h3>선생님께</h3><p>음식은 학생 나라의 문화를 자랑할 수 있는 좋은 주제예요. 세계 음식 카드에서 자기 나라 음식이 나오면 크게 칭찬해 주세요. 알레르기나 종교 때문에 못 먹는 음식이 있는 학생도 있으니 "먹어 봤어요?"보다 "알아요?"로 물어도 좋아요.</p><p>협동 놀이와 작은 덱처럼 모든 게임에 함께 쓰는 방법은 <a href="../../pdf/common-rules.pdf" data-name="함께더재미있게_공통규칙.pdf" style="color:inherit">공통 규칙 PDF</a>에 있어요.</p></div></div></div></section>
 <section class="band" id="print" style="background:light-dark(#f6f2e6,#1b1d23)"><div class="wrap">
   <h2>인쇄 안내</h2>
-  <div class="rules">
-    <div><h3>무엇을 인쇄하나요</h3><ul>
+  <div class="cols">
+    <div class="bx"><h3>무엇을 인쇄하나요</h3><ul>
       <li><b>규칙서·게임판 PDF</b>: 규칙서 1쪽, 게임판 1쪽(가로). 단면으로 인쇄하세요. 게임판은 A3로 확대하면 모둠 책상에 딱 맞아요.</li>
       <li><b>카드 PDF</b>: 앞면과 뒷면이 번갈아 들어 있어요(24쪽). <b>양면 인쇄 · 긴 쪽으로 넘기기</b>로 인쇄하세요.</li>
     </ul></div>
-    <div><h3>만들 때 팁</h3><ul>
+    <div class="bx"><h3>만들 때 팁</h3><ul>
       <li>카드는 200g 이상 두꺼운 종이가 좋아요. 점선을 따라 자르세요.</li>
       <li>오늘의 요리 카드는 코팅하고 보드마커로 쓰면 계속 쓸 수 있어요.</li>
       <li>준비물: 주사위 1개, 말(지우개·병뚜껑 등) 사람 수만큼.</li>
     </ul></div>
   </div>
-  <p class="note" style="margin-top:18px">카드 그림: Microsoft Fluent Emoji (MIT 라이선스).<br><a href="../../pdf/food-kit.pdf" data-name="냠냠 음식 한 바퀴_규칙서·게임판.pdf">규칙서·게임판 PDF 받기</a> · <a href="../../pdf/food-cards.pdf" data-name="냠냠 음식 한 바퀴_카드_양면.pdf">카드 PDF 받기</a></p>
+  <p class="note" style="margin-top:18px">카드 그림: Microsoft Fluent Emoji (MIT 라이선스). 김치·김밥·비빔밥·떡볶이·호떡·붕어빵 등 한국 음식과 일부 도구는 직접 그린 그림이에요.<br><a href="../../pdf/food-kit.pdf" data-name="냠냠 음식 한 바퀴_규칙서·게임판.pdf">규칙서·게임판 PDF 받기</a> · <a href="../../pdf/food-cards.pdf" data-name="냠냠 음식 한 바퀴_카드_양면.pdf">카드 PDF 받기</a></p>
 </div></section>
 </div>
 <div class="print" id="printRoot"></div>
@@ -256,7 +282,7 @@ const RULES=`<div class="rules">
 
 /* 화면 */
 document.getElementById('board').innerHTML=boardSVG();
-document.getElementById('rulesScreen').innerHTML=RULES;
+
 let fd='all',fl=0;
 const deckF=document.getElementById('deckF'),lvF=document.getElementById('lvF'),gal=document.getElementById('gallery'),cnt=document.getElementById('count');
 deckF.innerHTML=[['all','전체'],...['ko','wo','sn','in','to','ta','ev','ls'].map(k=>[k,CATS[k][0]])].map(([v,l])=>`<button type="button" data-v="${v}" aria-pressed="${v==='all'}">${l}</button>`).join('');
