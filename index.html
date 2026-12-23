@@ -315,7 +315,7 @@ const SHEET={duri:['sheets/duri-sheets.pdf','숨은 그림 맞히기 6쪽·내 �
 const szl=v=>v==null?'':v<1?Math.round(v*1024)+'KB':v.toFixed(1)+'MB';
 const SZX={"sheets/fishing-sheets.pdf":1.0,"sheets/miri-sheets.pdf":0.97,"sheets/duri-sheets.pdf":3.1,"sheets/gyuli-sheets.pdf":0.58,"sheets/nuri-sheets.pdf":1.1,"sheets/defense-sheets.pdf":1.7,"sheets/dali-sheets.pdf":0.41,"sheets/kongi-sheets.pdf":0.43,"sheets/ttori-sheets.pdf":1.5,"sheets/songi-sheets.pdf":0.55};
 const pbx=s=>`<button type="button" class="pdfb" data-pdf="${s[0]}" data-name="${s[2]}"><i>PDF</i>활동지·정답지${SZX[s[0]]!=null?`<small>${szl(SZX[s[0]])}</small>`:''}</button>`;
-const BYP=[["kit", "규칙서·게임판(A4)", "별이의 세계 한 바퀴_규칙서·게임판 A4.pdf", 1.33], ["board-a3", "게임판(A3)", "별이의 세계 한 바퀴_게임판 A3.pdf", 0.69], ["cards", "카드 양면", "별이의 세계 한 바퀴_카드 양면.pdf", 1.79], ["parts", "놀이 돈·말·깃발", "별이의 세계 한 바퀴_놀이 돈·말·깃발.pdf", 0.34], ["sheets", "활동지·정답지", "별이의 세계 한 바퀴_활동지·정답지.pdf", 0.24], ["blank", "빈 카드", "별이의 세계 한 바퀴_빈 카드.pdf", 0.15]];
+const BYP=[["kit", "규칙서·게임판(A4)", "별이의 세계 한 바퀴_규칙서·게임판 A4.pdf", 1.33], ["board-a3", "게임판(A3)", "별이의 세계 한 바퀴_게임판 A3.pdf", 0.69], ["cards", "카드 양면", "별이의 세계 한 바퀴_카드 양면.pdf", 1.79], ["parts", "놀이 돈·말·깃발", "별이의 세계 한 바퀴_놀이 돈·말·깃발.pdf", 0.34], ["sheets", "활동지·정답지", "별이의 세계 한 바퀴_활동지·정답지.pdf", 0.26], ["blank", "빈 카드", "별이의 세계 한 바퀴_빈 카드.pdf", 0.15]];
 const byBtns=()=>BYP.map(p=>`<button type="button" class="pdfb" data-pdf="play/byeori/pdf/byeori-${p[0]}.pdf" data-name="${p[2]}"><i>PDF</i>${p[1]}<small>${szl(p[3])}</small></button>`).join('');
 const G=[
  {id:'box',play:'play/box/index.html?v=20261222',no:1,name:'한국어 보드게임 세트',short:'보드게임 세트',c:'#bfe6d3',t:'#3a3550',d:'#8fcfb1',h:'100%',area:'class',kind:'인쇄해서 하는 보드게임',
