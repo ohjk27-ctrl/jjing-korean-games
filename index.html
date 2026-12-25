@@ -166,6 +166,7 @@ body.playing .stage{display:flex;flex-direction:column}body.playing #view,body.p
 </style>
 
 <style>
+.pchip .ord{font-size:12px;padding:1px 7px;border-radius:999px;background:var(--panel);color:var(--ink);flex:none}
 .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(18px,2.4vw,28px)}
 @media(max-width:1000px){.grid{grid-template-columns:minmax(0,1fr)}}
 .game{display:flex;flex-direction:column;background:var(--panel);border:1px solid var(--line);border-radius:24px;overflow:hidden;transition:transform .25s,box-shadow .25s}
@@ -332,11 +333,14 @@ footer h2{font-size:26px}footer p{margin:8px 0 0;color:var(--soft);font-size:15p
 <script>
 {
 const KSL='https://ksl-classroom.vercel.app/';
-const SHEET={kori:['sheets/kori-sheets.pdf','자리 말하기·듣고 놓기·움직임 말과 세는 말·이어 말하기·내 방 소개와 정답지 · A4 7쪽','코리의 방 정리 대작전_활동지·정답지.pdf'],duri:['sheets/duri-sheets.pdf','숨은 그림 맞히기 6쪽·내 말 낱말 카드·낱말 점검표·그림 낱말 사전(낱말 446개, 5개 언어)·정답지 · A4 27쪽','두리의 숨은 낱말 맞히기_활동지·정답지.pdf'],kongi:['sheets/kongi-sheets.pdf','자모 블록 카드·글자 만들기 식·받침·낱말 나누기·쓰기장과 정답지 · A4 10쪽','콩이의 한글 블록 쌓기_활동지·정답지.pdf'],nuri:['sheets/nuri-sheets.pdf','장소 12곳 낱말·문제·정답·말하기 문장 · A4 13쪽','누리와 학교 방탈출_활동지·정답지.pdf'],ttori:['sheets/ttori-sheets.pdf','사건 13개 활동지와 정답지·번역 검토표 · A4 25쪽','똘이의 한국어 탐정단_활동지·정답지.pdf'],dali:['sheets/dali-sheets.pdf','명절 비교 카드·퀴즈 활동지와 정답지 · A4 6쪽','달이의 한국 사계절 여행_활동지·정답지.pdf'],songi:['sheets/songi-sheets.pdf','받침과 조사 고르기·문장 블록 줄 세우기·「안」·이어 주는 말·나만의 숲 규칙과 정답지 · A4 6쪽','송이의 문장 마법 숲_활동지·정답지.pdf'],miri:['sheets/miri-sheets.pdf','초급·중급·고급 알맞은 답장 고르기·오늘 배울 말 따라 쓰기·내 답장 쓰기와 정답지 · A4 9쪽','미리의 단톡방 생존기_활동지·정답지.pdf'],gyuli:['sheets/gyuli-sheets.pdf','가게 이름·세는 말·값 읽기·가게 대화 순서·쪽지 장보기와 정답지 · A4 6쪽','귤이의 우리 동네 심부름_활동지·정답지.pdf'],defense:['sheets/defense-sheets.pdf','1~6학년 교과서 낱말 뜻 잇기·문장 빈칸·듣고 쓰기·낱말 공책과 정답지 · A4 16쪽','교과서 낱말 디펜스_활동지·정답지.pdf'],fishing:['sheets/fishing-sheets.pdf','물고기 낱말 카드·단계별 활동지 9쪽과 정답지 · A4 14쪽','토리의 한국어 낚시왕_활동지·정답지.pdf']};
+const SHEET={kori:['sheets/kori-sheets.pdf','자리 말하기·듣고 놓기·움직임 말과 세는 말·이어 말하기·내 방 소개와 정답지 · A4 7쪽','코리의 방 정리 대작전_활동지·정답지.pdf'],duri:['sheets/duri-sheets.pdf','숨은 그림 맞히기 6쪽·내 말 낱말 카드·낱말 점검표·그림 낱말 사전(낱말 446개, 5개 언어)·정답지 · A4 27쪽','두리의 숨은 낱말 맞히기_활동지·정답지.pdf'],kongi:['sheets/kongi-sheets.pdf','자모 블록 카드·글자 만들기 식·받침·낱말 나누기·쓰기장과 정답지 · A4 10쪽','콩이의 한글 블록 쌓기_활동지·정답지.pdf'],nuri:['sheets/nuri-sheets.pdf','장소 12곳 낱말·자물쇠 문제·말하기 문장과 정답지 · A4 16쪽','누리와 학교 방탈출_활동지·정답지.pdf'],ttori:['sheets/ttori-sheets.pdf','사건 13개 활동지와 정답지 · A4 16쪽','똘이의 한국어 탐정단_활동지·정답지.pdf'],dali:['sheets/dali-sheets.pdf','열두 달 비교·섬별 퀴즈 4쪽과 정답지 · A4 8쪽','달이의 한국 사계절 여행_활동지·정답지.pdf'],songi:['sheets/songi-sheets.pdf','받침과 조사 고르기·문장 블록 줄 세우기·「안」·이어 주는 말·나만의 숲 규칙과 정답지 · A4 6쪽','송이의 문장 마법 숲_활동지·정답지.pdf'],miri:['sheets/miri-sheets.pdf','초급·중급·고급 알맞은 답장 고르기·오늘 배울 말 따라 쓰기·내 답장 쓰기와 정답지 · A4 9쪽','미리의 단톡방 생존기_활동지·정답지.pdf'],gyuli:['sheets/gyuli-sheets.pdf','가게 이름·세는 말·값 읽기·가게 대화 순서·쪽지 장보기와 정답지 · A4 6쪽','귤이의 우리 동네 심부름_활동지·정답지.pdf'],defense:['sheets/defense-sheets.pdf','1~6학년 교과서 낱말 뜻 잇기·문장 빈칸·듣고 쓰기·낱말 공책과 정답지 · A4 16쪽','교과서 낱말 디펜스_활동지·정답지.pdf'],fishing:['sheets/fishing-sheets.pdf','물고기 낱말 카드·단계별 활동지 9쪽과 정답지 · A4 14쪽','토리의 한국어 낚시왕_활동지·정답지.pdf']};
 const szl=v=>v==null?'':v<1?Math.round(v*1024)+'KB':v.toFixed(1)+'MB';
-const SZX={"sheets/kori-sheets.pdf":0.64,"sheets/fishing-sheets.pdf":1.0,"sheets/miri-sheets.pdf":0.97,"sheets/duri-sheets.pdf":3.1,"sheets/gyuli-sheets.pdf":0.58,"sheets/nuri-sheets.pdf":1.1,"sheets/defense-sheets.pdf":1.7,"sheets/dali-sheets.pdf":0.41,"sheets/kongi-sheets.pdf":0.43,"sheets/ttori-sheets.pdf":1.5,"sheets/songi-sheets.pdf":0.55};
+const SZX={"sheets/dali-sheets.pdf":0.86,"sheets/defense-sheets.pdf":1.72,"sheets/duri-sheets.pdf":3.07,"sheets/fishing-sheets.pdf":1.02,"sheets/gyuli-sheets.pdf":0.6,"sheets/kongi-sheets.pdf":0.45,"sheets/kori-sheets.pdf":0.66,"sheets/miri-sheets.pdf":0.99,"sheets/nuri-sheets.pdf":0.79,"sheets/songi-sheets.pdf":0.57,"sheets/ttori-sheets.pdf":0.47};
 const pbx=s=>`<button type="button" class="pdfb" data-pdf="${s[0]}" data-name="${s[2]}"><i>PDF</i>활동지·정답지${SZX[s[0]]!=null?`<small>${szl(SZX[s[0]])}</small>`:''}</button>`;
 const BYP=[["kit", "규칙서·게임판(A4)", "별이의 세계 한 바퀴_규칙서·게임판 A4.pdf", 1.33], ["board-a3", "게임판(A3)", "별이의 세계 한 바퀴_게임판 A3.pdf", 0.69], ["cards", "카드 양면", "별이의 세계 한 바퀴_카드 양면.pdf", 1.79], ["parts", "놀이 돈·말·깃발", "별이의 세계 한 바퀴_놀이 돈·말·깃발.pdf", 0.34], ["sheets", "활동지·정답지", "별이의 세계 한 바퀴_활동지·정답지.pdf", 0.26], ["blank", "빈 카드", "별이의 세계 한 바퀴_빈 카드.pdf", 0.15]];
+const GDB=[["tablet-teacher", "태블릿 게임 · 교사용", "태블릿 게임 가이드북_교사용.pdf", 0.64, 15], ["tablet-student", "태블릿 게임 · 학생용", "태블릿 게임 가이드북_학생용.pdf", 0.48, 7], ["board-teacher", "보드게임 세트 · 교사용", "보드게임 가이드북_교사용.pdf", 0.92, 24], ["board-student", "보드게임 세트 · 학생용", "보드게임 가이드북_학생용.pdf", 0.52, 8]];
+const gdBtns=k=>GDB.filter(p=>p[0].startsWith(k)).map(p=>`<button type="button" class="pdfb" data-pdf="guide/${p[0]}.pdf" data-name="${p[2]}"><i>PDF</i>${p[0].endsWith('teacher')?'교사용':'학생용'} ${p[4]}쪽<small>${szl(p[3])}</small></button>`).join('');
+const gdBox=()=>`<div class="dlgrid"><div class="dlr" style="--k:#c9c0f2"><b>태블릿 게임 가이드북<span class="wk2">11가지 게임의 단계·놀이 순서·지도 팁</span></b>${gdBtns('tablet')}</div><div class="dlr" style="--k:#bfe6d3"><b>보드게임 세트 가이드북<span class="wk2">16종의 규칙·카드·수업 운영</span></b>${gdBtns('board')}</div></div>`;
 const byBtns=()=>BYP.map(p=>`<button type="button" class="pdfb" data-pdf="play/byeori/pdf/byeori-${p[0]}.pdf" data-name="${p[2]}"><i>PDF</i>${p[1]}<small>${szl(p[3])}</small></button>`).join('');
 const G=[
  {id:'box',play:'play/box/index.html?v=20261222',no:1,name:'한국어 보드게임 세트',short:'보드게임 세트',c:'#bfe6d3',t:'#3a3550',d:'#8fcfb1',h:'100%',area:'class',kind:'인쇄해서 하는 보드게임',
@@ -354,7 +358,7 @@ const G=[
   desc:'소리를 잘 듣고, 그 글자나 낱말이 적힌 물고기를 낚아요. 찌를 던지고 릴을 감는 손맛과 함께 글자 소리부터 받침, 비슷한 소리, 반대말, 빈칸 문장, 수수께끼까지 연못·강·바다 9단계로 이어져요.',
   chips:['글자 소리','받침','주제별 낱말','달/딸/탈','반대말','빈칸 문장','수수께끼'],
   meta:'9단계 · 글자·낱말 150여 개 · 자유 낚시 대회 · 혼자 하기',
-  facts:[['어떤 게임','소리를 듣거나 문제를 읽고 맞는 물고기를 낚는 듣기 낚시 게임'],['단계','연못 초급(1~3단계: 글자 소리·받침 없는 낱말·받침 있는 낱말) · 강 중급(4~6단계: 받침 나누기·주제별 낱말·비슷한 소리) · 바다 고급(7~9단계: 반대말·빈칸 문장·수수께끼)'],['놀이 방식','보통 낚시 · ⚡ 빠른 물살 도전(별 3개 단계) · 자유 낚시 대회 · 한 판 6·10마리, 물고기 빠르기 2가지'],['처음 온 학생','「시작 단계 찾기」로 9문제를 풀고 출발 단계를 추천받아요'],['도움말','낱말 뜻 중국어·영어, 🐢 느리게 듣기, 두 번 틀리면 정답 물고기가 반짝여요'],['선생님','학생 기록(정답률·자주 틀린 낱말·느리게 들은 문제), 여러 태블릿 결과 코드 모으기, 우리 반 낱말 넣기, 활동지·정답지 PDF']],
+  facts:[['어떤 게임','소리를 듣거나 문제를 읽고 맞는 물고기를 낚는 듣기 낚시 게임'],['단계','연못 초급(1~3단계: 글자 소리·받침 없는 낱말·받침 있는 낱말) · 강 중급(4~6단계: 받침 나누기·주제별 낱말·비슷한 소리) · 바다 고급(7~9단계: 반대말·빈칸 문장·수수께끼)'],['놀이 방식','보통 낚시 · ⚡ 빠른 물살 도전(별 3개 단계) · 자유 낚시 대회 · 한 판 6·10마리, 물고기 빠르기 2가지'],['처음 온 학생','「시작 단계 찾기」로 9문제를 풀고 출발 단계를 추천받아요'],['도움말','낱말 뜻 중국어·영어·베트남어·러시아어, 🐢 느리게 듣기, 두 번 틀리면 정답 물고기가 반짝여요'],['선생님','학생 기록(정답률·자주 틀린 낱말·느리게 들은 문제), 여러 태블릿 결과 코드 모으기, 우리 반 낱말 넣기, 활동지·정답지 PDF']],
   learn:[['글자 소리','가·나·다, 아·어·오: 비슷한 글자 사이에서 들은 소리를 찾아요'],['받침','곰/고, 가방/가바: 받침 소리까지 듣고, 받침이 있는 낱말과 없는 낱말을 나눠요'],['소리 구별','달/딸/탈, 불/풀/뿔: 예사소리·된소리·거센소리를 구별해요'],['뜻과 문장','반대말, 빈칸 문장, 수수께끼로 낱말 뜻과 문장 듣기까지 넓혀요']],
   steps:['이름을 쓰고 「시작 단계 찾기」나 낚시터를 골라요.','소리를 듣거나 문제를 읽고, 맞는 물고기를 눌러 찌를 던져요.','물고기가 미끼를 물면 릴을 감아 낚아요. 틀리면 장화가 올라와요.','낚은 낱말은 도감에 모이고, 끝나면 손가락으로 따라 써요.'],
   tips:['한글을 막 읽기 시작한 학생은 연못 1~3단계를 「천천히」로 해요. 소리와 글자를 잇는 연습이 돼요.','선생님 화면의 「자주 틀린 글자·낱말」과 「느리게 들은 문제」를 받아쓰기·소리 연습에 넣어요.','3·6·9단계를 마치면 콩이 블록, 똘이 탐정단, 낱말 디펜스로 이어 가도록 알려 줘요.'],
@@ -374,7 +378,7 @@ const G=[
   desc:'위에서 떨어지는 자음과 모음 블록을 쌓아 글자를 만들고, 옆으로 이어 낱말이 되면 펑! 터져요. 한글을 처음 배우는 날부터 받침, 겹받침, 1학년 교과 낱말까지 9단계로 이어져요.',
   chips:['자음·모음','글자 만들기','받침','이중모음','겹받침','따라 쓰기'],
   meta:'9단계 · 낱말 156개 · 우리 반 낱말 넣기 · 혼자 하기',
-  facts:[['어떤 게임','자음·모음 블록을 쌓아 글자를 만들고, 글자를 이어 낱말을 완성하는 테트리스형 한글 게임'],['단계','초급(1~3단계: 기본 자모·받침) · 중급(4~6단계: 이중모음·센소리·세로 낱말) · 고급(7~9단계: 어려운 모음·겹받침·교과 낱말)'],['놀이 방식','천천히 놀이(누를 때만 내려가요) · 떨어지는 놀이 · 소리만 듣고 만들기(별 3개 단계) · 자유 쌓기, 한 판 낱말 3·5·8개'],['처음 온 학생','「시작 단계 찾기」로 3분 안에 출발 단계를 추천해요'],['도움말','낱말 뜻 9개 언어(중·영·베·러·몽·우즈·일·필), 안내 문장은 중국어·영어'],['선생님','학생 기록(진단 추천·헷갈린 모음·힌트 본 낱말), 여러 태블릿 결과 코드 모으기, 우리 반 낱말 넣기, 활동지·정답지 PDF']],
+  facts:[['어떤 게임','자음·모음 블록을 쌓아 글자를 만들고, 글자를 이어 낱말을 완성하는 테트리스형 한글 게임'],['단계','초급(1~3단계: 기본 자모·받침) · 중급(4~6단계: 이중모음·센소리·세로 낱말) · 고급(7~9단계: 어려운 모음·겹받침·교과 낱말)'],['놀이 방식','천천히 놀이(누를 때만 내려가요) · 떨어지는 놀이 · 소리만 듣고 만들기(별 3개 단계) · 자유 쌓기, 한 판 낱말 3·5·8개'],['처음 온 학생','「시작 단계 찾기」로 3분 안에 출발 단계를 추천해요'],['도움말','낱말 뜻 8개 언어(중·영·베·러·몽·우즈·일·필), 안내 문장은 중국어·영어'],['선생님','학생 기록(진단 추천·헷갈린 모음·힌트 본 낱말), 여러 태블릿 결과 코드 모으기, 우리 반 낱말 넣기, 활동지·정답지 PDF']],
   learn:[['글자 만들기','ㄴ + ㅏ = 나: 자음 위에 모음을 놓으며 모아쓰기 원리를 익혀요'],['받침','바 + ㅂ = 밥, 달 + ㄱ = 닭: 받침과 겹받침을 붙여요'],['낱말','글자를 옆으로(6단계부터 위아래로도) 이어 낱말을 만들어요'],['쓰기','만든 낱말을 손가락으로 따라 써서 낱말 도감에 금색 테두리를 받아요']],
   steps:['이름을 쓰고 「시작 단계 찾기」나 단계를 골라요.','떨어지는 자음·모음 블록을 놓을 칸을 눌러요.','오늘의 낱말 세 개를 만들면 단계 성공, 블록을 아껴 쓰면 별 세 개!','만든 낱말을 따라 쓰고, 별 세 개 단계는 소리만 듣고 다시 만들어요.'],
   tips:['한글을 처음 배우는 학생은 「천천히 놀이」로 시작해요. 시간 압박 없이 글자 원리만 익혀요.','선생님 화면의 「우리 반 낱말」에 반 친구 이름이나 이번 주 낱말을 넣으면 그 낱말로 미션이 나와요.','3·6·9단계를 마치면 귤이 심부름, 누리 방탈출, 낱말 디펜스로 이어 가도록 알려 줘요.'],
@@ -422,13 +426,13 @@ const G=[
  {id:'dali',play:'play/dali/index.html',no:9,name:'달이의 한국 사계절 여행',short:'달이 사계절',c:'#bfe5ee',t:'#3a3550',d:'#8fcfdd',h:'94%',area:'culture',kind:'태블릿 문화 모험 게임',
   badge:'한국 문화·명절',tag:'명절·세시풍속 · 문화 비교',
   desc:'달토끼 달이와 배를 타고 봄·여름·가을·겨울 섬을 여행해요. 명절 미션을 풀면 문화 스티커와 별을 받고, 섬을 다 돌면 여권 스탬프를 모아요.',
-  chips:['동지','설날','정월대보름','추석','-와/과 같아요/달라요'],
-  meta:'사계절 섬 4곳 · 명절 4가지 · 수집 4종',
-  facts:[['어떤 게임','한국의 명절과 세시풍속을 미션으로 배우는 문화 퀴즈 모험'],['명절','동지 · 설날 · 정월대보름 · 추석'],['문화 비교','미션마다 내 나라 문화와 비교하는 카드에서 "-와/과 같아요/달라요" 문장 만들기'],['모으기','문화 스티커 · 별 · 숨은 복주머니 · 여권 스탬프, 완주 인증서'],['도움말','중국어 · 영어, 한국어 음성'],['선생님','선생님 · 기록 불러오기']],
-  learn:[['동지','팥죽 끓이기, 나이만큼 새알심 넣기'],['설날','세배 순서 익히기, 윷 던지기'],['정월대보름','부럼 깨기, 더위팔기'],['추석','송편 빚기, 강강술래']],
+  chips:['설날','단오','추석','한글날','동지','-와/과 같아요/달라요'],
+  meta:'사계절 섬 4곳 · 열두 달 명절·기념일 · 수집 4종',
+  facts:[['어떤 게임','한국의 명절과 세시풍속을 미션으로 배우는 문화 퀴즈 모험'],['명절','봄(삼짇날·식목일·어린이날과 어버이날) · 여름(단오·복날·칠석) · 가을(추석·한글날·김장) · 겨울(동지·설날·정월대보름)'],['문화 비교','미션마다 내 나라 문화와 비교하는 카드에서 "-와/과 같아요/달라요" 문장 만들기'],['모으기','문화 스티커 · 별 · 숨은 복주머니 · 여권 스탬프, 완주 인증서'],['도움말','중국어 · 영어 · 베트남어 · 러시아어, 한국어 음성'],['선생님','선생님 · 기록 불러오기']],
+  learn:[['봄 섬','삼짇날(진달래 화전), 식목일(나무 심기), 어린이날·어버이날(카네이션)'],['여름 섬','단오(그네), 복날(삼계탕), 칠석(견우와 직녀)'],['가을 섬','추석(송편·강강술래), 한글날(한글), 김장(배추김치)'],['겨울 섬','동지(팥죽), 설날(세배·윷놀이), 정월대보름(부럼·더위팔기)']],
   steps:['이름을 쓰고 달이와 인사해요.','배를 타고 계절 섬을 골라요.','명절 미션을 풀고 내 나라 문화와 비교해 말해요.','네 섬을 다 돌면 여권 스탬프와 인증서를 받아요.'],
   tips:['명절이 다가오는 주에 그 계절 섬을 열면 실제 행사와 이어져요.','"-와/과 같아요/달라요" 문장을 학생 나라 소개 발표로 넓혀 가요.','반 친구들과 함께 하면 서로의 명절을 비교하는 상호문화 수업이 돼요.'],
-  words:'명절 세시풍속 문화 동지 팥죽 설날 세배 윷 정월대보름 부럼 더위팔기 추석 송편 강강술래 사계절 여권 비교'},
+  words:'명절 세시풍속 문화 삼짇날 식목일 어린이날 어버이날 단오 복날 칠석 한글날 김장 동지 팥죽 설날 세배 윷 정월대보름 부럼 더위팔기 추석 송편 강강술래 사계절 여권 비교'},
  {id:'nuri',play:'play/nuri/index.html',no:10,name:'누리와 학교 방탈출',short:'누리 방탈출',c:'#cdd0f6',t:'#3a3550',d:'#a5aaeb',h:'76%',area:'school',kind:'태블릿 방탈출 게임',
   badge:'학교생활 한국어',tag:'학교생활 · 초등 3~6학년',
   desc:'밤의 학교에 갇혔어요! 학교 고양이 누리와 함께 장소 12곳을 돌며 한국어 자물쇠를 풀고, 글자 열쇠 12개를 모아 교문 암호를 만들어 탈출해요.',
@@ -472,16 +476,16 @@ const G=[
 ];
 const AREAS=[['all','전체 '+G.length],['class','교실 보드게임'],['hangul','한글·듣기'],['school','학교생활'],['life','동네·생활'],['culture','한국 문화'],['study','교과 낱말'],['grammar','문장 만들기']];
 const PICK=[
- {q:'이번 주에 처음 온 학생',why:'학교 장소와 사람, 인사·숫자·시간처럼 꼭 필요한 말부터 놀면서 익혀요.',ids:['box','nuri','duri']},
- {q:'한글을 아직 못 읽는 학생',why:'자음과 모음 블록을 쌓으며 글자가 만들어지는 원리를 익혀요. 「시작 단계 찾기」로 출발 단계를 정하고, 그림 낱말은 소리로 들으며 골라요.',ids:['kongi','fishing','duri','box']},
- {q:'한글은 읽지만 말이 서툰 학생',why:'쪽지를 읽고 가게에서 사는 말처럼, 바로 쓰는 생활 표현을 연습해요. 집과 학교 물건의 자리를 말하는 연습도 해요.',ids:['gyuli','kori','box']},
- {q:'듣기·읽기를 더 길러야 하는 학생',why:'소리를 듣고 물고기를 낚으며 받침·비슷한 소리를 구별하고, 증언을 먼저 듣는 탐정 놀이로 듣기를 늘려요. 말을 듣고 바로 물건을 옮기는 방 정리도 좋아요.',ids:['fishing','kori','ttori','nuri']},
- {q:'친구·선생님과 톡이나 대화가 어려운 학생',why:'반 단톡방 이야기에서 상황에 맞는 답장을 골라요. 반말과 존댓말, 부탁·거절·사과하는 말을 익혀요.',ids:['miri','nuri']},
- {q:'조사·문장 만들기가 헷갈리는 학생',why:'낱말 블록을 밀어 문장을 만들며 받침에 맞는 이/가·은/는·을/를, 「안」, 이어 주는 말(-고·-면·-지만)을 익혀요.',ids:['songi','defense']},
- {q:'한 문장은 말하지만 길게 말하기 어려운 학생',why:'까닭, 계획, 비교, 경험을 두 문장으로 이어 말해요. 말할수록 놀이 돈을 받아서 자꾸 더 말하고 싶어져요.',ids:['byeori','miri']},
- {q:'교과 수업을 따라가기 힘든 학생',why:'학년·과목별 교과서 낱말을 소리, 뜻, 문장 순서로 익혀요.',ids:['defense']},
- {q:'명절·문화 수업을 하는 주',why:'한국 명절을 배우고 내 나라 문화와 같은 점, 다른 점을 말해요.',ids:['dali','box']},
- {q:'반 친구들과 함께하는 시간',why:'모둠 보드게임, 한 화면 협동, 모둠 대결로 함께 말해요.',ids:['box','byeori','nuri','ttori']}
+ {q:'이번 주에 처음 온 학생',why:'그림을 보고 소리를 들으며 학교·인사·숫자처럼 꼭 필요한 말부터 익혀요. 한글이 처음이면 콩이로 글자도 함께 시작해요.',ids:["duri", "box", "kongi"]},
+ {q:'한글을 아직 못 읽는 학생',why:'자음과 모음 블록을 쌓으며 글자가 만들어지는 원리를 익혀요. 「시작 단계 찾기」로 출발 단계를 정하고, 다음에는 소리와 글자를 이어요.',ids:["kongi", "fishing", "duri"]},
+ {q:'한글은 읽지만 말이 서툰 학생',why:'쪽지를 읽고 가게에서 사는 말처럼, 바로 쓰는 생활 표현을 연습해요. 집과 학교 물건의 자리를 말하는 연습도 해요.',ids:["gyuli", "kori", "box"]},
+ {q:'듣기·읽기를 더 길러야 하는 학생',why:'말을 듣고 바로 물건을 옮기고, 받침과 비슷한 소리를 구별해요. 익숙해지면 증언을 먼저 듣는 탐정 놀이로 늘려요.',ids:["kori", "fishing", "ttori"]},
+ {q:'친구·선생님과 톡이나 대화가 어려운 학생',why:'반 단톡방 이야기에서 상황에 맞는 답장을 골라요. 반말과 존댓말, 부탁·거절·사과하는 말을 익혀요.',ids:["miri", "nuri"]},
+ {q:'조사·문장 만들기가 헷갈리는 학생',why:'낱말 블록을 밀어 문장을 만들며 받침에 맞는 이/가·은/는·을/를, 「안」, 이어 주는 말(-고·-면·-지만)을 익혀요.',ids:["songi", "defense"]},
+ {q:'한 문장은 말하지만 길게 말하기 어려운 학생',why:'상황에 맞는 말을 고르다가, 까닭·계획·비교·경험을 두 문장으로 이어 말해요. 말할수록 놀이 돈을 받아 자꾸 더 말하고 싶어져요.',ids:["miri", "byeori"]},
+ {q:'교과 수업을 따라가기 힘든 학생',why:'학년·과목별 교과서 낱말을 소리, 뜻, 문장 순서로 익히고, 글을 읽고 추리하는 힘을 길러요.',ids:["defense", "ttori"]},
+ {q:'명절·문화 수업을 하는 주',why:'한국 명절을 배우고 내 나라 문화와 같은 점, 다른 점을 말해요.',ids:["dali", "box"]},
+ {q:'반 친구들과 함께하는 시간',why:'모둠 보드게임, 한 화면 협동, 모둠 대결로 함께 말해요.',ids:["box", "nuri", "ttori", "byeori"]}
 ];
 const $=i=>document.getElementById(i);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -515,7 +519,7 @@ function home(){
   <p class="lead">교실에서 모둠으로 하는 보드게임 세트부터, 태블릿으로 혼자서도 이어 하는 게임 열한 가지까지 한곳에 모았어요. 소리를 듣고 낱말 물고기를 낚고, 흙 블록 뒤에 숨은 그림을 맞히며 생활 낱말을 넓히고, 자음·모음 블록으로 글자를 쌓고, 코리가 하는 말을 들으며 방을 정리하고, 낱말 블록을 밀어 문장을 만들어요. 동네 심부름을 다녀오고, 반 단톡방에서 알맞은 답장을 고르고, 사계절 명절을 여행하고, 학교 방탈출과 사건 추리로 말을 풀어요. 교과서 낱말은 디펜스 게임으로 지켜요. 말이 늘면 별이와 세계 도시를 돌며 두 문장으로 이어 말하는 중급 보드게임에 도전해요. 태블릿 게임은 수준을 고르고, 학생의 말로 된 도움말을 켤 수 있어요.</p>
   <div class="shelf" style="--n:${G.length}" aria-label="게임 상자 선반, 누르면 그 게임 안내로 가요"><div class="row">${G.map(g=>`<a class="spine" href="#game-${g.id}" style="${cv(g)};--h:${g.h}"><span class="no">${g.no}</span><img src="${ic(g)}" alt="" width="46" height="46"><span class="vt">${esc(g.short)}</span><span class="sr">${esc(g.name)}</span></a>`).join('')}</div><div class="board"></div></div>
   <p class="note"><span class="mobi">옆으로 밀면 상자가 더 있어요. </span>상자를 누르면 그 게임 안내로 가요.</p>
-  <nav class="quick" aria-label="바로가기"><a class="qb" href="#passport"><b>🛂 한국어 여권</b><span>모든 게임 도장 모으기</span></a><a class="qb" href="#words"><b>📒 내 낱말장</b><span>틀린 말을 모아 다시 연습하기</span></a><a class="qb" href="#guide"><b>🧭 사용 가이드</b><span>우리 반 학생에게 맞는 게임 고르기</span></a><a class="qb" href="#print"><b>🖨️ 인쇄 자료</b><span>게임판·카드·활동지 PDF 52개</span></a><a class="qb" href="#records"><b>📊 학생 기록</b><span>게임별로 학생 기록 한눈에 보기</span></a><a class="qb" href="#story"><b>✏️ 만든 이야기</b><span>이 게임들을 만든 까닭</span></a></nav>
+  <nav class="quick" aria-label="바로가기"><a class="qb" href="#passport"><b>🛂 한국어 여권</b><span>모든 게임 도장 모으기</span></a><a class="qb" href="#words"><b>📒 내 낱말장</b><span>틀린 말을 모아 다시 연습하기</span></a><a class="qb" href="#guide"><b>🧭 사용 가이드</b><span>우리 반 학생에게 맞는 게임 고르기</span></a><a class="qb" href="#print"><b>🖨️ 인쇄 자료</b><span>게임판·카드·활동지·가이드북 PDF 56개</span></a><a class="qb" href="#records"><b>📊 학생 기록</b><span>게임별로 학생 기록 한눈에 보기</span></a><a class="qb" href="#story"><b>✏️ 만든 이야기</b><span>이 게임들을 만든 까닭</span></a></nav>
   <h2 class="sec" id="all">게임 고르기 <small>${G.length}가지</small></h2><p class="subl">학생 상황에 맞게 골라 쓰세요.</p>
   <div class="fbar"><div class="filters" role="group" aria-label="배우는 내용으로 걸러 보기">${AREAS.map(a=>`<button type="button" data-a="${a[0]}" aria-pressed="${area===a[0]}">${esc(a[1])}</button>`).join('')}</div><div class="filters lvfs" role="group" aria-label="수준으로 걸러 보기"><span class="flab">수준</span>${[['all','모든 수준'],...ALL3.map(l=>[l,l])].map(a=>`<button type="button" data-l="${a[0]}" aria-pressed="${lvf===a[0]}">${a[1]}</button>`).join('')}</div>
   <div class="vtog" role="group" aria-label="보기 방식"><button type="button" data-vw="full" aria-pressed="${VIEW==='full'}">▤ 설명까지 보기</button><button type="button" data-vw="compact" aria-pressed="${VIEW==='compact'}">▦ 제목만 보기</button></div></div>
@@ -539,9 +543,10 @@ function gamePage(g){
   <div class="pn"><a class="btn" href="#game-${p.id}">← ${esc(p.short)}</a><a class="btn" href="#game-${n.id}">${esc(n.short)} →</a></div></div>`;
 }
 function guide(){
-  const rows=[['대상',g=>TGT[g.id]],['하는 방법',g=>g.kind],['수준',g=>g.id==='box'?'카드 ★~★★★':g.id==='byeori'?'중급 · 한 문장~두 문장':g.id==='duri'?'3단계 18주제 · 블록 속도 3가지':g.id==='kongi'?'초급·중급·고급 9단계':g.id==='fishing'?'연못·강·바다 9단계':g.id==='kori'?'초급·중급·고급 방 12곳':(LV[g.id]||ALL3).join('·')],['도움 언어',g=>({box:'중국어·영어(카드)',byeori:'중국어·영어(카드)',nuri:'영·중·베·러·몽',gyuli:'중·영·베·러',ttori:'중·영·베·러',dali:'중·영·베·러',defense:'8개 언어',kongi:'낱말 뜻 9개 언어',fishing:'중·영·베·러',songi:'중·영·베·러',miri:'중·영·베·러',duri:'중·영·베·러 중 하나',kori:'중·영·베·러'})[g.id]],['함께 하기',g=>({box:'모둠 2~4명',byeori:'모둠 2~4명',nuri:'2~3명 한 화면',gyuli:'혼자',ttori:'모둠 대결',dali:'혼자·반 전체',defense:'혼자',kongi:'혼자',fishing:'혼자',songi:'혼자',miri:'혼자',duri:'혼자·반 전체 퀴즈',kori:'혼자(말하기는 짝과)'})[g.id]]];
-  return `<div class="page"><h1 class="h1" style="font-size:clamp(34px,4.4vw,50px)">우리 반 학생은 <em>어떤 게임부터?</em></h1><p class="lead">학생의 지금 모습에 맞는 게임을 눌러 안내를 보세요.</p>
-  <h2 class="sec" style="margin-top:36px">상황별 추천</h2><div class="pick">${PICK.map(k=>`<div class="pk"><b>${esc(k.q)}</b><p>${esc(k.why)}</p><div class="pchips">${k.ids.map(id=>{const g=byId(id);return `<a class="pchip" style="${cv(g)}" href="#game-${g.id}"><img src="${ic(g)}" alt="">${g.no}. ${esc(g.name)}</a>`}).join('')}</div></div>`).join('')}</div>
+  const rows=[['대상',g=>TGT[g.id]],['하는 방법',g=>g.kind],['수준',g=>g.id==='box'?'카드 ★~★★★':g.id==='byeori'?'중급 · 한 문장~두 문장':g.id==='duri'?'3단계 18주제 · 블록 속도 3가지':g.id==='kongi'?'초급·중급·고급 9단계':g.id==='fishing'?'연못·강·바다 9단계':g.id==='kori'?'초급·중급·고급 방 12곳':(LV[g.id]||ALL3).join('·')],['도움 언어',g=>({box:'중국어·영어(카드)',byeori:'중국어·영어(카드)',nuri:'영·중·베·러·몽',gyuli:'중·영·베·러',ttori:'중·영·베·러',dali:'중·영·베·러',defense:'8개 언어',kongi:'낱말 뜻 8개 언어',fishing:'중·영·베·러',songi:'중·영·베·러',miri:'중·영·베·러',duri:'중·영·베·러 중 하나',kori:'중·영·베·러'})[g.id]],['함께 하기',g=>({box:'모둠 2~4명',byeori:'모둠 2~4명',nuri:'2~3명 한 화면',gyuli:'혼자',ttori:'모둠 대결',dali:'혼자·반 전체',defense:'혼자',kongi:'혼자',fishing:'혼자',songi:'혼자',miri:'혼자',duri:'혼자·반 전체 퀴즈',kori:'혼자(말하기는 짝과)'})[g.id]]];
+  return `<div class="page"><h1 class="h1" style="font-size:clamp(34px,4.4vw,50px)">우리 반 학생은 <em>어떤 게임부터?</em></h1><p class="lead">학생의 지금 모습에 맞는 게임을 눌러 안내를 보세요. 「먼저」 할 게임부터 차례대로 적었어요.</p>
+  <h2 class="sec" style="margin-top:36px">상황별 추천</h2><div class="pick">${PICK.map(k=>`<div class="pk"><b>${esc(k.q)}</b><p>${esc(k.why)}</p><div class="pchips">${k.ids.map((id,i)=>{const g=byId(id);return `<a class="pchip" style="${cv(g)}" href="#game-${g.id}"><small class="ord">${i?(i>1?'그다음':'다음'):'먼저'}</small><img src="${ic(g)}" alt="">${esc(g.name)}</a>`}).join('')}</div></div>`).join('')}</div>
+  <h2 class="sec">가이드북 내려받기</h2><p class="subl">선생님용은 수업 운영까지, 학생용은 쉬운 말로 놀이 방법을 담았어요.</p>${gdBox()}
   <h2 class="sec" id="guide-table">한눈에 비교</h2><p class="subl">게임 이름을 누르면 자세한 안내로 가요.</p>
   <table class="cmp stack"><thead><tr><th>게임</th>${rows.map(r=>`<th>${r[0]}</th>`).join('')}</tr></thead><tbody>${G.map(g=>`<tr style="${cv(g)}"><td><i></i><a href="#game-${g.id}">${esc(g.name)}</a></td>${rows.map(r=>`<td data-l="${r[0]}">${esc(r[1](g))}</td>`).join('')}</tr>`).join('')}</tbody></table>
   <h2 class="sec">쓰기 전에 알아 두세요</h2><div class="two" style="margin-top:0">
@@ -551,7 +556,7 @@ function guide(){
 function story(){
   return `<div class="page"><h1 class="h1" style="font-size:clamp(34px,4.4vw,50px)">놀이가 <em>말이 되는</em> 교실</h1>
   <div class="why" style="margin-top:24px"><p>새로 온 아이들은 한국어가 낯설어 입을 닫기 쉬워요. 그런데 게임을 할 때는 다르더라고요. 주사위를 굴리고, 자물쇠를 풀고, 몬스터를 친구로 만들고 싶어서 아이들이 먼저 한국어로 말을 꺼내요.</p>
-  <p>그래서 교실에서 모둠으로 하는 <b>한국어 보드게임 세트</b>를 먼저 만들고, 혼자서도 이어 연습할 수 있는 태블릿 게임을 하나씩 더했어요. 한국어를 처음 만나는 날부터 교과 수업을 따라가기까지, 아이들이 걷는 길의 순서대로 놓았어요.</p>
+  <p>그래서 교실에서 모둠으로 하는 <b>한국어 보드게임 세트</b>를 먼저 만들고, 혼자서도 이어 연습할 수 있는 태블릿 게임을 하나씩 더했어요. 한국어를 처음 만나는 날부터 교과 수업을 따라가기까지, 아이들에게 필요한 말을 차근차근 담았어요.</p>
   <p><b>토리의 한국어 낚시왕</b>에서 소리를 듣고, <b>두리의 숨은 낱말 맞히기</b>에서 흙 블록 뒤에 숨은 그림을 맞히며 생활 낱말을 넓히고, <b>콩이의 한글 블록 쌓기</b>로 글자를 쌓고, <b>코리의 방 정리 대작전</b>에서 말을 듣고 물건을 제자리에 놓으며 내 방을 꾸미고, <b>송이의 문장 마법 숲</b>에서 문장을 만들어요. <b>귤이의 우리 동네 심부름</b>으로 동네 심부름을, <b>미리의 단톡방 생존기</b>로 반 단톡방 답장을 연습하고, <b>달이의 한국 사계절 여행</b>으로 명절을 여행해요. <b>누리와 학교 방탈출</b>로 학교 곳곳을 익히고, <b>교과서 낱말 디펜스</b>로 교과서 낱말을 지키고, <b>똘이의 한국어 탐정단</b>에서 읽고 추리하는 힘을 길러요. 그리고 다시 모둠으로 둘러앉아 <b>별이의 세계 한 바퀴</b>에서 세계 도시에 안내소를 열고, 까닭과 계획, 비교와 경험을 두 문장으로 이어 말해요.</p>
   <p>태블릿 게임은 학생에게 맞는 수준을 고르고 학생의 말로 된 도움말을 켤 수 있어요. 보드게임 카드에는 중국어·영어 뜻을 넣었어요. 따로 설치하거나 가입하지 않고 바로 열어 쓸 수 있게 가볍게 만들었어요.</p>
   <p>한 게임에 모든 것을 담기보다, 우리 반에 지금 필요한 게임을 골라 쓸 수 있도록 한곳에 모았어요. 쓰시다가 고칠 점이나 필요한 게임이 있으면 메일로 알려 주세요. 현장의 목소리로 계속 고쳐 나갈게요.</p></div>
@@ -600,13 +605,14 @@ const BOX=[['school','한국 학교 한 바퀴','1주','#bfe6d3'],['safe','사�
 const SZ={"pilot-record":0.12,"passport":1.1,"common-rules":0.56,"family-kit":1.3,"study-kit":1.3,"school-kit":1.3,"village-kit":1.3,"time-kit":1.3,"body-kit":1.3,"home-kit":1.3,"food-kit":1.3,"traffic-kit":1.3,"world-kit":1.4,"jobs-kit":1.4,"nature-kit":1.4,"public-kit":1.4,"fest-kit":1.4,"safe-kit":1.4,"mart-kit":2.4,"time-cards":3.9,"public-cards":4.1,"study-cards":4.2,"world-cards":4.2,"village-cards":4.2,"food-cards":4.3,"mart-cards":4.3,"traffic-cards":4.3,"family-cards":4.3,"home-cards":4.3,"jobs-cards":4.3,"safe-cards":4.3,"school-cards":4.4,"nature-cards":4.4,"body-cards":4.4,"fest-cards":4.4};
 const pb=(f,label,name)=>`<button type="button" class="pdfb" data-pdf="play/box/pdf/${f}.pdf" data-name="${esc(name)}"><i>PDF</i>${esc(label)}<small>${szl(SZ[f])}</small></button>`;
 function printPage(){
-  return `<div class="page"><h1 class="h1" style="font-size:clamp(34px,4.4vw,50px)">인쇄해서 바로 쓰는 <em>보드게임 자료</em></h1><p class="lead">보드게임 세트 16종과 별이의 세계 한 바퀴의 규칙서·게임판·카드, 태블릿 게임 활동지·정답지 PDF를 여기서 내려받아요. 단추를 누르면 저장할지 묻는 창이 떠요.</p>
+  return `<div class="page"><h1 class="h1" style="font-size:clamp(34px,4.4vw,50px)">인쇄해서 바로 쓰는 <em>수업 자료</em></h1><p class="lead">보드게임 세트 16종과 별이의 세계 한 바퀴의 규칙서·게임판·카드, 태블릿 게임 활동지·정답지, 가이드북 PDF를 여기서 내려받아요. 단추를 누르면 저장할지 묻는 창이 떠요.</p>
   <div class="tip" style="--c:#ffe49a;margin-top:24px"><b>인쇄할 때</b><ul><li>카드는 <b>양면, 긴 쪽 넘김, 실제 크기(100%)</b>로 인쇄해요. 먼저 한 장만 시험 인쇄해 앞뒤가 맞는지 확인해요.</li><li>게임판은 A3로 크게 인쇄하거나 A4 두 장을 이어 붙여요.</li><li>말과 주사위는 교실에 있는 것을 써요.</li></ul></div>
   <h2 class="sec" style="margin-top:36px">모든 게임에 함께 쓰는 자료</h2><div class="dlgrid">
   <div class="dlr" style="--k:#c9c0f2"><b>함께 더 재미있게 · 공통 규칙<span class="wk2">찬스·협동 놀이·작은 덱</span></b>${pb('common-rules','공통 규칙 1쪽','함께더재미있게_공통규칙.pdf')}</div>
   <div class="dlr" style="--k:#ffe49a"><b>한국어 여권 · 수료증<span class="wk2">게임을 마칠 때마다 도장</span></b>${pb('passport','여권·수료증','한국어여권_수료증.pdf')}</div>
   <div class="dlr" style="--k:#bfe5ee"><b>수업 기록지<span class="wk2">한 판마다 시간·막힌 장면·협동 횟수 기록</span></b>${pb('pilot-record','기록지','한국어보드게임세트_수업_기록지.pdf')}</div></div>
-  <h2 class="sec">태블릿 게임 활동지·정답지</h2><div class="dlgrid">${['fishing','duri','kongi','kori','songi','gyuli','miri','dali','nuri','defense','ttori'].map(id=>{const g=byId(id);return `<div class="dlr" style="--k:${g.c}"><b>${esc(g.name)}<span class="wk2">${esc(SHEET[id][1])}</span></b>${pbx(SHEET[id])}</div>`}).join('')}</div>
+  <h2 class="sec">가이드북</h2>${gdBox()}
+  <h2 class="sec">태블릿 게임 활동지·정답지</h2><p class="subl">첫 쪽의 QR 코드를 찍으면 그 게임이 바로 열려요.</p><div class="dlgrid">${['fishing','duri','kongi','kori','songi','gyuli','miri','dali','nuri','defense','ttori'].map(id=>{const g=byId(id);return `<div class="dlr" style="--k:${g.c}"><b>${esc(g.name)}<span class="wk2">${esc(SHEET[id][1])}</span></b>${pbx(SHEET[id])}</div>`}).join('')}</div>
   <h2 class="sec">보드게임 세트 게임별 자료 <small>16종</small></h2><div class="dlgrid">${BOX.map(b=>`<div class="dlr" style="--k:${b[3]}"><b>${esc(b[1])}</b>${pb(b[0]+'-kit','규칙서·게임판',b[1]+'_규칙서·게임판.pdf')}${pb(b[0]+'-cards','카드 양면',b[1]+'_카드_양면.pdf')}</div>`).join('')}</div>
   <h2 class="sec">세계 보드게임 자료</h2><div class="dlgrid"><div class="dlr" style="--k:#f9cfd3"><b>별이의 세계 한 바퀴<span class="wk2">게임판은 A4와 A3 가운데 하나만 뽑아요 · 빈 카드는 우리 도시를 만들 때만</span></b>${byBtns()}</div></div>
   <p class="subl" style="margin-top:22px">카드 그림은 Microsoft Fluent Emoji(MIT 라이선스)를 썼어요. 자료는 CC BY-NC 4.0으로 나눠요. 수업·연수·교내 복사는 자유롭고, 다시 나눌 때는 출처를 밝혀 주세요.</p></div>`;
