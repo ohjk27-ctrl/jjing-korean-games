@@ -166,6 +166,11 @@ body.playing .stage{display:flex;flex-direction:column}body.playing #view,body.p
 </style>
 
 <style>
+.stg h2{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px;font-family:Jua,sans-serif;font-weight:400;font-size:clamp(24px,3vw,32px);margin:34px 0 14px}.stg h2 i{font-style:normal;width:1.5em;height:1.5em;display:inline-grid;place-items:center;border-radius:50%;background:var(--accent);color:#fff;font-size:.8em;align-self:center}.stg h2 small{font-family:"Gowun Dodum",sans-serif;font-size:17px;color:var(--soft)}
+.stn{display:flex;flex-wrap:wrap;gap:10px}.stn button{min-height:54px;padding:8px 20px;border-radius:999px;border:2px solid var(--line);background:var(--panel);font-family:Jua,sans-serif;font-size:20px}.stn button[aria-pressed=true]{background:#ffe49a;border-color:#f0cf5a;color:#3a3550}
+.stt{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:14px}.stt a{display:flex;flex-direction:column;align-items:center;text-align:center;gap:6px;padding:18px 12px;border-radius:22px;background:var(--c);color:var(--t);text-decoration:none;border:2px solid var(--d)}.stt img{width:72px;height:72px;border-radius:18px}.stt b{font-family:Jua,sans-serif;font-weight:400;font-size:21px;line-height:1.25}.stt span{font-size:16px}.stt a:hover{transform:translateY(-3px)}
+.std{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.std .qb b{font-size:22px}
+@media(max-width:560px){.stt{grid-template-columns:repeat(2,minmax(0,1fr))}.stt b{font-size:18px}.stt span{font-size:15px}}
 .pchip .ord{font-size:12px;padding:1px 7px;border-radius:999px;background:var(--panel);color:var(--ink);flex:none}
 .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(18px,2.4vw,28px)}
 @media(max-width:1000px){.grid{grid-template-columns:minmax(0,1fr)}}
@@ -497,7 +502,7 @@ const LV={box:['초급','중급'],fishing:ALL3,kongi:ALL3,songi:ALL3,gyuli:ALL3,
 const TGT={box:'초등 전 학년',nuri:'초등 3~6학년',gyuli:'초등 전 학년',ttori:'초등 3~6학년',dali:'초등 전 학년',defense:'초등 1~6학년',kongi:'초등 전 학년(한글 첫걸음)',fishing:'초등 전 학년',songi:'초등 2~6학년(한글을 읽는 학생)',miri:'초등 3~6학년',duri:'초등 전 학년(초급 낱말)',byeori:'초등 3~6학년(한국어 중급)',kori:'초등 전 학년'};
 let area='all',query='',lvf='all';let VIEW='full';try{VIEW=localStorage.getItem('madang.view')==='compact'?'compact':'full'}catch(e){}
 function nav(r){
-  let h=`<a class="item${r==='home'?' on':''}" href="#home"><span>🏠</span><span>처음 화면</span></a><a class="item${r==='passport'?' on':''}" href="#passport"><span>🛂</span><span>한국어 여권</span></a><a class="item${r==='words'?' on':''}" href="#words"><span>📒</span><span>내 낱말장</span></a><div class="grp">한국어 게임 <span class="gn">${G.length}</span></div>`;
+  let h=`<a class="item${r==='home'?' on':''}" href="#home"><span>🏠</span><span>처음 화면</span></a><a class="item${r==='student'?' on':''}" href="#student"><span>🎒</span><span>학생 방</span></a><a class="item${r==='passport'?' on':''}" href="#passport"><span>🛂</span><span>한국어 여권</span></a><a class="item${r==='words'?' on':''}" href="#words"><span>📒</span><span>내 낱말장</span></a><div class="grp">한국어 게임 <span class="gn">${G.length}</span></div>`;
   h+=G.map(g=>`<a class="item${r==='game-'+g.id?' on':''}" href="#game-${g.id}" style="${cv(g)}"><img src="${ic(g)}" alt=""><span>${esc(g.name)}</span></a>`).join('');
   h+=`<div class="grp">함께 보기</div><a class="item" href="${KSL}" target="_blank" rel="noopener"><img src="img/ksl-icon.svg" alt=""><span>찡쌤의 한국어교실 ↗</span></a>`;
   $('nav').innerHTML=h;
@@ -553,6 +558,18 @@ function guide(){
   <div class="box" style="--c:#c9c0f2"><h2>소리가 잘 나는지 확인해요</h2>${sndBox()}<ul class="learn" style="margin-top:12px"><li>태블릿 게임은 크롬이나 엣지에서 가장 잘 돌아가요.</li><li>보드게임은 카드 PDF를 양면(긴 쪽 넘김), 실제 크기로 인쇄해요.</li></ul></div>
   <div class="box" style="--c:#ffe49a"><h2>학생 기록</h2><ul class="learn"><li>기록은 게임마다 그 기기의 브라우저에 저장돼요. 다른 기기와 이어지지 않아요.</li><li>위쪽 <b>👤 학생 고르기</b>에서 한 번 고르면 모든 게임이 그 학생 기록으로 열려요.</li><li>이름은 실명 대신 번호나 별칭을 써 주세요. 학생이 바뀌면 다시 골라요.</li></ul></div></div></div>`;
 }
+const STX={zh:['请选择你的名字。','请选择游戏。','请重新练习做错的单词。','请确认你的印章。'],en:['Choose your name.','Choose a game.','Practice the words you got wrong.','Check your stamps.'],vi:['Hãy chọn tên của bạn.','Hãy chọn một trò chơi.','Hãy ôn lại những từ bạn đã làm sai.','Hãy kiểm tra con dấu của bạn.'],ru:['Выберите своё имя.','Выберите игру.','Повторите слова, в которых допустили ошибки.','Проверьте свой штамп.']};
+const STD={kongi:'글자를 만들어요',fishing:'소리를 듣고 낚아요',duri:'숨은 그림을 맞혀요',kori:'듣고 방을 정리해요',gyuli:'가게에서 물건을 사요',songi:'문장을 만들어요',miri:'톡에 답장해요',nuri:'학교에서 탈출해요',dali:'명절 섬을 여행해요',defense:'교과서 낱말을 배워요',ttori:'사건을 풀어요'};
+let STM=false;
+function studentPage(){
+  const n=CUR(),L=STUS(),x=STX[SET.lang]||[],t=i=>x[i]?`<small lang="${SET.lang}">${x[i]}</small>`:'';
+  return `<div class="page stg"><h1 class="h1" style="font-size:clamp(34px,4.4vw,50px)">${n?`<em>${esc(n)}</em>, 안녕!`:'안녕! <em>같이 놀아요</em>'}</h1>
+  <div class="stn" role="group" aria-label="도움말 언어" style="margin-top:18px">${LANGS.slice(0,5).map(l=>`<button type="button" data-slang="${l[0]}" aria-pressed="${SET.lang===l[0]}">${esc(l[1])}</button>`).join('')}</div>
+  <h2><i>1</i>내 이름을 골라요 ${t(0)}</h2><div class="stn">${L.map(s=>`<button type="button" data-spick="${esc(s)}" aria-pressed="${s===n}">👤 ${esc(s)}</button>`).join('')}<button type="button" data-snew>＋ 새 이름</button></div>
+  <h2><i>2</i>게임을 골라요 ${t(1)}</h2><div class="stt">${Object.keys(STD).map(id=>{const g=byId(id);return `<a href="#play-${id}" style="${cv(g)}"><img src="${ic(g)}" alt=""><b>${esc(g.name)}</b><span>${STD[id]}</span></a>`}).join('')}</div>
+  <h2><i>3</i>다시 봐요</h2><div class="std"><a class="qb" href="#words"><b>📒 내 낱말장</b><span>${x[2]||'틀린 말을 다시 연습해요'}</span></a><a class="qb" href="#passport"><b>🛂 한국어 여권</b><span>${x[3]||'내 도장을 봐요'}</span></a></div></div>`;
+}
+$('view').addEventListener('click',e=>{const q=s=>e.target.closest(s);let b;if(b=q('[data-slang]')){SET.lang=b.dataset.slang;ST.set('madang.set',SET);show('student');return}if(b=q('[data-spick]')){pick(b.dataset.spick);return}if(q('[data-snew]')){renderStu();openDlg('dStu');$('stuIn').focus()}});
 function story(){
   return `<div class="page"><h1 class="h1" style="font-size:clamp(34px,4.4vw,50px)">놀이가 <em>말이 되는</em> 교실</h1>
   <div class="why" style="margin-top:24px"><p>새로 온 아이들은 한국어가 낯설어 입을 닫기 쉬워요. 그런데 게임을 할 때는 다르더라고요. 주사위를 굴리고, 자물쇠를 풀고, 몬스터를 친구로 만들고 싶어서 아이들이 먼저 한국어로 말을 꺼내요.</p>
@@ -574,15 +591,16 @@ function show(r){
   const v=$('view');let crumb='처음 화면';const st=$('startTop');st.hidden=true;$('bFull').hidden=true;$('bSpk').hidden=true;
   const pg=r.startsWith('play-')&&byId(r.slice(5));
   if(!pg&&document.body.classList.contains('playing'))setTimeout(newStamps,300);
-  if(!pg)spkClose();
+  if(!pg)spkClose();if(['home','guide','print','records','story'].includes(r)||g)STM=false;const back=STM?'<a href="#student">🎒 학생 방</a>':'<a href="#home">처음 화면</a>';
   if(!pg){const vw=$('vwarn');if(vw)vw.hidden=true;const f=$('frame');if(f.dataset.g){try{f.contentWindow.speechSynthesis&&f.contentWindow.speechSynthesis.cancel()}catch(e){}delete f.dataset.g;$('stage').classList.remove('ready');f.src='about:blank'}}
   document.body.classList.toggle('playing',!!pg);
   if(pg){const s=$('stage'),f=$('frame');s.style.cssText=cv(pg);if(f.dataset.g!==pg.id){s.classList.remove('ready');f.dataset.g=pg.id;f.title=pg.name;applyAll();f.src=pg.play}
-    crumb=`<a href="#game-${pg.id}">← ${esc(pg.short)} 안내</a> › 게임 하기`;$('bFull').hidden=false;$('bSpk').hidden=['box','byeori'].includes(pg.id);if(HEARD.g!==pg.id){HEARD.g=pg.id;HEARD.l=[]}spkClose();document.title=pg.name+' · 찡쌤의 한국어 게임';$('crumb').innerHTML=crumb;nav('game-'+pg.id);document.body.classList.remove('open');return}
+    crumb=STM?`<a href="#student">← 🎒 학생 방</a> › ${esc(pg.short)}`:`<a href="#game-${pg.id}">← ${esc(pg.short)} 안내</a> › 게임 하기`;$('bFull').hidden=false;$('bSpk').hidden=['box','byeori'].includes(pg.id);if(HEARD.g!==pg.id){HEARD.g=pg.id;HEARD.l=[]}spkClose();document.title=pg.name+' · 찡쌤의 한국어 게임';$('crumb').innerHTML=crumb;nav('game-'+pg.id);document.body.classList.remove('open');return}
   if(g){v.innerHTML=gamePage(g);crumb=`<a href="#home">처음 화면</a> › ${esc(g.name)}`;st.hidden=false;st.href='#play-'+g.id;document.title=g.name+' · 찡쌤의 한국어 게임'}
   else if(r==='guide'){v.innerHTML=guide();crumb=`<a href="#home">처음 화면</a> › 사용 가이드`;document.title='사용 가이드 · 찡쌤의 한국어 게임'}
-  else if(r==='passport'){v.innerHTML=passportPage();crumb=`<a href="#home">처음 화면</a> › 한국어 여권`;document.title='한국어 여권 · 찡쌤의 한국어 게임'}
-  else if(r==='words'){v.innerHTML=wordsPage();crumb=`<a href="#home">처음 화면</a> › 내 낱말장`;document.title='내 낱말장 · 찡쌤의 한국어 게임'}
+  else if(r==='student'){STM=true;v.innerHTML=studentPage();crumb=`<a href="#home">처음 화면</a> › 학생 방`;document.title='학생 방 · 찡쌤의 한국어 게임'}
+  else if(r==='passport'){v.innerHTML=passportPage();crumb=back+' › 한국어 여권';document.title='한국어 여권 · 찡쌤의 한국어 게임'}
+  else if(r==='words'){v.innerHTML=wordsPage();crumb=back+' › 내 낱말장';document.title='내 낱말장 · 찡쌤의 한국어 게임'}
   else if(r==='print'){v.innerHTML=printPage();crumb=`<a href="#home">처음 화면</a> › 인쇄 자료`;document.title='인쇄 자료 · 찡쌤의 한국어 게임'}
   else if(r==='records'){v.innerHTML=recordsPage();crumb=`<a href="#home">처음 화면</a> › 학생 기록`;document.title='학생 기록 · 찡쌤의 한국어 게임'}
   else if(r==='story'){v.innerHTML=story();crumb=`<a href="#home">처음 화면</a> › 만든 이야기`;document.title='만든 이야기 · 찡쌤의 한국어 게임'}
@@ -770,7 +788,7 @@ $('vwNo').addEventListener('click',()=>{$('vwarn').hidden=true;try{sessionStorag
 $('bSet').addEventListener('click',()=>{renderSet();openDlg('dSet')});
 $('dSet').addEventListener('click',e=>{const b=e.target.closest('[data-k]');if(b){SET[b.dataset.k]=b.dataset.v;ST.set('madang.set',SET);renderSet();reloadGame();return}if(e.target.closest('.sndBtn'))sndTest(e.target.closest('.snd'))});
 function renderStu(){const n=CUR(),L=STUS();$('stuList').innerHTML=L.length?L.map(s=>`<span><button type="button" class="nm${s===n?' on':''}" data-pick="${esc(s)}" aria-pressed="${s===n}">${esc(s)}</button><button type="button" class="x" data-del="${esc(s)}" aria-label="${esc(s)} 목록에서 빼기">×</button></span>`).join(''):'<p class="hint">아직 학생이 없어요. 아래에 번호나 별칭을 써서 추가해요.</p>'}
-function pick(n){ST.set('madang.cur',n);stuChip();renderStu();reloadGame();if(location.hash==='#records'){rq='';show('records')}if(location.hash==='#passport')show('passport');if(location.hash==='#words')show('words');toast(n?`${n} 학생으로 바꿨어요.`:'학생을 고르지 않았어요.')}
+function pick(n){ST.set('madang.cur',n);stuChip();renderStu();reloadGame();if(location.hash==='#records'){rq='';show('records')}if(location.hash==='#passport')show('passport');if(location.hash==='#words')show('words');if(location.hash==='#student')show('student');toast(n?`${n} 학생으로 바꿨어요.`:'학생을 고르지 않았어요.')}
 $('bStu').addEventListener('click',()=>{renderStu();openDlg('dStu')});
 $('stuList').addEventListener('click',e=>{const p=e.target.closest('[data-pick]'),d=e.target.closest('[data-del]');if(p){pick(p.dataset.pick);closeDlg($('dStu'))}if(d){const n=d.dataset.del;ST.set('madang.students',STUS().filter(x=>x!==n));if(CUR()===n){ST.del('madang.cur');stuChip()}renderStu()}});
 $('stuForm').addEventListener('submit',e=>{e.preventDefault();const n=$('stuIn').value.trim().slice(0,12);if(!n)return;const L=STUS();if(!L.includes(n)){L.push(n);ST.set('madang.students',L)}$('stuIn').value='';pick(n);closeDlg($('dStu'))});
