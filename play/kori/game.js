@@ -35,7 +35,7 @@ const CROWN='<svg viewBox="0 0 32 32" aria-hidden="true"><path d="M4 9l6.500 6L1
 window.AUD=window.AUD||{};
 // 소리 묶음은 필요할 때만 받는다: core(칭찬·시작 단계 찾기), s0~s8(단계), room(내 방)
 const packs={};
-function pack(n){return packs[n]=packs[n]||new Promise(res=>{const e=document.createElement('script');e.src='aud/'+n+'.js?v=1';e.onload=()=>res(true);e.onerror=()=>{delete packs[n];res(false)};document.head.append(e)})}
+function pack(n){return packs[n]=packs[n]||new Promise(res=>{const e=document.createElement('script');e.src='aud/'+n+'.js?v=2';e.onload=()=>res(true);e.onerror=()=>{delete packs[n];res(false)};document.head.append(e)})}
 const packOf=x=>AIX[x]===undefined?null:AIX[x]<0?(AIX[x]===-1?'core':'room'):'s'+AIX[x];
 const urls=new Map();
 function clip(x){let u=urls.get(x);if(u)return u;const b=atob(AUD[x]),a=new Uint8Array(b.length);for(let i=0;i<b.length;i++)a[i]=b.charCodeAt(i);u=URL.createObjectURL(new Blob([a],{type:'audio/mpeg'}));urls.set(x,u);
@@ -43,7 +43,7 @@ function clip(x){let u=urls.get(x);if(u)return u;const b=atob(AUD[x]),a=new Uint
 const au=new Audio();au.preload='auto';au.preservesPitch=au.webkitPreservesPitch=true;
 let stopNow=null;const tk=on=>$$('.kbox').forEach(e=>e.classList.toggle('talk',on));
 // 약속: say()는 끝까지 말하면 true, 중간에 끊기거나 소리가 안 나면 false로 반드시 끝난다.
-function say(x,o={}){hush();return new Promise(res=>{let done=false,w=0;
+function say(x,o={}){if(!o.again)try{window.__heard&&window.__heard(x)}catch(e){}hush();return new Promise(res=>{let done=false,w=0;
  const end=ok=>{if(done)return;done=true;clearTimeout(w);if(stopNow===cut){stopNow=null;tk(false)}res(ok)},cut=()=>end(false);stopNow=cut;
  const sl=o.slow??G.set.slow,guard=ms=>{clearTimeout(w);w=setTimeout(()=>end(true),ms)};
  const tts=()=>{if(done)return;if(!('speechSynthesis'in window))return end(true);const u=new SpeechSynthesisUtterance(x);u.lang='ko-KR';u.rate=sl?.6:.9;u.onend=()=>end(true);u.onerror=()=>end(true);speechSynthesis.speak(u);tk(true);guard(2500+x.length*(sl?330:200))};
@@ -52,7 +52,7 @@ function say(x,o={}){hush();return new Promise(res=>{let done=false,w=0;
  const n=packOf(x);if(AUD[x]||!n)go();else{guard(6000);pack(n).then(go)}})}
 function hush(){if(stopNow)stopNow();stopNow=null;au.onended=au.onerror=au.onloadedmetadata=null;au.pause();try{speechSynthesis.cancel()}catch(e){}}
 document.addEventListener('visibilitychange',()=>{if(document.hidden){sayAll.n++;hush()}});
-sayAll.n=0;async function sayAll(l){const me=++sayAll.n;for(const x of l)if(me!==sayAll.n||!await say(x))return}
+window.__say=(x,slow)=>{sayAll.n++;return say(x,{again:1,slow:slow?1:undefined})};window.__hush=()=>{sayAll.n++;hush()};sayAll.n=0;async function sayAll(l){const me=++sayAll.n;for(const x of l)if(me!==sayAll.n||!await say(x))return}
 let ac;function fx(k,up=0){if(!G.set.fx)return;try{ac=ac||new(window.AudioContext||webkitAudioContext)();if(ac.state!=='running')ac.resume();const N={ok:[660,880],crown:[523,659,784,1047,1319],swish:[900,620,420],no:[260,220],pick:[520],end:[523,659,784,1047],buy:[784,988]}[k];N.forEach((f,i)=>{const o=ac.createOscillator(),g=ac.createGain(),t=ac.currentTime+i*.11;o.type='triangle';o.frequency.value=f*2**(Math.min(up,9)/12);g.gain.setValueAtTime(.13,t);g.gain.exponentialRampToValueAtTime(.001,t+.22);o.connect(g).connect(ac.destination);o.start(t);o.stop(t+.24)})}catch(e){}}
 /* 화면 */
 let P=null;

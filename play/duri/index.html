@@ -74,7 +74,7 @@ main{max-width:1200px;margin:0 auto;padding:10px 16px 40px}
 .topics b{font-family:Jua;font-weight:400;font-size:19px;line-height:1.2}.topics small{font-size:13px;color:var(--soft)}
 .topics button[aria-pressed=true]{background:linear-gradient(#fff3b8,#ffd95a)}
 .topics button[aria-pressed=true]::after{content:"✓";position:absolute;top:-10px;right:-8px;width:30px;height:30px;border:3px solid var(--line);border-radius:50%;background:var(--green);color:#fff;font-family:Jua;font-size:18px;display:grid;place-items:center;line-height:1}
-.go-wrap{display:flex;justify-content:center;padding-top:4px}
+.go-wrap{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;padding-top:4px}
 .pdfp{display:grid;gap:10px;justify-items:start}.pdfp a{text-decoration:none}
 #start{min-height:70px;font-size:28px;padding:10px 48px;border-radius:24px;animation:pulse 1.6s ease-in-out infinite}
 @keyframes pulse{50%{transform:scale(1.05)}}
@@ -86,7 +86,7 @@ main{max-width:1200px;margin:0 auto;padding:10px 16px 40px}
  <div class="panel"><div class="ph"><h2><span class="no">1</span>주제를 골라요</h2><div class="seg sm"><button type="button" id="cAll">모두 고르기</button><button type="button" id="cNone">모두 빼기</button></div></div><div id="sC"></div><p class="hint" id="cHint"></p></div>
  <div class="panel"><h2><span class="no">2</span>몇 문제 풀어요?</h2><div class="seg" id="sQ"></div><p class="hint" id="qHint"></p><h2 style="margin-top:16px"><span class="no">3</span>흙 블록 속도</h2><div class="seg" id="sV"></div><p class="hint">처음에는 「천천히」를 권해요. 익숙해지면 빠르게 바꿔 보세요.</p></div>
  <div class="panel"><h2>🌏 우리 말 도움말</h2><div class="seg" id="sL"></div><p class="hint" id="lHint"></p></div>
- <div class="go-wrap"><button class="btn go" id="start">▶ 놀이 시작!</button></div>
+ <div class="go-wrap"><button class="btn go" id="start">▶ 놀이 시작!</button> <button class="btn" id="oldgo" hidden></button></div>
  <div class="panel pdfp"><h2>🖨️ 인쇄 자료</h2><p class="hint" style="margin-top:0">숨은 그림 맞히기 활동지(1단계 6주제), 내 말 낱말 카드, 낱말 점검표, 그림 낱말 사전(낱말 446개, 5개 언어), 정답지가 들어 있어요. A4 27쪽이에요.</p><a class="btn" id="pdf" href="../../sheets/duri-sheets.pdf" data-name="두리의 숨은 낱말 맞히기_활동지·정답지.pdf" target="_blank" rel="noopener">📄 활동지·정답지 PDF 받기</a></div>
 </section>
 <style>
@@ -257,7 +257,10 @@ function drawSetup(){
  const st=$('#start');st.disabled=!pool;st.textContent=pool?'▶ 놀이 시작!':'주제를 먼저 골라요';
  seg('#sL',[['off','🙈 도움말 없이'],['zh','中 중국어'],['en','EN 영어'],['vi','VI 베트남어'],['ru','RU 러시아어']],cfg.lang,v=>{cfg.lang=v;try{localStorage.setItem('duri.help',v);if(v==='vi'||v==='ru')localStorage.setItem('madang.helpLang',v)}catch(e){}drawSetup()});
  $('#lHint').textContent=LHINT();
+ const ol=oldMiss(),ob=$('#oldgo');ob.hidden=!ol.length;ob.textContent=`🔁 지난번에 틀린 낱말 ${Math.min(20,ol.length)}개 다시 풀기`;
 }
+/* 지난번까지 틀린 낱말: 많이 틀린 것부터 20개까지. 한 번에 맞히면 하나씩 줄어요 */
+function oldMiss(){try{const p=((JSON.parse(localStorage.getItem('duri-words-v1')||'{}').p||{})[who()||'(이름 없음)']||{}).miss||{};return W.filter(w=>p[w[0]]>0).sort((a,b)=>p[b[0]]-p[a[0]])}catch(e){return []}}
 $('#sC').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.g){const cs=CATS.filter(c=>c[3]===b.dataset.g),all=cs.every(c=>cfg.cats.has(c[0]));cs.forEach(c=>all?cfg.cats.delete(c[0]):cfg.cats.add(c[0]));sfx.pop();drawSetup();return}const v=b.dataset.v;cfg.cats.has(v)?cfg.cats.delete(v):cfg.cats.add(v);sfx.pop();drawSetup()};
 $('#sQ').onclick=e=>{const b=e.target.closest('button');if(!b||b.disabled)return;cfg.q=b.dataset.v==='all'?'all':+b.dataset.v;drawSetup()};
 $('#cAll').onclick=()=>{CATS.forEach(c=>cfg.cats.add(c[0]));drawSetup()};$('#cNone').onclick=()=>{cfg.cats.clear();drawSetup()};
@@ -327,7 +330,7 @@ function end(){S.state='end';recordEnd();clearInterval(tm);side();$('#opts').inn
  setOv(`<div class="ribbon">${msg}</div><div class="endc">${CUBE}</div><div class="score2">⭐ ${S.stars} <small>/ ${max}</small></div><p style="margin:0">${S.words.length}개 중 <b>${S.got}개</b>를 맞혔어요.${S.best>=3?` 🔥 최고 ${S.best}번 연속!`:''}</p>${miss.length?`<p class="hint">다시 보면 좋은 낱말</p><div class="miss">${miss.map(w=>`<span>${pic(w)} ${esc(w[0])}</span>`).join('')}</div>`:'<p>🎉 하나도 안 틀렸어요!</p>'}<div class="pk">${miss.length?'<button class="btn go" id="redo">🔁 틀린 낱말만 다시</button>':''}<button class="btn${miss.length?'':' go'}" id="again">새 문제로 또 하기</button><button class="btn" id="home">설정으로 가기</button></div>`,true,'end');
  if(miss.length)$('#redo').onclick=()=>start(shuffle(miss));$('#again').onclick=()=>start();$('#home').onclick=toSetup}
 function toSetup(){clearInterval(tm);S=null;setOv('');$('#play').hidden=true;$('#setup').hidden=false;drawSetup()}
-$('#start').onclick=()=>start();
+$('#start').onclick=()=>start();$('#oldgo').onclick=()=>start(shuffle(oldMiss().slice(0,20)));
 $('#giveup').onclick=()=>{if(S&&S.state==='q'){S.gave=1;done(false)}};
 let qc=0;$('#quit').onclick=function(){if(qc){qc=0;this.textContent='그만하기';toSetup();return}qc=1;this.textContent='정말 그만할까요?';setTimeout(()=>{qc=0;this.textContent='그만하기'},2500)};
 addEventListener('keydown',e=>{if(!S||$('#play').hidden)return;if(S.state==='q'&&/^[1-4]$/.test(e.key)){const b=document.querySelector(`.opt[data-i="${+e.key-1}"]`);if(b)b.click()}else if((e.key==='Enter'||e.key===' ')&&S.state==='res'){const n=$('#nx');if(n){e.preventDefault();n.click()}}});
@@ -342,7 +345,7 @@ emojify(document.body);new MutationObserver(ms=>{for(const m of ms){if(m.type===
 const RK='duri-words-v1';
 function who(){try{return JSON.parse(localStorage.getItem('madang.cur')||'""')||''}catch(e){return ''}}
 function record(w,ok,st){try{const D=JSON.parse(localStorage.getItem(RK)||'{}');D.p=D.p||{};const n=who()||'(이름 없음)',p=D.p[n]=D.p[n]||{plays:0,stars:0,best:0,right:{},miss:{},at:0};
- if(ok){p.right[w[0]]=(p.right[w[0]]||0)+1;p.stars+=st}else p.miss[w[0]]=(p.miss[w[0]]||0)+1;p.at=Date.now();localStorage.setItem(RK,JSON.stringify(D))}catch(e){}}
+ if(ok){p.right[w[0]]=(p.right[w[0]]||0)+1;p.stars+=st;if(S.wrong)p.miss[w[0]]=(p.miss[w[0]]||0)+1;else if(p.miss[w[0]]&&--p.miss[w[0]]<=0)delete p.miss[w[0]]}else p.miss[w[0]]=(p.miss[w[0]]||0)+1;p.at=Date.now();localStorage.setItem(RK,JSON.stringify(D))}catch(e){}}
 function recordEnd(){try{const D=JSON.parse(localStorage.getItem(RK)||'{}');D.p=D.p||{};const n=who()||'(이름 없음)',p=D.p[n];if(!p)return;p.plays++;p.best=Math.max(p.best||0,S.best||0);localStorage.setItem(RK,JSON.stringify(D))}catch(e){}}
 window.__draw={get S(){return S}};
 })();
