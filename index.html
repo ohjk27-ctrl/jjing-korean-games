@@ -159,7 +159,6 @@ body.playing{height:100vh;height:100dvh;min-height:0;overflow:hidden}body.playin
 .tile .cv{width:100%;height:auto;aspect-ratio:11/7;object-fit:cover;display:block;background:var(--c)}.tile.bg .cv{object-fit:contain;padding:8px;box-sizing:border-box}
 .tile .ti{display:flex;gap:12px;align-items:center;padding:14px 16px}.tile .ti img{width:42px;height:42px;border-radius:10px;flex:none}
 .tile h3{font-size:18px;font-weight:700;line-height:1.3}.tile p{margin:2px 0 0;font-size:15px;line-height:1.4;color:var(--soft)}
-.under{margin:20px 0 0;color:var(--soft);font-size:16px}.under a{display:inline-flex;align-items:center;min-height:44px;color:var(--accent);font-weight:700;text-underline-offset:4px}
 .empty{padding:40px;text-align:center;color:var(--soft);background:var(--tint);border-radius:20px}
 @media(max-width:860px){.hero1{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:600px){.doors{gap:10px}.door{border-radius:18px}.door span{font-size:14px;line-height:1.4;display:block}.tiles{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.tile .ti{padding:10px 12px;gap:0}.tile .ti img{display:none}.tile h3{font-size:16px}.tile p{font-size:14px}}
@@ -347,7 +346,7 @@ const gdBox=()=>`<div class="dlgrid"><div class="dlr" style="--k:#c9c0f2"><b>태
 const byBtns=()=>BYP.map(p=>`<button type="button" class="pdfb" data-pdf="play/byeori/pdf/byeori-${p[0]}.pdf" data-name="${p[2]}"><i>PDF</i>${p[1]}<small>${szl(p[3])}</small></button>`).join('');
 const moBtns=()=>MOP.map(p=>`<button type="button" class="pdfb" data-pdf="play/mori/pdf/mori-${p[0]}.pdf" data-name="${p[2]}"><i>PDF</i>${p[1]}<small>${szl(p[3])}</small></button>`).join('');
 const G=[
- {id:'box',play:'play/box/index.html?v=20261222',no:1,name:'한국어 보드게임 세트',short:'보드게임 세트',c:'#bfe6d3',t:'#3a3550',d:'#8fcfb1',h:'100%',area:'class',kind:'인쇄해서 하는 보드게임',
+ {id:'box',no:1,name:'한국어 보드게임 세트',short:'보드게임 세트',c:'#bfe6d3',t:'#3a3550',d:'#8fcfb1',h:'100%',area:'class',kind:'인쇄해서 하는 보드게임',
   badge:'처음이라면 여기부터',tag:'교실 보드게임 · 16종',
   desc:'학교, 친구, 집, 마트, 몸과 마음, 시간, 직업, 축제… 아이들이 매일 만나는 장면을 한 바퀴씩 돌며 한국어로 말하는 보드게임 16종이에요. 게임판·규칙서·카드를 PDF로 내려받아 바로 인쇄해 써요.',
   chips:['학교생활','친구·안전','집·동네','마트','몸과 마음','세계 여러 나라'],
@@ -355,7 +354,7 @@ const G=[
   facts:[['어떤 게임','주사위로 말을 옮기고, 칸과 같은 색 카드를 뽑아 한국어로 말하는 모둠 보드게임'],['수준','카드마다 ★ 쉬움 ~ ★★★ 어려움, 학생마다 말하기 성공 기준을 달리 정해요'],['인원·시간','2~4명 · 한 판 20~35분'],['도움 글씨','카드에 중국어·영어 뜻'],['준비물','게임판·규칙서·카드 양면 PDF(무료 인쇄), 말과 주사위']],
   learn:[['장면 16가지','한국 학교, 사이좋게 안전하게, 우리 집, 마트 장보기, 음식, 교통, 직업, 축제, 세계 여러 나라, 공공 기관, 교과서 말 등'],['말하기','"이렇게 말해요" 문장 읽기 → 그 낱말로 내 문장 만들기'],['함께 놀기','바꾸기·골라 가기 찬스, 듣는 사람 역할, 협동 놀이']],
   steps:['주사위를 굴려 나온 수만큼 말을 옮겨요.','칸과 같은 색 카드를 2장 뽑아 말하고 싶은 1장을 골라요.','질문에 답하고 "이렇게 말해요" 문장을 읽으면 성공이에요.','미션 카드를 다 채우고 출발 칸으로 먼저 돌아오면 이겨요.'],
-  tips:['16종 모두 규칙과 카드 모양이 같아서 한 번 익히면 다음 게임은 설명 없이 시작해요.','처음 온 학생은 "한국 학교 한 바퀴"부터 시작해요.','세트 안에서 카드 낱말로 게임을 찾을 수 있어요.','게임판·카드 PDF는 위쪽 메뉴의 「인쇄 자료」에서도 한꺼번에 내려받을 수 있어요.'],
+  tips:['16종 모두 규칙과 카드 모양이 같아서 한 번 익히면 다음 게임은 설명 없이 시작해요.','처음 온 학생은 "한국 학교 한 바퀴"부터 시작해요.','처음 화면의 찾기 칸에 카드 낱말(예: 보건실, 苹果, apple)을 쓰면 그 카드가 있는 게임을 찾아 줘요.','게임판·카드 PDF는 위쪽 메뉴의 「인쇄 자료」에서도 한꺼번에 내려받을 수 있어요.'],
   words:'보드게임 인쇄 카드 학교 친구 안전 집 마트 음식 교통 직업 축제 세계 공공기관 몸 마음 시간 가족 PDF 모둠'},
  {id:'fishing',play:'play/fishing/index.html',no:2,name:'토리의 한국어 낚시왕',short:'토리 낚시',c:'#cfe7f7',t:'#3a3550',d:'#9ccbe8',h:'78%',area:'hangul',kind:'태블릿 듣기 낚시 게임',
   badge:'듣기 · 소리 구별',tag:'듣기 · 받침 · 비슷한 소리',
@@ -555,21 +554,25 @@ function setMega(k){mega=mega===k?'':k;document.querySelectorAll('[data-mega]').
 function closeMenu(){if(mega)setMega('');document.body.classList.remove('open');$('burger').setAttribute('aria-expanded','false');$('burger').setAttribute('aria-label','메뉴 열기')}
 $('nav').addEventListener('click',e=>{const b=e.target.closest('[data-mega]');if(b){setMega(b.dataset.mega);return}if(e.target.closest('a'))closeMenu()});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&(mega||document.body.classList.contains('open'))){const b=mega&&document.querySelector(`[data-mega="${mega}"]`),o=document.body.classList.contains('open');if(mega&&o){setMega('')}else closeMenu();(b||$('burger')).focus()}});
-function tile(g){return `<a class="tile${g.set?' bg':''}" href="${hrefOf(g)}" style="${cv(g)}"><img class="cv" src="${pic(g)}" alt="" width="560" height="356" loading="lazy"><div class="ti"><img src="${ic(g)}" alt="" width="42" height="42"><div><h3>${esc(g.name)}</h3><p>${esc(g.tg||TG[g.id]||g.tag)}</p></div></div></a>`}
+function tile(g,k){const hw=typeof k==='string'?hitW(g,k):[];return `<a class="tile${g.set?' bg':''}" href="${hrefOf(g)}" style="${cv(g)}"><img class="cv" src="${pic(g)}" alt="" width="560" height="356" loading="lazy"><div class="ti"><img src="${ic(g)}" alt="" width="42" height="42"><div><h3>${esc(g.name)}</h3><p>${hw.length?`카드: ${esc(hw.slice(0,3).join(', '))}${hw.length>3?` 외 ${hw.length-3}개`:''}`:esc(g.tg||TG[g.id]||g.tag)}</p></div></div></a>`}
+/* 보드게임 16종 카드 낱말(한국어·중국어·영어): 찾기 칸을 처음 쓸 때 불러와요 */
+let BW=null,bwOn=false;
+function loadBW(){if(bwOn)return;bwOn=true;fetch('play/box/words.json').then(r=>r.json()).then(j=>{BW=j;if(query.trim())drawList()}).catch(()=>{bwOn=false})}
+const hitW=(g,k)=>BW&&g.set&&k?(BW[g.set]||[]).filter(w=>w.some(x=>String(x).toLowerCase().includes(k))).map(w=>w[0]):[];
 function listHTML(){
   const k=query.trim().toLowerCase();
-  if(k){const l=[...idsOf('b'),...idsOf('t')].map(any).filter(g=>(g.name+' '+(g.tg||'')+' '+(TG[g.id]||'')+' '+(g.desc||'')+' '+(g.chips||[]).join(' ')+' '+(g.words||'')+' '+(g.tag||'')).toLowerCase().includes(k));
-    return `<div class="lhead" id="all"><h2 role="status">“${esc(query.trim())}” 찾기 결과 ${l.length}가지</h2><button type="button" data-clr>모든 게임 보기</button></div>${l.length?`<div class="tiles">${l.map(tile).join('')}</div>`:'<div class="empty">찾는 게임이 아직 없어요. 다른 말로 찾아보세요.</div>'}`}
+  if(k){const l=[...idsOf('b'),...idsOf('t')].map(any).filter(g=>(g.name+' '+(g.tg||'')+' '+(TG[g.id]||'')+' '+(g.desc||'')+' '+(g.chips||[]).join(' ')+' '+(g.words||'')+' '+(g.tag||'')).toLowerCase().includes(k)||hitW(g,k).length);
+    return `<div class="lhead" id="all"><h2 role="status">“${esc(query.trim())}” 찾기 결과 ${l.length}가지</h2><button type="button" data-clr>모든 게임 보기</button></div>${l.length?`<div class="tiles">${l.map(g=>tile(g,k)).join('')}</div>`:'<div class="empty">찾는 게임이 아직 없어요. 다른 말로 찾아보세요.</div>'}`}
   const S=SECT[tab],ids=grp?S[grp-1][2]:idsOf(tab),l=ids.map(any).filter(g=>tab==='b'||lvf==='all'||(LV[g.id]||[]).includes(lvf));
   return `<div class="lhead" id="all"><h2>${KIND[tab]}</h2>${[['전체',0,idsOf(tab)],...S].map((x,i)=>`<button type="button" data-g="${i}" aria-pressed="${grp===i}">${x[0]} ${x[2].length}</button>`).join('')}</div>
   ${tab==='t'?`<div class="lvs" role="group" aria-label="수준으로 걸러 보기">수준 ${[['all','모든 수준'],...ALL3.map(v=>[v,v])].map(v=>`<button type="button" data-l="${v[0]}" aria-pressed="${lvf===v[0]}">${v[1]}</button>`).join('')}</div>`:''}
-  ${l.length?`<div class="tiles">${l.map(tile).join('')}</div>`:'<div class="empty">이 분류에는 고른 수준의 게임이 없어요. 「모든 수준」을 눌러 보세요.</div>'}
-  ${tab==='b'?'<p class="under">카드 낱말로 게임을 찾고 싶으면 <a href="#play-box">보드게임 세트 16종 모아 보기</a></p>':''}`}
+  ${l.length?`<div class="tiles">${l.map(g=>tile(g)).join('')}</div>`:'<div class="empty">이 분류에는 고른 수준의 게임이 없어요. 「모든 수준」을 눌러 보세요.</div>'}
+`}
 function drawList(){const e=$('list');if(e)e.innerHTML=listHTML();document.querySelectorAll('[data-tab]').forEach(b=>b.setAttribute('aria-pressed',!query.trim()&&b.dataset.tab===tab))}
 function home(){
   const door=(k,im,c,bg,n,t)=>`<button type="button" class="door" data-tab="${k}" aria-pressed="${tab===k&&!query.trim()}" style="--dc:var(${c});--dbg:var(${bg})"><img src="${im}" alt="" width="560" height="356"><b>${KIND[k]}</b><strong>${n}<small>가지</small></strong><span>${t}</span></button>`;
   return `<div class="page"><section class="hero1"><div><h1>놀다 보면<br><em>말이 트이는</em><br>한국어 게임</h1><p>교실에서 둘러앉을 때는 보드게임을,<br>혼자 연습할 때는 태블릿 게임을 골라요.</p>
-  <form class="hs" id="hs" role="search"><label class="sr" for="q">게임 찾기</label><input id="q" type="search" placeholder="배울 내용으로 찾기 (예: 명절, 감정)" autocomplete="off" value="${esc(query)}"><button type="submit">찾기</button></form></div>
+  <form class="hs" id="hs" role="search"><label class="sr" for="q">게임 찾기</label><input id="q" type="search" placeholder="배울 말로 찾기 (예: 명절, 보건실)" autocomplete="off" value="${esc(query)}"><button type="submit">찾기</button></form></div>
   <div class="doors" role="group" aria-label="게임 종류 고르기">${door('b','img/bg/school.webp','--bd','--bdbg',NB,'인쇄해서 모둠이 함께')}${door('t','img/kori.webp','--tb','--tbbg',NT,'혼자서도, 기록도 남게')}</div></section>
   <div id="list">${listHTML()}</div>
   <nav class="quick" aria-label="바로가기" style="margin-top:56px"><a class="qb" href="#passport"><b><i>🛂</i>한국어 여권</b><span>모든 게임 도장 모으기</span></a><a class="qb" href="#guide"><b><i>🧭</i>사용 가이드</b><span>우리 반 학생에게 맞는 게임 고르기</span></a><a class="qb" href="#print"><b><i>🖨️</i>인쇄 자료</b><span>게임판·카드·활동지 PDF 56개</span></a><a class="qb" href="#records"><b><i>📊</i>학생 기록</b><span>게임별로 학생 기록 한눈에 보기</span></a><a class="qb" href="#story"><b><i>✏️</i>만든 이야기</b><span>이 게임들을 만든 까닭</span></a></nav>
@@ -580,7 +583,7 @@ function home(){
 function gamePage(g){
   const i=G.indexOf(g),p=G[(i+G.length-1)%G.length],n=G[(i+1)%G.length];
   return `<div class="page" style="${cv(g)}"><section class="hero2"><div><img class="ic" src="${ic(g)}" alt="" width="58" height="58"><h1>${esc(g.name)}</h1><p><b>${esc(g.tag)}</b> · ${KIND[kindOf(g.id)]}</p><p>${esc(g.desc)}</p>
-  <div class="ctas"><a class="btn solid" href="#play-${g.id}">▶ 게임 시작하기</a><a class="btn" href="#guide">다른 게임과 비교</a></div></div>
+  <div class="ctas">${g.id==='box'?'<a class="btn solid" href="#board">16종 게임 고르기</a>':`<a class="btn solid" href="#play-${g.id}">▶ 게임 시작하기</a>`}<a class="btn" href="#guide">다른 게임과 비교</a></div></div>
   <img class="shot" src="img/${g.id}.webp" alt="${esc(g.name)} 첫 화면" width="880" height="560"></section>
   <table class="facts"><tbody>${g.facts.map(f=>`<tr><th scope="row">${esc(f[0])}</th><td>${esc(f[1])}</td></tr>`).join('')}</tbody></table>
   <div class="two"><div class="box"><h2>무엇을 배워요?</h2><ul class="learn">${g.learn.map(l=>`<li><b>${esc(l[0])}</b>${esc(l[1])}</li>`).join('')}</ul></div>
@@ -628,6 +631,7 @@ function story(){
 }
 function render(){
   let r=(location.hash||'#home').slice(1);
+  if(r==='play-box'){history.replaceState(null,'','#board');r='board'}
   if(r==='board'||r==='tablet'){tab=r==='board'?'b':'t';grp=0;query='';lvf='all';r='all'}
   if(r==='all'||r==='guide-table'){const t=r;r=r==='all'?'home':'guide';show(r);requestAnimationFrame(()=>{const e=$(t);if(e)e.scrollIntoView()});return}
   show(r);window.scrollTo(0,0);
@@ -659,7 +663,7 @@ $('view').addEventListener('click',e=>{const q=x=>e.target.closest(x);let b;
   if(b=q('#list [data-g]')){const i=+b.dataset.g;grp=i;drawList();document.querySelector(`#list [data-g="${i}"]`).focus({preventScroll:true});return}
   if(b=q('#list [data-l]')){lvf=b.dataset.l;drawList();document.querySelector(`#list [data-l="${lvf}"]`).focus({preventScroll:true});return}
   if(q('[data-clr]')){query='';if($('q'))$('q').value='';drawList()}});
-$('view').addEventListener('input',e=>{if(e.target.id==='q'){query=e.target.value;drawList()}});
+$('view').addEventListener('input',e=>{if(e.target.id==='q'){loadBW();query=e.target.value;drawList()}});
 $('view').addEventListener('submit',e=>{if(e.target.id==='hs'){e.preventDefault();$('q').blur();toList()}});
 $('bFind').addEventListener('click',()=>{closeMenu();if(!$('q')){show('home');history.replaceState(null,'','#home')}window.scrollTo(0,0);$('q').focus()});
 $('burger').addEventListener('click',()=>{const o=!document.body.classList.contains('open');if(!o){closeMenu();return}document.body.classList.add('open');$('burger').setAttribute('aria-expanded','true');$('burger').setAttribute('aria-label','메뉴 닫기')});
