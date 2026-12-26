@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>찡쌤의 한국어 게임</title>
-<meta name="claude:search" content="이주배경학생 한국어학급에서 쓰는 한국어 학습 게임 열네 가지를 한곳에 모은 안내 사이트예요. 인쇄용 보드게임 세트와 중급 보드게임 「별이의 세계 한 바퀴」, 감정 표현 보드게임 「모리의 마음 색깔 가게」, 태블릿 게임 열한 가지를 게임별로 살펴보고, 수준과 학습 내용을 비교하고, 바로 시작할 수 있어요. 나무 선반에 꽂힌 보드게임 세트처럼 색깔 상자가 늘어선 교실 자료실 모양이에요.">
-<meta name="theme-color" content="#ece7fb">
+<meta name="claude:search" content="이주배경학생 한국어학급에서 쓰는 한국어 보드게임 열여덟 가지와 태블릿 게임 열한 가지를 한곳에 모은 안내 사이트예요. 인쇄용 보드게임 세트 16종과 중급 보드게임 「별이의 세계 한 바퀴」, 감정 표현 보드게임 「모리의 마음 색깔 가게」, 태블릿 게임 열한 가지를 게임별로 살펴보고, 수준과 학습 내용을 비교하고, 바로 시작할 수 있어요. 나무 선반에 꽂힌 보드게임 세트처럼 색깔 상자가 늘어선 교실 자료실 모양이에요.">
+<meta name="theme-color" content="#ffffff">
 <meta name="description" content="이주배경학생 한국어학급에서 쓰는 한국어 학습 게임 모음. 인쇄용 보드게임 세트와 태블릿 게임을 수준별로 골라 바로 시작해요. 무료, 설치·가입 없이.">
 <link rel="canonical" href="https://ohjk27-ctrl.github.io/jjing-korean-games/">
 <meta property="og:type" content="website">
@@ -17,28 +17,27 @@
 <meta property="og:image" content="https://ohjk27-ctrl.github.io/jjing-korean-games/img/og.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="나무 선반에 꽂힌 열네 개의 색깔 게임 상자와 찡쌤의 한국어 게임 제목">
+<meta property="og:image:alt" content="찡쌤의 한국어 게임 제목과 보드게임 18가지, 태블릿 게임 11가지 그림">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="img/box-icon.svg">
 <link href="fonts/fonts.css" rel="stylesheet">
 <style>
-/* VOICE: 선생님을 위한 다정하고 믿음직한 게임 자료실 — 설렘은 색으로, 정돈은 여백과 정렬로
-   IDEA: 교실 뒤 나무 선반에 꽂힌 게임 상자 열네 개. 상자 옆면 색 = 그 게임의 색이 카드·버튼·상세 화면까지 이어져요
-   PICTURE: 첫 화면의 나무 선반(누르면 그 게임 안내로), 게임마다 실제 첫 화면 그림
-   COLOUR and TYPE: 크림 바탕 + 부드러운 먹색 글자, 라벤더 메뉴, 게임별 파스텔 6색, 연한 나무 선반, 파스텔 노랑 형광펜. Jua 제목 + Gowun Dodum 본문
-   LAYOUT: 찡쌤의 한국어교실처럼 왼쪽 메뉴 + 오른쪽 본문(처음 화면 / 게임 안내 / 게임 하기 화면 / 사용 가이드 / 만든 이야기). 게임은 이 사이트 안에서 열려요 */
-:root{color-scheme:light dark;--bg:light-dark(#fffaf3,#1c1b24);--ink:light-dark(#3a3550,#f1eef8);--soft:light-dark(#6f6a84,#b9b4c9);--line:light-dark(#efe6f4,#34314a);--panel:light-dark(#fff,#242232);--tint:light-dark(#f7f2fb,#2a2839);--wood:light-dark(#ecd3b2,#8a7258);--wood2:light-dark(#dcbc94,#6e5a45);--side:light-dark(#ece7fb,#2a2740);--side2:light-dark(#ddd5f7,#3a3657);--sidetx:light-dark(#3a3550,#ece8fb);--hl:#ffe49a;--accent:light-dark(#8f7fd6,#b9adf0)}
+/* VOICE: 선생님을 위한 다정하고 믿음직한 게임 자료실
+   IDEA: 「교실에서 둘러앉을 때는 보드게임, 혼자 연습할 때는 태블릿 게임」 두 갈래로 나눈 스물아홉 가지 게임
+   COLOUR and TYPE: 흰 바탕 + 남색 글자(찡쌤의 한국어교실과 짝꿍), 보드게임은 초록, 태블릿 게임은 파랑. Noto Sans KR
+   LAYOUT: 상단 한 줄 메뉴(보드게임·태블릿 게임은 펼침 메뉴) + 본문. 게임을 하는 동안에는 메뉴가 접히고 게임이 화면을 채워요 */
+:root{color-scheme:light dark;--hf:"Noto Sans KR",system-ui,sans-serif;--bg:light-dark(#fff,#15171f);--ink:light-dark(#14182b,#f0f1f7);--soft:light-dark(#4f5468,#b6bacb);--line:light-dark(#e1e4ee,#323646);--panel:light-dark(#fff,#1f222d);--tint:light-dark(#f4f6fb,#262a37);--side:light-dark(#f4f6fb,#1b1e28);--side2:light-dark(#e4e8f3,#333849);--sidetx:var(--ink);--hl:#ffe49a;--accent:light-dark(#2f2a86,#a9b0ff);--on:light-dark(#fff,#14182b);--dark:light-dark(#14182b,#f0f1f7);--bd:light-dark(#1f6b52,#7fd3b3);--bdbg:light-dark(#eaf6f0,#1c302a);--tb:light-dark(#2b57a0,#9dbff5);--tbbg:light-dark(#eaf0fb,#1d2840)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 [hidden]{display:none!important}
 html,body{margin:0}
-body{background:var(--bg);color:var(--ink);font:17px/1.65 "Gowun Dodum","Noto Sans KR",system-ui,sans-serif;word-break:keep-all;overflow-wrap:anywhere;overflow-x:clip;display:flex;min-height:100vh}
-h1,h2,h3{font-family:Jua,"Noto Sans KR",sans-serif;font-weight:400;line-height:1.1;text-wrap:balance;margin:0}
+body{background:var(--bg);color:var(--ink);font:17px/1.65 var(--hf);word-break:keep-all;overflow-wrap:anywhere;overflow-x:clip;display:flex;flex-direction:column;min-height:100vh;min-height:100dvh}
+h1,h2,h3{font-family:var(--hf);font-weight:800;letter-spacing:-.02em;line-height:1.25;text-wrap:balance;margin:0}
 a{color:inherit}button{font:inherit;color:inherit;cursor:pointer}
 :focus-visible{outline:3px solid #2b6cd4;outline-offset:3px;border-radius:6px}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
-.btn{display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:12px 22px;border-radius:999px;text-decoration:none;font-family:Jua,sans-serif;font-size:18px;border:2px solid var(--line);background:var(--panel);color:var(--ink);transition:transform .15s}
-.btn.solid{background:var(--accent);color:#fff;border-color:var(--accent)}.btn:hover{transform:translateY(-2px)}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:12px 22px;border-radius:999px;text-decoration:none;font-family:var(--hf);font-weight:700;font-size:18px;border:2px solid var(--line);background:var(--panel);color:var(--ink);transition:transform .15s}
+.btn.solid{background:var(--accent);color:var(--on);border-color:var(--accent)}.btn:hover{transform:translateY(-2px)}
 .btn.go{background:var(--c);color:#3a3550;border-color:var(--d)}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 </style>
@@ -47,105 +46,127 @@ a{color:inherit}button{font:inherit;color:inherit;cursor:pointer}
 <a class="sr" href="#view" id="skip">본문으로 건너뛰기</a>
 
 <style>
-#side{width:268px;flex:none;position:sticky;top:0;height:100vh;height:100dvh;background:var(--side);color:var(--sidetx);display:flex;flex-direction:column;border-right:1px solid var(--side2)}
-.brand{display:flex;gap:12px;align-items:center;padding:22px 20px 16px;text-decoration:none}
-.brand img{width:42px;height:42px;background:#fff;border-radius:14px;padding:5px;box-shadow:0 4px 10px rgba(143,127,214,.2)}
-.brand b{display:block;font-family:Jua,sans-serif;font-weight:400;font-size:19px;line-height:1.2}
-.brand small{font-size:13px;color:var(--soft)}
-.find{padding:4px 16px 12px}.find input{width:100%;font:inherit;font-size:16px;min-height:44px;padding:8px 16px;border-radius:999px;border:1.5px solid var(--side2);background:var(--panel);color:var(--ink)}
-.find input::placeholder{color:var(--soft)}
-#nav{flex:1;overflow-y:auto;padding:0 10px 12px}
-.grp{font-size:13px;color:var(--soft);padding:16px 12px 6px;display:flex;align-items:center;gap:6px}.grp .gn{font-family:Jua,sans-serif;font-size:12px;background:var(--panel);color:var(--ink);border-radius:999px;padding:1px 8px}
-.item{display:flex;align-items:center;gap:10px;min-height:44px;padding:6px 12px;border-radius:14px;text-decoration:none;font-size:16px;color:var(--sidetx)}
-.item:hover{background:var(--side2)}.item.on{background:var(--panel);color:var(--ink);box-shadow:0 3px 10px rgba(143,127,214,.18)}
-.item .dot{width:22px;height:22px;flex:none;border-radius:6px;background:var(--c);box-shadow:inset -3px 0 0 rgba(0,0,0,.15)}
-.item img{width:24px;height:24px;flex:none;border-radius:6px}
-.item .n{margin-inline-start:auto;font-family:Jua,sans-serif;font-size:13px;opacity:.7}
-.foot{padding:14px 20px 20px;font-size:13px;color:var(--soft);border-top:1px solid var(--side2);line-height:1.6}.foot a{color:var(--accent)}
+#bar{position:sticky;top:0;z-index:40;background:var(--bg);border-bottom:1px solid var(--line);flex:none}
+#bar .in{max-width:1280px;margin:0 auto;padding:8px 20px;display:flex;flex-wrap:wrap;align-items:center;gap:0 14px;min-height:64px}
+.brand{display:flex;gap:10px;align-items:center;text-decoration:none;flex:none;min-height:44px}
+.brand img{width:36px;height:36px}.brand b{font-weight:800;font-size:20px;letter-spacing:-.03em;white-space:nowrap}
+#nav{flex:1 1 0;display:flex;align-items:center;gap:0}
+.nl{display:flex;align-items:center;gap:6px;min-height:44px;padding:0 10px;border:0;background:none;border-radius:10px;font-size:16px;font-weight:600;letter-spacing:-.02em;text-decoration:none;color:var(--ink);white-space:nowrap}
+.nl:hover,.nl[aria-expanded=true]{background:var(--tint)}.nl.on{color:var(--accent);box-shadow:inset 0 -3px 0 var(--accent);border-radius:10px 10px 0 0}
+.nl .ct{font-size:13px;font-weight:700;border-radius:99px;padding:1px 8px;line-height:1.5}.ct.b{background:var(--bdbg);color:var(--bd)}.ct.t{background:var(--tbbg);color:var(--tb)}
+.nl .ar{font-size:10px;opacity:.7}
+.mega{position:absolute;left:0;right:0;top:100%;background:var(--bg);border-top:1px solid var(--line);border-bottom:1px solid var(--line);box-shadow:0 24px 40px rgba(20,24,43,.12);max-height:calc(100vh - 80px);max-height:calc(100dvh - 80px);overflow-y:auto}
+.mega .mi{max-width:1240px;margin:0 auto;padding:20px 20px 26px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px 24px}
+.mega .all{grid-column:1/-1;justify-self:start;font-weight:700;color:var(--accent);min-height:44px;display:flex;align-items:center;text-underline-offset:4px}
+.mega h3{font-size:16px;padding:6px 12px;border-radius:10px;margin-bottom:4px;color:#14182b}
+.mega .ml{display:flex;align-items:center;gap:10px;min-height:44px;padding:4px 8px;border-radius:10px;text-decoration:none;font-size:16px;line-height:1.3}.mega .ml:hover{background:var(--tint)}.mega .ml.on{color:var(--accent);font-weight:700}
+.mega .ml img{width:28px;height:28px;border-radius:7px;flex:none}.mega .ml i{font-style:normal;width:28px;text-align:center;flex:none;font-size:20px}
+.acts2{display:flex;align-items:center;gap:8px;margin-inline-start:auto;flex:none}
+.tb{display:inline-flex;align-items:center;justify-content:center;min-height:44px;min-width:44px;padding:6px 14px;border-radius:999px;border:1.5px solid var(--line);background:var(--panel);text-decoration:none;font-size:15px;font-weight:600;white-space:nowrap}.tb .tl{white-space:pre}
+.tb:hover{border-color:var(--accent)}#bStu{background:var(--dark);border-color:var(--dark);color:var(--on);max-width:180px;overflow:hidden;text-overflow:ellipsis;display:block}
+#burger{display:none;font-size:20px;padding:6px}
+.crumb{order:10;flex:1 0 100%;font-weight:600;font-size:15px;color:var(--soft);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding:2px 0 6px}
+.crumb a{display:inline-flex;align-items:center;min-height:32px;color:var(--ink);text-underline-offset:4px}
+body.home .crumb{display:none}
+body.playing #nav,body.playing #burger,body.playing #bFind,body.playing .brand b{display:none}
+body.playing .crumb{order:0;flex:1 1 0;padding:0;font-size:16px}body.playing .crumb a{min-height:44px}
+body.playing #bar .in{max-width:none;min-height:60px}
+.shade{display:none}body.open .shade,body.mg .shade{display:block;position:fixed;inset:0;z-index:35;background:rgba(20,24,43,.35)}
 #main{flex:1;display:flex;flex-direction:column}
-.top{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:10px;min-height:60px;padding:8px max(3vw,16px);background:color-mix(in srgb,var(--bg) 90%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
-.burger{display:none;width:44px;height:44px;border-radius:12px;border:1.5px solid var(--line);background:var(--panel);font-size:20px}
-.crumb{font-family:Jua,sans-serif;font-size:18px;flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.crumb a{text-decoration:none;color:var(--soft)}
-.tb{display:inline-flex;align-items:center;min-height:44px;padding:6px 14px;border-radius:999px;border:1.5px solid var(--line);background:var(--panel);text-decoration:none;font-size:15px;white-space:nowrap}
-@media(max-width:900px){#side{position:fixed;left:0;z-index:40;transform:translateX(-105%);transition:transform .25s;box-shadow:0 0 40px rgba(0,0,0,.3)}body.open #side{transform:none}.burger{display:inline-grid;place-items:center}.top .tb.hide-s{display:none}}
-.shade{display:none}body.open .shade{display:block;position:fixed;inset:0;z-index:35;background:rgba(0,0,0,.35)}
+@media(min-width:1161px){#bSet .tl{display:none}#bSet{padding:6px}}
+@media(max-width:1160px){
+ #burger{display:inline-flex}#nav{display:none;order:20;flex:1 0 100%;flex-direction:column;align-items:stretch;padding:8px 0 16px;border-top:1px solid var(--line);margin-top:8px;max-height:calc(100vh - 76px);max-height:calc(100dvh - 76px);overflow-y:auto}
+ body.open:not(.playing) #nav{display:flex}body.open .crumb{display:none}.nl{min-height:52px;font-size:18px;width:100%;text-align:start}.nl .ar{margin-inline-start:auto}.nl.on{box-shadow:inset 4px 0 0 var(--accent);border-radius:0 10px 10px 0}
+ .mega{position:static;border:0;box-shadow:none;max-height:none;overflow:visible}.mega .mi{padding:4px 0 16px 12px;grid-template-columns:repeat(auto-fit,minmax(230px,1fr))}}
+@media(max-width:760px){#bar .in{padding:8px 14px;gap:0 8px}.acts2{gap:6px}.tb .tl{display:none}.brand b{font-size:18px}.tb{padding:6px 10px}#bStu{max-width:120px}}
+@media(max-width:430px){.brand{flex:0 1 auto}.brand b{font-size:17px;overflow:hidden;text-overflow:ellipsis}.brand img,#bFind{display:none}body.playing .brand img{display:block}#bStu{max-width:92px}}
+footer{background:var(--side);padding:clamp(28px,4vw,44px) max(4vw,16px);margin-top:auto;font-size:15px;color:var(--soft)}
+footer .fi{max-width:1200px;margin:0 auto;display:flex;flex-wrap:wrap;gap:6px 28px;align-items:center}footer b{color:var(--ink);font-size:17px;flex:1 0 100%}footer a{color:var(--accent);display:inline-flex;align-items:center;min-height:44px}
 </style>
-<aside id="side" aria-label="메뉴">
-  <a class="brand" href="#home"><img src="img/box-icon.svg" alt=""><span><b>찡쌤의 한국어 게임</b><small>이주배경학생 한국어 놀이터</small></span></a>
-  <div class="find" role="search"><label class="sr" for="q">게임 찾기</label><input id="q" type="search" placeholder="게임·배우는 말 찾기 (예: 명절)" autocomplete="off"></div>
-  <nav id="nav" aria-label="게임 목록"></nav>
-  <div class="foot">만든이 · 서울영림초등학교 오증교<br>연락처 및 문의 · <a href="mailto:ohjk27@gmail.com">ohjk27@gmail.com</a><br>유튜브 · <a href="https://www.youtube.com/@jjingssaem" target="_blank" rel="noopener">youtube.com/@jjingssaem</a><span id="officialUrl" hidden><br>정식 주소 · <a href="https://ohjk27-ctrl.github.io/jjing-korean-games/" target="_blank" rel="noopener">ohjk27-ctrl.github.io/jjing-korean-games</a></span></div>
-</aside>
+<header id="bar"><div class="in">
+  <a class="brand" href="#home" aria-label="찡쌤의 한국어 게임 처음 화면"><img src="img/box-icon.svg" alt=""><b>찡쌤의 한국어 게임</b></a>
+  <nav id="nav" aria-label="주 메뉴"></nav>
+  <div class="crumb" id="crumb"></div>
+  <div class="acts2"><button class="tb" id="bFind" type="button" aria-label="게임 찾기" title="게임 찾기"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg></button><button class="tb" id="bSpk" type="button" aria-expanded="false" aria-controls="spk" title="게임에서 들은 말을 다시 듣고 따라 말해요" aria-label="따라 말하기" hidden>🎤<span class="tl"> 따라 말하기</span></button><button class="tb" id="bFull" type="button" aria-label="전체 화면" hidden>⛶<span class="tl"> 전체 화면</span></button><button class="tb" id="bSet" type="button" aria-haspopup="dialog" title="도움말 언어·글자 크기·읽기 속도를 한곳에서 정해요" aria-label="설정">⚙<span class="tl"> 설정</span></button><button class="tb" id="bStu" type="button" aria-haspopup="dialog" title="학생을 고르면 모든 게임 기록이 그 학생 것으로 이어져요">👤<span class="tl"> 학생 고르기</span></button><button class="tb" id="burger" type="button" aria-label="메뉴 열기" aria-expanded="false" aria-controls="nav">☰</button></div>
+</div></header>
 <div class="shade" id="shade"></div>
 <div id="main">
-  <div class="top"><button class="burger" id="burger" type="button" aria-label="메뉴 열기" aria-expanded="false">☰</button><div class="crumb" id="crumb"></div><a class="tb" id="startTop" hidden>▶ 게임 하기</a><button class="tb" id="bStu" type="button" aria-haspopup="dialog" title="학생을 고르면 모든 게임 기록이 그 학생 것으로 이어져요">👤 학생 고르기</button><button class="tb" id="bSet" type="button" aria-haspopup="dialog" title="도움말 언어·글자 크기·읽기 속도를 한곳에서 정해요" aria-label="설정">⚙<span class="tl"> 설정</span></button><button class="tb" id="bSpk" type="button" aria-expanded="false" aria-controls="spk" title="게임에서 들은 말을 다시 듣고 따라 말해요" aria-label="따라 말하기" hidden>🎤<span class="tl"> 따라 말하기</span></button><button class="tb" id="bFull" type="button" aria-label="전체 화면" hidden>⛶<span class="tl"> 전체 화면</span></button></div>
-<style>.top .tl{white-space:pre}@media(max-width:640px){.top .tb{flex:none}.top .tl{display:none}.top #bStu{flex:0 1 auto;min-width:0;max-width:44vw;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}}</style>
 
 <style>
 .page{max-width:1180px;margin:0 auto;padding:clamp(24px,4vw,48px) max(4vw,16px) 64px}
-.kicker{display:inline-flex;font-size:15px;color:var(--soft);margin:0 0 14px;padding:6px 12px;border:1px solid var(--line);border-radius:999px;background:var(--panel)}
 .h1{font-size:clamp(38px,5.4vw,60px);max-width:13em}
-.h1 em{font-style:normal;background:linear-gradient(transparent 62%,var(--hl) 62%,var(--hl) 92%,transparent 92%)}
+.h1 em{font-style:normal;color:var(--accent)}
 .lead{max-width:38em;font-size:clamp(17px,1.6vw,19px);margin:16px 0 0;color:var(--soft)}
 .ctas{display:flex;flex-wrap:wrap;gap:12px;margin:24px 0 0}
-.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:28px 0 0;padding:0;list-style:none;max-width:780px}
-.stats li{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:12px 16px;font-size:14px;color:var(--soft)}
-.stats b{display:block;font-family:Jua,sans-serif;font-weight:400;font-size:clamp(22px,2.4vw,28px);color:var(--ink);line-height:1.2}
-@media(max-width:640px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
-.shelf{margin-top:clamp(32px,5vw,52px)}
-.row{display:grid;grid-template-columns:repeat(var(--n,8),minmax(0,1fr));gap:clamp(4px,1vw,12px);align-items:end;height:clamp(240px,28vw,320px);padding:0 clamp(6px,2vw,28px)}
-.spine{height:var(--h);background:var(--c);color:#3a3550;border-radius:12px 12px 4px 4px;text-decoration:none;display:flex;flex-direction:column;align-items:center;padding:12px 4px;gap:10px;position:relative;box-shadow:inset -9px 0 0 var(--d),inset 0 3px 0 rgba(255,255,255,.5);transition:transform .25s}
-.spine:hover,.spine:focus-visible{transform:translateY(-14px)}
-.spine img{width:clamp(24px,3vw,42px);height:auto;background:#fff;border-radius:12px;padding:3px}
-.spine .no{font-family:Jua,sans-serif;font-size:13px;background:#fff;color:#3a3550;border-radius:999px;padding:1px 8px}
-.spine .vt{writing-mode:vertical-rl;font-family:Jua,sans-serif;font-size:clamp(13px,1.6vw,20px);white-space:nowrap}
-.spine::after{content:"";position:absolute;left:20%;right:20%;bottom:14px;height:4px;border-radius:2px;background:currentColor;opacity:.35}
-.board{height:22px;background:var(--wood);border-radius:6px;box-shadow:0 10px 0 var(--wood2),0 24px 30px rgba(120,90,60,.12)}
 .note{text-align:center;font-size:14px;color:var(--soft);margin:24px 0 0}
-.note .mobi{display:none}
 .lvl{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:8px 0 0;font-size:13px}
 .lvl .lv{padding:2px 9px;border-radius:999px;font-weight:700;font-size:12px}.lv0{background:#e3f4e8;color:#2c6b44}.lv1{background:#fff1cc;color:#8a5a00}.lv2{background:#fde2e2;color:#9a3030}
 .lvl .age{color:var(--soft);margin-left:4px}
 .lvfs{margin-top:8px}.lvfs .flab{font-size:13px;color:var(--soft);align-self:center;margin-right:4px}
-@media(max-width:640px){.shelf{overflow-x:auto;overscroll-behavior-x:contain;padding-top:18px;margin-inline:-4px;scroll-snap-type:x proximity;-webkit-overflow-scrolling:touch}.shelf .row{width:calc(var(--n,8)*80px);grid-template-columns:repeat(var(--n,8),minmax(0,1fr));height:290px;gap:8px}.shelf .board{width:calc(var(--n,8)*80px + 16px)}.spine{scroll-snap-align:start}.spine .vt{font-size:17px}.spine img{width:34px}.note .mobi{display:inline}}
 .vwarn{position:absolute;left:12px;right:12px;top:10px;z-index:5;display:flex;flex-wrap:wrap;gap:8px 10px;align-items:center;background:#fff4d6;border:1.5px solid #f0cf6a;border-radius:14px;padding:10px 14px;box-shadow:0 6px 18px rgba(0,0,0,.12);font-size:14px;color:#4a4030}.vwarn span{flex:1 1 260px}
 .hint2{font-size:13px;color:var(--soft);margin:8px 0 0}
 .btn.danger{color:#9a3030;border-color:#f1c6c6}
-.one{margin-top:18px;border:2px solid #d9d2f0;border-radius:18px;padding:16px 18px;background:#fff}.one h2{font-family:Jua,sans-serif;font-weight:400;margin:0 0 10px;font-size:22px}.one h2 small{font-size:14px;color:var(--soft);margin-left:6px}
+.one{margin-top:18px;border:2px solid #d9d2f0;border-radius:18px;padding:16px 18px;background:#fff}.one h2{font-family:var(--hf);font-weight:700;margin:0 0 10px;font-size:22px}.one h2 small{font-size:14px;color:var(--soft);margin-left:6px}
 .one ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}.one li{display:grid;grid-template-columns:28px 190px 1fr;gap:10px;align-items:center;padding:8px 10px;border-radius:12px;background:var(--c,#f5f3ff)}.one li img{width:28px;height:28px}.one li span{font-size:14px}.one li em{font-style:normal;font-weight:700}
 @media(max-width:640px){.one li{grid-template-columns:28px 1fr}.one li span{grid-column:1/-1}}
 .keep{margin-top:22px;background:#fff5d6;border:1px solid #f0d98a;border-radius:16px;padding:16px 20px;color:#4a4030}.keep ul{margin:8px 0 6px;padding-inline-start:20px}.keep li{margin:4px 0}.keep .last{margin:6px 0 0;font-size:14px}
 .sec{font-size:clamp(28px,3.4vw,38px);margin:clamp(48px,6vw,72px) 0 8px}
 .faqs .faq{display:grid;gap:10px;max-width:860px;margin-top:18px}
 .faqs details{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:0 20px}
-.faqs summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;gap:16px;align-items:center;min-height:56px;padding:14px 0;font-family:Jua,sans-serif;font-size:19px}
+.faqs summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;gap:16px;align-items:center;min-height:56px;padding:14px 0;font-family:var(--hf);font-weight:700;font-size:19px}
 .faqs summary::-webkit-details-marker{display:none}.faqs summary::after{content:"+";font-size:24px;color:var(--accent)}.faqs details[open] summary::after{content:"–"}
 .faqs details p{margin:0 0 18px;color:var(--soft)}.faqs details p:not(:last-child){margin-bottom:10px}.faqs details p b{color:var(--ink)}.faqs details p a{color:var(--ink);text-decoration:underline;text-underline-offset:3px}
 .pilots .pcard{margin-top:18px;max-width:760px;background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:22px 24px}
-.pilots .pcard>b{display:block;font-family:Jua,sans-serif;font-weight:400;font-size:23px}.pilots .pcard .ctas{margin-top:12px}.pilots .pcard .small{font-size:14px;color:var(--soft);margin:10px 0 0}
-.sec small{font-family:"Gowun Dodum",sans-serif;font-size:16px;color:var(--soft);margin-inline-start:8px}
+.pilots .pcard>b{display:block;font-family:var(--hf);font-weight:700;font-size:23px}.pilots .pcard .ctas{margin-top:12px}.pilots .pcard .small{font-size:14px;color:var(--soft);margin:10px 0 0}
+.sec small{font-family:var(--hf);font-weight:400;font-size:16px;color:var(--soft);margin-inline-start:8px}
 .subl{margin:0 0 22px;color:var(--soft)}
 .quick{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin-top:36px}
 .qb{display:flex;flex-direction:column;gap:2px;padding:16px 18px;border-radius:18px;background:var(--panel);border:1px solid var(--line);text-decoration:none}
-.qb b{font-family:Jua,sans-serif;font-weight:400;font-size:19px}.qb span{font-size:14px;color:var(--soft)}
+.qb b{font-family:var(--hf);font-weight:700;font-size:19px}.qb span{font-size:14px;color:var(--soft)}
 .qb:hover{border-color:var(--accent)}
 .quick .qb{padding:16px 14px}.quick .qb b i{font-style:normal;display:block;font-size:26px;line-height:1.3}
 @media(max-width:1100px){.quick{gap:8px}.quick .qb{padding:12px 6px;align-items:center;text-align:center}.quick .qb b{font-size:17px;line-height:1.25}.quick .qb span{display:none}}
 @media(max-width:600px){.quick{gap:6px}.quick .qb{padding:10px 3px;border-radius:14px}.quick .qb b{font-size:15px}}
 .filters{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 20px}
 .filters button{font-size:16px;min-height:44px;padding:8px 16px;border-radius:999px;border:1.5px solid var(--line);background:var(--panel)}
-.filters button[aria-pressed=true]{background:var(--accent);color:#fff;border-color:var(--accent)}
+.filters button[aria-pressed=true]{background:var(--accent);color:var(--on);border-color:var(--accent)}
 .found{min-height:1.4em;margin:-8px 0 12px;font-size:15px;color:var(--soft)}
 </style>
 <style>
 .stage{display:none;flex:1;padding:0;position:relative;background:var(--c,var(--tint))}
-body.playing .stage{display:flex;flex-direction:column}body.playing #view,body.playing footer{display:none}
-.stage iframe{flex:1;width:100%;height:calc(100vh - 61px);height:calc(100dvh - 61px);border:0;background:#fff;display:block}
-.load{position:absolute;inset:61px 0 0;display:grid;place-items:center;font-family:Jua,sans-serif;font-size:20px;color:var(--soft);pointer-events:none}
+body.playing{height:100vh;height:100dvh;min-height:0;overflow:hidden}body.playing #main{min-height:0}body.playing .stage{display:flex;flex-direction:column;min-height:0}body.playing #view,body.playing footer{display:none}
+.stage iframe{flex:1;width:100%;min-height:0;border:0;background:#fff;display:block}
+.load{position:absolute;inset:0;display:grid;place-items:center;font-family:var(--hf);font-weight:700;font-size:20px;color:var(--soft);pointer-events:none}
 .stage.ready .load{display:none}
 </style>
+<style>
+.page{max-width:1240px}
+.hero1{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(24px,4vw,48px);align-items:center;margin-top:clamp(0px,2vw,20px)}
+.hero1 h1{font-size:clamp(34px,4.6vw,56px);line-height:1.2;letter-spacing:-.04em}.hero1 h1 em{font-style:normal;color:var(--accent)}
+.hero1 p{margin:16px 0 0;font-size:clamp(17px,1.5vw,19px);color:var(--soft)}
+.hs{display:flex;align-items:center;gap:8px;margin-top:22px;border:1.5px solid var(--dark);border-radius:14px;padding:6px 6px 6px 16px;max-width:520px;background:var(--panel)}
+.hs input{flex:1;border:0;background:none;color:var(--ink);font:inherit;font-size:17px;min-height:44px}.hs input:focus{outline:none}.hs:focus-within{outline:3px solid #2b6cd4;outline-offset:2px}.hs input::placeholder{color:var(--soft)}
+.hs button{min-height:44px;padding:0 20px;border:0;border-radius:10px;background:var(--dark);color:var(--on);font-weight:700;font-size:16px}
+.doors{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.door{text-align:start;border:3px solid transparent;border-radius:24px;padding:clamp(12px,1.5vw,20px);background:var(--dbg);display:block}.door[aria-pressed=true]{border-color:var(--dc)}.door:hover{border-color:color-mix(in srgb,var(--dc) 55%,transparent)}.door[aria-pressed=true]:hover{border-color:var(--dc)}
+.door img{width:100%;height:auto;aspect-ratio:11/7;object-fit:cover;border-radius:12px;display:block;background:#fff}
+.door b{display:block;font-size:clamp(18px,2vw,24px);font-weight:800;margin-top:14px;letter-spacing:-.03em;line-height:1.3}.door strong{display:block;font-size:clamp(32px,3.6vw,44px);line-height:1.15;color:var(--dc)}.door strong small{font-size:.45em}.door span{font-size:16px;color:var(--soft)}
+.lhead{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:clamp(36px,5vw,56px) 0 20px;scroll-margin-top:90px}.lhead h2{font-size:clamp(24px,2.6vw,30px);margin-inline-end:10px}
+.lhead button{min-height:44px;padding:0 17px;border-radius:99px;border:1.5px solid var(--line);background:var(--panel);font-size:16px;font-weight:600}.lhead button[aria-pressed=true]{background:var(--dark);border-color:var(--dark);color:var(--on)}
+.lvs{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:-8px 0 20px;font-size:15px;color:var(--soft)}.lvs button{min-height:44px;padding:0 14px;border:0;border-radius:99px;background:none;font-size:15px;color:var(--ink)}.lvs button[aria-pressed=true]{background:var(--tbbg);color:var(--tb);font-weight:700}
+.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(256px,1fr));gap:20px}
+.tile{display:flex;flex-direction:column;border:1px solid var(--line);border-radius:18px;overflow:hidden;background:var(--panel);text-decoration:none;transition:transform .2s,box-shadow .2s}.tile:hover{transform:translateY(-3px);box-shadow:0 16px 32px -14px rgba(20,24,43,.3)}
+.tile .cv{width:100%;height:auto;aspect-ratio:11/7;object-fit:cover;display:block;background:var(--c)}.tile.bg .cv{object-fit:contain;padding:8px;box-sizing:border-box}
+.tile .ti{display:flex;gap:12px;align-items:center;padding:14px 16px}.tile .ti img{width:42px;height:42px;border-radius:10px;flex:none}
+.tile h3{font-size:18px;font-weight:700;line-height:1.3}.tile p{margin:2px 0 0;font-size:15px;line-height:1.4;color:var(--soft)}
+.under{margin:20px 0 0;color:var(--soft);font-size:16px}.under a{display:inline-flex;align-items:center;min-height:44px;color:var(--accent);font-weight:700;text-underline-offset:4px}
+.empty{padding:40px;text-align:center;color:var(--soft);background:var(--tint);border-radius:20px}
+@media(max-width:860px){.hero1{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.doors{gap:10px}.door{border-radius:18px}.door span{font-size:14px;line-height:1.4;display:block}.tiles{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.tile .ti{padding:10px 12px;gap:0}.tile .ti img{display:none}.tile h3{font-size:16px}.tile p{font-size:14px}}
+@media(max-width:340px){.tiles{grid-template-columns:minmax(0,1fr)}}
+</style>
 <main id="view" tabindex="-1"></main>
+<footer><div class="fi"><b>찡쌤의 한국어 게임</b><span>만든이 · 서울영림초등학교 오증교</span><span>연락처 및 문의 · <a href="mailto:ohjk27@gmail.com">ohjk27@gmail.com</a></span><span>유튜브 · <a href="https://www.youtube.com/@jjingssaem" target="_blank" rel="noopener">youtube.com/@jjingssaem</a></span><span id="officialUrl" hidden>정식 주소 · <a href="https://ohjk27-ctrl.github.io/jjing-korean-games/" target="_blank" rel="noopener">ohjk27-ctrl.github.io/jjing-korean-games</a></span></div></footer>
 <div class="stage" id="stage"><div class="load">게임을 불러오는 중이에요…</div><div class="vwarn" id="vwarn" role="status" hidden><span>🔇 이 기기에서 <b>한국어 읽어 주기 목소리</b>를 찾지 못했어요. 듣기 문제가 소리 없이 나올 수 있어요.</span><button type="button" class="btn solid" id="vwSet">소리 점검·설치 방법</button><button type="button" class="btn" id="vwNo">닫기</button></div><iframe id="frame" title="게임" allow="fullscreen; autoplay; clipboard-write" allowfullscreen></iframe>
 <button type="button" class="spkfab" id="spkFab">🎤 따라 말하기</button>
 <section class="spk" id="spk" aria-label="따라 말하기" hidden><header><b>🎤 듣고 따라 말해요</b><button type="button" class="x2" id="spkX" aria-label="닫기">×</button></header>
@@ -154,52 +175,32 @@ body.playing .stage{display:flex;flex-direction:column}body.playing #view,body.p
 .spkfab{display:none}.stage:fullscreen .spkfab{display:block;position:absolute;right:12px;bottom:12px;z-index:6;min-height:44px;padding:6px 16px;border-radius:999px;border:1.5px solid var(--line);background:var(--panel);box-shadow:0 6px 18px rgba(0,0,0,.18)}
 .stage:fullscreen iframe{height:100vh}
 .spk{position:absolute;right:12px;top:12px;z-index:7;width:min(400px,calc(100% - 24px));max-height:calc(100% - 24px);overflow:auto;background:var(--panel);color:var(--ink);border:1.5px solid var(--line);border-radius:22px;padding:14px 16px;box-shadow:0 18px 44px rgba(58,53,80,.28)}
-.spk[hidden]{display:none}.spk header{display:flex;align-items:center;justify-content:space-between}.spk header b{font-family:Jua,sans-serif;font-weight:400;font-size:20px}
+.spk[hidden]{display:none}.spk header{display:flex;align-items:center;justify-content:space-between}.spk header b{font-family:var(--hf);font-weight:700;font-size:20px}
 .spk .x2{width:44px;height:44px;border:0;background:none;font-size:26px}.spk .hint{margin:10px 0 0;font-size:13px;color:var(--soft)}
 .hrd{border:1px solid var(--line);border-radius:16px;padding:10px 12px;margin-top:8px}.hrd .t{margin:0 0 8px;font-size:17px;overflow-wrap:anywhere}.hrd .t small{color:var(--soft);font-size:14px}
 .vb{display:flex;flex-wrap:wrap;gap:6px;align-items:center}.vb button,.wd button{min-height:44px;padding:6px 14px;border-radius:999px;border:1.5px solid var(--line);background:var(--panel);font-size:15px}
 .vb button:disabled{opacity:.45}.vb .vrec{background:#fdeaea;border-color:#f1c6c6}.vb .vrec.on{background:#c8443c;border-color:#c8443c;color:#fff}.vb span{flex:1 1 100%;font-size:14px;color:var(--soft);min-height:0}.vb span:empty{display:none}
-.wsum{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin:22px 0 0;background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:18px 20px}.wsum b{font-family:Jua,sans-serif;font-weight:400;font-size:24px}.wsum p{margin:0;flex:1 1 260px;color:var(--soft)}
-.wsec{margin-top:16px;background:var(--panel);border:1px solid var(--line);border-top:8px solid var(--c);border-radius:20px;padding:0 18px}.wsec summary{display:flex;align-items:center;gap:10px;min-height:60px;cursor:pointer;font-family:Jua,sans-serif;font-size:20px}.wsec summary img{width:32px;height:32px;border-radius:9px}.wsec summary small{margin-inline-start:auto;font-family:"Gowun Dodum",sans-serif;font-size:14px;color:var(--soft)}
+.wsum{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin:22px 0 0;background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:18px 20px}.wsum b{font-family:var(--hf);font-weight:700;font-size:24px}.wsum p{margin:0;flex:1 1 260px;color:var(--soft)}
+.wsec{margin-top:16px;background:var(--panel);border:1px solid var(--line);border-top:8px solid var(--c);border-radius:20px;padding:0 18px}.wsec summary{display:flex;align-items:center;gap:10px;min-height:60px;cursor:pointer;font-family:var(--hf);font-weight:700;font-size:20px}.wsec summary img{width:32px;height:32px;border-radius:9px}.wsec summary small{margin-inline-start:auto;font-family:var(--hf);font-weight:400;font-size:14px;color:var(--soft)}
 .wl{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:10px;padding-bottom:18px}
 .wd{display:flex;align-items:center;gap:8px;border:1px solid var(--line);border-radius:14px;padding:8px 10px}.wd .k{flex:1;min-width:0}.wd .k b{display:block;font-size:18px;line-height:1.35}.wd .k small{display:block;color:var(--soft);font-size:14px}.wd .k em{font-style:normal;font-size:12px;color:#9a3030}.wd button{padding:6px 11px;flex:none}
-.pcd{text-align:center;padding:12px 0}.pcd .w{font-family:Jua,sans-serif;font-size:clamp(28px,6vw,44px);line-height:1.25;margin:10px 0;overflow-wrap:anywhere}.pcd .m{min-height:28px;font-size:19px;color:var(--soft);margin:0 0 12px}.pcd .vb{justify-content:center}.pcd .vb span{text-align:center}
+.pcd{text-align:center;padding:12px 0}.pcd .w{font-family:var(--hf);font-weight:700;font-size:clamp(28px,6vw,44px);line-height:1.25;margin:10px 0;overflow-wrap:anywhere}.pcd .m{min-height:28px;font-size:19px;color:var(--soft);margin:0 0 12px}.pcd .vb{justify-content:center}.pcd .vb span{text-align:center}
 .pcd .two2 .btn{justify-content:center}.pcd .two2{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:18px}
 </style>
 
 <style>
-.stg h2{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px;font-family:Jua,sans-serif;font-weight:400;font-size:clamp(24px,3vw,32px);margin:34px 0 14px}.stg h2 i{font-style:normal;width:1.5em;height:1.5em;display:inline-grid;place-items:center;border-radius:50%;background:var(--accent);color:#fff;font-size:.8em;align-self:center}.stg h2 small{font-family:"Gowun Dodum",sans-serif;font-size:17px;color:var(--soft)}
-.stn{display:flex;flex-wrap:wrap;gap:10px}.stn button{min-height:54px;padding:8px 20px;border-radius:999px;border:2px solid var(--line);background:var(--panel);font-family:Jua,sans-serif;font-size:20px}.stn button[aria-pressed=true]{background:#ffe49a;border-color:#f0cf5a;color:#3a3550}
-.stt{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:14px}.stt a{display:flex;flex-direction:column;align-items:center;text-align:center;gap:6px;padding:18px 12px;border-radius:22px;background:var(--c);color:var(--t);text-decoration:none;border:2px solid var(--d)}.stt img{width:72px;height:72px;border-radius:18px}.stt b{font-family:Jua,sans-serif;font-weight:400;font-size:21px;line-height:1.25}.stt span{font-size:16px}.stt a:hover{transform:translateY(-3px)}
+.stg h2{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px;font-family:var(--hf);font-weight:700;font-size:clamp(24px,3vw,32px);margin:34px 0 14px}.stg h2 i{font-style:normal;width:1.5em;height:1.5em;display:inline-grid;place-items:center;border-radius:50%;background:var(--accent);color:var(--on);font-size:.8em;align-self:center}.stg h2 small{font-family:var(--hf);font-weight:400;font-size:17px;color:var(--soft)}
+.stn{display:flex;flex-wrap:wrap;gap:10px}.stn button{min-height:54px;padding:8px 20px;border-radius:999px;border:2px solid var(--line);background:var(--panel);font-family:var(--hf);font-weight:700;font-size:20px}.stn button[aria-pressed=true]{background:#ffe49a;border-color:#f0cf5a;color:#3a3550}
+.stt{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:14px}.stt a{display:flex;flex-direction:column;align-items:center;text-align:center;gap:6px;padding:18px 12px;border-radius:22px;background:var(--c);color:var(--t);text-decoration:none;border:2px solid var(--d)}.stt img{width:72px;height:72px;border-radius:18px}.stt b{font-family:var(--hf);font-weight:700;font-size:21px;line-height:1.25}.stt span{font-size:16px}.stt a:hover{transform:translateY(-3px)}
 .std{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.std .qb b{font-size:22px}
 @media(max-width:560px){.stt{grid-template-columns:repeat(2,minmax(0,1fr))}.stt b{font-size:18px}.stt span{font-size:15px}}
 .pchip .ord{font-size:12px;padding:1px 7px;border-radius:999px;background:var(--panel);color:var(--ink);flex:none}
-.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(18px,2.4vw,28px)}
-@media(max-width:1000px){.grid{grid-template-columns:minmax(0,1fr)}}
-.game{display:flex;flex-direction:column;background:var(--panel);border:1px solid var(--line);border-radius:24px;overflow:hidden;transition:transform .25s,box-shadow .25s}
-.game:hover{transform:translateY(-4px);box-shadow:0 18px 40px -16px var(--d)}
-.cover{display:block;position:relative;background:var(--c);padding:clamp(12px,1.6vw,18px);line-height:0}
-.cover img{width:100%;height:auto;aspect-ratio:11/7;object-fit:cover;border-radius:12px;box-shadow:0 10px 24px rgba(90,70,140,.16);background:#fff}
-.badge{position:absolute;left:26px;top:26px;line-height:1;background:#fff;color:#1f2330;font-family:Jua,sans-serif;font-size:15px;padding:8px 12px;border-radius:999px;box-shadow:0 4px 12px rgba(0,0,0,.15)}
-.body{padding:clamp(18px,2vw,24px);display:flex;flex-direction:column;gap:12px;flex:1}
-.ttl{display:flex;align-items:center;gap:12px}.ttl img{width:46px;height:46px;border-radius:12px;flex:none}
 .tag{margin:0;font-size:14px;color:var(--soft)}
-.wk{font-family:Jua,sans-serif;font-size:13px;background:var(--c);color:#3a3550;padding:2px 9px;border-radius:999px;margin-inline-end:8px}
-.game h3{font-size:clamp(24px,2.4vw,30px)}.game h3 a{text-decoration:none}
-.desc{margin:0}
+.wk{font-family:var(--hf);font-weight:700;font-size:13px;background:var(--c);color:#3a3550;padding:2px 9px;border-radius:999px;margin-inline-end:8px}
 .chips{display:flex;flex-wrap:wrap;gap:6px;margin:0;padding:0;list-style:none}
 .chips li{font-size:14px;padding:3px 11px;border-radius:999px;background:color-mix(in srgb,var(--c) 45%,transparent);white-space:nowrap}
 .meta{margin:0;font-size:15px;color:var(--soft)}
 .acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:auto;padding-top:4px}
-.fbar{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-start;gap:10px 16px;margin:0 0 20px}.fbar .filters{margin:0}
-.vtog{display:inline-flex;border:1.5px solid var(--line);border-radius:999px;background:var(--panel);padding:3px;flex:none}
-.vtog button{min-height:40px;padding:6px 14px;border-radius:999px;border:0;background:none;font-size:15px;white-space:nowrap}
-.vtog button[aria-pressed=true]{background:var(--accent);color:#fff}
-.grid.compact{grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
-@media(max-width:1000px){.grid.compact{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:560px){.grid.compact{grid-template-columns:minmax(0,1fr)}}
-.grid.compact .cover,.grid.compact .desc,.grid.compact .chips,.grid.compact .meta{display:none}
-.grid.compact .game{border-top:8px solid var(--c)}.grid.compact .body{padding:16px 18px;gap:10px}
-.grid.compact .game h3{font-size:22px}.grid.compact .acts .btn{min-height:44px;padding:8px 16px;font-size:16px}
 .empty{padding:40px;text-align:center;color:var(--soft);background:var(--tint);border-radius:20px}
 </style>
 
@@ -213,19 +214,19 @@ body.playing .stage{display:flex;flex-direction:column}body.playing #view,body.p
 .hero2 .btn{border-color:var(--d);background:rgba(255,255,255,.6);color:#3a3550}.hero2 .btn.solid{background:#fff;border-color:#fff}
 .facts{margin:28px 0 0;width:100%;border-collapse:collapse;background:var(--panel);border:1px solid var(--line);border-radius:18px;overflow:hidden;font-size:16px}
 .facts th,.facts td{text-align:start;padding:12px 18px;border-bottom:1px solid var(--line);vertical-align:top}
-.facts th{font-family:Jua,sans-serif;font-weight:400;white-space:nowrap;width:8.5em;background:var(--tint)}
+.facts th{font-family:var(--hf);font-weight:700;white-space:nowrap;width:8.5em;background:var(--tint)}
 .facts tr:last-child th,.facts tr:last-child td{border-bottom:0}
 .two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:22px;margin-top:22px}
 @media(max-width:860px){.two{grid-template-columns:minmax(0,1fr)}}
 .box{background:var(--panel);border:1px solid var(--line);border-top:6px solid var(--c);border-radius:20px;padding:22px 24px}
 .box h2{font-size:26px;margin-bottom:12px}
 .learn{margin:0;padding:0;list-style:none;display:grid;gap:10px}
-.learn li{padding:10px 14px;background:var(--tint);border-radius:12px}.learn b{font-family:Jua,sans-serif;font-weight:400;margin-inline-end:8px}
+.learn li{padding:10px 14px;background:var(--tint);border-radius:12px}.learn b{font-family:var(--hf);font-weight:700;margin-inline-end:8px}
 .steps{list-style:none;margin:0;padding:0;display:grid;gap:10px;counter-reset:s}
 .steps li{counter-increment:s;position:relative;padding:4px 0 4px 50px;min-height:38px}
-.steps li::before{content:counter(s);position:absolute;left:0;top:0;width:36px;height:36px;border-radius:50%;background:var(--c);color:#3a3550;display:grid;place-items:center;font-family:Jua,sans-serif;font-size:18px}
+.steps li::before{content:counter(s);position:absolute;left:0;top:0;width:36px;height:36px;border-radius:50%;background:var(--c);color:#3a3550;display:grid;place-items:center;font-family:var(--hf);font-weight:700;font-size:18px}
 .tip{margin-top:22px;background:color-mix(in srgb,var(--c) 30%,var(--panel));border-radius:18px;padding:18px 22px}
-.tip b{font-family:Jua,sans-serif;font-weight:400;font-size:20px}.tip ul{margin:8px 0 0;padding-inline-start:1.2em}
+.tip b{font-family:var(--hf);font-weight:700;font-size:20px}.tip ul{margin:8px 0 0;padding-inline-start:1.2em}
 .pn{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:32px}
 </style>
 
@@ -233,58 +234,52 @@ body.playing .stage{display:flex;flex-direction:column}body.playing #view,body.p
 .pick{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
 @media(max-width:860px){.pick{grid-template-columns:minmax(0,1fr)}}
 .pk{background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:20px 22px}
-.pk>b{font-family:Jua,sans-serif;font-weight:400;font-size:21px}.pk p{margin:6px 0 12px;color:var(--soft);font-size:15px}
+.pk>b{font-family:var(--hf);font-weight:700;font-size:21px}.pk p{margin:6px 0 12px;color:var(--soft);font-size:15px}
 .pchips{display:flex;flex-wrap:wrap;gap:8px}
 .pchip{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:6px 14px 6px 6px;border-radius:999px;text-decoration:none;background:color-mix(in srgb,var(--c) 40%,var(--panel));border:1.5px solid var(--c);font-size:15px}
 .pchip img{width:30px;height:30px;border-radius:8px}
 .cmp{width:100%;border-collapse:collapse;background:var(--panel);border:1px solid var(--line);border-radius:18px;overflow:hidden;font-size:15px}
 .cmp th,.cmp td{text-align:start;padding:11px 14px;border-bottom:1px solid var(--line);vertical-align:top}
-.cmp thead th{font-family:Jua,sans-serif;font-weight:400;background:var(--tint)}
-.cmp td:first-child{font-family:Jua,sans-serif;white-space:nowrap}
+.cmp thead th{font-family:var(--hf);font-weight:700;background:var(--tint)}
+.cmp td:first-child{font-family:var(--hf);font-weight:700;white-space:nowrap}
 .cmp td:first-child i{display:inline-block;width:12px;height:12px;border-radius:3px;background:var(--c);margin-inline-end:6px}
 .why p{max-width:44em;margin:0 0 14px}
 .yt{margin-top:20px;background:#ffe1e6;color:#3a3550;border-radius:22px;padding:24px 26px;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:16px}
-.yt b{font-family:Jua,sans-serif;font-weight:400;font-size:24px;color:#d0566b}.yt p{margin:4px 0 0;max-width:36em}
+.yt b{font-family:var(--hf);font-weight:700;font-size:24px;color:#d0566b}.yt p{margin:4px 0 0;max-width:36em}
 .yt .btn{border-color:#fff;background:#fff;color:#3a3550}
-@media(max-width:600px){.cmp{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 14px;padding-inline-start:8em}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-7em;color:var(--soft);font-family:"Gowun Dodum",sans-serif}.facts th{width:6.5em;padding:10px 12px}.facts td{padding:10px 12px}}
-footer{background:var(--side);color:var(--sidetx);padding:clamp(32px,5vw,52px) max(4vw,16px);margin-top:auto}
-footer .in{max-width:1180px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:24px}
-@media(max-width:760px){footer .in{grid-template-columns:minmax(0,1fr)}}
-footer h2{font-size:26px}footer p{margin:8px 0 0;color:var(--soft);font-size:15px}
-.maker{background:var(--panel);border-radius:18px;padding:20px 22px}
-.maker b{display:block;font-family:Jua,sans-serif;font-weight:400;font-size:22px;margin:2px 0 6px}.maker a{color:var(--accent)}
+@media(max-width:600px){.cmp{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 14px;padding-inline-start:8em}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-7em;color:var(--soft);font-family:var(--hf);font-weight:400}.facts th{width:6.5em;padding:10px 12px}.facts td{padding:10px 12px}}
 </style>
 <style>
 .dlgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
 @media(max-width:860px){.dlgrid{grid-template-columns:minmax(0,1fr)}}
 .dlr{display:flex;align-items:center;gap:12px;flex-wrap:wrap;background:var(--panel);border:1px solid var(--line);border-inline-start:8px solid var(--k);border-radius:16px;padding:12px 16px}
-.dlr b{font-family:Jua,sans-serif;font-weight:400;font-size:19px;flex:1 1 10em}.dlr .wk2{font-size:13px;color:var(--soft);display:block;font-family:"Gowun Dodum",sans-serif}
+.dlr b{font-family:var(--hf);font-weight:700;font-size:19px;flex:1 1 10em}.dlr .wk2{font-size:13px;color:var(--soft);display:block;font-family:var(--hf);font-weight:400}
 .pdfb{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:6px 14px;border-radius:12px;border:1.5px solid var(--line);background:var(--tint);font-size:15px;white-space:nowrap}
 .pdfb:hover{border-color:var(--accent)}.pdfb small{color:var(--soft);font-size:12px}
-.pdfb i{font-style:normal;font-family:Jua,sans-serif;font-size:11px;background:#f4a3a3;color:#3a3550;border-radius:5px;padding:2px 5px}
+.pdfb i{font-style:normal;font-family:var(--hf);font-weight:700;font-size:11px;background:#f4a3a3;color:#3a3550;border-radius:5px;padding:2px 5px}
 .rec{background:var(--panel);border:1px solid var(--line);border-radius:20px;overflow:hidden;margin-bottom:18px}
 .rec>header{display:flex;align-items:center;gap:12px;flex-wrap:wrap;background:var(--c);padding:12px 18px}
 .rec>header img{width:36px;height:36px;border-radius:10px;background:#fff}.rec>header h2{font-size:22px;flex:1}
 .rec>header a{min-height:40px;padding:6px 14px;font-size:15px}
 .rec table{width:100%;border-collapse:collapse;font-size:15px}.rec th,.rec td{text-align:start;padding:10px 16px;border-bottom:1px solid var(--line);vertical-align:top}
-.rec thead th{font-family:Jua,sans-serif;font-weight:400;color:var(--soft)}.rec tr:last-child td{border-bottom:0}
+.rec thead th{font-family:var(--hf);font-weight:700;color:var(--soft)}.rec tr:last-child td{border-bottom:0}
 .rec .none{padding:14px 18px;color:var(--soft);margin:0}
 .bar{display:inline-block;width:80px;height:8px;border-radius:4px;background:var(--line);vertical-align:middle;margin-inline-end:8px;overflow:hidden}.bar i{display:block;height:100%;background:var(--d)}
 .tools2{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:0 0 22px}
 .tools2 input[type=search]{flex:1 1 220px;font:inherit;font-size:16px;min-height:46px;padding:8px 16px;border-radius:999px;border:1.5px solid var(--line);background:var(--panel);color:var(--ink)}
 .ask{background:#fff3c4;color:#4a3b00;border-radius:14px;padding:12px 16px;margin:0 0 18px;display:flex;flex-wrap:wrap;gap:10px;align-items:center}
-#toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);z-index:60;background:#3a3550;color:#fff;padding:12px 20px;border-radius:999px;font-size:15px;box-shadow:0 10px 30px rgba(0,0,0,.2);max-width:90vw}
+#toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);z-index:60;background:#14182b;color:#fff;padding:12px 20px;border-radius:999px;font-size:15px;box-shadow:0 10px 30px rgba(0,0,0,.2);max-width:90vw}
 </style>
 <div id="toast" role="status" aria-live="polite" hidden></div>
 <style>
 .dlg{position:fixed;inset:0;z-index:70;background:rgba(58,53,80,.35);display:grid;place-items:center;padding:16px}
 .dlg[hidden]{display:none!important}
 .dlg .bx{background:var(--panel);color:var(--ink);border-radius:24px;padding:24px 26px;width:min(560px,100%);max-height:90vh;overflow:auto;box-shadow:0 30px 60px rgba(58,53,80,.25)}
-.dlg h2{font-size:28px;margin-bottom:6px}.dlg h3{font-family:Jua,sans-serif;font-weight:400;font-size:19px;margin:18px 0 8px}
+.dlg h2{font-size:28px;margin-bottom:6px}.dlg h3{font-family:var(--hf);font-weight:700;font-size:19px;margin:18px 0 8px}
 .dlg .hint{margin:0;color:var(--soft);font-size:15px}
 .opts{display:flex;flex-wrap:wrap;gap:8px}
 .opts button,.stus button{min-height:44px;padding:6px 14px;border-radius:999px;border:1.5px solid var(--line);background:var(--tint);font-size:16px}
-.opts button[aria-pressed=true],.stus button.on{background:var(--accent);color:#fff;border-color:var(--accent)}
+.opts button[aria-pressed=true],.stus button.on{background:var(--accent);color:var(--on);border-color:var(--accent)}
 .stus{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}.stus span{display:inline-flex;align-items:center}
 .stus .x{min-height:44px;width:40px;padding:0;margin-inline-start:-6px;border-radius:0 999px 999px 0;font-size:18px;color:var(--soft)}
 .stus .nm{border-radius:999px 0 0 999px}
@@ -317,12 +312,12 @@ footer h2{font-size:26px}footer p{margin:8px 0 0;color:var(--soft);font-size:15p
 .pphead{display:flex;flex-wrap:wrap;align-items:center;gap:16px;background:var(--panel);border-radius:20px;padding:18px 22px}
 .pphead .seal{width:64px;height:64px;border-radius:50%;background:#3a3550;color:#ffe49a;display:grid;place-items:center;font-size:30px;flex:none}
 .pphead h2{font-size:clamp(26px,3vw,34px)}.pphead p{margin:2px 0 0;color:var(--soft)}
-.pphead .tot{margin-inline-start:auto;text-align:end;font-family:Jua,sans-serif;font-size:15px;color:var(--soft)}.pphead .tot b{display:block;font-size:34px;font-weight:400;color:var(--ink)}
+.pphead .tot{margin-inline-start:auto;text-align:end;font-family:var(--hf);font-weight:700;font-size:15px;color:var(--soft)}.pphead .tot b{display:block;font-size:34px;font-weight:400;color:var(--ink)}
 .ppbar{height:12px;border-radius:6px;background:var(--line);overflow:hidden;margin-top:14px}.ppbar i{display:block;height:100%;background:linear-gradient(90deg,#8f7fd6,#f6b77a)}
 .pages{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:16px}
 @media(max-width:900px){.pages{grid-template-columns:minmax(0,1fr)}}
 .pgx{background:var(--panel);border-radius:20px;padding:16px 18px;border-top:8px solid var(--c)}
-.pgx h3{display:flex;align-items:center;gap:10px;font-size:20px}.pgx h3 img{width:32px;height:32px;border-radius:9px}.pgx h3 small{margin-inline-start:auto;font-family:"Gowun Dodum",sans-serif;font-size:14px;color:var(--soft)}
+.pgx h3{display:flex;align-items:center;gap:10px;font-size:20px}.pgx h3 img{width:32px;height:32px;border-radius:9px}.pgx h3 small{margin-inline-start:auto;font-family:var(--hf);font-weight:400;font-size:14px;color:var(--soft)}
 .stamps{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
 .stp{width:78px;display:flex;flex-direction:column;align-items:center;gap:4px;font-size:12px;text-align:center;color:var(--soft);line-height:1.3;background:none;border:0;padding:0}
 .stp i{width:58px;height:58px;border-radius:50%;border:2.5px dashed var(--line);display:grid;place-items:center;font-style:normal;font-size:24px;color:transparent}
@@ -331,7 +326,7 @@ footer h2{font-size:26px}footer p{margin:8px 0 0;color:var(--soft);font-size:15p
 .stamps.box .stp{width:62px}.stamps.box .stp i{width:46px;height:46px;font-size:18px}
 .nextup{margin:10px 0 0;font-size:14px;color:var(--soft)}
 .grad{margin-top:16px;background:#fff8df;border:2px dashed #f6b77a;border-radius:20px;padding:18px 22px;text-align:center}
-.grad b{font-family:Jua,sans-serif;font-weight:400;font-size:26px;display:block}
+.grad b{font-family:var(--hf);font-weight:700;font-size:26px;display:block}
 .who{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
 </style>
 
@@ -360,7 +355,7 @@ const G=[
   facts:[['어떤 게임','주사위로 말을 옮기고, 칸과 같은 색 카드를 뽑아 한국어로 말하는 모둠 보드게임'],['수준','카드마다 ★ 쉬움 ~ ★★★ 어려움, 학생마다 말하기 성공 기준을 달리 정해요'],['인원·시간','2~4명 · 한 판 20~35분'],['도움 글씨','카드에 중국어·영어 뜻'],['준비물','게임판·규칙서·카드 양면 PDF(무료 인쇄), 말과 주사위']],
   learn:[['장면 16가지','한국 학교, 사이좋게 안전하게, 우리 집, 마트 장보기, 음식, 교통, 직업, 축제, 세계 여러 나라, 공공 기관, 교과서 말 등'],['말하기','"이렇게 말해요" 문장 읽기 → 그 낱말로 내 문장 만들기'],['함께 놀기','바꾸기·골라 가기 찬스, 듣는 사람 역할, 협동 놀이']],
   steps:['주사위를 굴려 나온 수만큼 말을 옮겨요.','칸과 같은 색 카드를 2장 뽑아 말하고 싶은 1장을 골라요.','질문에 답하고 "이렇게 말해요" 문장을 읽으면 성공이에요.','미션 카드를 다 채우고 출발 칸으로 먼저 돌아오면 이겨요.'],
-  tips:['16종 모두 규칙과 카드 모양이 같아서 한 번 익히면 다음 게임은 설명 없이 시작해요.','처음 온 학생은 "한국 학교 한 바퀴"부터 시작해요.','세트 안에서 카드 낱말로 게임을 찾을 수 있어요.','게임판·카드 PDF는 왼쪽 메뉴의 「인쇄 자료」에서도 한꺼번에 내려받을 수 있어요.'],
+  tips:['16종 모두 규칙과 카드 모양이 같아서 한 번 익히면 다음 게임은 설명 없이 시작해요.','처음 온 학생은 "한국 학교 한 바퀴"부터 시작해요.','세트 안에서 카드 낱말로 게임을 찾을 수 있어요.','게임판·카드 PDF는 위쪽 메뉴의 「인쇄 자료」에서도 한꺼번에 내려받을 수 있어요.'],
   words:'보드게임 인쇄 카드 학교 친구 안전 집 마트 음식 교통 직업 축제 세계 공공기관 몸 마음 시간 가족 PDF 모둠'},
  {id:'fishing',play:'play/fishing/index.html',no:2,name:'토리의 한국어 낚시왕',short:'토리 낚시',c:'#cfe7f7',t:'#3a3550',d:'#9ccbe8',h:'78%',area:'hangul',kind:'태블릿 듣기 낚시 게임',
   badge:'듣기 · 소리 구별',tag:'듣기 · 받침 · 비슷한 소리',
@@ -460,7 +455,7 @@ const G=[
   facts:[['어떤 게임','몬스터에게 알맞은 낱말을 골라 주는 디펜스 게임'],['대상','1~6학년 국어·수학·사회·과학 교과서 낱말과 학습 도구어 (1~2학년 사회·과학은 통합교과와 연계)'],['단계','① 소리 탑 → ② 뜻 탑 → ③ 문장 탑 → ④ 보스'],['수준','초급 · 중급 · 고급 (초급은 몬스터가 기다려 줘서 시간 부담이 없어요)'],['도움 언어','중국어 · 영어 · 베트남어 · 러시아어 · 몽골어 · 우즈베크어 · 일본어 · 필리핀어'],['선생님','선생님 보고서, 낱말 도감, 학생 바꾸기']],
   learn:[['① 소리 탑','소리를 듣고 같은 낱말 찾기'],['② 뜻 탑','몬스터가 든 뜻을 읽고 낱말 카드 고르기'],['③ 문장 탑','교과서 문장의 빈칸에 들어갈 낱말 찾기'],['④ 보스','문장 세 개를 완성해 큰 몬스터도 친구로']],
   steps:['"누가 할까요?"에서 내 이름을 골라요.','학년과 과목을 골라요.','소리·뜻·문장 탑에서 몬스터에게 낱말을 알려 줘요.','연속으로 맞히면 콤보, 황금 몬스터는 점수 세 배!'],
-  tips:['다음 주 교과 수업에 나올 단원을 미리 골라 예습하면 좋아요.','낱말 자료는 찡쌤의 한국어교실 「교과서 낱말 배움터」와 같아요. 왼쪽 메뉴 「찡쌤의 한국어교실」에서 이어서 복습해요.','기록은 그 기기에만 저장되니 같은 기기를 쓰게 해 주세요.'],
+  tips:['다음 주 교과 수업에 나올 단원을 미리 골라 예습하면 좋아요.','낱말 자료는 찡쌤의 한국어교실 「교과서 낱말 배움터」와 같아요. 위쪽 메뉴 「더 보기」의 「찡쌤의 한국어교실」에서 이어서 복습해요.','기록은 그 기기에만 저장되니 같은 기기를 쓰게 해 주세요.'],
   words:'교과서 낱말 디펜스 몬스터 국어 수학 사회 과학 학습 도구어 1학년 2학년 3학년 4학년 5학년 6학년 소리 뜻 문장'},
  {id:'ttori',play:'play/ttori/index.html',no:12,name:'똘이의 한국어 탐정단',short:'똘이 탐정단',c:'#e2d6f3',t:'#3a3550',d:'#c3aee6',h:'84%',area:'school',kind:'태블릿 추리 게임',
   badge:'듣기·읽기 추리',tag:'학교 사건 · 듣기·읽기',
@@ -493,7 +488,32 @@ const G=[
   tips:['첫날에는 ★ 낱말 10개와 ★ 사연 카드만 써요. 낱말은 여러 날에 나누어 배워요.','말하고 싶지 않은 학생은 "넘어갈게요." 하고 듣기만 해도 돼요. 색은 그대로 받아요.','따돌림이나 멀리 있는 가족처럼 마음이 무거울 수 있는 사연이 있어요. 규칙서 11쪽을 보고 우리 반에 맞게 빼고 써 주세요.','게임 화면의 「마음 벽」을 큰 화면에 띄우면 오늘의 마음을 묻는 아침 활동으로 쓸 수 있어요.'],
   words:'보드게임 인쇄 카드 감정 마음 기분 표정 공감 까닭 사회정서 심리정서 카멜레온 모리 색깔 기뻐요 슬퍼요 화나요 속상해요 친구 사연 모둠 PDF'}
 ];
-const AREAS=[['all','전체 '+G.length],['class','교실 보드게임'],['hangul','한글·듣기'],['school','학교생활'],['life','동네·생활'],['culture','한국 문화'],['study','교과 낱말'],['grammar','문장 만들기']];
+/* 보드게임 세트 16종: 메뉴와 목록에서 하나씩 바로 열어요 */
+const BG=[
+ ["school", "한국 학교 한 바퀴", "학교 시설·사람·학용품", "#bfe6d3", "교무실, 보건실, 급식실을 돌며 학교 시설과 사람, 학용품 이름을 익혀요. 새로 온 학생의 첫 주에 딱 맞아요."],
+ ["safe", "사이좋게 안전하게 한 바퀴", "친구 관계·규칙·안전", "#b9e8dd", "\"같이 놀자\", \"그만해\", \"도와주세요\"부터 교실 규칙, 교통 안전, 화재·지진 대피, 디지털 안전까지. 친구와 사이좋게, 나를 스스로 지키는 말을 익혀요."],
+ ["body", "몸과 마음 한 바퀴", "보건실 말·감정", "#bde4e4", "얼굴과 몸 이름, 동작, 감정, 아플 때 하는 말을 몸으로 하며 배워요. \"선생님, 배가 아파요.\"를 꼭 연습해요."],
+ ["family", "우리 가족 이야기 한 바퀴", "가족·두 나라 말", "#f6c9d3", "엄마, 이모, 사촌처럼 가족을 부르는 말과 \"우리 가족은 네 명이에요\" 같은 소개 말을 익혀요. 한부모·조부모·다문화·입양 가족처럼 여러 모습의 가족을 만나고, \"보고 싶어요\", \"고마워요\" 같은 마음 표현과 우리 집 두 나라 말도 자랑해요."],
+ ["home", "우리 집 한 바퀴", "가족·집안일", "#fdd5b8", "거실, 부엌, 베란다, 분리수거장까지 집 안팎을 돌며 가족, 가전제품, 가구 이름과 집에서 쓰는 말을 연습해요."],
+ ["village", "한국어 마을 한 바퀴", "한국어 첫걸음", "#ffeaa0", "학교, 시장, 병원이 있는 동네 24칸을 돌며 인사, 꼭 아는 낱말, 움직이는 말, 반대말, 묻는 말(누구·언제·어디)을 익혀요. 한국어 첫걸음 게임이에요."],
+ ["time", "시간 여행 한 바퀴", "숫자·시간·계절", "#d3cdf3", "한 칸이 한 시간! 하루 24시간을 돌며 숫자(하나·일), 시계 읽기, 요일과 날짜, 달력, 계절과 날씨를 익혀요. 헷갈리는 고유어·한자어 숫자를 한 번에 정리해요."],
+ ["food", "냠냠 음식 한 바퀴", "우리 나라 음식", "#f7c6cb", "한국 음식과 세계 음식, 간식, 요리 도구, 맛을 나타내는 말까지. 학생 나라의 음식을 소개하며 이야기를 나눠요."],
+ ["mart", "우리 동네 마트 장보기", "숫자·세는 말", "#fbc7c1", "장보기 목록을 들고 코너를 돌며 \"사과 세 개 주세요. 얼마예요?\" 하고 놀이 돈으로 물건을 사요. 숫자와 세는 말을 익혀요."],
+ ["traffic", "교통 한 바퀴", "길 안내 말", "#c4dcf3", "정류장, 지하철역, 공항을 돌며 탈것 이름과 \"갈아타요, 오른쪽으로 가요\" 같은 길 안내 말을 몸으로 익혀요."],
+ ["nature", "자연 탐험 한 바퀴", "흉내 내는 말", "#c7e5cd", "농장, 숲, 바다, 꽃밭을 돌며 동물과 식물을 만나요. \"멍멍, 개굴개굴, 엉금엉금\" 같은 흉내 내는 말이 가득해요."],
+ ["jobs", "우리 동네 직업 한 바퀴", "직업·장래희망", "#cbd4ea", "경찰서, 소방서, 방송국을 돌며 우리를 돕는 사람과 미래 직업, 일하는 도구를 만나요. \"저는 커서 ○○이/가 되고 싶어요.\"로 꿈을 말해요."],
+ ["fest", "놀이와 축제 한 바퀴", "명절·놀이·운동", "#f5c2d8", "설날·추석과 춘절·뗏·나브루즈 같은 세계 명절, 윷놀이·딱지치기 같은 전통 놀이, 운동과 케이팝까지. 신나게 놀며 문화를 나눠요."],
+ ["public", "공공 기관 한 바퀴", "창구에서 쓰는 말", "#ddcfc8", "병원과 약국, 도서관, 행정복지센터, 우체국과 은행, 경찰서와 소방서를 돌며 기관 이름과 하는 일, \"천천히 말해 주세요\"처럼 창구에서 쓰는 말을 익혀요. 번호표, 휴관일, 반납 날짜처럼 시설을 쓸 때 생기는 일도 겪어 봐요."],
+ ["world", "세계 여러 나라 한 바퀴", "인사말·문화 존중", "#dccbec", "인천공항에서 출발해 베이징, 하노이, 파리, 뉴욕을 돌며 나라 이름과 국기, 세계의 인사말, 나라마다 다른 몸짓과 예절, 동물과 명소를 만나요. \"어느 나라에서 왔어요?\"로 서로의 나라를 소개해요."],
+ ["study", "교과서 말 한 바퀴", "교과 학습 말", "#c9d1ea", "수학의 더하기와 도형, 과학의 관찰과 실험, 사회의 지도와 우리 고장, 국어의 낱말과 문장을 만나요. \"교과서를 펴세요\" 같은 선생님 말과 \"왜냐하면\", \"예를 들면\"처럼 생각을 말하는 표현도 익혀 일반 학급 수업을 준비해요."]
+].map(b=>({id:'box-'+b[0],set:b[0],play:`play/box/games/${b[0]}/index.html`,name:b[1],short:b[1],tg:b[2],c:b[3],t:'#14182b',d:`color-mix(in srgb,${b[3]} 72%,#14182b)`,words:b[4]+' 보드게임 인쇄 카드 모둠'}));
+/* 분류: 보드게임 18가지, 태블릿 게임 11가지 */
+const SECT={
+ b:[['학교·친구','#bfe6d3',['box-school','box-safe','box-study']],['나와 가족','#f6c9d3',['box-body','box-family','box-home','mori']],['동네·생활','#ffeaa0',['box-village','box-mart','box-food','box-traffic','box-jobs','box-public']],['시간·자연·세계','#dccbec',['box-time','box-nature','box-fest','box-world','byeori']]],
+ t:[['한글·낱말·듣기','#cfe6f8',['kongi','duri','fishing','kori']],['생활·대화','#ffd9ae',['gyuli','miri','nuri']],['문장·교과','#d9edc4',['songi','defense']],['문화·추리','#e3d6f2',['dali','ttori']]]};
+const TG={kongi:'자음·모음·받침',duri:'생활 낱말 446개',fishing:'소리 듣고 낱말 찾기',kori:'듣고 물건 옮기기',gyuli:'가게에서 말하기',miri:'답장·존댓말',nuri:'학교 장소와 표지판',songi:'조사와 문장',defense:'학년·과목별 낱말',dali:'명절·계절',ttori:'읽고 추리하기',mori:'감정 표현·까닭 말하기',byeori:'중급 · 두 문장 말하기'};
+const KIND={b:'보드게임',t:'태블릿 게임'};
+const idsOf=k=>SECT[k].flatMap(x=>x[2]),NB=idsOf('b').length,NT=idsOf('t').length;
 const PICK=[
  {q:'이번 주에 처음 온 학생',why:'그림을 보고 소리를 들으며 학교·인사·숫자처럼 꼭 필요한 말부터 익혀요. 한글이 처음이면 콩이로 글자도 함께 시작해요.',ids:["duri", "box", "kongi"]},
  {q:'한글을 아직 못 읽는 학생',why:'자음과 모음 블록을 쌓으며 글자가 만들어지는 원리를 익혀요. 「시작 단계 찾기」로 출발 단계를 정하고, 다음에는 소리와 글자를 이어요.',ids:["kongi", "fishing", "duri"]},
@@ -510,47 +530,55 @@ const PICK=[
 const $=i=>document.getElementById(i);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const byId=id=>G.find(g=>g.id===id);
+const any=id=>byId(id)||BG.find(g=>g.id===id);
+const kindOf=id=>id==='box'||idsOf('b').includes(id)?'b':'t';
 const cv=g=>`--c:${g.c};--t:${g.t};--d:${g.d}`;
-const ic=g=>`img/${g.id}-icon.svg`;
+const ic=g=>g.set?`img/bg/${g.set}.svg`:`img/${g.id}-icon.svg`;
+const pic=g=>g.set?`img/bg/${g.set}.webp`:`img/${g.id}.webp`;
+const hrefOf=g=>g.set?'#play-'+g.id:'#game-'+g.id;
 const ALL3=['초급','중급','고급'];
 const LV={box:['초급','중급'],fishing:ALL3,kongi:ALL3,songi:ALL3,gyuli:ALL3,miri:ALL3,dali:['초급','중급'],nuri:ALL3,defense:ALL3,ttori:ALL3,duri:['초급'],byeori:['중급'],mori:['초급','중급'],kori:ALL3};
 const TGT={box:'초등 전 학년',nuri:'초등 3~6학년',gyuli:'초등 전 학년',ttori:'초등 3~6학년',dali:'초등 전 학년',defense:'초등 1~6학년',kongi:'초등 전 학년(한글 첫걸음)',fishing:'초등 전 학년',songi:'초등 2~6학년(한글을 읽는 학생)',miri:'초등 3~6학년',duri:'초등 전 학년(초급 낱말)',byeori:'초등 3~6학년(한국어 중급)',mori:'초등 2~6학년',kori:'초등 전 학년'};
-let area='all',query='',lvf='all';let VIEW='full';try{VIEW=localStorage.getItem('madang.view')==='compact'?'compact':'full'}catch(e){}
-function nav(r){
-  let h=`<a class="item${r==='home'?' on':''}" href="#home"><span>🏠</span><span>처음 화면</span></a><a class="item${r==='student'?' on':''}" href="#student"><span>🎒</span><span>학생 방</span></a><a class="item${r==='passport'?' on':''}" href="#passport"><span>🛂</span><span>한국어 여권</span></a><a class="item${r==='words'?' on':''}" href="#words"><span>📒</span><span>내 낱말장</span></a><div class="grp">한국어 게임 <span class="gn">${G.length}</span></div>`;
-  h+=G.map(g=>`<a class="item${r==='game-'+g.id?' on':''}" href="#game-${g.id}" style="${cv(g)}"><img src="${ic(g)}" alt=""><span>${esc(g.name)}</span></a>`).join('');
-  h+=`<div class="grp">함께 보기</div><a class="item" href="${KSL}" target="_blank" rel="noopener"><img src="img/ksl-icon.svg" alt=""><span>찡쌤의 한국어교실 ↗</span></a>`;
-  $('nav').innerHTML=h;
+let tab='b',grp=0,query='',lvf='all',mega='';
+const MORE=[['passport','🛂','한국어 여권'],['words','📒','내 낱말장'],['story','✏️','만든 이야기']];
+function megaHTML(k,r){
+  if(k==='m')return `<div class="mi">${MORE.map(m=>`<a class="ml${r===m[0]?' on':''}" href="#${m[0]}"><i>${m[1]}</i>${m[2]}</a>`).join('')}<a class="ml" href="${KSL}" target="_blank" rel="noopener"><img src="img/ksl-icon.svg" alt="">찡쌤의 한국어교실 ↗</a></div>`;
+  return `<div class="mi"><a class="all" href="#${k==='b'?'board':'tablet'}">${KIND[k]} ${idsOf(k).length}가지 모두 보기 →</a>${SECT[k].map(x=>`<div><h3 style="background:${x[1]}">${x[0]} ${x[2].length}</h3>${x[2].map(id=>{const g=any(id);return `<a class="ml${r==='game-'+id?' on':''}" href="${hrefOf(g)}"><img src="${ic(g)}" alt="">${esc(g.name)}</a>`}).join('')}</div>`).join('')}</div>`}
+let NR='home';
+function nav(r){NR=r;mega='';document.body.classList.remove('mg');
+  const l=(k,t)=>`<a class="nl${r===k?' on':''}" href="#${k}"${r===k?' aria-current="page"':''}>${t}</a>`,gk=r.startsWith('game-')?kindOf(r.slice(5)):'',
+  m=(k,t,on)=>`<button type="button" class="nl${on?' on':''}" data-mega="${k}" aria-expanded="false" aria-controls="mg-${k}">${t}<span class="ar" aria-hidden="true">▼</span></button><div class="mega" id="mg-${k}" hidden>${megaHTML(k,r)}</div>`;
+  $('nav').innerHTML=l('home','처음 화면')+m('b',`보드게임 <span class="ct b">${NB}</span>`,gk==='b')+m('t',`태블릿 게임 <span class="ct t">${NT}</span>`,gk==='t')+l('student','학생 방')+l('guide','사용 가이드')+l('print','인쇄 자료')+l('records','학생 기록')+m('m','더 보기',MORE.some(x=>x[0]===r));
 }
-function card(g){
-  return `<article class="game" style="${cv(g)}"><a class="cover" href="#game-${g.id}" tabindex="-1" aria-hidden="true"><img src="img/${g.id}.webp" alt="" width="880" height="560" loading="lazy"><span class="badge">${esc(g.badge)}</span></a>
-  <div class="body"><div class="ttl"><img src="${ic(g)}" alt="" width="46" height="46"><div><p class="tag"><span class="wk">${g.no}번째 게임</span>${esc(g.kind)}</p><h3><a href="#game-${g.id}">${esc(g.name)}</a></h3></div></div>
-  <p class="desc">${esc(g.desc)}</p><ul class="chips" aria-label="배우는 말">${g.chips.map(c=>`<li>${esc(c)}</li>`).join('')}</ul><p class="meta">${esc(g.meta)}</p><p class="lvl">${(LV[g.id]||[]).map(l=>`<span class="lv lv${ALL3.indexOf(l)}">${l}</span>`).join('')}<span class="age">${esc(TGT[g.id]||'')}</span></p>
-  <div class="acts"><a class="btn go" href="#play-${g.id}">▶ 게임 시작하기</a><a class="btn" href="#game-${g.id}">자세히 보기</a></div></div></article>`;
-}
-function list(){
+function setMega(k){mega=mega===k?'':k;document.querySelectorAll('[data-mega]').forEach(b=>{const o=b.dataset.mega===mega;b.setAttribute('aria-expanded',o);$('mg-'+b.dataset.mega).hidden=!o});document.body.classList.toggle('mg',!!mega)}
+function closeMenu(){if(mega)setMega('');document.body.classList.remove('open');$('burger').setAttribute('aria-expanded','false');$('burger').setAttribute('aria-label','메뉴 열기')}
+$('nav').addEventListener('click',e=>{const b=e.target.closest('[data-mega]');if(b){setMega(b.dataset.mega);return}if(e.target.closest('a'))closeMenu()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&(mega||document.body.classList.contains('open'))){const b=mega&&document.querySelector(`[data-mega="${mega}"]`),o=document.body.classList.contains('open');if(mega&&o){setMega('')}else closeMenu();(b||$('burger')).focus()}});
+function tile(g){return `<a class="tile${g.set?' bg':''}" href="${hrefOf(g)}" style="${cv(g)}"><img class="cv" src="${pic(g)}" alt="" width="560" height="356" loading="lazy"><div class="ti"><img src="${ic(g)}" alt="" width="42" height="42"><div><h3>${esc(g.name)}</h3><p>${esc(g.tg||TG[g.id]||g.tag)}</p></div></div></a>`}
+function listHTML(){
   const k=query.trim().toLowerCase();
-  return G.filter(g=>(area==='all'||g.area===area)&&(lvf==='all'||(LV[g.id]||[]).includes(lvf))&&(!k||(g.name+g.desc+g.chips.join(' ')+g.words+g.tag).toLowerCase().includes(k)));
-}
-function gridHTML(){const l=list();return l.length?`<div class="grid${VIEW==='compact'?' compact':''}">${l.map(card).join('')}</div>`:`<div class="empty">찾는 게임이 아직 없어요. 다른 말로 찾아보세요.</div>`}
+  if(k){const l=[...idsOf('b'),...idsOf('t')].map(any).filter(g=>(g.name+' '+(g.tg||'')+' '+(TG[g.id]||'')+' '+(g.desc||'')+' '+(g.chips||[]).join(' ')+' '+(g.words||'')+' '+(g.tag||'')).toLowerCase().includes(k));
+    return `<div class="lhead" id="all"><h2 role="status">“${esc(query.trim())}” 찾기 결과 ${l.length}가지</h2><button type="button" data-clr>모든 게임 보기</button></div>${l.length?`<div class="tiles">${l.map(tile).join('')}</div>`:'<div class="empty">찾는 게임이 아직 없어요. 다른 말로 찾아보세요.</div>'}`}
+  const S=SECT[tab],ids=grp?S[grp-1][2]:idsOf(tab),l=ids.map(any).filter(g=>tab==='b'||lvf==='all'||(LV[g.id]||[]).includes(lvf));
+  return `<div class="lhead" id="all"><h2>${KIND[tab]}</h2>${[['전체',0,idsOf(tab)],...S].map((x,i)=>`<button type="button" data-g="${i}" aria-pressed="${grp===i}">${x[0]} ${x[2].length}</button>`).join('')}</div>
+  ${tab==='t'?`<div class="lvs" role="group" aria-label="수준으로 걸러 보기">수준 ${[['all','모든 수준'],...ALL3.map(v=>[v,v])].map(v=>`<button type="button" data-l="${v[0]}" aria-pressed="${lvf===v[0]}">${v[1]}</button>`).join('')}</div>`:''}
+  ${l.length?`<div class="tiles">${l.map(tile).join('')}</div>`:'<div class="empty">이 분류에는 고른 수준의 게임이 없어요. 「모든 수준」을 눌러 보세요.</div>'}
+  ${tab==='b'?'<p class="under">카드 낱말로 게임을 찾고 싶으면 <a href="#play-box">보드게임 세트 16종 모아 보기</a></p>':''}`}
+function drawList(){const e=$('list');if(e)e.innerHTML=listHTML();document.querySelectorAll('[data-tab]').forEach(b=>b.setAttribute('aria-pressed',!query.trim()&&b.dataset.tab===tab))}
 function home(){
-  return `<div class="page"><p class="kicker">한국어학급 · 이주배경학생 · 초등 한국어 첫걸음부터 교과 낱말까지</p>
-  <h1 class="h1">놀다 보면 <em>말이 트이는</em> 한국어 게임 열네 가지</h1>
-  <p class="lead">교실에서 모둠으로 하는 보드게임부터, 태블릿으로 혼자서도 이어 하는 게임 열한 가지까지 한곳에 모았어요. 소리를 듣고 낱말 물고기를 낚고, 흙 블록 뒤에 숨은 그림을 맞히며 생활 낱말을 넓히고, 자음·모음 블록으로 글자를 쌓고, 코리가 하는 말을 들으며 방을 정리하고, 낱말 블록을 밀어 문장을 만들어요. 동네 심부름을 다녀오고, 반 단톡방에서 알맞은 답장을 고르고, 사계절 명절을 여행하고, 학교 방탈출과 사건 추리로 말을 풀어요. 교과서 낱말은 디펜스 게임으로 지켜요. 말이 늘면 별이와 세계 도시를 돌며 두 문장으로 이어 말하는 중급 보드게임에 도전하고, 모리의 가게에서 사연을 듣고 마음의 색을 고르며 감정과 까닭을 말해요. 태블릿 게임은 수준을 고르고, 학생의 말로 된 도움말을 켤 수 있어요.</p>
-  <div class="shelf" style="--n:${G.length}" aria-label="게임 상자 선반, 누르면 그 게임 안내로 가요"><div class="row">${G.map(g=>`<a class="spine" href="#game-${g.id}" style="${cv(g)};--h:${g.h}"><span class="no">${g.no}</span><img src="${ic(g)}" alt="" width="46" height="46"><span class="vt">${esc(g.short)}</span><span class="sr">${esc(g.name)}</span></a>`).join('')}</div><div class="board"></div></div>
-  <p class="note"><span class="mobi">옆으로 밀면 상자가 더 있어요. </span>상자를 누르면 그 게임 안내로 가요.</p>
-  <nav class="quick" aria-label="바로가기"><a class="qb" href="#passport"><b><i>🛂</i>한국어 여권</b><span>모든 게임 도장 모으기</span></a><a class="qb" href="#guide"><b><i>🧭</i>사용 가이드</b><span>우리 반 학생에게 맞는 게임 고르기</span></a><a class="qb" href="#print"><b><i>🖨️</i>인쇄 자료</b><span>게임판·카드·활동지 PDF 56개</span></a><a class="qb" href="#records"><b><i>📊</i>학생 기록</b><span>게임별로 학생 기록 한눈에 보기</span></a><a class="qb" href="#story"><b><i>✏️</i>만든 이야기</b><span>이 게임들을 만든 까닭</span></a></nav>
-  <h2 class="sec" id="all">게임 고르기 <small>${G.length}가지</small></h2><p class="subl">학생 상황에 맞게 골라 쓰세요.</p>
-  <div class="fbar"><div class="filters" role="group" aria-label="배우는 내용으로 걸러 보기">${AREAS.map(a=>`<button type="button" data-a="${a[0]}" aria-pressed="${area===a[0]}">${esc(a[1])}</button>`).join('')}</div><div class="filters lvfs" role="group" aria-label="수준으로 걸러 보기"><span class="flab">수준</span>${[['all','모든 수준'],...ALL3.map(l=>[l,l])].map(a=>`<button type="button" data-l="${a[0]}" aria-pressed="${lvf===a[0]}">${a[1]}</button>`).join('')}</div>
-  <div class="vtog" role="group" aria-label="보기 방식"><button type="button" data-vw="full" aria-pressed="${VIEW==='full'}">▤ 설명까지 보기</button><button type="button" data-vw="compact" aria-pressed="${VIEW==='compact'}">▦ 제목만 보기</button></div></div>
-  <p class="found" id="found" aria-live="polite"></p><div id="grid">${gridHTML()}</div>
+  const door=(k,im,c,bg,n,t)=>`<button type="button" class="door" data-tab="${k}" aria-pressed="${tab===k&&!query.trim()}" style="--dc:var(${c});--dbg:var(${bg})"><img src="${im}" alt="" width="560" height="356"><b>${KIND[k]}</b><strong>${n}<small>가지</small></strong><span>${t}</span></button>`;
+  return `<div class="page"><section class="hero1"><div><h1>놀다 보면<br><em>말이 트이는</em><br>한국어 게임</h1><p>교실에서 둘러앉을 때는 보드게임을,<br>혼자 연습할 때는 태블릿 게임을 골라요.</p>
+  <form class="hs" id="hs" role="search"><label class="sr" for="q">게임 찾기</label><input id="q" type="search" placeholder="배울 내용으로 찾기 (예: 명절, 감정)" autocomplete="off" value="${esc(query)}"><button type="submit">찾기</button></form></div>
+  <div class="doors" role="group" aria-label="게임 종류 고르기">${door('b','img/bg/school.webp','--bd','--bdbg',NB,'인쇄해서 모둠이 함께')}${door('t','img/kori.webp','--tb','--tbbg',NT,'혼자서도, 기록도 남게')}</div></section>
+  <div id="list">${listHTML()}</div>
+  <nav class="quick" aria-label="바로가기" style="margin-top:56px"><a class="qb" href="#passport"><b><i>🛂</i>한국어 여권</b><span>모든 게임 도장 모으기</span></a><a class="qb" href="#guide"><b><i>🧭</i>사용 가이드</b><span>우리 반 학생에게 맞는 게임 고르기</span></a><a class="qb" href="#print"><b><i>🖨️</i>인쇄 자료</b><span>게임판·카드·활동지 PDF 56개</span></a><a class="qb" href="#records"><b><i>📊</i>학생 기록</b><span>게임별로 학생 기록 한눈에 보기</span></a><a class="qb" href="#story"><b><i>✏️</i>만든 이야기</b><span>이 게임들을 만든 까닭</span></a></nav>
   <section class="faqs" id="faq"><h2 class="sec">자주 묻는 질문</h2><p class="subl">게임을 처음 쓰는 선생님들이 가장 궁금해하는 다섯 가지예요.</p><div class="faq"><details><summary>한국어가 서툰 학생은 어떤 게임부터 하면 좋을까요?</summary><p>한글을 처음 배우면 <b>콩이 블록</b>과 <b>토리 낚시</b>부터 해요. 이번 주에 처음 온 학생은 <b>두리 낱말</b>과 <b>보드게임 세트</b>로 그림을 보며 꼭 필요한 말을 익혀요. 한글은 읽지만 말이 서툴면 <b>귤이 심부름</b>과 <b>코리 방 정리</b>로 이어 가요.</p><p>태블릿 게임은 중국어·영어·베트남어·러시아어 등으로 뜻을 볼 수 있어요. 도움말 언어는 위쪽 「설정」에서 한 번만 정하면 돼요. 다른 학생에게 맞는 게임은 <a href="#guide">사용 가이드</a>에서 상황별로 골라 보세요.</p></details><details><summary>한 차시 수업에는 어떻게 쓰면 좋아요?</summary><p><b>태블릿 게임</b>은 다 함께 화면을 보며 말로 먼저 해 보고(10분), 각자 자기 수준으로 놀고(20분), <a href="#print">활동지</a>로 마무리하면(10분) 한 차시가 돼요. 혼자 하는 게임이라 수준이 달라도 같은 시간에 할 수 있어요.</p><p><b>보드게임</b>은 2~4명이 한 모둠이에요. 보드게임 세트는 한 판에 20~35분, 모리의 마음 색깔 가게는 20~25분, 별이의 세계 한 바퀴는 40~50분쯤 걸려요. 학생이 한 명이면 선생님이 상대가 되고, 많으면 게임판을 큰 화면에 띄워 팀으로 해요.</p></details><details><summary>학생 기록은 어떻게 남고, 틀린 말은 어떻게 복습해요?</summary><p>위쪽 「학생 고르기」에서 이름을 한 번 고르면 태블릿 게임 기록이 그 학생 것으로 쌓여요. <a href="#records">학생 기록</a>에서 보고 엑셀로 저장하고, 틀린 말은 <a href="#words">내 낱말장</a>에서 다시 듣고 말해요. 목표를 이루면 <a href="#passport">한국어 여권</a>에 도장이 찍혀요.</p><p>기록은 그 기기의 브라우저에만 남아요. 학생마다 같은 태블릿을 쓰고, 이름은 실명 대신 번호나 별칭으로 써 주세요. 기기를 바꾸기 전에는 「기록 백업 내려받기」를 해 두세요.</p></details><details><summary>소리가 안 나거나 녹음이 안 되면 어떻게 해요?</summary><p>기기 소리를 켜고 크롬이나 엣지에서 열어 보세요. 그래도 안 들리면 <a href="#guide">사용 가이드</a>의 「소리 테스트」를 누르고, 바로 아래의 한국어 음성 설치 방법을 따라 해요.</p><p>「🎤 따라 말하기」는 처음에 마이크를 허용해야 해요. 학생 목소리는 저장하거나 보내지 않고, 창을 닫으면 지워져요. 마이크가 없어도 다시 듣고 따라 말할 수 있어요.</p></details><details><summary>무료인가요? 고쳐 쓰거나 다른 선생님과 나눠도 되나요?</summary><p>네, 모두 무료이고 설치나 가입도 없어요. 수업·연수·교내 복사와 고쳐 쓰기도 괜찮아요. 자료는 CC BY-NC 4.0으로 나누니 출처를 밝혀 주시고, 판매는 하지 말아 주세요.</p><p>다른 선생님께는 파일보다 사이트 주소를 알려 주세요. 늘 새로 고친 판을 쓸 수 있어요. 한 번 열어 본 게임은 인터넷이 끊겨도 열리지만, 인쇄용 PDF는 미리 내려받아 두세요.</p></details></div></section>
   <section class="pilots" id="pilot"><h2 class="sec">함께 다듬어 주세요</h2><p class="subl">교실에서 놀아 본 이야기가 다음 판을 더 좋게 만들어요.</p>
   <div class="pcard"><b>의견 보내기</b><p>잘못된 낱말, 학생들이 어려워한 장면, 새 게임 주제까지 무엇이든 알려 주세요. 메일 양식이 미리 채워져 열려요.</p><div class="ctas"><a class="btn solid" href="mailto:ohjk27@gmail.com?subject=%5B%EC%B0%A1%EC%8C%A4%EC%9D%98%20%ED%95%9C%EA%B5%AD%EC%96%B4%20%EA%B2%8C%EC%9E%84%5D%20%EC%9D%98%EA%B2%AC&body=%EA%B2%8C%EC%9E%84%20%EC%9D%B4%EB%A6%84%3A%0A%ED%95%99%EB%85%84%EA%B3%BC%20%ED%95%99%EC%83%9D%20%EC%88%98%3A%0A%ED%95%9C%20%ED%8C%90%EC%97%90%20%EA%B1%B8%EB%A6%B0%20%EC%8B%9C%EA%B0%84%3A%0A%ED%95%99%EC%83%9D%EB%93%A4%EC%9D%B4%20%EB%A7%89%ED%9E%8C%20%EC%9E%A5%EB%A9%B4%3A%0A%EC%A2%8B%EC%95%98%EB%8D%98%20%EC%A0%90%3A%0A%EA%B3%A0%EC%B9%98%EB%A9%B4%20%EC%A2%8B%EC%9D%84%20%EC%A0%90%3A%0A">✉️ 의견 메일 보내기</a></div><p class="small">보내 주신 의견은 다음 판을 고칠 때 반영해요.</p></div></section></div>`;
 }
 function gamePage(g){
   const i=G.indexOf(g),p=G[(i+G.length-1)%G.length],n=G[(i+1)%G.length];
-  return `<div class="page" style="${cv(g)}"><section class="hero2"><div><img class="ic" src="${ic(g)}" alt="" width="58" height="58"><h1>${esc(g.name)}</h1><p><b>${esc(g.tag)}</b> · ${g.no}번째 게임</p><p>${esc(g.desc)}</p>
+  return `<div class="page" style="${cv(g)}"><section class="hero2"><div><img class="ic" src="${ic(g)}" alt="" width="58" height="58"><h1>${esc(g.name)}</h1><p><b>${esc(g.tag)}</b> · ${KIND[kindOf(g.id)]}</p><p>${esc(g.desc)}</p>
   <div class="ctas"><a class="btn solid" href="#play-${g.id}">▶ 게임 시작하기</a><a class="btn" href="#guide">다른 게임과 비교</a></div></div>
   <img class="shot" src="img/${g.id}.webp" alt="${esc(g.name)} 첫 화면" width="880" height="560"></section>
   <table class="facts"><tbody>${g.facts.map(f=>`<tr><th scope="row">${esc(f[0])}</th><td>${esc(f[1])}</td></tr>`).join('')}</tbody></table>
@@ -593,26 +621,27 @@ function story(){
   <p><b>토리의 한국어 낚시왕</b>에서 소리를 듣고, <b>두리의 숨은 낱말 맞히기</b>에서 흙 블록 뒤에 숨은 그림을 맞히며 생활 낱말을 넓히고, <b>콩이의 한글 블록 쌓기</b>로 글자를 쌓고, <b>코리의 방 정리 대작전</b>에서 말을 듣고 물건을 제자리에 놓으며 내 방을 꾸미고, <b>송이의 문장 마법 숲</b>에서 문장을 만들어요. <b>귤이의 우리 동네 심부름</b>으로 동네 심부름을, <b>미리의 단톡방 생존기</b>로 반 단톡방 답장을 연습하고, <b>달이의 한국 사계절 여행</b>으로 명절을 여행해요. <b>누리와 학교 방탈출</b>로 학교 곳곳을 익히고, <b>교과서 낱말 디펜스</b>로 교과서 낱말을 지키고, <b>똘이의 한국어 탐정단</b>에서 읽고 추리하는 힘을 길러요. 그리고 다시 모둠으로 둘러앉아 <b>별이의 세계 한 바퀴</b>에서 세계 도시에 안내소를 열고, 까닭과 계획, 비교와 경험을 두 문장으로 이어 말하고, <b>모리의 마음 색깔 가게</b>에서 사연 속 주인공이 되어 마음의 색을 고르고 까닭을 말하며 친구의 마음을 알아 가요.</p>
   <p>태블릿 게임은 학생에게 맞는 수준을 고르고 학생의 말로 된 도움말을 켤 수 있어요. 보드게임 카드에는 중국어·영어 뜻을 넣었어요. 따로 설치하거나 가입하지 않고 바로 열어 쓸 수 있게 가볍게 만들었어요.</p>
   <p>한 게임에 모든 것을 담기보다, 우리 반에 지금 필요한 게임을 골라 쓸 수 있도록 한곳에 모았어요. 쓰시다가 고칠 점이나 필요한 게임이 있으면 메일로 알려 주세요. 현장의 목소리로 계속 고쳐 나갈게요.</p></div>
-  <h2 class="sec" style="margin-top:32px">이 사이트는</h2><div class="why"><p>교실에서 인쇄해 쓰는 보드게임 세 가지(보드게임 세트, 별이의 세계 한 바퀴, 모리의 마음 색깔 가게)와 태블릿으로 하는 한국어 게임 열한 가지, 모두 열네 가지를 한곳에 모았어요. 게임은 모두 이 사이트 안에서 설치나 가입 없이 바로 열려요. 학생 기록은 각 게임이 그 기기의 브라우저에 저장해요.</p><p>게임 소개에 쓴 그림은 각 게임의 첫 화면이에요. 보드게임 세트, 별이의 세계 한 바퀴, 모리의 마음 색깔 가게 자료는 CC BY-NC 4.0으로 나눠요. 수업·연수·교내 복사는 자유롭고, 다시 나눌 때는 출처(서울영림초등학교 오증교)를 밝혀 주세요. 콩이의 한글 블록 쌓기, 토리의 한국어 낚시왕, 두리의 숨은 낱말 맞히기의 낱말 그림, 코리의 방 정리 대작전의 물건 그림, 별이의 세계 한 바퀴의 별 카드 그림, 모리의 마음 색깔 가게의 물건 그림은 <a href="https://github.com/microsoft/fluentui-emoji" target="_blank" rel="noopener">Microsoft Fluent Emoji</a>(MIT 라이선스)를 썼어요.</p></div>
+  <h2 class="sec" style="margin-top:32px">이 사이트는</h2><div class="why"><p>교실에서 인쇄해 쓰는 보드게임 열여덟 가지(보드게임 세트 16종, 별이의 세계 한 바퀴, 모리의 마음 색깔 가게)와 태블릿으로 하는 한국어 게임 열한 가지, 모두 스물아홉 가지를 한곳에 모았어요. 게임은 모두 이 사이트 안에서 설치나 가입 없이 바로 열려요. 학생 기록은 각 게임이 그 기기의 브라우저에 저장해요.</p><p>게임 소개에 쓴 그림은 각 게임의 첫 화면이에요. 보드게임 세트, 별이의 세계 한 바퀴, 모리의 마음 색깔 가게 자료는 CC BY-NC 4.0으로 나눠요. 수업·연수·교내 복사는 자유롭고, 다시 나눌 때는 출처(서울영림초등학교 오증교)를 밝혀 주세요. 콩이의 한글 블록 쌓기, 토리의 한국어 낚시왕, 두리의 숨은 낱말 맞히기의 낱말 그림, 코리의 방 정리 대작전의 물건 그림, 별이의 세계 한 바퀴의 별 카드 그림, 모리의 마음 색깔 가게의 물건 그림은 <a href="https://github.com/microsoft/fluentui-emoji" target="_blank" rel="noopener">Microsoft Fluent Emoji</a>(MIT 라이선스)를 썼어요.</p></div>
   <div class="yt" style="background:#dff1ea;margin-bottom:14px"><div><b style="color:#2f7a5a;display:inline-flex;align-items:center;gap:8px"><img src="img/ksl-icon.svg" alt="" width="26" height="26" style="border-radius:7px">찡쌤의 한국어교실</b><p>한글, 학교생활, 교과 낱말, 문화까지 이주배경학생 한국어 학습 프로그램을 모은 짝꿍 사이트예요.</p></div><a class="btn" href="${KSL}" target="_blank" rel="noopener">찡쌤의 한국어교실 바로가기 ↗</a></div>
   <div class="yt"><div><b>▶ 찡쌤의 한국어교실 유튜브</b><p>다문화 교육으로 모두의 꿈을 잇는 유튜브 채널이에요. 교실 이야기와 게임 활용법을 나눠요.</p></div><a class="btn" href="https://www.youtube.com/@jjingssaem" target="_blank" rel="noopener">유튜브 채널 바로가기 ↗</a></div></div>`;
 }
 function render(){
   let r=(location.hash||'#home').slice(1);
+  if(r==='board'||r==='tablet'){tab=r==='board'?'b':'t';grp=0;query='';lvf='all';r='all'}
   if(r==='all'||r==='guide-table'){const t=r;r=r==='all'?'home':'guide';show(r);requestAnimationFrame(()=>{const e=$(t);if(e)e.scrollIntoView()});return}
   show(r);window.scrollTo(0,0);
 }
 function show(r){
   const g=r.startsWith('game-')&&byId(r.slice(5));
-  const v=$('view');let crumb='처음 화면';const st=$('startTop');st.hidden=true;$('bFull').hidden=true;$('bSpk').hidden=true;
-  const pg=r.startsWith('play-')&&byId(r.slice(5));
+  const v=$('view');let crumb='처음 화면';$('bFull').hidden=true;$('bSpk').hidden=true;
+  const pg=r.startsWith('play-')&&any(r.slice(5));
   if(!pg&&document.body.classList.contains('playing'))setTimeout(newStamps,300);
   if(!pg)spkClose();if(['home','guide','print','records','story'].includes(r)||g)STM=false;const back=STM?'<a href="#student">🎒 학생 방</a>':'<a href="#home">처음 화면</a>';
   if(!pg){const vw=$('vwarn');if(vw)vw.hidden=true;const f=$('frame');if(f.dataset.g){try{f.contentWindow.speechSynthesis&&f.contentWindow.speechSynthesis.cancel()}catch(e){}delete f.dataset.g;$('stage').classList.remove('ready');f.src='about:blank'}}
-  document.body.classList.toggle('playing',!!pg);
+  document.body.classList.toggle('playing',!!pg);document.body.classList.toggle('home',!pg&&!g&&!['guide','student','passport','words','print','records','story'].includes(r));
   if(pg){const s=$('stage'),f=$('frame');s.style.cssText=cv(pg);if(f.dataset.g!==pg.id){s.classList.remove('ready');f.dataset.g=pg.id;f.title=pg.name;applyAll();f.src=pg.play}
-    crumb=STM?`<a href="#student">← 🎒 학생 방</a> › ${esc(pg.short)}`:`<a href="#game-${pg.id}">← ${esc(pg.short)} 안내</a> › 게임 하기`;$('bFull').hidden=false;$('bSpk').hidden=['box','byeori','mori'].includes(pg.id);if(HEARD.g!==pg.id){HEARD.g=pg.id;HEARD.l=[]}spkClose();document.title=pg.name+' · 찡쌤의 한국어 게임';$('crumb').innerHTML=crumb;nav('game-'+pg.id);document.body.classList.remove('open');return}
-  if(g){v.innerHTML=gamePage(g);crumb=`<a href="#home">처음 화면</a> › ${esc(g.name)}`;st.hidden=false;st.href='#play-'+g.id;document.title=g.name+' · 찡쌤의 한국어 게임'}
+    crumb=STM?`<a href="#student">← 🎒 학생 방</a> › ${esc(pg.short)}`:pg.set?`<a href="#board">← 보드게임</a> › ${esc(pg.name)}`:`<a href="#game-${pg.id}">← ${esc(pg.short)} 안내</a> › 게임 하기`;$('bFull').hidden=false;$('bSpk').hidden=kindOf(pg.id)==='b';if(HEARD.g!==pg.id){HEARD.g=pg.id;HEARD.l=[]}spkClose();document.title=pg.name+' · 찡쌤의 한국어 게임';$('crumb').innerHTML=crumb;nav('game-'+pg.id);closeMenu();return}
+  if(g){v.innerHTML=gamePage(g);crumb=`<a href="#home">처음 화면</a> › <a href="#${kindOf(g.id)==='b'?'board':'tablet'}">${KIND[kindOf(g.id)]}</a> › ${esc(g.name)}`;document.title=g.name+' · 찡쌤의 한국어 게임'}
   else if(r==='guide'){v.innerHTML=guide();crumb=`<a href="#home">처음 화면</a> › 사용 가이드`;document.title='사용 가이드 · 찡쌤의 한국어 게임'}
   else if(r==='student'){STM=true;v.innerHTML=studentPage();crumb=`<a href="#home">처음 화면</a> › 학생 방`;document.title='학생 방 · 찡쌤의 한국어 게임'}
   else if(r==='passport'){v.innerHTML=passportPage();crumb=back+' › 한국어 여권';document.title='한국어 여권 · 찡쌤의 한국어 게임'}
@@ -620,17 +649,20 @@ function show(r){
   else if(r==='print'){v.innerHTML=printPage();crumb=`<a href="#home">처음 화면</a> › 인쇄 자료`;document.title='인쇄 자료 · 찡쌤의 한국어 게임'}
   else if(r==='records'){v.innerHTML=recordsPage();crumb=`<a href="#home">처음 화면</a> › 학생 기록`;document.title='학생 기록 · 찡쌤의 한국어 게임'}
   else if(r==='story'){v.innerHTML=story();crumb=`<a href="#home">처음 화면</a> › 만든 이야기`;document.title='만든 이야기 · 찡쌤의 한국어 게임'}
-  else{r='home';v.innerHTML=home();document.title='찡쌤의 한국어 게임';found()}
-  $('crumb').innerHTML=crumb;nav(g?'game-'+g.id:r);document.body.classList.remove('open');$('burger').setAttribute('aria-expanded','false');
+  else{r='home';v.innerHTML=home();document.title='찡쌤의 한국어 게임'}
+  $('crumb').innerHTML=crumb;nav(g?'game-'+g.id:r);closeMenu();
 }
-function found(){const f=$('found');if(!f)return;const n=list().length;f.textContent=query?`“${query}” 찾기 결과 ${n}가지`:(area==='all'&&lvf==='all'?'':`${n}가지 게임`)}
-$('view').addEventListener('click',e=>{const w=e.target.closest('[data-vw]');if(w){VIEW=w.dataset.vw;try{localStorage.setItem('madang.view',VIEW)}catch(x){}document.querySelectorAll('[data-vw]').forEach(x=>x.setAttribute('aria-pressed',x===w));$('grid').innerHTML=gridHTML();return}
-  const bl=e.target.closest('[data-l]');if(bl){lvf=bl.dataset.l;document.querySelectorAll('[data-l]').forEach(x=>x.setAttribute('aria-pressed',x===bl));$('grid').innerHTML=gridHTML();found();return}
-  const b=e.target.closest('[data-a]');if(!b)return;area=b.dataset.a;document.querySelectorAll('[data-a]').forEach(x=>x.setAttribute('aria-pressed',x===b));$('grid').innerHTML=gridHTML();found()});
-$('q').addEventListener('input',e=>{query=e.target.value;if(!$('grid')){location.hash='all';return}$('grid').innerHTML=gridHTML();found()});
-$('q').addEventListener('keydown',e=>{if(e.key==='Enter'){const a=$('all');if(a)a.scrollIntoView();document.body.classList.remove('open')}});
-$('burger').addEventListener('click',()=>{const o=document.body.classList.toggle('open');$('burger').setAttribute('aria-expanded',o)});
-$('shade').addEventListener('click',()=>document.body.classList.remove('open'));
+const toList=()=>{const e=$('all');if(e)e.scrollIntoView({block:'start'})};
+$('view').addEventListener('click',e=>{const q=x=>e.target.closest(x);let b;
+  if(b=q('[data-tab]')){tab=b.dataset.tab;grp=0;lvf='all';query='';if($('q'))$('q').value='';drawList();const y=$('all').getBoundingClientRect().top;if(y>innerHeight*.8)toList();return}
+  if(b=q('#list [data-g]')){const i=+b.dataset.g;grp=i;drawList();document.querySelector(`#list [data-g="${i}"]`).focus({preventScroll:true});return}
+  if(b=q('#list [data-l]')){lvf=b.dataset.l;drawList();document.querySelector(`#list [data-l="${lvf}"]`).focus({preventScroll:true});return}
+  if(q('[data-clr]')){query='';if($('q'))$('q').value='';drawList()}});
+$('view').addEventListener('input',e=>{if(e.target.id==='q'){query=e.target.value;drawList()}});
+$('view').addEventListener('submit',e=>{if(e.target.id==='hs'){e.preventDefault();$('q').blur();toList()}});
+$('bFind').addEventListener('click',()=>{closeMenu();if(!$('q')){show('home');history.replaceState(null,'','#home')}window.scrollTo(0,0);$('q').focus()});
+$('burger').addEventListener('click',()=>{const o=!document.body.classList.contains('open');if(!o){closeMenu();return}document.body.classList.add('open');$('burger').setAttribute('aria-expanded','true');$('burger').setAttribute('aria-label','메뉴 닫기')});
+$('shade').addEventListener('click',closeMenu);
 $('frame').addEventListener('load',()=>{$('stage').classList.add('ready');hookFrame()});
 $('bFull').addEventListener('click',()=>{const f=$('stage');try{const q=f.requestFullscreen||f.webkitRequestFullscreen;q&&Promise.resolve(q.call(f)).catch(()=>{})}catch(e){}});
 $('skip').addEventListener('click',e=>{e.preventDefault();$('view').focus()});
@@ -732,7 +764,7 @@ $('view').addEventListener('input',e=>{if(e.target.id!=='rq')return;rq=e.target.
 const ST={get(k,d){try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}},del(k){try{localStorage.removeItem(k)}catch(e){}}};
 const LANGS=[['off','한국어만'],['zh','中文'],['en','English'],['vi','Tiếng Việt'],['ru','Русский'],['mn','Монгол'],['uz','Oʻzbekcha'],['ja','日本語'],['tl','Filipino']];
 const SIZES=[['m','보통',1],['l','크게',1.12],['xl','아주 크게',1.25]],RATES=[['slow','천천히',.75],['norm','보통',1],['fast','조금 빠르게',1.15]];
-const SUP={zh:'모든 게임',en:'모든 게임',vi:'토리·두리·콩이·코리·송이·귤이·미리·달이·누리·낱말 디펜스·똘이',ru:'토리·두리·콩이·코리·송이·귤이·미리·달이·누리·낱말 디펜스·똘이',mn:'누리·낱말 디펜스·콩이',uz:'낱말 디펜스·콩이(낱말 뜻)',ja:'낱말 디펜스·콩이(낱말 뜻)',tl:'낱말 디펜스·콩이(낱말 뜻)',off:'열네 게임 모두(똘이는 중국어·영어로 남아요)'};
+const SUP={zh:'모든 게임',en:'모든 게임',vi:'토리·두리·콩이·코리·송이·귤이·미리·달이·누리·낱말 디펜스·똘이',ru:'토리·두리·콩이·코리·송이·귤이·미리·달이·누리·낱말 디펜스·똘이',mn:'누리·낱말 디펜스·콩이',uz:'낱말 디펜스·콩이(낱말 뜻)',ja:'낱말 디펜스·콩이(낱말 뜻)',tl:'낱말 디펜스·콩이(낱말 뜻)',off:'모든 게임(똘이는 중국어·영어로 남아요)'};
 let SET=Object.assign({lang:'zh',size:'m',rate:'norm'},ST.get('madang.set',{}));
 const CUR=()=>ST.get('madang.cur','');
 const STUS=()=>ST.get('madang.students',[]);
@@ -769,7 +801,7 @@ function applyAll(){
   try{ /* 달이 */ const P=ST.get('ksl-four-seasons-profiles',null);if(P&&P.list){if(N){const x=P.list.find(y=>y.name===N);P.cur=x?x.id:null}const d=P.cur&&P.data&&P.data[P.cur];if(d){if(['zh','en','vi','ru','off'].includes(L))d.help=L;d.slow=slow}ST.set('ksl-four-seasons-profiles',P)}}catch(e){}
 }
 function voiceCheck(w){const b=$('vwarn');if(!b)return;b.hidden=true;
-  if(['box','byeori','kori','mori'].includes($('frame').dataset.g))return;try{if(sessionStorage.getItem('madang.vw'))return}catch(e){}
+  if(kindOf($('frame').dataset.g||'box')==='b'||$('frame').dataset.g==='kori')return;try{if(sessionStorage.getItem('madang.vw'))return}catch(e){}
   const ss=w&&w.speechSynthesis;const warn=()=>{if(document.body.classList.contains('playing'))b.hidden=false};
   if(!ss){warn();return}
   const judge=()=>{let v=[];try{v=ss.getVoices()}catch(e){}if(!v.some(x=>/^ko/i.test(x.lang)))warn()};
@@ -786,7 +818,7 @@ function hookFrame(){
   fill();setTimeout(fill,700);setTimeout(fill,1800);
 }
 function reloadGame(){const f=$('frame');if(document.body.classList.contains('playing')&&f.dataset.g){applyAll();$('stage').classList.remove('ready');try{f.contentWindow.location.reload()}catch(e){f.src=f.src}}}
-function stuChip(){const n=CUR(),b=$('bStu');b.textContent=n?'👤 '+n:'👤 학생 고르기';b.classList.toggle('on',!!n)}
+function stuChip(){const n=CUR(),b=$('bStu');b.innerHTML=n?'👤 '+esc(n):'👤<span class="tl"> 학생 고르기</span>';b.setAttribute('aria-label',n?'지금 학생 '+n+', 바꾸기':'학생 고르기');b.classList.toggle('on',!!n)}
 function openDlg(id){const d=$(id);d.hidden=false;const f=d.querySelector('button,input');f&&f.focus()}
 function closeDlg(d){d.hidden=true}
 document.querySelectorAll('.dlg').forEach(d=>{d.addEventListener('click',e=>{if(e.target===d||e.target.closest('[data-close]'))closeDlg(d)});});
@@ -896,7 +928,7 @@ $('view').addEventListener('click',e=>{const q=s=>e.target.closest(s);let b;
   if(b=q('[data-wf]')){wAll=b.dataset.wf==='1';show('words');return}
   if(b=q('[data-wk]')){const n=CUR(),x=wordsOf(n).find(y=>y.g+'|'+y.id===b.dataset.wk);if(x){wKnow(n,x,true);const y=scrollY;show('words');scrollTo(0,y)}return}
   if(q('#wGo'))prStart()});
-/* ---------- 한국어 여권 (열네 게임 도장) ---------- */
+/* ---------- 한국어 여권 (게임별 도장) ---------- */
 function progFor(n){
   const o={};
   try{const P=LS.get('ksl-detective-profiles')||{},s=((P.list||{})[n]||{}).saved||{};o.ttori=Object.values(s).filter(x=>+x>0).length}catch(e){o.ttori=0}
@@ -935,14 +967,14 @@ function passCount(n){const o=progFor(n);let got=0,all=0;PASS.forEach(p=>p.list(
 function allNames(){const s=new Set(STUS());try{Object.keys((LS.get('ksl-detective-profiles')||{}).list||{}).forEach(x=>s.add(x));Object.keys((LS.get('nuri-escape-v2')||{}).profiles||{}).forEach(x=>s.add(x));((LS.get('ksl-four-seasons-profiles')||{}).list||[]).forEach(x=>s.add(x.name));Object.values((LS.get('ksl-word-defense-v1')||{}).profiles||{}).forEach(x=>x&&s.add(x.name))}catch(e){}s.delete('탐정');return [...s].filter(Boolean)}
 function passportPage(){
   const n=CUR();
-  let h=`<div class="page"><h1 class="h1" style="font-size:clamp(34px,4.4vw,50px)">열네 가지 게임을 도는 <em>한국어 여권</em></h1><p class="lead">게임을 하면서 한국어로 해낸 만큼 도장이 쌓여요. 태블릿 게임 도장은 기록을 보고 저절로 찍히고, 보드게임 도장은 선생님이 눌러 줘요.</p>`;
+  let h=`<div class="page"><h1 class="h1" style="font-size:clamp(34px,4.4vw,50px)">게임을 돌며 도장을 모으는 <em>한국어 여권</em></h1><p class="lead">게임을 하면서 한국어로 해낸 만큼 도장이 쌓여요. 태블릿 게임 도장은 기록을 보고 저절로 찍히고, 보드게임 도장은 선생님이 눌러 줘요.</p>`;
   if(!n){const L=allNames();return h+`<div class="pp"><div class="pphead"><div class="seal">🛂</div><div><h2>누구의 여권을 볼까요?</h2><p>학생을 고르면 그 학생의 여권이 열려요.</p></div></div><div class="who">${L.length?L.map(x=>`<button type="button" class="btn" data-pp="${esc(x)}">👤 ${esc(x)}</button>`).join(''):'<p class="hint">아직 학생이 없어요. 위쪽 「👤 학생 고르기」에서 학생을 추가해요.</p>'}</div></div></div>`}
   const {got,all,o}=passCount(n),done=PASS.every(p=>p.list(o).some(s=>s.on));
   h+=`<div class="pp"><div class="pphead"><div class="seal">🛂</div><div><h2>${esc(n)}의 한국어 여권</h2><p>Korean Passport · 찡쌤의 한국어 게임</p></div><div class="tot"><b>${got} / ${all}</b>모은 도장</div></div><div class="ppbar" role="img" aria-label="도장 ${got}개 / ${all}개"><i style="width:${Math.round(got/all*100)}%"></i></div>
   <div class="pages">${PASS.map(p=>{const g=byId(p.id),L=p.list(o),k=L.filter(s=>s.on).length,nx=L.find(s=>!s.on);return `<section class="pgx" style="${cv(g)}"><h3><img src="${ic(g)}" alt="">${esc(p.title)}<small>${k}/${L.length}</small></h3>
     <div class="stamps${p.id==='box'?' box':''}">${L.map(s=>p.hint?`<button type="button" class="stp${s.on?' on':''}" data-boxst="${s.k}" aria-pressed="${s.on}"><i>✓</i>${esc(s.l)}</button>`:`<span class="stp${s.on?' on':''}"><i>✓</i>${esc(s.l)}</span>`).join('')}</div>
     <p class="nextup">${p.hint?esc(p.hint):nx?'다음 도장까지: '+esc(nx.need):'🎉 이 게임 도장을 모두 모았어요!'}</p>${!p.hint?`<a class="btn" style="margin-top:10px;min-height:42px;padding:6px 16px;font-size:16px" href="#play-${p.id}">▶ 이어서 하기</a>`:''}</section>`}).join('')}</div>
-  ${done?`<div class="grad"><b>🎓 모든 게임 첫 도장 완료!</b>${esc(n)} 학생은 열네 게임에서 모두 도장을 받았어요. 종이 수료증은 인쇄 자료의 「한국어 여권·수료증」 PDF로 만들어 줘요.</div>`:`<p class="note" style="margin-top:14px">모든 게임에서 도장을 하나씩 받으면 수료 표시가 나와요.</p>`}</div>
+  ${done?`<div class="grad"><b>🎓 모든 게임 첫 도장 완료!</b>${esc(n)} 학생은 모든 게임에서 도장을 받았어요. 종이 수료증은 인쇄 자료의 「한국어 여권·수료증」 PDF로 만들어 줘요.</div>`:`<p class="note" style="margin-top:14px">모든 게임에서 도장을 하나씩 받으면 수료 표시가 나와요.</p>`}</div>
   <p class="subl" style="margin-top:16px">도장 기준은 게임 마당이 각 게임 기록을 보고 정해요. 기록은 이 기기·이 브라우저에만 있어요. 종이 여권은 인쇄 자료의 「한국어 여권·수료증」 PDF를 써요.</p></div>`;
   return h;
 }
