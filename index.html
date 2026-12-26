@@ -513,7 +513,8 @@ const SECT={
  t:[['한글·낱말·듣기','#cfe6f8',['kongi','duri','fishing','kori']],['생활·대화','#ffd9ae',['gyuli','miri','nuri']],['문장·교과','#d9edc4',['songi','defense']],['문화·추리','#e3d6f2',['dali','ttori']]]};
 const TG={kongi:'자음·모음·받침',duri:'생활 낱말 446개',fishing:'소리 듣고 낱말 찾기',kori:'듣고 물건 옮기기',gyuli:'가게에서 말하기',miri:'답장·존댓말',nuri:'학교 장소와 표지판',songi:'조사와 문장',defense:'학년·과목별 낱말',dali:'명절·계절',ttori:'읽고 추리하기',mori:'감정 표현·까닭 말하기',byeori:'중급 · 두 문장 말하기'};
 const KIND={b:'보드게임',t:'태블릿 게임'};
-const idsOf=k=>SECT[k].flatMap(x=>x[2]),NB=idsOf('b').length,NT=idsOf('t').length;
+const LAST=['mori']; /* 전체 목록에서 맨 뒤에 놓는 게임 */
+const idsOf=k=>{const l=SECT[k].flatMap(x=>x[2]);return [...l.filter(i=>!LAST.includes(i)),...l.filter(i=>LAST.includes(i))]},NB=idsOf('b').length,NT=idsOf('t').length;
 const PICK=[
  {q:'이번 주에 처음 온 학생',why:'그림을 보고 소리를 들으며 학교·인사·숫자처럼 꼭 필요한 말부터 익혀요. 한글이 처음이면 콩이로 글자도 함께 시작해요.',ids:["duri", "box", "kongi"]},
  {q:'한글을 아직 못 읽는 학생',why:'자음과 모음 블록을 쌓으며 글자가 만들어지는 원리를 익혀요. 「시작 단계 찾기」로 출발 단계를 정하고, 다음에는 소리와 글자를 이어요.',ids:["kongi", "fishing", "duri"]},
