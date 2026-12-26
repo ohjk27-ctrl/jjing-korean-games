@@ -228,7 +228,8 @@ body.playing{height:100vh;height:100dvh;min-height:0;overflow:hidden}body.playin
 .steps li::before{content:counter(s);position:absolute;left:0;top:0;width:36px;height:36px;border-radius:50%;background:var(--c);color:#3a3550;display:grid;place-items:center;font-family:var(--hf);font-weight:700;font-size:18px}
 .tip{margin-top:22px;background:color-mix(in srgb,var(--c) 30%,var(--panel));border-radius:18px;padding:18px 22px}
 .tip b{font-family:var(--hf);font-weight:700;font-size:20px}.tip ul{margin:8px 0 0;padding-inline-start:1.2em}
-.pn{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:32px}
+.pn{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:12px;margin-top:32px}.pn .btn:first-child{justify-self:start}.pn .btn:last-child{justify-self:end}.pnc{color:var(--soft);font-size:15px;white-space:nowrap}
+@media(max-width:640px){.pn{grid-template-columns:1fr}.pn .btn:first-child,.pn .btn:last-child{justify-self:stretch;justify-content:center;text-align:center}.pnc{text-align:center}.pn>span:empty{display:none}}
 </style>
 
 <style>
@@ -611,7 +612,7 @@ function home(){
   <div class="pcard"><b>의견 보내기</b><p>잘못된 낱말, 학생들이 어려워한 장면, 새 게임 주제까지 무엇이든 알려 주세요. 메일 양식이 미리 채워져 열려요.</p><div class="ctas"><a class="btn solid" href="mailto:ohjk27@gmail.com?subject=%5B%EC%B0%A1%EC%8C%A4%EC%9D%98%20%ED%95%9C%EA%B5%AD%EC%96%B4%20%EA%B2%8C%EC%9E%84%5D%20%EC%9D%98%EA%B2%AC&body=%EA%B2%8C%EC%9E%84%20%EC%9D%B4%EB%A6%84%3A%0A%ED%95%99%EB%85%84%EA%B3%BC%20%ED%95%99%EC%83%9D%20%EC%88%98%3A%0A%ED%95%9C%20%ED%8C%90%EC%97%90%20%EA%B1%B8%EB%A6%B0%20%EC%8B%9C%EA%B0%84%3A%0A%ED%95%99%EC%83%9D%EB%93%A4%EC%9D%B4%20%EB%A7%89%ED%9E%8C%20%EC%9E%A5%EB%A9%B4%3A%0A%EC%A2%8B%EC%95%98%EB%8D%98%20%EC%A0%90%3A%0A%EA%B3%A0%EC%B9%98%EB%A9%B4%20%EC%A2%8B%EC%9D%84%20%EC%A0%90%3A%0A">✉️ 의견 메일 보내기</a></div><p class="small">보내 주신 의견은 다음 판을 고칠 때 반영해요.</p></div></section></div>`;
 }
 function gamePage(g){
-  const Q=idsOf(kindOf(g.id)),i=Q.indexOf(g.id),p=any(Q[(i+Q.length-1)%Q.length]),n=any(Q[(i+1)%Q.length]);
+  const Q=idsOf(kindOf(g.id)),i=Q.indexOf(g.id),p=i>0&&any(Q[i-1]),n=i>=0&&i<Q.length-1&&any(Q[i+1]);
   return `<div class="page" style="${cv(g)}"><section class="hero2"><div><img class="ic" src="${ic(g)}" alt="" width="58" height="58"><h1>${esc(g.name)}</h1><p><b>${esc(g.tag)}</b> · ${KIND[kindOf(g.id)]}</p><p>${esc(g.desc)}</p>
   <div class="ctas">${g.id==='box'?'<a class="btn solid" href="#board">16종 게임 고르기</a>':`<a class="btn solid" href="#play-${g.id}">▶ 게임 시작하기</a>`}<a class="btn" href="#${g.set||g.id==='box'?'guide-set':'guide-table'}">다른 게임과 비교</a></div></div>
   <img class="shot${g.set?' bd':''}" src="${shot(g)}" alt="${esc(g.name)} ${g.set?'게임판':'첫 화면'}" width="880" height="${g.set?622:560}"></section>
@@ -625,7 +626,7 @@ function gamePage(g){
   ${SHEET[g.id]?`<div class="box" style="margin-top:22px"><h2>함께 쓰는 자료</h2><p style="margin:0 0 12px;color:var(--soft)">${esc(SHEET[g.id][1])}</p>${pbx(SHEET[g.id])}</div>`:''}
   ${kindOf(g.id)==='b'?'':`<div class="box" style="margin-top:22px"><h2>게임하며 함께 써요</h2><ul class="learn"><li><b>🎤 따라 말하기</b>게임 화면 위쪽 단추예요. 방금 들은 말을 다시 듣고, 천천히 듣고, 내 목소리를 녹음해 견주어 봐요. 녹음은 저장하지 않아요.</li>${g.id==='ttori'?'':`<li><b>📒 내 낱말장</b>이 게임에서 만난 말이 학생별로 모여요. ${['nuri','dali','songi','kongi'].includes(g.id)?'모은 말을 골라 다시 듣고 연습해요.':'틀린 말만 골라 다시 듣고 연습해요.'} <a href="#words">낱말장 열기</a></li>`}</ul></div>`}
   <div class="tip"><b>선생님께</b><ul>${g.tips.map(t=>`<li>${esc(t)}</li>`).join('')}</ul></div>
-  ${i<0?'':`<div class="pn"><a class="btn" href="#game-${p.id}">← ${esc(p.short)}</a><a class="btn" href="#game-${n.id}">${esc(n.short)} →</a></div>`}</div>`;
+  ${i<0?'':`<nav class="pn" aria-label="${KIND[kindOf(g.id)]} 차례로 보기">${p?`<a class="btn" href="#game-${p.id}">← ${esc(p.name)}</a>`:'<span></span>'}<span class="pnc">${KIND[kindOf(g.id)]} ${i+1} / ${Q.length}</span>${n?`<a class="btn" href="#game-${n.id}">${esc(n.name)} →</a>`:'<span></span>'}</nav>`}</div>`;
 }
 function guide(){
   const rows=[['대상',g=>TGT[g.id]],['하는 방법',g=>g.kind],['수준',g=>g.id==='box'?'카드 ★~★★★':g.id==='byeori'?'중급 · 한 문장~두 문장':g.id==='mori'?'초급·중급 · 카드 ★~★★★':g.id==='duri'?'3단계 18주제 · 블록 속도 3가지':g.id==='kongi'?'초급·중급·고급 9단계':g.id==='fishing'?'연못·강·바다 9단계':g.id==='kori'?'초급·중급·고급 방 12곳':(LV[g.id]||ALL3).join('·')],['도움 언어',g=>({box:'중국어·영어(카드)',byeori:'중국어·영어(카드)',mori:'중국어·영어(게임판·카드)',nuri:'영·중·베·러·몽',gyuli:'중·영·베·러',ttori:'중·영·베·러',dali:'중·영·베·러',defense:'8개 언어',kongi:'낱말 뜻 8개 언어',fishing:'중·영·베·러',songi:'중·영·베·러',miri:'중·영·베·러',duri:'중·영·베·러 중 하나',kori:'중·영·베·러'})[g.id]],['함께 하기',g=>({box:'모둠 2~4명',byeori:'모둠 2~4명',mori:'모둠 3~4명(2명은 함께 채우기)',nuri:'2~3명 한 화면',gyuli:'혼자',ttori:'모둠 대결',dali:'혼자·반 전체',defense:'혼자',kongi:'혼자',fishing:'혼자',songi:'혼자',miri:'혼자',duri:'혼자·반 전체 퀴즈',kori:'혼자(말하기는 짝과)'})[g.id]]];
