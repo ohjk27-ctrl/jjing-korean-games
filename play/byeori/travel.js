@@ -1,6 +1,6 @@
 const POPSRC=['사람 수는 가까운 도시를 뺀 <b>시 인구</b>이고 어림수예요(괄호는 자료의 해). 서울·부산은 주민등록 인구(2026), 도쿄는 도쿄도 전체(2023), 베이징·상하이·청두는 각 시 통계(2025), 울란바토르(2020), 알마티·사마르칸트는 나라 통계청(2026), 하노이(2025), 자카르타는 주민등록(2025), 세부는 인구 조사(2024), 시엠레아프는 인구 조사(2019), 방콕은 인구 조사(2010)예요. 다낭은 2025년에 꽝남성과 합쳐진 뒤의 수예요. 제주는 제주시 인구예요.','사람 수는 가까운 도시를 뺀 <b>시 인구</b>이고 어림수예요(괄호는 자료의 해). 시드니는 광역 시드니(2025), 뉴델리는 델리 전체(2011 인구 조사), 이스탄불(2025), 모스크바(2025), 파리(2022), 런던(2020), 로마(2022), 카이로(2022), 나이로비(2019), 부에노스아이레스(2022), 리우데자네이루(2026), 멕시코시티(2020), 뉴욕(2025), 토론토(2025)예요. 케이프타운은 인구 조사(2022)예요. 바르셀로나·쿠스코·아바나는 최근 몇 해의 어림수예요.'];
 (()=>{
-const D=window.TRAVEL,IMG=window.TRAVEL_IMG,CO=D.co,GR=D.groups,TITLE='별이의 세계 한 바퀴';
+const D=window.TRAVEL,IMG=window.TRAVEL_IMG,CO=D.co,GR=D.groups,TITLE='별이의 세계 여행';
 const im=(n,c='')=>`<img src="${IMG[n]}" alt="" class="${c}">`,$=i=>document.getElementById(i),pad=n=>String(n).padStart(2,'0');
 const wj=s=>s.replace(/\//g,'\u2060/\u2060').replace(/-(?=\S)/g,'-\u2060').replace(/\)/g,')\u2060'),nb=s=>s.replace(/만 원/g,'만\u00a0원');
 const bl=s=>wj(s).replace(/___(\S*)/g,'<span style="white-space:nowrap"><span class="bl"></span>$1</span>');
@@ -29,7 +29,7 @@ function boardSVG(){
   else{const s=SP[k];o+=R(x,y,w,h,26,s[2])+(k==='go'?I(s[4],x+32,y+12,240,147):I(s[4],x+w/2-68,y+16,136))+t(x+w/2,y+210,k==='air'?49:57,s[0],{c:s[3]})+t(x+w/2,y+254,32,s[1],{c:s[3],g:1})}
  });
  // 가운데 위: 제목, 별 카드, 세계 지도
- o+=R(480,425,880,880,56,'#0f3d5e')+I('*plane',570,455,700,428)+t(920,1025,140,'별이의',{c:'#ffd97a'})+t(920,1165,122,'세계 한 바퀴',{c:'#fff'})+t(920,1240,45,'세계 도시에 안내소를 열어요!',{g:1,c:'#fff'});
+ o+=R(480,425,880,880,56,'#0f3d5e')+I('*plane',570,455,700,428)+t(920,1025,140,'별이의',{c:'#ffd97a'})+t(920,1165,134,'세계 여행',{c:'#fff'})+t(920,1240,45,'세계 도시에 안내소를 열어요!',{g:1,c:'#fff'});
  o+=R(1395,425,630,880,44,'#1d2a5e','stroke="#fff" stroke-width="10" stroke-dasharray="34 22"')+I('glowing-star',1580,600,260)+t(1710,1000,92,'별 카드',{c:'#ffd97a'})+t(1710,1075,44,'한 장 뒤집고 해 봐요',{c:'#fff',g:1})+R(1445,1130,530,130,40,'#ffc53d')+t(1710,1183,42,'주사위 두 수가 같으면')+t(1710,1236,42,'별 카드도 1장!');
  const pin=D.cities.map(c=>D.pin[c.id]);
  o+=`<svg x="2060" y="425" width="1660" height="880" viewBox="0 0 1660 880"><rect width="1660" height="880" rx="56" fill="#bfe6f5"/><g transform="translate(25 0)"><path d="${D.land}" fill="#f6dfa4" stroke="#fff" stroke-width="4" stroke-linejoin="round"/><path d="M${pin.map(q=>q.join(' ')).join('L')}" fill="none" stroke="#0f3d5e" stroke-width="5" stroke-dasharray="14 11" stroke-linejoin="round"/>${D.cities.map((c,i)=>`<circle cx="${pin[i][0]}" cy="${pin[i][1]}" r="14" fill="${GR[c.g].c}" stroke="#fff" stroke-width="5"/>`).join('')}</g></svg>`+R(2090,1218,560,68,34,'#0f3d5e')+t(2370,1267,46,'별이가 가는 길',{c:'#fff'})+R(2690,1206,990,80,40,'#ffc53d')+GR.map((g,i)=>`<circle cx="${2745+i*44}" cy="1246" r="17" fill="${g.c}" stroke="#fff" stroke-width="4"/>`).join('')+t(3290,1264,50,'네 가지 색을 모으면 +20만 원!');
