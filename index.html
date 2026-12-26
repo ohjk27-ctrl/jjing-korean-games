@@ -207,7 +207,8 @@ body.playing{height:100vh;height:100dvh;min-height:0;overflow:hidden}body.playin
 .hero2{background:var(--c);color:#3a3550;border-radius:28px;padding:clamp(20px,3vw,36px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(18px,3vw,36px);align-items:center}
 @media(max-width:860px){.hero2{grid-template-columns:minmax(0,1fr)}}
 .hero2 img.shot{width:100%;height:auto;aspect-ratio:11/7;object-fit:cover;border-radius:16px;box-shadow:0 14px 34px rgba(90,70,140,.2);background:#fff}
-.hero2 img.shot.bd{aspect-ratio:900/636;object-fit:contain}#guide-set,#guide-table{scroll-margin-top:120px}.prn{margin:0 0 14px;padding-inline-start:1.2em;color:var(--soft)}.prn li{margin:3px 0}
+.hero2 img.shot.bd{aspect-ratio:900/636;object-fit:contain}.bdl .dlr{justify-content:flex-start;align-content:flex-start}.bdl .dlr>b{flex:1 1 100%}
+#guide-set,#guide-table{scroll-margin-top:120px}.prn{margin:0 0 14px;padding-inline-start:1.2em;color:var(--soft)}.prn li{margin:3px 0}
 .hero2 .ic{width:58px;height:58px;border-radius:14px;background:#fff;padding:3px}
 .hero2 h1{font-size:clamp(34px,4.4vw,52px);margin:12px 0 10px}
 .hero2 p{margin:0 0 6px}
@@ -709,16 +710,14 @@ const BOX=[['school','한국 학교 한 바퀴','1주','#bfe6d3'],['safe','사�
 const SZ={"pilot-record":0.12,"passport":1.1,"common-rules":0.56,"family-kit":1.3,"study-kit":1.3,"school-kit":1.3,"village-kit":1.3,"time-kit":1.3,"body-kit":1.3,"home-kit":1.3,"food-kit":1.3,"traffic-kit":1.3,"world-kit":1.4,"jobs-kit":1.4,"nature-kit":1.4,"public-kit":1.4,"fest-kit":1.4,"safe-kit":1.4,"mart-kit":2.4,"time-cards":3.9,"public-cards":4.1,"study-cards":4.2,"world-cards":4.2,"village-cards":4.2,"food-cards":4.3,"mart-cards":4.3,"traffic-cards":4.3,"family-cards":4.3,"home-cards":4.3,"jobs-cards":4.3,"safe-cards":4.3,"school-cards":4.4,"nature-cards":4.4,"body-cards":4.4,"fest-cards":4.4};
 const pb=(f,label,name)=>`<button type="button" class="pdfb" data-pdf="play/box/pdf/${f}.pdf" data-name="${esc(name)}"><i>PDF</i>${esc(label)}<small>${szl(SZ[f])}</small></button>`;
 function printPage(){
-  return `<div class="page"><h1 class="h1" style="font-size:clamp(34px,4.4vw,50px)">인쇄해서 바로 쓰는 <em>수업 자료</em></h1><p class="lead">보드게임 세트 16종과 별이의 세계 여행, 모리의 마음 색깔 가게의 규칙서·게임판·카드, 태블릿 게임 활동지·정답지 PDF를 여기서 내려받아요. 단추를 누르면 저장할지 묻는 창이 떠요.</p>
+  return `<div class="page"><h1 class="h1" style="font-size:clamp(34px,4.4vw,50px)">인쇄해서 바로 쓰는 <em>수업 자료</em></h1><p class="lead">보드게임 18종의 규칙서·게임판·카드와 태블릿 게임 활동지·정답지 PDF를 여기서 내려받아요. 단추를 누르면 저장할지 묻는 창이 떠요.</p>
   <div class="tip" style="--c:#ffe49a;margin-top:24px"><b>인쇄할 때</b><ul><li>카드는 <b>양면, 긴 쪽 넘김, 실제 크기(100%)</b>로 인쇄해요. 먼저 한 장만 시험 인쇄해 앞뒤가 맞는지 확인해요.</li><li>게임판은 A3로 크게 인쇄하거나 A4 두 장을 이어 붙여요.</li><li>말과 주사위는 교실에 있는 것을 써요.</li></ul></div>
   <h2 class="sec" style="margin-top:36px">모든 게임에 함께 쓰는 자료</h2><div class="dlgrid">
   <div class="dlr" style="--k:#c9c0f2"><b>함께 더 재미있게 · 공통 규칙<span class="wk2">찬스·협동 놀이·작은 덱</span></b>${pb('common-rules','공통 규칙 1쪽','함께더재미있게_공통규칙.pdf')}</div>
   <div class="dlr" style="--k:#ffe49a"><b>한국어 여권 · 수료증<span class="wk2">게임을 마칠 때마다 도장</span></b>${pb('passport','여권·수료증','한국어여권_수료증.pdf')}</div>
   <div class="dlr" style="--k:#bfe5ee"><b>수업 기록지<span class="wk2">한 판마다 시간·막힌 장면·협동 횟수 기록</span></b>${pb('pilot-record','기록지','한국어보드게임세트_수업_기록지.pdf')}</div></div>
+  <h2 class="sec">보드게임 규칙·게임판·카드 자료 <small>${NB}종</small></h2><div class="dlgrid bdl">${idsOf('b').map(id=>{const g=any(id),k=g.set;return id==='byeori'?`<div class="dlr" style="--k:#f9cfd3"><b>별이의 세계 여행<span class="wk2">게임판은 A4와 A3 가운데 하나만 뽑아요 · 빈 카드는 우리 도시를 만들 때만</span></b>${byBtns()}</div>`:id==='mori'?`<div class="dlr" style="--k:#c5e8df"><b>모리의 마음 색깔 가게<span class="wk2">규칙서 PDF 1~8쪽은 모둠마다, 9~13쪽은 선생님용 · 게임판은 A4와 A3 가운데 하나만</span></b>${moBtns()}</div>`:`<div class="dlr" style="--k:${g.c}"><b>${esc(g.name)}</b>${pb(k+'-kit',k==='mart'?'규칙서·게임판·놀이 돈':'규칙서·게임판',g.name+(k==='mart'?'_규칙서·게임판·놀이 돈.pdf':'_규칙서·게임판.pdf'))}${pb(k+'-cards','카드 양면',g.name+'_카드_양면.pdf')}</div>`}).join('')}</div>
   <h2 class="sec">태블릿 게임 활동지·정답지</h2><p class="subl">첫 쪽의 QR 코드를 찍으면 그 게임이 바로 열려요.</p><div class="dlgrid">${idsOf('t').map(id=>{const g=byId(id);return `<div class="dlr" style="--k:${g.c}"><b>${esc(g.name)}<span class="wk2">${esc(SHEET[id][1])}</span></b>${pbx(SHEET[id])}</div>`}).join('')}</div>
-  <h2 class="sec">보드게임 세트 게임별 자료 <small>16종</small></h2><div class="dlgrid">${BOX.map(b=>`<div class="dlr" style="--k:${b[3]}"><b>${esc(b[1])}</b>${pb(b[0]+'-kit','규칙서·게임판',b[1]+'_규칙서·게임판.pdf')}${pb(b[0]+'-cards','카드 양면',b[1]+'_카드_양면.pdf')}</div>`).join('')}</div>
-  <h2 class="sec">세계 보드게임 자료</h2><div class="dlgrid"><div class="dlr" style="--k:#f9cfd3"><b>별이의 세계 여행<span class="wk2">게임판은 A4와 A3 가운데 하나만 뽑아요 · 빈 카드는 우리 도시를 만들 때만</span></b>${byBtns()}</div></div>
-  <h2 class="sec">감정 표현 보드게임 자료</h2><div class="dlgrid"><div class="dlr" style="--k:#c5e8df"><b>모리의 마음 색깔 가게<span class="wk2">규칙서 PDF 1~8쪽은 모둠마다, 9~13쪽은 선생님용 · 게임판은 A4와 A3 가운데 하나만</span></b>${moBtns()}</div></div>
   <p class="subl" style="margin-top:22px">카드 그림은 Microsoft Fluent Emoji(MIT 라이선스)를 썼어요. 자료는 CC BY-NC 4.0으로 나눠요. 수업·연수·교내 복사는 자유롭고, 다시 나눌 때는 출처를 밝혀 주세요.</p></div>`;
 }
 let DL;try{DL=(window.claude&&claude.use)?Promise.race([claude.use('downloads'),new Promise(r=>setTimeout(()=>r(null),8000))]):Promise.resolve(null)}catch(e){DL=Promise.resolve(null)}
