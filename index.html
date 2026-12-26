@@ -566,7 +566,7 @@ const ALL3=['초급','중급','고급'];
 const LV={box:['초급','중급'],fishing:ALL3,kongi:ALL3,songi:ALL3,gyuli:ALL3,miri:ALL3,dali:['초급','중급'],nuri:ALL3,defense:ALL3,ttori:ALL3,duri:['초급'],byeori:['중급'],mori:['초급','중급'],kori:ALL3};
 const TGT={box:'초등 전 학년',nuri:'초등 3~6학년',gyuli:'초등 전 학년',ttori:'초등 3~6학년',dali:'초등 전 학년',defense:'초등 1~6학년',kongi:'초등 전 학년(한글 첫걸음)',fishing:'초등 전 학년',songi:'초등 2~6학년(한글을 읽는 학생)',miri:'초등 3~6학년',duri:'초등 전 학년(초급 낱말)',byeori:'초등 3~6학년(한국어 중급)',mori:'초등 2~6학년',kori:'초등 전 학년'};
 let tab='b',grp=0,query='',lvf='all',mega='';
-const MORE=[['passport','🛂','한국어 여권'],['words','📒','내 낱말장'],['story','✏️','만든 이야기']];
+const MORE=[['words','📒','내 낱말장']];
 function megaHTML(k,r){
   if(k==='m')return `<div class="mi">${MORE.map(m=>`<a class="ml${r===m[0]?' on':''}" href="#${m[0]}"><i>${m[1]}</i>${m[2]}</a>`).join('')}<a class="ml" href="${KSL}" target="_blank" rel="noopener"><img src="img/ksl-icon.svg" alt="">찡쌤의 한국어교실 ↗</a></div>`;
   return `<div class="mi"><a class="all" href="#${k==='b'?'board':'tablet'}">${KIND[k]} ${idsOf(k).length}가지 모두 보기 →</a>${SECT[k].map(x=>`<div><h3 style="background:${x[1]}">${x[0]} ${x[2].length}</h3>${x[2].map(id=>{const g=any(id);return `<a class="ml${r==='game-'+id?' on':''}" href="${hrefOf(g)}"><img src="${ic(g)}" alt="">${esc(g.name)}</a>`}).join('')}</div>`).join('')}</div>`}
