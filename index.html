@@ -344,9 +344,9 @@ const SZX={"sheets/dali-sheets.pdf":0.86,"sheets/defense-sheets.pdf":1.72,"sheet
 const pbx=s=>`<button type="button" class="pdfb" data-pdf="${s[0]}" data-name="${s[2]}"><i>PDF</i>활동지·정답지${SZX[s[0]]!=null?`<small>${szl(SZX[s[0]])}</small>`:''}</button>`;
 const BYP=[["kit", "규칙서·게임판(A4)", "별이의 세계 여행_규칙서·게임판 A4.pdf", 1.33], ["board-a3", "게임판(A3)", "별이의 세계 여행_게임판 A3.pdf", 0.7], ["cards", "카드 양면", "별이의 세계 여행_카드 양면.pdf", 1.77], ["parts", "놀이 돈·말·깃발", "별이의 세계 여행_놀이 돈·말·깃발.pdf", 0.34], ["sheets", "활동지·정답지", "별이의 세계 여행_활동지·정답지.pdf", 0.26], ["blank", "빈 카드", "별이의 세계 여행_빈 카드.pdf", 0.15]];
 const MOP=[["kit", "규칙서·게임판·모리 판(A4)", "모리의 마음 색깔 가게_규칙서·게임판·모리 판.pdf", 2.37], ["cards", "카드 양면", "모리의 마음 색깔 가게_카드 양면.pdf", 3.98], ["board-a3", "게임판(A3)", "모리의 마음 색깔 가게_게임판 A3.pdf", 0.6], ["sheets", "활동지·정답지", "모리의 마음 색깔 가게_활동지·정답지.pdf", 0.43]];
-const GDB=[["tablet-teacher", "태블릿 게임 · 교사용", "태블릿 게임 가이드북_교사용.pdf", 0.61, 15], ["tablet-student", "태블릿 게임 · 학생용", "태블릿 게임 가이드북_학생용.pdf", 0.48, 7], ["board-teacher", "보드게임 세트 · 교사용", "보드게임 가이드북_교사용.pdf", 0.92, 24], ["board-student", "보드게임 세트 · 학생용", "보드게임 가이드북_학생용.pdf", 0.52, 8]];
+const GDB=[["tablet-teacher", "태블릿 게임 · 교사용", "태블릿 게임 가이드북_교사용.pdf", 4.53, 20], ["tablet-student", "태블릿 게임 · 학생용", "태블릿 게임 가이드북_학생용.pdf", 3.35, 11], ["board-teacher", "보드게임 세트 · 교사용", "보드게임 가이드북_교사용.pdf", 0.92, 24], ["board-student", "보드게임 세트 · 학생용", "보드게임 가이드북_학생용.pdf", 0.52, 8]];
 const gdBtns=k=>GDB.filter(p=>p[0].startsWith(k)).map(p=>`<button type="button" class="pdfb" data-pdf="guide/${p[0]}.pdf" data-name="${p[2]}"><i>PDF</i>${p[0].endsWith('teacher')?'교사용':'학생용'} ${p[4]}쪽<small>${szl(p[3])}</small></button>`).join('');
-const gdBox=()=>`<div class="dlgrid"><div class="dlr" style="--k:#c9c0f2"><b>태블릿 게임 가이드북<span class="wk2">11가지 게임의 단계·놀이 순서·지도 팁</span></b>${gdBtns('tablet')}</div><div class="dlr" style="--k:#bfe6d3"><b>보드게임 세트 가이드북<span class="wk2">16종의 규칙·카드·수업 운영</span></b>${gdBtns('board')}</div></div>`;
+const gdBox=()=>`<div class="dlgrid"><div class="dlr" style="--k:#c9c0f2"><b>태블릿 게임 가이드북<span class="wk2">13가지 게임의 단계·놀이 순서·지도 팁</span></b>${gdBtns('tablet')}</div><div class="dlr" style="--k:#bfe6d3"><b>보드게임 세트 가이드북<span class="wk2">16종의 규칙·카드·수업 운영</span></b>${gdBtns('board')}</div></div>`;
 const byBtns=()=>BYP.map(p=>`<button type="button" class="pdfb" data-pdf="play/byeori/pdf/byeori-${p[0]}.pdf" data-name="${p[2]}"><i>PDF</i>${p[1]}<small>${szl(p[3])}</small></button>`).join('');
 const moBtns=()=>MOP.map(p=>`<button type="button" class="pdfb" data-pdf="play/mori/pdf/mori-${p[0]}.pdf" data-name="${p[2]}"><i>PDF</i>${p[1]}<small>${szl(p[3])}</small></button>`).join('');
 const G=[
@@ -422,7 +422,7 @@ const G=[
   words:'문장 조사 이 가 은 는 을 를 받침 안 부정 고 면 지만 이어진 문장 퍼즐 규칙 블록 밀기 고슴도치 숲 보물 송이'},
  {id:'gyuli',play:'play/gyuli/index.html',no:7,name:'귤이의 우리 동네 심부름',short:'귤이 심부름',c:'#ffd8ae',t:'#3a3550',d:'#f6b77a',h:'80%',area:'life',kind:'태블릿 심부름 게임',
   badge:'동네 생활 한국어',tag:'동네·생활 · 물건 사기',
-  desc:'엄마가 준 쪽지를 보고 알맞은 동네 가게를 찾아가요. 한국어로 물건을 사서 집으로 돌아오면 한 곳 완료! 동네 가게 11곳을 모두 다녀와요.',
+  desc:'가족이 준 쪽지를 보고 알맞은 동네 가게를 찾아가요. 한국어로 물건을 사서 집으로 돌아오면 한 곳 완료! 동네 가게 11곳을 모두 다녀와요.',
   chips:['가게 이름','물건 이름','주세요','얼마예요?','쪽지 읽기'],
   meta:'가게 11곳 × 3단계 · 혼자 하기 · 오늘 목표 정하기',
   facts:[['어떤 게임','쪽지 속 물건을 파는 가게를 찾아 한국어로 사 오는 심부름 게임'],['수준','초급(가게 1곳·물건 1~3가지) · 중급(가게 2곳·물건 3~5가지) · 고급(가게 3곳·물건 4~6가지)'],['분량','단계마다 동네 가게 11곳, 오늘 목표를 3곳·5곳·끝까지 중에서 골라요'],['부탁하는 사람','엄마 · 아빠 · 할머니 · 할아버지 중에서 골라요'],['도움말','중국어 · 영어 · 베트남어 · 러시아어'],['소리','목소리 속도(보통·천천히), 넘기기 속도, 소리 켜고 끄기']],
@@ -467,7 +467,7 @@ const G=[
   meta:'1~6학년 · 탑 4단계 · 도움 언어 8개',
   facts:[['어떤 게임','몬스터에게 알맞은 낱말을 골라 주는 디펜스 게임'],['대상','1~6학년 국어·수학·사회·과학 교과서 낱말과 학습 도구어 (1~2학년 사회·과학은 통합교과와 연계)'],['단계','① 소리 탑 → ② 뜻 탑 → ③ 문장 탑 → ④ 보스'],['수준','초급 · 중급 · 고급 (초급은 몬스터가 기다려 줘서 시간 부담이 없어요)'],['도움 언어','중국어 · 영어 · 베트남어 · 러시아어 · 몽골어 · 우즈베크어 · 일본어 · 필리핀어'],['선생님','선생님 보고서, 낱말 도감, 학생 바꾸기']],
   learn:[['① 소리 탑','소리를 듣고 같은 낱말 찾기'],['② 뜻 탑','몬스터가 든 뜻을 읽고 낱말 카드 고르기'],['③ 문장 탑','교과서 문장의 빈칸에 들어갈 낱말 찾기'],['④ 보스','문장 세 개를 완성해 큰 몬스터도 친구로']],
-  steps:['"누가 할까요?"에서 내 이름을 골라요.','학년과 과목을 골라요.','소리·뜻·문장 탑에서 몬스터에게 낱말을 알려 줘요.','연속으로 맞히면 콤보, 황금 몬스터는 점수 세 배!'],
+  steps:['"누가 할까요?"에서 내 이름을 골라요.','학년과 과목을 골라요.','소리·뜻·문장 탑에서 몬스터에게 낱말을 알려 줘요.','연속으로 맞히면 점수를 더 받고, 황금 몬스터는 점수 세 배!'],
   tips:['다음 주 교과 수업에 나올 단원을 미리 골라 예습하면 좋아요.','낱말 자료는 찡쌤의 한국어교실 「교과서 낱말 배움터」와 같아요. 위쪽 메뉴 「더 보기」의 「찡쌤의 한국어교실」에서 이어서 복습해요.','기록은 그 기기에만 저장되니 같은 기기를 쓰게 해 주세요.'],
   words:'교과서 낱말 디펜스 몬스터 국어 수학 사회 과학 학습 도구어 1학년 2학년 3학년 4학년 5학년 6학년 소리 뜻 문장'},
  {id:'mongi',play:'play/mongi/index.html',no:15,name:'몽이의 말 먹는 알',short:'몽이 알',c:'#ffe9a8',t:'#3a3550',d:'#ecc75a',h:'86%',area:'grammar',kind:'태블릿 낱말·문장 키우기 게임',
