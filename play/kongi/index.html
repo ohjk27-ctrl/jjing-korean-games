@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>콩이의 한글 블록 쌓기</title>
 <meta name="claude:search" content="한글을 처음 배우는 학생을 위한 테트리스형 글자 블록 게임이에요. 위에서 떨어지는 자음과 모음 블록을 쌓아 글자를 만들고, 가로로 이어 낱말을 완성하면 블록이 터져요. 파스텔 색 블록 보드와 콩 캐릭터가 나오고, 그림 낱말 카드와 낱말 도감을 모아요. 한글 퍼즐, 자모 조합 놀이, 받침 연습 게임이라고도 해요.">
+<link rel="stylesheet" href="../common.css?v=1">
 <style>
 @font-face{font-family:Jua;src:url(fonts/jua.woff2) format("woff2");font-display:swap}@font-face{font-family:"Gowun Dodum";src:url(fonts/gowundodum.woff2) format("woff2");font-display:swap}
 /* VOICE  놀이방 장난감처럼 다정하고 또렷하게
@@ -557,7 +558,7 @@ function land(c){
  if(canMerge(c)){
   const before=txt(t),dbl=!isV(j)&&!!t.k;if(isV(j))t.v=j;else t.k=dbl?DBL[t.k+j]:j;const r=txt(t);
   if(isV(j)){const down='ㅗㅜㅡ'.includes(j);bubble(`<b class="jua" style="font-size:22px">${esc(t.c)} + ${esc(j)} = ${esc(r)}</b> `+tr(`‘${j}’는 자음 ${down?'아래':'오른쪽'}에 붙어요.`,`${j} 写在辅音的${down?'下面':'右边'}。`,`${j} goes ${down?'under':'to the right of'} the consonant.`))}
-  else bubble(`<b class="jua" style="font-size:22px">${esc(before)} + ${esc(j)} = ${esc(r)}</b> `+(dbl?tr(`받침이 두 개 겹쳤어요. 겹받침 ‘${t.k}’이에요.`,`两个收音叠在一起，叫双收音 ${t.k}。`,`Two final consonants: double batchim ${t.k}.`):tr(`아래에 붙은 ‘${j}’를 받침이라고 해요.`,`下面的 ${j} 叫“收音”。`,`The ${j} at the bottom is called batchim.`)));
+  else bubble(`<b class="jua" style="font-size:22px">${esc(before)} + ${esc(j)} = ${esc(r)}</b> `+(dbl?tr(`받침이 두 개 겹쳤어요. 겹받침 ‘${t.k}’이에요.`,`两个收音叠在一起，叫双收音 ${t.k}。`,`Two final consonants: double batchim ${t.k}.`):tr(`아래에 붙은 ‘${j}’을 받침이라고 해요.`,`下面的 ${j} 叫“收音”。`,`The ${j} at the bottom is called batchim.`)));
   say(r);tone(660,.12);G.last={c,i:s.length-1};
  }else{
   s.push(isV(j)?{v:j}:{c:j});G.last={c,i:s.length-1};tone(330,.08);
@@ -645,7 +646,7 @@ function render(){
  }
  $('board').innerHTML=h;$('bubBox').classList.toggle('worry',Math.max(...G.cols.map(s=>s.length))>=7);$('board').parentElement.classList.toggle('erase',G.erase);
  $('cbtn').innerHTML=[...Array(COLS).keys()].map(c=>{if(!cur)return`<button type="button" disabled>·</button>`;const full=landY(c)<0,mg=canMerge(c);
-  return `<button type="button" data-c="${c}" class="${mg?'mg':''}${full?' full':''}${c===G.pc?' on':''}${G.tut>=0&&TUT[G.tut]&&c===TUT[G.tut].c?' tutb':''}" aria-label="${c+1}번째 칸${mg?', '+preview(c)+' 이 돼요':''}${full?', 가득 참':''}">${full?'가득':mg?esc(preview(c)):'↓'}</button>`}).join('');
+  return `<button type="button" data-c="${c}" class="${mg?'mg':''}${full?' full':''}${c===G.pc?' on':''}${G.tut>=0&&TUT[G.tut]&&c===TUT[G.tut].c?' tutb':''}" aria-label="${c+1}번째 칸${mg?', 놓으면 '+preview(c):''}${full?', 가득 참':''}">${full?'가득':mg?esc(preview(c)):'↓'}</button>`}).join('');
  $('now').innerHTML=cur?blk(cur,isV(cur)?'b-v':'b-c'):blk('·','b-c');
  $('kind').textContent=cur?(isV(cur)?'모음':'자음'):'';
  $('nx').innerHTML=G.ear?'<span class="qm">?</span><span class="qm">?</span>':G.q.slice(0,2).map(j=>blk(j,isV(j)?'b-v':'b-c')).join('');
@@ -667,7 +668,7 @@ $('bMag').onclick=()=>{if(!G)return;G.mag=!G.mag;tone(G.mag?700:400);
   :tr('받침 자석을 껐어요. 자음이 글자 위에 새 블록으로 쌓여요.','收音磁铁关了：辅音会叠在上面，变成新的字。','Batchim magnet off: consonants stack on top as a new block.'));render()};
 $('bErase').onclick=()=>{if(!G||!G.erasers)return;G.erase=!G.erase;render()};
 $('bHint').onclick=()=>{if(!G)return;const m=G.missions.find(m=>!m.done);if(!m)return;G.score=Math.max(0,G.score-3);say(m.w);{const ph=prof(DB.last);ph.hint=ph.hint||{};ph.hint[m.w]=(ph.hint[m.w]||0)+1;save()}
- if(G.ear){bubble(tr(`${m.w.length}글자 낱말이에요. 첫소리는 ‘${dec(m.w[0])[0]}’예요.`,`${m.w.length}个字的词，第一个音是 ${dec(m.w[0])[0]}。`,`${m.w.length} syllables. It starts with ${dec(m.w[0])[0]}.`));render();return}
+ if(G.ear){bubble(tr(`${m.w.length}글자 낱말이에요. 첫소리는 ‘${dec(m.w[0])[0]}’이에요.`,`${m.w.length}个字的词，第一个音是 ${dec(m.w[0])[0]}。`,`${m.w.length} syllables. It starts with ${dec(m.w[0])[0]}.`));render();return}
  bubble(`<b class="jua" style="font-size:20px">${esc(m.w)} = ${[...m.w].map(s=>{const[c,v,k]=dec(s);return[c,v,k].filter(Boolean).join('+')}).join(' / ')}</b>`+(G.S.vert?tr(' 옆으로 나란히, 또는 위에서 아래로 놓아요.',' 横着排，或者从上往下排。',' Side by side, or top to bottom.'):tr(' 글자를 옆으로 나란히 놓아요.',' 把字横着排在一起。',' Put the syllables side by side.')));
  render();const el=[...$('mis').children].find(b=>b.dataset.say===m.w);el&&el.classList.add('flash')};
 const home=()=>{stop();G=null;$('wcard').innerHTML='';$('gameScr').hidden=true;$('startScr').hidden=false;drawStart();window.scrollTo(0,0)};

@@ -1,0 +1,3 @@
+/* 태블릿 게임이 함께 쓰는 기본 규칙 */
+body{word-break:keep-all;overflow-wrap:anywhere}
+button,[role=button],a,select,label{touch-action:manipulation;-webkit-tap-highlight-color:transparent}

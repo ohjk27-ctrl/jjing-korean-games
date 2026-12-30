@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>토리의 한국어 낚시왕</title>
 <meta name="claude:search" content="한국어 소리를 듣고 맞는 글자나 낱말이 적힌 물고기를 낚는 듣기 게임이에요. 낚시를 좋아하는 다람쥐 토리와 함께 연못·강·바다 아홉 단계에서 글자 소리, 받침, 주제별 낱말, 비슷한 소리, 반대말, 빈칸 문장, 수수께끼를 풀며 물고기를 낚고, 낚은 낱말을 그림과 함께 물고기 도감에 모아요. 파란 연못과 나무 선착장, 헤엄치는 색깔 물고기가 나오고, 찌를 던지면 물고기가 미끼를 물고 버둥거리다 물보라와 함께 끌려 올라와요. 처음 온 학생은 시작 단계 찾기로 출발점을 정하고, 별을 모아 토리 옷장을 꾸미며, 낚은 낱말을 손가락으로 따라 써요. 한글 듣기 게임, 낱말 낚시, 받아쓰기 놀이라고도 해요.">
+<link rel="stylesheet" href="../common.css?v=1">
 <style>
 @font-face{font-family:Jua;src:url(fonts/jua.woff2) format("woff2");font-display:swap}@font-face{font-family:"Gowun Dodum";src:url(fonts/gowundodum.woff2) format("woff2");font-display:swap}
 /* VOICE  여름 연못가처럼 맑고 다정하게, 초급 학생도 겁먹지 않게
@@ -12,7 +13,7 @@
    PICTURE 낚시터 자체: 하늘, 선착장, 연못, 이름표를 단 물고기
    COLOUR 연못 파랑 바탕, 나무 갈색, 버터 노랑(황금 물고기·강조), 산호 경고
    TYPE   Jua 제목·물고기 글자 + Gowun Dodum 본문 / LAYOUT 위 상태줄 · 낚시터 · 아래 듣기 단추 */
-:root{color-scheme:light dark;--bg:light-dark(#e3f3f8,#122029);--ink:light-dark(#21343d,#e8f2f6);--soft:light-dark(#587079,#a9bfc8);--panel:light-dark(#ffffff,#1b2d37);--line:light-dark(#c6e1ea,#33495a);--well:light-dark(#f2fafc,#172833);--sky1:light-dark(#cdeefa,#1c2c4a);--sky2:light-dark(#f4fbff,#2b3d5e);--w1:light-dark(#7fd0ea,#1f5f80);--w2:light-dark(#3f9fd0,#123d58);--wood:#c98b52;--wood2:#a86b3a;--sun:#ffd84a;--acc:light-dark(#ff8a73,#ff9c88);--pri:light-dark(#3f9fd0,#5ab4e0);--pri-ink:light-dark(#ffffff,#0b2130);--fink:#1b2140}
+:root{color-scheme:light dark;--bg:light-dark(#e3f3f8,#122029);--ink:light-dark(#21343d,#e8f2f6);--soft:light-dark(#587079,#a9bfc8);--panel:light-dark(#ffffff,#1b2d37);--line:light-dark(#c6e1ea,#33495a);--well:light-dark(#f2fafc,#172833);--sky1:light-dark(#cdeefa,#1c2c4a);--sky2:light-dark(#f4fbff,#2b3d5e);--w1:light-dark(#7fd0ea,#1f5f80);--w2:light-dark(#3f9fd0,#123d58);--wood:#c98b52;--wood2:#a86b3a;--sun:#ffd84a;--acc:light-dark(#ff8a73,#ff9c88);--pri:light-dark(#1f7aa8,#5ab4e0);--pri-ink:light-dark(#ffffff,#0b2130);--fink:#1b2140}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;word-break:keep-all;background:var(--bg);color:var(--ink);font:17px/1.55 "Gowun Dodum",system-ui,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
@@ -325,6 +326,8 @@ const S6W=rd3(`달|月亮|moon
 강|江|river`);
 const S6SETS=[['달','딸','탈'],['불','풀','뿔'],['방','빵'],['공','콩'],['굴','꿀'],['자다','짜다','차다'],['사다','싸다'],['비','피'],['토끼','도끼'],['곰','공'],['문','물'],['발','밤','밥'],['집','짐'],['감','강']];
 /* 바다 7단계: 반대말 */
+/* 뜻이 가까워 헷갈리는 말은 같은 문제의 보기에 넣지 않아요 */
+const NEAR={'춥다':['차갑다'],'차갑다':['춥다'],'덥다':['뜨겁다'],'뜨겁다':['덥다'],'작다':['적다'],'적다':['작다']};
 const S7=[];`크다|大|big|작다|小|small
 길다|长|long|짧다|短|short
 많다|多|many|적다|少|few
@@ -426,7 +429,7 @@ const STAGES=[
  {n:6,pl:'river',name:'비슷한 소리',ds:'달/딸/탈 · 불/풀/뿔 · 방/빵',pool:S6W.map(x=>it(x.k)),help:['소리가 아주 비슷해요. 귀를 쫑긋 세우고 잘 들어요!','声音很像，仔细听！','The sounds are very similar. Listen carefully!'],
   q:u=>{const sets=S6SETS.filter(s=>s.includes(u.k)),s=sets[Math.random()*sets.length|0];const pre=s.filter(x=>x!==u.k).map(it);return{say:u.k,opts:fill(u.k,S6W.map(x=>x.k).filter(x=>len(x)===len(u.k)&&!s.includes(x)),3,pre)}}},
  {n:7,pl:'sea',name:'반대말 짝',ds:'크다 ↔ 작다 · 위 ↔ 아래',pool:S7,help:['낱말의 반대말을 낚아요.','钓反义词。','Catch the opposite word.'],
-  q:u=>{const v=w=>w.endsWith('다');return{ans:u.o,say:`${u.k}의 반대말을 낚아요.`,qb:`<b>${esc(u.k)}</b> ↔ <span class="blank">?</span>`,opts:fill(u.o,S7.filter(x=>x.k!==u.k&&x.k!==u.o&&v(x.k)===v(u.k)).map(x=>x.k),3),after:`${u.k} ↔ ${u.o}`}}},
+  q:u=>{const v=w=>w.endsWith('다');return{ans:u.o,say:`${u.k}의 반대말을 낚아요.`,qb:`<b>${esc(u.k)}</b> ↔ <span class="blank">?</span>`,opts:fill(u.o,S7.filter(x=>x.k!==u.k&&x.k!==u.o&&v(x.k)===v(u.k)&&!(NEAR[u.o]||[]).includes(x.k)).map(x=>x.k),3),after:`${u.k} ↔ ${u.o}`}}},
  {n:8,pl:'sea',name:'빈칸 문장',ds:'나는 ___를 먹어요.',pool:S8,help:['문장을 읽고 빈칸에 알맞은 낱말을 낚아요.','读句子，钓填空的词。','Read the sentence and catch the missing word.'],
   q:u=>({say:u.q,qb:esc(u.s).replace('___','<span class="blank">?</span>'),opts:fill(u.k,S8.filter(x=>x.g!==u.g).map(x=>x.k),3),after:u.s.replace('___',u.k),done:u.s.replace('___',u.k)})},
  {n:9,pl:'sea',name:'수수께끼 듣기',ds:'듣고 그림 물고기 낚기',pool:S9,picFish:true,help:['수수께끼를 듣고 맞는 그림 물고기를 낚아요.','听谜语，钓对的图片鱼。','Listen to the riddle and catch the right picture.'],
@@ -745,8 +748,9 @@ $('bHelp').addEventListener('click',()=>dlg(`<h2>놀이 방법</h2><ol class="st
 <tr><td>🌊 바다 고급</td><td>7~9</td><td>반대말 찾기 · 빈칸 문장 완성 · 수수께끼 듣고 그림 낚기</td></tr>
 <tr><td>🎣 더 놀기</td><td>-</td><td>자유 낚시 대회(최고 점수) · 우리 반 낱말(선생님이 넣은 낱말)</td></tr></tbody></table>
 <div class="btns"><button type="button" class="pri" data-go="close">알겠어요</button></div>`));
+const HL=()=>{try{const v=localStorage.getItem('madang.helpLang');return v==='vi'||v==='ru'?v:''}catch(e){return ''}},setHL=v=>{try{v?localStorage.setItem('madang.helpLang',v):localStorage.removeItem('madang.helpLang')}catch(e){}};
 function settings(){dlg(`<h2>설정</h2>
- <div class="fr"><span class="jua">도움말 언어</span><div class="seg">${[['none','한국어만'],['zh','中文'],['en','English']].map(([v,l])=>`<button type="button" data-set="lang:${v}" aria-pressed="${LG()===(v==='none'?'':v)}">${l}</button>`).join('')}</div></div>
+ <div class="fr"><span class="jua">도움말 언어</span><div class="seg">${[['none','한국어만'],['zh','中文'],['en','English'],['vi','Tiếng Việt'],['ru','Русский']].map(([v,l])=>`<button type="button" data-set="lang:${v}" aria-pressed="${(SET.lang==='none'?'none':LG()==='zh'?'zh':HL()||'en')===v}">${l}</button>`).join('')}</div></div>
  <div class="fr"><span class="jua">소리</span><div class="seg"><button type="button" data-set="sound:1" aria-pressed="${SET.sound}">켜기</button><button type="button" data-set="sound:0" aria-pressed="${!SET.sound}">끄기</button></div></div>
  <div class="fr"><span class="jua">배경 음악</span><div class="seg"><button type="button" data-set="music:1" aria-pressed="${SET.music}">켜기</button><button type="button" data-set="music:0" aria-pressed="${!SET.music}">끄기</button></div></div>
  <div class="fr"><span class="jua">읽어 주는 빠르기</span><div class="seg">${[[.7,'천천히'],[.85,'보통'],[1,'조금 빠르게']].map(([v,l])=>`<button type="button" data-set="rate:${v}" aria-pressed="${SET.rate===v}">${l}</button>`).join('')}</div><button type="button" id="sTest">${SPK} 소리 테스트</button></div>
@@ -835,7 +839,7 @@ $('dlgBx').addEventListener('click',e=>{
  const dk=e.target.closest('[data-dk]');if(dk&&D){diagAns(dk.dataset.dk);return}
  if(e.target.id==='tOk'){traceCheck();return}if(e.target.id==='tClr'){const c=$('ti');c.getContext('2d').clearRect(0,0,c.width,c.height);$('tmsg').textContent='지웠어요. 다시 따라 써요.';return}if(e.target.id==='tSkip'){traceNext();return}
  if(e.target.id==='sTest'){say('안녕하세요. 소리가 잘 들려요?');koVoice().then(ok=>$('sMsg').innerHTML=ok?'한국어 음성을 찾았어요. 소리가 안 들리면 볼륨과 음소거를 확인해요.':'한국어 음성을 찾지 못했어요.'+VHELP);return}
- const c=e.target.closest('[data-set]');if(c){const[k,v]=c.dataset.set.split(':');SET[k]=k==='lang'?v:k==='rate'?+v:v==='1';save();if(k==='music'){musBtns();music()}settings();return}
+ const c=e.target.closest('[data-set]');if(c){const[k,v]=c.dataset.set.split(':');SET[k]=k==='lang'?v:k==='rate'?+v:v==='1';save();if(k==='lang'){const x=v==='vi'||v==='ru',re=x||!!HL();setHL(x?v:'');if(re)return location.reload()}if(k==='music'){musBtns();music()}settings();return}
  const g=e.target.closest('[data-go]');if(!g)return;const a=g.dataset.go;
  if(a.startsWith('game:')){try{parent.location.hash='#play-'+a.slice(5)}catch(x){}return}
  if(a.startsWith('play:')){start(+a.slice(5));return}if(a.startsWith('ch:')){start(+a.slice(3),{ch:true});return}

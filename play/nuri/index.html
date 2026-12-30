@@ -10,6 +10,7 @@
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#121741">
 <link rel="preload" href="fonts/jua.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../common.css?v=1">
 <style>@font-face{font-family:"Jua";src:url(fonts/jua.woff2) format("woff2");font-display:swap}@font-face{font-family:"Gowun Dodum";src:url(fonts/gowundodum.woff2) format("woff2");font-display:swap}.neg{color:#d64034;font-weight:800;text-decoration:underline;text-underline-offset:3px}</style>
 <style>
 /* VOICE: 밤의 학교를 탐험하는 그림책 모험, 다정하고 또렷한 말투
@@ -17,7 +18,7 @@
    PICTURE: 4층 학교 단면도 + 방마다 그린 장면(물건을 눌러 단서 찾기)
    COLOUR and TYPE: 밤하늘 남색 바탕, 종이빛 카드, 창문 노란 불빛, 산호색 강조 / Jua 제목 + Gowun Dodum 본문
    LAYOUT: 얇은 상단 막대, 가운데 큰 그림, 옆(휴대폰은 아래) 단서·자물쇠 카드 */
-:root{color-scheme:dark;--night:#121741;--night2:#1d2564;--paper:#fffaf1;--paper2:#f5eedf;--ink:#232a5a;--soft:#6b7199;--sun:#ffc93c;--coral:#ff7a59;--mint:#2fbf98;--sky:#5b8cff;--glow:#ffe39a;--sh:0 18px 40px rgba(4,6,30,.45)}
+:root{color-scheme:dark;--night:#121741;--night2:#1d2564;--paper:#fffaf1;--paper2:#f5eedf;--ink:#232a5a;--soft:#5a6088;--sun:#ffc93c;--coral:#ff7a59;--mint:#2fbf98;--sky:#5b8cff;--glow:#ffe39a;--sh:0 18px 40px rgba(4,6,30,.45)}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;color:#eef0ff;font:17px/1.6 "Gowun Dodum",system-ui,sans-serif;overflow-x:clip;background:radial-gradient(1200px 600px at 80% -10%,#2a3488 0,transparent 60%),radial-gradient(2px 2px at 12% 18%,#fff8 50%,transparent 51%),radial-gradient(2px 2px at 72% 9%,#fff9 50%,transparent 51%),radial-gradient(1.5px 1.5px at 40% 30%,#fff7 50%,transparent 51%),radial-gradient(1.5px 1.5px at 90% 40%,#fff6 50%,transparent 51%),radial-gradient(2px 2px at 25% 62%,#fff5 50%,transparent 51%),var(--night);background-attachment:fixed}
 h1,h2,h3,.j,button{font-family:Jua,"Gowun Dodum",sans-serif;font-weight:400}
@@ -29,7 +30,7 @@ button:hover{transform:translateY(-1px)}
 button:active{transform:translateY(1px);box-shadow:0 1px 0 rgba(0,0,0,.14)}
 button:focus-visible,.hs:focus-visible{outline:4px solid var(--sky);outline-offset:3px}
 button[disabled]{opacity:.45;cursor:not-allowed;transform:none}
-.p{background:var(--coral);color:#fff;font-size:21px;padding:10px 28px}
+.p{background:#cf4a28;color:#fff;font-size:21px;padding:10px 28px}
 .y{background:var(--sun);color:var(--ink)}
 .g{background:rgba(255,255,255,.1);color:#fff;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.25)}
 input{font:inherit;font-size:18px;padding:11px 18px;border:2px solid #e4dccb;border-radius:999px;background:#fff;color:var(--ink);width:min(300px,100%)}
@@ -41,7 +42,7 @@ input:focus{outline:none;border-color:var(--sky)}
 .brand{display:flex;gap:8px;align-items:center;margin-right:auto;font-family:Jua;font-size:21px}
 .brand svg{width:36px;height:36px}
 .top button{min-height:44px;font-size:16px;padding:4px 14px}
-.top button.on{background:var(--coral);color:#fff;box-shadow:none}
+.top button.on{background:#cf4a28;color:#fff;box-shadow:none}
 .keyc{display:flex;align-items:center;gap:8px;font-family:Jua;font-size:16px;padding:4px 14px 4px 6px;border-radius:999px;background:rgba(255,201,60,.14);color:var(--glow);min-height:44px}
 .keyc svg{width:34px;height:34px}
 .screen{display:none;padding-block:clamp(20px,3vw,40px)}.screen.on{display:block}
@@ -175,7 +176,7 @@ footer{text-align:center;color:#8f96c8;font-size:14px;padding:28px 12px 44px}
 .guide{margin-top:34px}.guide h3{margin-bottom:12px}
 .gl2{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
 .gl2 li{background:#fff;border-radius:16px;padding:10px 14px;box-shadow:inset 0 0 0 2px #f0e4cf}
-.gl2 b{display:block;font-family:Jua;font-weight:400;color:var(--coral);font-size:17px}
+.gl2 b{display:block;font-family:Jua;font-weight:400;color:#c5401f;font-size:17px}
 .gl2 span{font-size:15px;line-height:1.45}
 .guide+details{margin-top:18px}
 footer a{color:#fff;text-decoration:underline;text-underline-offset:3px}
@@ -190,7 +191,7 @@ footer a{color:#fff;text-decoration:underline;text-underline-offset:3px}
 .dlg h3{margin-top:16px}.note2{font-size:14px;color:var(--soft);margin:6px 0 0}
 .locks button.spk{grid-column:1/-1;background:#ff8fab;box-shadow:0 4px 0 #d9667f}.locks button.spk.f{background:var(--mint);box-shadow:0 4px 0 #1d8f71}.locks button.spk.need{background:var(--paper2);box-shadow:0 3px 0 #e4dccb}
 .spkbox{background:#fff;border-radius:20px;padding:16px;box-shadow:inset 0 0 0 2px #ece4d3}
-.sit{color:var(--soft)}.sit b{color:var(--coral);margin-right:6px;font-family:Jua;font-weight:400}
+.sit{color:var(--soft)}.sit b{color:#c5401f;margin-right:6px;font-family:Jua;font-weight:400}
 .line{font-family:Jua;font-size:clamp(24px,4vw,32px);text-align:center;margin:14px 0;color:var(--ink);text-wrap:balance}
 .steps3{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;padding:0;margin:14px 0;list-style:none;counter-reset:s}
 .steps3 li{counter-increment:s;background:var(--paper2);border-radius:999px;padding:4px 12px 4px 4px;font-size:15px}
@@ -199,7 +200,7 @@ footer a{color:#fff;text-decoration:underline;text-underline-offset:3px}
 .scroll{overflow-x:auto}.tt{width:100%;border-collapse:collapse;font-size:16px;min-width:720px}
 .tt th{font-family:Jua;font-weight:400;text-align:left;padding:8px 10px;border-bottom:3px solid #ecd7b8;white-space:nowrap}
 .tt td{padding:9px 10px;border-bottom:1px solid #efe5d3}.tt .del{min-height:36px;font-size:14px;padding:2px 12px;white-space:nowrap}.tt .del.sure{background:#e2553a;color:#fff;box-shadow:0 3px 0 #b33f28}.tt .num{text-align:right;white-space:nowrap}.empty{color:var(--soft);text-align:center;padding:18px}
-.hard{padding-left:22px;margin:0}.hard li{margin:6px 0}.hard b{color:var(--coral);margin-right:6px}
+.hard{padding-left:22px;margin:0}.hard li{margin:6px 0}.hard b{color:#c5401f;margin-right:6px}
 #sTeach .rhead h2{color:#fff}
 @media(max-width:520px){.lv{grid-template-columns:minmax(0,1fr)}}
 /* 아기자기 꾸미기 */
@@ -209,8 +210,8 @@ body{background:linear-gradient(180deg,#1f2363 0%,#33378a 42%,#6656b4 78%,#b48ad
 .tw{transform-box:fill-box;transform-origin:center;animation:tw 2.6s ease-in-out infinite}
 @keyframes tw{0%,100%{opacity:.4;transform:scale(.7)}50%{opacity:1;transform:scale(1.15)}}
 button{box-shadow:0 4px 0 #d8ccb6}button:active{transform:translateY(3px);box-shadow:0 1px 0 #d8ccb6}
-.p{box-shadow:0 4px 0 #d4553a}.p:active{box-shadow:0 1px 0 #d4553a}.y{box-shadow:0 4px 0 #d9a21c}
-.g{box-shadow:inset 0 0 0 2px rgba(255,255,255,.3),0 4px 0 rgba(0,0,0,.2)}.top button.on{box-shadow:0 4px 0 #d4553a}
+.p{box-shadow:0 4px 0 #96301a}.p:active{box-shadow:0 1px 0 #96301a}.y{box-shadow:0 4px 0 #d9a21c}
+.g{box-shadow:inset 0 0 0 2px rgba(255,255,255,.3),0 4px 0 rgba(0,0,0,.2)}.top button.on{box-shadow:0 4px 0 #96301a}
 .card{outline:2.5px dashed #ecd7b8;outline-offset:-9px}
 .bub{border:3px solid #fff;outline:2px dashed #f3d9b8;outline-offset:-8px}
 .scene{position:relative}
@@ -841,7 +842,7 @@ function openTask(t,ti){
   if(t.t==='code'){let v='';const spn=dlg.querySelectorAll('.code span'),draw=()=>spn.forEach((s,i)=>s.textContent=v[i]||'');
     $('#kp').onclick=e=>{const b=e.target.closest('[data-k]');if(!b||b.disabled)return;if(b.dataset.k==='x')v=v.slice(0,-1);else if(v.length<3)v+=b.dataset.k;draw();if(v.length===3){if(v===t.a)right();else{wrong('비밀번호가 틀렸어요. 쪽지를 다시 확인해요!');setTimeout(()=>{v='';draw()},700)}}}}
   if(t.t==='seq'){let i=0;const Pq=$('#seqP'),upd=()=>Pq.textContent=i<t.seq.length?`‘${t.seq[i]}’ 누르기${t.seq.length>1?` (${i+1}/${t.seq.length})`:''}`:'';upd();
-    dlg.querySelector('.seq svg').onclick=e=>{const z=e.target.closest('.z');if(!z||i>=t.seq.length)return;if(z.dataset.p===t.seq[i]){say(z.dataset.p);z.classList.add('done');i++;upd();fb.className='fb ok';fb.textContent=`맞아요, ${z.dataset.p}!`;if(i===t.seq.length)right()}else wrong(`거기는 ‘${z.dataset.p}’예요. 다시!`)}}
+    dlg.querySelector('.seq svg').onclick=e=>{const z=e.target.closest('.z');if(!z||i>=t.seq.length)return;if(z.dataset.p===t.seq[i]){say(z.dataset.p);z.classList.add('done');i++;upd();fb.className='fb ok';fb.textContent=`맞아요, ${z.dataset.p}!`;if(i===t.seq.length)right()}else{const p=z.dataset.p,c=p.charCodeAt(p.length-1);wrong(`거기는 ‘${p}’${(c-0xAC00)%28?'이에요':'예요'}. 다시!`)}}}
   if(t.t==='match'){let sel=null,n=0;
     $('#mL').onclick=e=>{const b=e.target.closest('button');if(!b||b.disabled)return;if(sel)sel.classList.remove('sel');sel=b;b.classList.add('sel')};
     $('#mR').onclick=e=>{const b=e.target.closest('button');if(!b||b.disabled)return;if(!sel){fb.className='fb no';fb.textContent='왼쪽에서 먼저 하나를 골라요.';return}
@@ -1039,7 +1040,7 @@ function sheetHTML(kind){
   }
   return `<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>누리와 학교 방탈출 ${kind==='sheet'?'활동지':'정답지'}</title><style>${css}</style></head><body>${body}<p class="foot">누리와 학교 방탈출 · 서울영림초등학교 오증교 · ohjk27@gmail.com · 인쇄: Ctrl+P (맥은 ⌘+P)</p></body></html>`}
 async function dlSheet(kind){const html=sheetHTML(kind),name=`누리방탈출_${kind==='sheet'?'활동지':'정답지'}.html`;
-  const r=await saveFile(name,html,()=>{modal(`<h2>${kind==='sheet'?'활동지':'정답지'} 미리 보기</h2><p>이 화면에서는 파일로 내려받을 수 없어요. Claude에 로그인한 기기에서 다시 누르거나, 아래 ‘편집할 수 있는 문서’를 이용해 주세요.</p><iframe class="sheetpv" title="미리 보기" srcdoc="${esc(html)}"></iframe>`)});
+  const r=await saveFile(name,html,()=>{modal(`<h2>${kind==='sheet'?'활동지':'정답지'} 미리 보기</h2><p>이 화면에서는 파일로 내려받을 수 없어요. 크롬이나 엣지에서 다시 열어 누르거나, 아래 ‘편집할 수 있는 문서’를 이용해 주세요.</p><iframe class="sheetpv" title="미리 보기" srcdoc="${esc(html)}"></iframe>`)});
   $('#shfb').textContent=r==='saved'?`${kind==='sheet'?'활동지':'정답지'}를 내려받았어요. 파일을 열고 Ctrl+P(맥은 ⌘+P)로 인쇄해요.`:r==='busy'?'잠시 뒤에 다시 눌러 주세요.':''}
 $('#bSheet').addEventListener('click',()=>dlSheet('sheet'));
 $('#bKey').addEventListener('click',()=>dlSheet('key'));

@@ -6,6 +6,7 @@
 <title>두리의 숨은 낱말 맞히기</title>
 <meta name="claude:search" content="색깔 블록 뒤에 숨은 그림이 블록이 하나씩 벗겨지면서 드러나는 동안, 네 개의 낱말 중에서 알맞은 한국어 낱말을 고르는 초급 한국어 낱말 맞히기 게임입니다. 블록이 많이 남았을 때 맞힐수록 별을 더 받고, 정답 낱말과 고른 도움말 언어(중국어·영어·베트남어·러시아어 중 하나) 뜻을 보여 주고 소리로 읽어 주며, 틀린 낱말만 다시 풀 수 있습니다. 숨은 그림 활동지와 5개 언어 그림 낱말 사전 PDF를 내려받을 수 있습니다. 보기마다 듣기 단추가 있고, 블록 속도를 천천히·보통·빠르게 고르며, 연속 정답을 칭찬하고, 숫자 키 1~4로도 고를 수 있습니다. 3단계로 묶은 18가지 주제(인사·기분, 학교, 숫자·색깔, 시간·요일, 가족·집, 몸·건강, 음식, 과일·채소, 옷, 우리 동네, 탈것, 생활 물건, 동물, 곤충·바다 생물, 날씨·자연, 운동·놀이, 직업, 명절·행사)(주제마다 낱말 20개 이상)에서 도움말 없이 한국어만 보고 풀 수도 있으며, 주제를 먼저 고르고 문제 수를 정하며, 낱말 446개가 매번 다른 순서로 나옵니다, 하늘과 잔디, 흙으로 된 배경에, 모든 그림은 Microsoft Fluent Emoji로 그려진 땅속에서 고개를 내민 두더지 친구 두리가 말을 거는 퀴즈 게임 화면으로, 나무 틀 안의 흙 블록과 네 가지 색·모양의 보기 단추, 별 점수판, 정답일 때 터지는 색종이 효과가 있습니다.">
 <link href="../../fonts/fonts.css" rel="stylesheet">
+<link rel="stylesheet" href="../common.css?v=1">
 <style>
 /* 디자인: 하늘색 놀이터 + 굵은 먹색 외곽선의 만화풍 UI(모바일 퍼즐 게임 느낌) · 사탕 블록 · 퀴즈 게임처럼 네 가지 색·모양 보기 단추 */
 :root{--ink:#2b2140;--line:#2b2140;--soft:#6c6590;--card:#fffaf0;--soil1:#c98b4e;--soil2:#a5683a;--soil3:#7a4a26;--grass:#6fcf5a;--carrot:#ff8a2b;--sky1:#7fd0ff;--sky2:#d6f3ff;--sun:#ffcf3d;--pink:#ff8fb3;--blue:#4f9dff;--green:#3fcf7a;--orange:#ff9a3d;--purple:#a989ff;--red:#ff5c6c;--A:#ff5c6c;--B:#4f8dff;--C:#ffb21c;--D:#31c06d}
@@ -74,7 +75,7 @@ main{max-width:1200px;margin:0 auto;padding:10px 16px 40px}
 .topics b{font-family:Jua;font-weight:400;font-size:19px;line-height:1.2}.topics small{font-size:13px;color:var(--soft)}
 .topics button[aria-pressed=true]{background:linear-gradient(#fff3b8,#ffd95a)}
 .topics button[aria-pressed=true]::after{content:"✓";position:absolute;top:-10px;right:-8px;width:30px;height:30px;border:3px solid var(--line);border-radius:50%;background:var(--green);color:#fff;font-family:Jua;font-size:18px;display:grid;place-items:center;line-height:1}
-.go-wrap{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;padding-top:4px}
+.go-wrap{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;padding:4px 0 12px;position:sticky;bottom:0;z-index:6;pointer-events:none}.go-wrap .btn{pointer-events:auto}
 .pdfp{display:grid;gap:10px;justify-items:start}.pdfp a{text-decoration:none}
 #start{min-height:70px;font-size:28px;padding:10px 48px;border-radius:24px;animation:pulse 1.6s ease-in-out infinite}
 @keyframes pulse{50%{transform:scale(1.05)}}
@@ -85,7 +86,7 @@ main{max-width:1200px;margin:0 auto;padding:10px 16px 40px}
   <ol class="how"><li><i>🕳️</i><span>두리가 그림을 흙 블록 뒤에 숨겼어요. <b>흙이 하나씩 파져요.</b></span></li><li><i>👆</i><span>무엇인지 알면 <b>네 낱말 중에서 골라요.</b></span></li><li><i>⭐</i><span>블록이 많이 남았을 때 맞히면 <b>별 3개!</b></span></li><li><i>🔊</i><span>보기의 🔊를 누르면 <b>낱말을 들을 수 있어요.</b> 정답도 소리 내어 읽어요.</span></li></ol></div>
  <div class="panel"><div class="ph"><h2><span class="no">1</span>주제를 골라요</h2><div class="seg sm"><button type="button" id="cAll">모두 고르기</button><button type="button" id="cNone">모두 빼기</button></div></div><div id="sC"></div><p class="hint" id="cHint"></p></div>
  <div class="panel"><h2><span class="no">2</span>몇 문제 풀어요?</h2><div class="seg" id="sQ"></div><p class="hint" id="qHint"></p><h2 style="margin-top:16px"><span class="no">3</span>흙 블록 속도</h2><div class="seg" id="sV"></div><p class="hint">처음에는 「천천히」를 권해요. 익숙해지면 빠르게 바꿔 보세요.</p></div>
- <div class="panel"><h2>🌏 우리 말 도움말</h2><div class="seg" id="sL"></div><p class="hint" id="lHint"></p></div>
+ <div class="panel"><h2>🌏 뜻 도움말</h2><div class="seg" id="sL"></div><p class="hint" id="lHint"></p></div>
  <div class="go-wrap"><button class="btn go" id="start">▶ 놀이 시작!</button> <button class="btn" id="oldgo" hidden></button></div>
  <div class="panel pdfp"><h2>🖨️ 인쇄 자료</h2><p class="hint" style="margin-top:0">숨은 그림 맞히기 활동지(1단계 6주제), 내 말 낱말 카드, 낱말 점검표, 그림 낱말 사전(낱말 446개, 5개 언어), 정답지가 들어 있어요. A4 27쪽이에요.</p><a class="btn" id="pdf" href="../../sheets/duri-sheets.pdf" data-name="두리의 숨은 낱말 맞히기_활동지·정답지.pdf" target="_blank" rel="noopener">📄 활동지·정답지 PDF 받기</a></div>
 </section>
@@ -94,7 +95,7 @@ main{max-width:1200px;margin:0 auto;padding:10px 16px 40px}
 @media(max-width:960px){#play{grid-template-columns:minmax(0,1fr)}}
 .hud{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;justify-content:space-between;background:#fff;border:4px solid var(--line);border-radius:20px;padding:8px 14px;box-shadow:0 5px 0 var(--line)}
 .pips{display:flex;flex-wrap:wrap;gap:5px;flex:1 1 160px}
-@media(max-width:560px){.hud{display:grid;grid-template-columns:auto 1fr auto;gap:8px}.pips i{width:13px;height:13px;border-width:2px}.starbox{font-size:22px;min-height:40px}}
+@media(max-width:560px){.gh{flex-wrap:wrap}.gh small{order:3;flex-basis:100%}.gh .gsel{margin-left:auto}.hud{display:grid;grid-template-columns:auto 1fr auto;gap:8px}.pips i{width:13px;height:13px;border-width:2px}.starbox{font-size:22px;min-height:40px}}
 .pips i{width:16px;height:16px;border-radius:50%;border:3px solid var(--line);background:#efe3cf}
 .pips i.now{background:var(--sun);transform:scale(1.25)}.pips i.ok{background:var(--green)}.pips i.no{background:var(--red)}
 .tops{flex-basis:100%;grid-column:1/-1;display:flex;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:thin;align-items:center;gap:6px;padding-bottom:6px;border-bottom:3px dashed #e8dcc6}

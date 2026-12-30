@@ -12,6 +12,7 @@
 <meta name="apple-mobile-web-app-title" content="귤이 심부름">
 <meta name="application-name" content="귤이 심부름">
 <link href="../../fonts/fonts.css" rel="stylesheet">
+<link rel="stylesheet" href="../common.css?v=1">
 <style>
 /* VOICE occasion: a children's picture-book game for Korean learners
    IDEA a hand-drawn neighbourhood board where food friends run the shops
@@ -19,7 +20,7 @@
    COLOUR cream paper, tomato red, mint floor, teal shelves, sunny yellow
    TYPE Jua display + Gowun Dodum text
    LAYOUT top bar, scene fills the middle, dialogue tray at the bottom; tray tightens under 600px */
-:root{color-scheme:light;--bg:#fbf3e0;--ink:#2b2622;--red:#e8553b;--teal:#4fa9bd;--yel:#f5c842;--grn:#3f9b5a;--soft:#6b5f55;--paper:#fffaf0}
+:root{color-scheme:light;--bg:#fbf3e0;--ink:#2b2622;--red:#cf3f26;--teal:#23788d;--yel:#f5c842;--grn:#3f9b5a;--soft:#6b5f55;--paper:#fffaf0}
 *{box-sizing:border-box;min-width:0}
 html,body{height:100%;margin:0}
 body{background:var(--bg);color:var(--ink);font:17px/1.45 'Gowun Dodum','Apple SD Gothic Neo','Malgun Gothic','PingFang SC','Microsoft YaHei',sans-serif;overflow:hidden}
@@ -148,7 +149,7 @@ button.pill{cursor:pointer;font:inherit}
 #lst span{display:flex;align-items:center;gap:2px;opacity:.55}
 #lst span.got{opacity:1;color:var(--grn);font-weight:700}
 #lst svg{width:24px;height:24px}
-.tb{min-height:44px;padding:3px 14px;font-size:16px;background:var(--yel);border:3px solid var(--ink);border-radius:999px;box-shadow:0 3px 0 var(--ink);display:flex;align-items:center;gap:6px;white-space:nowrap}
+.tb{min-height:44px;padding:3px 14px;font-size:16px;color:var(--ink);background:var(--yel);border:3px solid var(--ink);border-radius:999px;box-shadow:0 3px 0 var(--ink);display:flex;align-items:center;gap:6px;white-space:nowrap}
 .tb svg{width:20px;height:20px}
 .tb[aria-pressed=false]{background:#e8ded0}
 </style>
@@ -299,7 +300,7 @@ button.pill{cursor:pointer;font:inherit}
 .seg{display:flex;flex-wrap:wrap;gap:6px}
 .seg button{min-height:48px;padding:4px 18px;border:3px solid var(--ink);border-radius:999px;background:#fff;font-size:18px}
 .seg button[aria-pressed=true]{background:var(--teal);color:#fff}
-.gob{display:flex;gap:10px}.gob .go{flex:1}
+.gob{display:flex;gap:10px;position:sticky;bottom:0;z-index:3;padding:10px 0 8px;background:linear-gradient(#fffaf000,#fffaf0 30%)}.gob .go{flex:1}
 .lv{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:16px 0}
 .lv>*{border:3px solid var(--ink);border-radius:16px;padding:10px 12px;background:#fff;text-align:left;min-height:64px}
 .lv button[aria-pressed=true]{background:#fff1c2;box-shadow:0 4px 0 var(--ink)}
@@ -326,7 +327,7 @@ button.pill{cursor:pointer;font:inherit}
 <div class="card">
 <div class="hero" id="hero"></div>
 <h2 class="j" id="ttlh">귤이의 우리 동네 심부름</h2>
-<p>엄마가 주는 쪽지를 보고 알맞은 가게를 찾아가요. 한국어로 물건을 사서 집으로 돌아오면 한 곳 클리어! 동네 가게 11곳을 모두 클리어하면 초급 완료예요.</p>
+<p>가족이 주는 쪽지를 보고 알맞은 가게를 찾아가요. 한국어로 물건을 사서 집으로 돌아오면 한 곳 성공! 동네 가게 11곳을 모두 다녀오면 초급이 끝나요.</p>
 <div class="fld"><label for="nm">내 이름</label><input id="nm" maxlength="8" placeholder="귤이" autocomplete="off"></div>
 <div class="fld"><span>도움말</span><div class="seg" id="seg"><button data-l="zh" aria-pressed="true">中文</button><button data-l="en" aria-pressed="false">English</button><button data-l="vi" aria-pressed="false">Tiếng Việt</button><button data-l="ru" aria-pressed="false">Русский</button><button data-l="off" aria-pressed="false">끄기</button></div></div>
 <div class="fld"><span>부탁하는 사람</span><div class="seg" id="guard"><button data-gd="mom" aria-pressed="true">엄마</button><button data-gd="dad" aria-pressed="false">아빠</button><button data-gd="gma" aria-pressed="false">할머니</button><button data-gd="gpa" aria-pressed="false">할아버지</button></div></div>
@@ -909,7 +910,7 @@ function home3(){
   btns:[done?{t:L(`${LV[S.level].name} 완료 보기`,'查看完成','See your result','Xem kết quả','Посмотреть результат'),go:openRev}:S.goal&&S.sess>=S.goal?{t:L('오늘 목표 확인하기','查看今天的目标',"Check today's goal",'Xem mục tiêu hôm nay','Цель на сегодня'),go:openGoal}:{t:L('다음 심부름','下一个跑腿','Next errand','Việc tiếp theo','Следующее поручение'),go:()=>{newRound();updTop();intro()}}]});
 }
 function openGoal(){
- $('revc').innerHTML=`<h2 class="j">오늘 목표 달성!</h2><p>${esc(S.name)}, 오늘 가게 ${S.sess}곳을 클리어했어요. 지금까지 ${S.cleared.length}/11곳을 했어요.</p><p>다음 시간에 첫 화면에서 '이어하기'를 누르면 여기서부터 계속할 수 있어요.</p><div class="rbt"><button class="nx j" id="gstop">오늘은 여기까지</button><button class="sec j" id="gmore">한 번 더 하기</button></div>`;
+ $('revc').innerHTML=`<h2 class="j">오늘 목표 달성!</h2><p>${esc(S.name)}, 오늘 가게 ${S.sess}곳에 다녀왔어요. 지금까지 11곳 가운데 ${S.cleared.length}곳을 다녀왔어요.</p><p>다음 시간에 첫 화면에서 '이어하기'를 누르면 여기서부터 계속할 수 있어요.</p><div class="rbt"><button class="nx j" id="gstop">오늘은 여기까지</button><button class="sec j" id="gmore">한 번 더 하기</button></div>`;
  $('rev').hidden=false;
 }
 const REV=[L('안녕하세요.','你好。','Hello.','Xin chào.','Здравствуйте.'),L('사과 두 개 주세요.','请给我两个苹果。','Two apples, please.','Cho con hai quả táo.','Два яблока, пожалуйста.'),L('또 뭐 드릴까요?','还要什么？','What else would you like?','Con cần gì nữa không?','Что ещё?'),L('모두 얼마예요?','一共多少钱？','How much is it in total?','Tất cả bao nhiêu tiền ạ?','Сколько всего?'),L('오늘 세일해요.','今天打折。',"It's on sale today.",'Hôm nay giảm giá.','Сегодня скидка.'),L('네, 그걸로 주세요.','好的，就要那个。',"Yes, I'll take that.",'Dạ, cho con món đó.','Да, давайте это.'),L('네, 봉투 주세요.','好的，请给我袋子。','Yes, a bag please.','Dạ, cho con một cái túi.','Да, дайте пакет.'),L('거스름돈 500원 여기 있어요.','找您500韩元。',"Here's your 500 won change.",'Tiền thừa 500 won đây.','Ваша сдача 500 вон.'),L('안녕히 계세요.','再见。（对留下的人说）','Goodbye. (to someone who stays)','Tạm biệt. (nói với người ở lại)','До свидания. (тому, кто остаётся)'),L('다녀왔습니다!','我回来了！',"I'm home!",'Con về rồi ạ!','Я дома!')];

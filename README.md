@@ -54,3 +54,4 @@
 만든 이: 서울영림초등학교 오증교 · ohjk27@gmail.com
 - 한 번 연 화면과 게임은 기기에 보관돼서 인터넷이 끊겨도 다시 열려요(`sw.js`). 인쇄용 PDF는 보관하지 않아요.
 - 글꼴(주아·고운돋움·블랙한산스·IBM Plex Sans KR·Noto Sans KR, SIL Open Font License)은 `fonts/`에 사이트에서 쓰는 글자만 담아 넣었어요.
+- `play/common.css`는 태블릿 게임이 함께 쓰는 기본 규칙(낱말 단위 줄바꿈, 두 번 눌러 확대되는 것 막기)이에요. 새 게임의 `index.html`에도 넣고, 고치면 게임마다 적힌 `?v=` 숫자를 올려요.

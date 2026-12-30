@@ -4,6 +4,7 @@
 <title>몽이의 말 먹는 알</title>
 <meta name="claude:search" content="한국어 낱말 96개를 배우는 태블릿 게임. 알에게 낱말을 먹이면 뜻대로 몸과 움직임이 바뀐 동물이 태어나요. 듣고 고르기, 문장 완성, 따라 말하기, 동물 소개, 도감이 있고 숲, 바다, 하늘, 눈밭, 사막, 산, 꽃밭, 강 알 여덟 가지를 키워요.">
 <link rel="stylesheet" href="../../fonts/fonts.css">
+<link rel="stylesheet" href="../common.css?v=1">
 <style>
 :root{--ink:#2d2013;--yolk:#ffcf3f;--sharp:#bd3c18;--bio:#3f9d63;--bio2:#2c7a4a;--line:#eadfce}
 *{box-sizing:border-box;min-width:0}
@@ -31,21 +32,22 @@ svg.pet{display:block;width:100%;height:100%;overflow:visible}
 .eggb{border:0;border-radius:28px;color:#fff;padding:10px 10px 16px;font-size:26px;line-height:1.2}.eggb[data-b=snow]{color:var(--ink)}
 .eggb span{display:block;height:140px}.eggb small{display:block;font:15px/1.4 'Gowun Dodum',sans-serif;margin-top:4px}
 #home footer{grid-column:1/-1;font-size:15px}
+@media(min-width:900px){#home{padding-top:16px}#home h1{font-size:clamp(40px,4.8vw,66px);white-space:nowrap}#home h1 .nb{display:none}#home .lead{margin:8px 0 12px;font-size:18px}#hero{height:min(56vh,440px)}}
 @media(max-width:760px){#home{grid-template-columns:1fr;padding:16px 16px 40px}#hero{height:250px;order:-1}.eggs{grid-template-columns:1fr 1fr}.eggb span{height:110px}}
 </style>
 <main id="home">
  <div>
-  <h1>몽이의<br>말 먹는 알</h1>
+  <h1>몽이의 <br class="nb">말 먹는 알</h1>
   <p class="lead">알에게 한국어 낱말을 먹여요. 「날아요」를 먹으면 날개가 생기고, 「반짝반짝」을 먹으면 반짝여요. 어떤 동물이 나올까요?</p>
   <div class="set">
-   <div><b>수준</b><div class="row" id="lv"><button data-v="1">★ 초급</button><button data-v="2">★★ 중급</button><button data-v="3">★★★ 고급</button></div><p id="lvd"></p></div>
+   <div><b>수준</b><div class="row" id="lv"><button data-v="1">★ 초급</button><button data-v="2">★★ 중급</button><button data-v="3">★★★ 고급</button></div><p id="lvd"></p><div class="row"><button id="plb">처음 왔어요: 시작 단계 찾기</button></div></div>
    <div class="row" id="cont"></div>
    <div class="row"><span><b>누가 할까요?</b><select id="who" aria-label="누가 할까요?"></select><form id="newf" class="row" hidden><input id="nf" maxlength="12" placeholder="이름이나 번호" aria-label="새 친구 이름" autocomplete="off"><button>넣기</button></form></span><label><b>뜻 도움말</b><select id="lang"><option value="zh">中文</option><option value="en">English</option><option value="vi">Tiếng Việt</option><option value="ru">Русский</option><option value="">없음</option></select></label><span><b>한 판 길이</b><span class="row" id="len"><button data-v="4">짧게 4개</button><button data-v="6">보통 6개</button></span></span></div>
   </div>
  </div>
  <div id="hero" aria-hidden="true"></div>
- <div class="row" id="tools"><button id="howb">놀이 방법</button><button id="plb">처음 왔어요: 시작 단계 찾기</button><button id="wordb">내 낱말장</button><button id="bookb">내 도감</button><button id="wearb">몽이 옷장</button><button id="recb">선생님 기록</button></div>
  <div class="eggs"></div>
+ <div class="row" id="tools"><button id="howb">놀이 방법</button><button id="wordb">내 낱말장</button><button id="bookb">내 도감</button><button id="wearb">몽이 옷장</button><button id="recb">선생님 기록</button></div>
 </main>
 <style>
 /* 게임 화면 */

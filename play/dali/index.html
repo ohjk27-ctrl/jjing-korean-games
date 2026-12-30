@@ -13,6 +13,7 @@
 <meta name="apple-mobile-web-app-title" content="달이 사계절">
 <meta name="application-name" content="달이 사계절">
 <link rel="preload" href="fonts/jua.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../common.css?v=1">
 <style>@font-face{font-family:"Jua";src:url(fonts/jua.woff2) format("woff2");font-display:swap}@font-face{font-family:"Gowun Dodum";src:url(fonts/gowundodum.woff2) format("woff2");font-display:swap}</style>
 <style>
 /* VOICE: 아기자기하고 다정한 어린이 여행 게임, 달토끼 '달이'가 길을 안내해요
@@ -20,7 +21,7 @@
    PICTURE: 구름 낀 하늘과 바다 위 네 섬, 미션마다 냄비·부럼·송편이 놓인 작은 무대
    COLOUR and TYPE: 하늘·바다 파스텔, 크림 종이, 색동(산호·노랑·민트·하늘·분홍) / Jua 제목 + Gowun Dodum 본문
    LAYOUT: 떠 있는 둥근 상단 바 + 한 화면 한 활동, 넓으면 두 열, 좁으면 한 열 */
-:root{color-scheme:light dark;--sky:light-dark(#bfe8f3,#1b2c48);--sky2:light-dark(#86cfdc,#14384b);--paper:light-dark(#fffaf2,#1f2533);--card:light-dark(#ffffff,#2a3142);--ink:light-dark(#3b3340,#f3eef2);--muted:light-dark(#857a80,#b8aeb6);--line:light-dark(#f0e4d6,#414a5e);--coral:#ef6f61;--coral-d:#c9483b;--gold:#ffc94d;--gold2:light-dark(#fff4d4,#4a3f22);--mint:#5fbf8f;--mint2:light-dark(#e2f6ea,#203d33);--blue:#6bb7e8;--pink:#f7a8c0;--pink2:light-dark(#ffe6ee,#4a2a37);--saek:repeating-linear-gradient(90deg,#ef6f61 0 28px,#ffc94d 28px 56px,#5fbf8f 56px 84px,#6bb7e8 84px 112px,#f7a8c0 112px 140px)}
+:root{color-scheme:light dark;--sky:light-dark(#bfe8f3,#1b2c48);--sky2:light-dark(#86cfdc,#14384b);--paper:light-dark(#fffaf2,#1f2533);--card:light-dark(#ffffff,#2a3142);--ink:light-dark(#3b3340,#f3eef2);--muted:light-dark(#6f6369,#b8aeb6);--line:light-dark(#f0e4d6,#414a5e);--coral:#ef6f61;--coral-d:#c9483b;--gold:#ffc94d;--gold2:light-dark(#fff4d4,#4a3f22);--mint:#5fbf8f;--mint2:light-dark(#e2f6ea,#203d33);--blue:#6bb7e8;--pink:#f7a8c0;--pink2:light-dark(#ffe6ee,#4a2a37);--saek:repeating-linear-gradient(90deg,#ef6f61 0 28px,#ffc94d 28px 56px,#5fbf8f 56px 84px,#6bb7e8 84px 112px,#f7a8c0 112px 140px)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html{background:var(--sky2)}.faded{opacity:.22;filter:grayscale(1)}
@@ -69,6 +70,7 @@ button:focus-visible,input:focus-visible,[tabindex]:focus-visible{outline:3px so
 .pc .pcr{position:absolute;bottom:3mm;left:0;right:0;font-size:3.2mm;color:#8a7e8e}
 .certprev{transform-origin:top center}
 </style>
+<style>.gostick{position:sticky;bottom:10px;z-index:4;width:max-content}</style>
 </head>
 <body>
 <style>
@@ -476,7 +478,8 @@ const reduce=()=>{try{return matchMedia('(prefers-reduced-motion:reduce)').match
 
 /* 저장 (v1 기록도 그대로 읽어요) */
 const KEY='ksl-four-seasons-v1',PKEY='ksl-four-seasons-profiles';
-const blank=()=>({name:'',country:'',level:'beg',help:'zh',sfx:true,slow:false,tr:'always',goal:0,today:{d:'',n:0},recv:0,cur:null,done:{},stamps:{},sent:[],stars:{},bok:{},dex:{},qlog:{},last:''});
+const siteL=()=>{try{const l=(JSON.parse(localStorage.getItem('madang.set')||'{}')||{}).lang;return ['zh','en','vi','ru','off'].includes(l)?l:'zh'}catch(e){return 'zh'}};
+const blank=()=>({name:'',country:'',level:'beg',help:siteL(),sfx:true,slow:false,tr:'always',goal:0,today:{d:'',n:0},recv:0,cur:null,done:{},stamps:{},sent:[],stars:{},bok:{},dex:{},qlog:{},last:''});
 let P={cur:null,list:[],data:{}};
 try{const r=localStorage.getItem(PKEY);if(r)P=Object.assign(P,JSON.parse(r))}catch(e){}
 try{if(!P.list.length){const o=JSON.parse(localStorage.getItem(KEY)||'null');if(o&&o.name){const id='p'+Date.now();P.list.push({id,name:o.name});P.data[id]=o;P.cur=id}}}catch(e){}
@@ -683,7 +686,9 @@ let V={view:P.cur?'map':'start'};
 let RAF=0;
 let TIMERS=[];const later=(f,ms)=>{TIMERS.push(setTimeout(f,ms))};const clearT=()=>{TIMERS.forEach(clearTimeout);TIMERS=[]};
 const go=o=>{cancelAnimationFrame(RAF);clearT();document.body.classList.remove('showtr');try{speechSynthesis.cancel()}catch(e){}V=Object.assign({},o);render();window.scrollTo(0,0)};
-let Tmp={name:'',country:'',level:'beg',help:'zh',tr:'always'};
+/* 사이트에서 고른 이름과 도움말 언어로 시작해요 */
+const newTmp=()=>{const g=k=>{try{return JSON.parse(localStorage.getItem(k)||'null')}catch(e){return null}},n=g('madang.cur');return{name:typeof n==='string'?n:'',country:'',level:'beg',help:siteL(),tr:'always'}};
+let Tmp=newTmp();
 const PINK='ksl-four-seasons-pin',CFGK='ksl-four-seasons-cfg';
 let PIN=null;try{PIN=localStorage.getItem(PINK)}catch(e){}
 let CFG={school:'',teacher:''};try{CFG=Object.assign(CFG,JSON.parse(localStorage.getItem(CFGK)||'{}'))}catch(e){}try{if(!CFG.school&&!CFG.teacher){const m=JSON.parse(localStorage.getItem('madang.cert')||'{}');CFG.school=m.school||'';CFG.teacher=m.teacher||''}}catch(e){}
@@ -741,7 +746,7 @@ function rStart(){
   <div><b class="jua" style="font-size:22px">도움말 언어 ${H('提示语言','Help language')}</b><div class="chips" style="margin-top:8px">${[['zh','中文'],['en','English'],['vi','Tiếng Việt'],['ru','Русский'],['off','한국어만']].map(([k,t])=>`<button class="chip" data-a="pickH" data-v="${k}" aria-pressed="${Tmp.help===k}">${t}</button>`).join('')}</div></div>
   <div><b class="jua" style="font-size:22px">번역 보기 ${H('翻译显示','Translation')}</b><div class="chips" style="margin-top:8px"><button class="chip" data-a="pickT" data-v="always" aria-pressed="${Tmp.tr==='always'}">늘 보기</button><button class="chip" data-a="pickT" data-v="tap" aria-pressed="${Tmp.tr==='tap'}">눌러서 보기 · 한국어 먼저</button></div></div>
   <div><b class="jua" style="font-size:22px">단계 ${H('选择难度','Level')}</b><div class="chips" style="margin-top:8px"><button class="chip" data-a="pickL" data-v="beg" aria-pressed="${Tmp.level==='beg'}">초급 · 그림 보고 골라요</button><button class="chip" data-a="pickL" data-v="mid" aria-pressed="${Tmp.level==='mid'}">중급 · 문장을 만들어요</button></div></div>
-  <div><button class="btn" data-a="start">여권 만들고 출발!</button></div></div>${voiceBox(false)}</div>${credit}`;
+  <div class="gostick"><button class="btn" data-a="start">여권 만들고 출발!</button></div></div>${voiceBox(false)}</div>${credit}`;
 }
 
 /* 선생님 보고서 */
@@ -1315,8 +1320,8 @@ const ACT={
  pickT:v=>{Tmp.tr=v;SFX.pop();render()},
  pickL:v=>{Tmp.level=v;SFX.pop();render()},
  start:()=>{const n=(Tmp.name||'').trim();if(!n){toast('이름을 써 주세요');$('#nm').focus();return}if(!Tmp.country){toast('나라를 골라 주세요');return}
-  tUnlock=false;const id='p'+Date.now();S=Object.assign(blank(),{name:n,country:Tmp.country,level:Tmp.level||'beg',help:Tmp.help,tr:Tmp.tr});P.list.push({id,name:n});P.cur=id;save();Tmp={name:'',country:'',level:'beg',help:'zh',tr:'always'};SFX.win();go({view:'map'})},
- newP:()=>{P.cur=null;S=blank();Tmp={name:'',country:'',level:'beg',help:'zh',tr:'always'};go({view:'start',newp:true})},
+  tUnlock=false;const id='p'+Date.now();S=Object.assign(blank(),{name:n,country:Tmp.country,level:Tmp.level||'beg',help:Tmp.help,tr:Tmp.tr});P.list.push({id,name:n});P.cur=id;save();Tmp=newTmp();SFX.win();go({view:'map'})},
+ newP:()=>{P.cur=null;S=blank();Tmp=newTmp();go({view:'start',newp:true})},
  cancelNew:()=>go({view:'start'}),
  pickP:v=>{tUnlock=false;P.cur=v;S=Object.assign(blank(),P.data[v]||{});saveP();SFX.win();speak(S.name+', 반가워요!');go({view:'map'})},
  switchP:()=>{P.cur=null;S=blank();saveP();go({view:'start'})},

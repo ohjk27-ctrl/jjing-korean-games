@@ -6,6 +6,7 @@
 <title>미리의 단톡방 생존기</title>
 <meta name="claude:search" content="한국어를 배우는 이주배경 초등학생을 위한 메신저 형태의 한국어 게임입니다. 초급·중급·고급 15편의 반 단톡방 이야기에서 알맞은 답장을 고르고 낱말 카드로 문장을 만들며 인사, 부탁, 거절, 사과, 위로, 오해 풀기, 공지 전달, 갈등 중재, 존댓말을 연습합니다. 미어캣 코치 미리가 힌트를 주고, 따뜻한 색의 휴대폰 화면, 눈치 하트, 별점, 스티커 도감, 오답 노트가 있습니다. 비주얼 노블 또는 문자 메시지 시뮬레이션 게임과 비슷합니다.">
 <link href="../../fonts/fonts.css" rel="stylesheet">
+<link rel="stylesheet" href="../common.css?v=1">
 <style>
 :root{--bg:#FFF4E6;--ink:#2B2118;--mute:#6B5B4E;--brand:#C2410C;--soft:#FFE3D1;--teal:#0F766E;--line:#EAD7C3;--gold:#F4A300;--ok:#15803D;--bad:#B91C1C}
 *{box-sizing:border-box}
@@ -35,12 +36,12 @@ button:focus-visible,input:focus-visible{outline:3px solid #0F766E;outline-offse
 .panel label,.panel .lb{display:block;font-weight:700;font-size:14px;margin-bottom:8px}
 .panel input[type=text]{width:100%;padding:12px 14px;border:2px solid var(--line);border-radius:12px;font-size:17px;font-family:inherit;background:#fffaf4}
 .chips{display:flex;flex-wrap:wrap;gap:8px}
-.chip{border:2px solid var(--line);background:#fffaf4;border-radius:999px;padding:7px 13px;font-size:14px;font-weight:500}
+.chip{border:2px solid var(--line);background:#fffaf4;border-radius:999px;min-height:44px;padding:7px 14px;font-size:15.5px;font-weight:500}
 .chip[aria-checked=true]{background:var(--brand);border-color:var(--brand);color:#fff;font-weight:700}
 .go{width:100%;border:0;border-radius:16px;background:var(--brand);color:#fff;padding:15px;font-size:20px;box-shadow:0 5px 0 #7c2a08;margin-top:4px}
 .go:active{transform:translateY(3px);box-shadow:0 2px 0 #7c2a08}
-@media (max-width:520px){.hero .say{left:72%;top:-18px;width:128px;font-size:13px}}
-.credit{font-size:12px;color:var(--mute);text-align:center;line-height:1.6}
+@media (max-width:520px){.hero .say{left:76%;top:14px;width:128px;font-size:14px}}
+.credit{font-size:14px;color:var(--mute);text-align:center;line-height:1.6}
 </style>
 <div class="wrap">
   <h1 class="logo">미리의 단톡방 생존기<small>초급 · 중급 · 고급 15편</small></h1>
@@ -120,7 +121,7 @@ button:focus-visible,input:focus-visible{outline:3px solid #0F766E;outline-offse
 .tr{display:block;font-size:13px;color:var(--mute);margin-top:5px;padding-top:5px;border-top:1px dashed #d9c5b0;line-height:1.4}
 .tr[hidden]{display:none}
 .me .tr{color:#d4f1ec;border-top-color:#ffffff66}
-.time{font-size:10.5px;color:var(--mute);white-space:nowrap;align-self:flex-end}
+.time{font-size:12.5px;color:var(--mute);white-space:nowrap;align-self:flex-end}
 .sysl{margin:12px auto;font-size:12.5px;color:var(--mute);background:#f3e6d6;border-radius:999px;padding:5px 13px;width:max-content;max-width:92%;text-align:center;animation:pop .25s}
 .typing{display:flex;gap:4px;padding:13px 15px}
 .typing i{width:7px;height:7px;border-radius:50%;background:#b9a48f;animation:dt 1s infinite}
@@ -168,7 +169,7 @@ button:focus-visible,input:focus-visible{outline:3px solid #0F766E;outline-offse
 .tok.glow{border-color:#3C1E1E;box-shadow:0 0 0 4px #FEE500;animation:bob 1s infinite}
 .bact{display:flex;gap:6px;align-items:center}.bsend{padding:8px 16px;font-size:15px;margin:0}.bsend:disabled{opacity:.4}
 body[data-layout=tablet] .tok{font-size:20px;padding:11px 16px}body[data-layout=tablet] .bline{min-height:68px}body[data-layout=tablet] .bmis span{font-size:16px}
-.spk{border:0;background:transparent;font-size:15px;padding:0 0 0 6px;opacity:.55;cursor:pointer;vertical-align:baseline;line-height:1}.spk:hover,.spk:focus-visible{opacity:1}
+.spk{border:0;background:transparent;font-size:18px;padding:10px 10px 10px 8px;margin:-10px -6px -10px 0;opacity:.75;cursor:pointer;vertical-align:baseline;line-height:1}.spk:hover,.spk:focus-visible{opacity:1}
 button.fake{display:block;width:100%;text-align:left;cursor:pointer}button.fake b{float:right;color:#3C1E1E;font-size:13px}
 .tut{text-align:left;padding-left:4px;list-style:none;margin:0 0 14px;line-height:1.55;font-size:15px}.tut li{margin:6px 0}
 .rstat{width:100%;display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.rstat div{background:#fff;border:1px solid var(--line);border-radius:16px;padding:10px 4px;display:flex;flex-direction:column;align-items:center}.rstat b{font-size:22px;font-family:'Jua',sans-serif;font-weight:400}.rstat span{font-size:12px;color:var(--mute)}
@@ -180,7 +181,7 @@ button.fake{display:block;width:100%;text-align:left;cursor:pointer}button.fake 
 .rcard .keys li{font-size:16px}
 .sysl.tipl{background:#E9F7EF;color:#14532d;border:1px solid #b7e4c7;max-width:88%;width:auto;text-align:left;border-radius:14px;line-height:1.45}.sysl.tipl .tr{color:#3f6b52;border-top-color:#b7e4c7}
 details.more summary{cursor:pointer;font-weight:700;font-size:14px;color:var(--mute);list-style:none}details.more summary::-webkit-details-marker{display:none}details.more[open] summary{color:var(--ink)}
-.nextb{display:inline-block;margin-left:8px;vertical-align:middle;background:#E11D48;color:#fff;font-family:'Noto Sans KR',sans-serif;font-size:11.5px;font-weight:700;border-radius:999px;padding:2px 8px;animation:bob 1.6s infinite}
+.nextb{display:inline-block;margin-left:8px;vertical-align:middle;background:#E11D48;color:#fff;font-family:'Noto Sans KR',sans-serif;font-size:13.5px;font-weight:700;border-radius:999px;padding:2px 8px;animation:bob 1.6s infinite}
 .epc.next{border-color:#3C1E1E}
 body[data-layout=tablet] .keys li{font-size:18px}
 #toast{position:fixed;left:50%;top:76px;transform:translateX(-50%);background:#14532d;color:#fff;border-radius:999px;padding:8px 16px;font-weight:700;font-size:15px;z-index:20;opacity:0;pointer-events:none;transition:opacity .2s}
@@ -226,11 +227,11 @@ body[data-layout=tablet] .keys li{font-size:18px}
 .nw{width:min(100%,520px);padding:16px 18px 30px;display:flex;flex-direction:column;gap:12px}
 .nw .top{display:flex;align-items:center;gap:10px}.nw h2{margin:0;font-size:26px;color:var(--brand)}
 .ncard{background:#fff;border:1px solid var(--line);border-radius:18px;padding:13px 15px}
-.ncard .ep{display:inline-block;font-size:12px;font-weight:700;background:var(--soft);color:var(--brand);border-radius:999px;padding:2px 10px;margin-bottom:6px}
+.ncard .ep{display:inline-block;font-size:13.5px;font-weight:700;background:var(--soft);color:var(--brand);border-radius:999px;padding:2px 10px;margin-bottom:6px}
 .ncard .q{font-size:13.5px;color:var(--mute);margin-bottom:8px}
 .ncard .ans{border-radius:12px;padding:8px 11px;margin:6px 0;font-size:15.5px;line-height:1.45}
 .ncard .no{background:#FEE2E2;border:1.5px solid #FCA5A5}.ncard .yes{background:#DCFCE7;border:1.5px solid #86EFAC}
-.ncard .ans span.lbl{display:block;font-size:11.5px;font-weight:700;margin-bottom:1px}
+.ncard .ans span.lbl{display:block;font-size:13.5px;font-weight:700;margin-bottom:1px}
 .ncard .no .lbl{color:var(--bad)}.ncard .yes .lbl{color:var(--ok)}
 .ncard .why{font-size:14px;line-height:1.55;margin-top:8px}
 .empty{text-align:center;padding:26px 10px;color:var(--mute);line-height:1.7}
@@ -399,7 +400,7 @@ function T(o,lang){
   if(!o)return '';
   let t=lang==='ko'?o.ko:(o[lang]||o.ko);
   const C=COUNTRIES[S.country]||COUNTRIES[0],n=nm();
-  return t.split('{name}').join(n).split('{ny}').join(hasBat(n)?'이에요':'예요').split('{cy}').join(C.iy).split('{c}').join(lang==='ko'?C.ko:(C[lang]||C.ko));
+  return t.split('{name}은').join(n+(hasBat(n)?'은':'는')).split('{name}').join(n).split('{ny}').join(hasBat(n)?'이에요':'예요').split('{cy}').join(C.iy).split('{c}').join(lang==='ko'?C.ko:(C[lang]||C.ko));
 }
 
 /* ---------- 그림: 미리와 친구들 ---------- */
@@ -514,7 +515,7 @@ const EPS=[
   c(0,"안녕히 계세요! 저는 {name}{ny}. 또 만나요.","再见！我是{name}。下次见。","Goodbye! I'm {name}. See you again.","‘안녕히 계세요’, ‘또 만나요’는 헤어질 때 하는 말이에요. 처음 만나면 ‘안녕하세요’라고 해요.","“안녕히 계세요”“또 만나요”是告别时说的。初次见面要说“안녕하세요”。","“안녕히 계세요” and “또 만나요” are goodbyes. When you meet, say “안녕하세요”.")]),
  m('hajun','{name}! 안녕! 나는 하준이야 😆','{name}！你好！我是하준 😆','Hi {name}! I\'m Hajun 😆'),
  m('hajun','어느 나라에서 왔어?','你是从哪个国家来的？','Which country are you from?'),
- ask('hajun','하준이 어느 나라에서 왔는지 물어봐요.',tp('‘~에서 왔어요’는 어디에서 왔는지 말할 때 써요.','“~에서 왔어요”用来说从哪里来。','“~에서 왔어요” tells where you came from.'),[
+ ask('hajun','하준이가 어느 나라에서 왔는지 물어봐요.',tp('‘~에서 왔어요’는 어디에서 왔는지 말할 때 써요.','“~에서 왔어요”用来说从哪里来。','“~에서 왔어요” tells where you came from.'),[
   c(2,"저는 {c}에서 왔어요. 반가워요!","我是从{c}来的。很高兴认识你！","I'm from {c}. Nice to meet you!"),
   c(1,"저는 {cy}. 정말 반가워요!","我是{c}。很高兴认识你！","I am {c}. Nice to meet you!","‘저는 (나라)예요’는 내가 그 나라라는 뜻처럼 들려요. ‘~에서 왔어요’가 더 자연스러워요.","“저는 (国家)예요”听起来像“我就是那个国家”。说“~에서 왔어요”更自然。","“저는 (country)예요” sounds like “I am that country.” “~에서 왔어요” is more natural."),
   c(0,"저는 {c}에 가요. 반가워요!","我去{c}。很高兴认识你！","I'm going to {c}. Nice to meet you!","‘가요’는 가는 중이라는 뜻이에요. 어디에서 왔는지 말할 때는 ‘왔어요’라고 해요.","“가요”是“去”的意思。说从哪里来要用“왔어요”。","“가요” means go. To say where you came from, use “왔어요”.")]),
@@ -553,12 +554,12 @@ const EPS=[
   c(1,"하준아, 숙제가 뭐야? 빨리 알려 줘!","하준，作业是什么？快告诉我！","Hajun, what's the homework? Tell me quick!","괜찮아요! 하지만 ‘빨리 알려 줘’는 재촉하는 것처럼 들려요. ‘알려 줄래?’가 더 부드러워요.","可以！但“빨리 알려 줘”听起来像在催。“알려 줄래？”更温和。","Okay! But “빨리 알려 줘” sounds pushy. “알려 줄래?” is softer."),
   c(0,"하준아, 숙제가 뭔지 나는 몰라.","하준，我不知道作业是什么。","Hajun, I don't know what the homework is.","‘몰라’만 말하면 도와 달라는 뜻이 전해지지 않아요. ‘알려 줄래?’처럼 부탁해요.","只说“몰라”，对方不知道你想请他帮忙。要像“알려 줄래？”这样请求。","Just saying you don't know doesn't ask for help. Ask like “알려 줄래?”.")]),
  m('hajun','국어 책 10쪽 읽기야! 내일까지 해야 해.','读语文书10页！明天之前要完成。','Read 10 pages of the Korean book! It\'s due tomorrow.'),
- ask('hajun','하준이 숙제를 알려 줬어요. 어떻게 말할까요?',tp('도움을 받으면 ‘고마워’라고 말해요.','得到帮助要说“고마워”。','When someone helps you, say “고마워”.'),[
+ ask('hajun','하준이가 숙제를 알려 줬어요. 어떻게 말할까요?',tp('도움을 받으면 ‘고마워’라고 말해요.','得到帮助要说“고마워”。','When someone helps you, say “고마워”.'),[
   c(2,"고마워! 덕분에 알았어.","谢谢！多亏你我知道了。","Thanks! I get it now, thanks to you."),
   c(1,"알았어! 이제 할게.","知道了！我现在就做。","Got it! I'll do it now.","알았다는 대답은 좋아요. 도움을 받았으니 ‘고마워’도 함께 말하면 더 좋아요.","回答“知道了”很好。得到了帮助，再加上“고마워”会更好。","Good answer. Since he helped, adding “고마워” is even better."),
   c(0,"미안해! 덕분에 알았어.","对不起！多亏你我知道了。","Sorry! I get it now, thanks to you.","‘미안해’는 잘못했을 때 해요. 도움을 받았을 때는 ‘고마워’라고 해요.","“미안해”是做错事时说的。得到帮助时要说“고마워”。","“미안해” is for when you did wrong. For help, say “고마워”.")]),
  m('doyun','숙제 안 하면 선생님한테 혼난다ㅋㅋ','不做作业会被老师批评哦，哈哈','You\'ll get scolded if you skip homework lol'),
- ask('doyun','도윤이 장난으로 말했어요.',tp('ㅋㅋ는 웃는 소리예요. 도윤이는 장난이에요. 같이 웃어도 좋아요!','ㅋㅋ是笑声。도윤在开玩笑，你也可以一起笑！','ㅋㅋ means laughing. Doyun is joking — you can laugh along!'),[
+ ask('doyun','도윤이가 장난으로 말했어요.',tp('ㅋㅋ는 웃는 소리예요. 도윤이는 장난이에요. 같이 웃어도 좋아요!','ㅋㅋ是笑声。도윤在开玩笑，你也可以一起笑！','ㅋㅋ means laughing. Doyun is joking — you can laugh along!'),[
   c(2,"ㅋㅋ 그래서 지금 할 거야!","哈哈，所以我现在就做！","Haha, that's why I'll do it now!"),
   c(1,"아니야, 선생님은 안 혼내셔.","不会的，老师不会批评。","No, the teacher won't scold us.","나쁘지 않아요. 하지만 장난에는 ‘ㅋㅋ’로 같이 웃으면 분위기가 더 좋아요.","不差。但开玩笑时用“ㅋㅋ”一起笑，气氛会更好。","Not bad. But laughing along with “ㅋㅋ” makes it nicer."),
   c(0,"도윤이 너 진짜 나빠!","도윤你真坏！","Doyun, you're so mean!","도윤이는 장난으로 말했어요. 화를 내면 분위기가 어색해져요.","도윤只是开玩笑。生气会让气氛变得尴尬。","Doyun was joking. Getting angry makes it awkward.")]),
@@ -589,7 +590,7 @@ const EPS=[
   c(0,"응, 나는 계란국을 좋아요. 서아는?","嗯，我喜欢鸡蛋汤。서아呢？","Yeah, I like egg soup. And you?","‘계란국을’ 뒤에는 ‘좋아해요’를 써요. ‘좋아요’는 ‘계란국이 좋아요’처럼 ‘이/가’와 써요.","在“계란국을”后面要用“좋아해요”。“좋아요”要和“이/가”一起用。","After “계란국을” use “좋아해요”. “좋아요” goes with “이/가”.")]),
  m('seoa','저도 계란국 좋아해요! 😊','我也喜欢鸡蛋汤！😊','I like egg soup too! 😊'),
  m('hajun','우리 점심 같이 먹을래?','我们一起吃午饭好吗？','Wanna eat lunch together?'),
- ask('hajun','하준이 같이 먹자고 해요.',tp('‘~을래?’ 하고 물으면 ‘좋아! 같이 먹자.’처럼 대답해요.','对方问“~을래？”，可以回答“좋아！같이 먹자。”','When asked “~을래?”, answer like “좋아! 같이 먹자.”'),[
+ ask('hajun','하준이가 같이 먹자고 해요.',tp('‘~을래?’ 하고 물으면 ‘좋아! 같이 먹자.’처럼 대답해요.','对方问“~을래？”，可以回答“좋아！같이 먹자。”','When asked “~을래?”, answer like “좋아! 같이 먹자.”'),[
   c(2,"좋아! 같이 먹자.","好啊！一起吃吧。","Sure! Let's eat together."),
   c(1,"네, 같이 먹어요.","好的，一起吃吧。","Yes, let's eat together.","좋은 대답이에요! 친구에게는 ‘좋아!’처럼 편하게 말해도 돼요.","很好的回答！对朋友可以轻松地说“좋아！”。","Good answer! With friends you can just say “좋아!”."),
   c(0,"싫어. 혼자 먹을래.","不要。我想一个人吃。","No. I'll eat alone.","같이 먹고 싶을 때는 ‘좋아!’라고 말해요. ‘싫어’는 하준이 마음이 상할 수 있어요.","想一起吃就说“좋아！”。“싫어”可能会让하준难过。","To accept, say “좋아!”. “싫어” may hurt Hajun.")]),
@@ -615,14 +616,14 @@ const EPS=[
  script:[
  sys('수업이 끝난 뒤 · 4학년 2반 단톡방','放学后 · 四年二班群聊','After school · Class 4-2 group chat'),
  m('hajun','{name}! 오늘 학교 끝나고 같이 놀래?','{name}！今天放学后一起玩吗？','{name}! Want to play together after school today?'),
- ask('hajun','하준이 같이 놀자고 해요.',tp('같이 놀고 싶으면 대답하고, 몇 시에 만날지도 물어봐요.','想一起玩就回答，再问问几点见面。','Say yes, then ask what time to meet.'),[
+ ask('hajun','하준이가 같이 놀자고 해요.',tp('같이 놀고 싶으면 대답하고, 몇 시에 만날지도 물어봐요.','想一起玩就回答，再问问几点见面。','Say yes, then ask what time to meet.'),[
   c(2,"좋아! 몇 시에 만날까?","好啊！几点见面？","Sure! What time should we meet?"),
   c(1,"좋아! 이따가 보자.","好啊！回头见。","Sure! See you later.","좋아요! 몇 시에 만날지 물어보면 약속을 정하기 쉬워요.","很好！问问几点见面，约定会更容易。","Good! Asking what time makes planning easier."),
-  c(0,"학교는 벌써 끝났어.","学校已经结束了。","School is already over.","하준은 같이 놀자고 물었어요. ‘좋아’나 ‘미안해’로 먼저 대답해요.","하준是在问要不要一起玩。先用“좋아”或“미안해”回答。","Hajun asked you to play. Answer “좋아” or “미안해” first.")]),
+  c(0,"학교는 벌써 끝났어.","学校已经结束了。","School is already over.","하준이는 같이 놀자고 물었어요. ‘좋아’나 ‘미안해’로 먼저 대답해요.","하준是在问要不要一起玩。先用“좋아”或“미안해”回答。","Hajun asked you to play. Answer “좋아” or “미안해” first.")]),
  m('hajun','3시 어때? 도서관 앞에서 만나자!','三点怎么样？在图书馆前面见吧！','How about 3? Let\'s meet in front of the library!'),
  card('hajun','📍 우리 약속',['시간: 오후 3시','장소: 도서관 앞'],'我们的约定：时间：下午3点 / 地点：图书馆前面','Our plan: Time: 3 p.m. / Place: in front of the library'),
  m('doyun','나도 갈래! 근데 도서관이 어디야? 🤔','我也去！不过图书馆在哪儿？🤔','Me too! But where\'s the library? 🤔'),
- ask('doyun','도윤이 도서관이 어디에 있는지 몰라요.',tp('‘앞, 옆, 뒤’ 같은 말로 자리를 자세히 알려 줘요.','用“前面、旁边、后面”这样的词说清楚位置。','Use words like 앞 (front), 옆 (next to), 뒤 (behind).'),[
+ ask('doyun','도윤이가 도서관이 어디에 있는지 몰라요.',tp('‘앞, 옆, 뒤’ 같은 말로 자리를 자세히 알려 줘요.','用“前面、旁边、后面”这样的词说清楚位置。','Use words like 앞 (front), 옆 (next to), 뒤 (behind).'),[
   c(2,"학교 정문 옆에 있어. 같이 가자!","在学校正门旁边。一起去吧！","It's next to the main gate. Let's go together!"),
   c(1,"학교 안에 있어. 같이 가자!","在学校里面。一起去吧！","It's inside the school. Let's go together!","맞지만 학교는 넓어요. ‘정문 옆’처럼 자세히 알려 주면 찾기 쉬워요.","没错，但学校很大。像“正门旁边”这样说清楚更容易找到。","True, but the school is big. “Next to the main gate” is easier."),
   c(0,"세 시에 있어. 같이 가자!","三点在。一起去吧！","It's at three. Let's go together!","‘어디야?’는 장소를 묻는 말이에요. 시간이 아니라 장소를 말해요.","“어디야？”是问地点的。要回答地点，不是时间。","“어디야?” asks where. Answer with a place, not a time.")]),
@@ -641,10 +642,10 @@ const EPS=[
   c(1,"네, 집에 왔어요. 이제 쉴게요!","是的，到家了。现在休息！","Yes, I'm home. I'll rest now!","좋아요! 손을 씻으라는 말씀에도 대답하면 더 좋아요.","不错！再回应老师洗手的叮嘱会更好。","Good! Also answering the hand-washing reminder is better."),
   c(0,"응, 집에 잘 왔어. 손도 씻을게!","嗯，平安到家了。我也会洗手！","Yeah, got home fine. I'll wash up!","선생님께 ‘응’과 ‘~어’는 반말이에요. ‘네’와 ‘~요’를 써요.","对老师说“응”和“~어”是平语。要用“네”和“~요”。","“응” and “~어” are casual. Use “네” and “~요”.")]),
  m('doyun','오늘 진짜 재밌었다! 내일 또 놀자 ㅋㅋ','今天真好玩！明天再玩吧 哈哈','Today was so fun! Let\'s play again tomorrow lol'),
- ask('doyun','도윤이 오늘 재밌었다고 해요.',tp('나도 즐거웠으면 ‘나도’라고 맞장구쳐요.','你也开心的话，就说“나도”附和他。','If you had fun too, agree with “나도”.'),[
+ ask('doyun','도윤이가 오늘 재밌었다고 해요.',tp('나도 즐거웠으면 ‘나도’라고 맞장구쳐요.','你也开心的话，就说“나도”附和他。','If you had fun too, agree with “나도”.'),[
   c(2,"나도 재밌었어! 내일 또 놀자.","我也很开心！明天再玩吧。","I had fun too! Let's play again tomorrow."),
-  c(1,"응, 재밌었어. 잘 가!","嗯，很开心。拜拜！","Yeah, it was fun. Bye!","좋아요. ‘내일 또 놀자’처럼 맞장구치면 도윤이 더 기뻐해요.","不错。像“내일 또 놀자”这样附和，도윤会更高兴。","Good. Agreeing with “내일 또 놀자” makes Doyun happier."),
-  c(0,"내일은 수요일이야. 잘 가!","明天是星期三。拜拜！","Tomorrow is Wednesday. Bye!","도윤은 오늘이 재밌었다고 했어요. 요일 말고 내 마음을 말해 줘요.","도윤说今天很开心。不要说星期几，说说你的心情。","Doyun said today was fun. Share your feeling, not the day.")]),
+  c(1,"응, 재밌었어. 잘 가!","嗯，很开心。拜拜！","Yeah, it was fun. Bye!","좋아요. ‘내일 또 놀자’처럼 맞장구치면 도윤이가 더 기뻐해요.","不错。像“내일 또 놀자”这样附和，도윤会更高兴。","Good. Agreeing with “내일 또 놀자” makes Doyun happier."),
+  c(0,"내일은 수요일이야. 잘 가!","明天是星期三。拜拜！","Tomorrow is Wednesday. Bye!","도윤이는 오늘이 재밌었다고 했어요. 요일 말고 내 마음을 말해 줘요.","도윤说今天很开心。不要说星期几，说说你的心情。","Doyun said today was fun. Share your feeling, not the day.")]),
  sys('오늘의 대화가 끝났어요.','今天的聊天结束了。','Today\'s chat is over.')]},
 
 {title:'생일 축하해!',sub:'축하하고 고마운 마음을 전해요',subz:'祝贺和表达感谢',sube:'Celebrate and say thanks',chat:'4학년 2반 ✨',members:5,t0:8*60+10,
@@ -660,16 +661,16 @@ const EPS=[
  m('seoa','고마워요… 😊','谢谢……😊','Thank you… 😊'),
  m('seoa','오늘 쉬는 시간에 그림 그릴 거예요 🎨 그림 그리는 거 좋아해요.','今天课间我要画画 🎨 我喜欢画画。','I\'m going to draw at break 🎨 I love drawing.'),
  m('hajun','{name}, 우리 서아 선물 같이 살까? 뭐가 좋을까?','{name}，我们一起给서아买礼物吧？买什么好呢？','{name}, shall we buy Seoa a present together? What would be good?'),
- ask('hajun','하준이 어떤 선물이 좋을지 물어봐요.',tp('‘~은/는 어때?’는 내 생각을 부드럽게 말하는 표현이에요. 서아가 좋아하는 것을 떠올려요!','“~은/는 어때？”是委婉说出想法的表达。想想서아喜欢什么！','“~은/는 어때?” softly suggests an idea. Think about what Seoa likes!'),[
+ ask('hajun','하준이가 어떤 선물이 좋을지 물어봐요.',tp('‘~은/는 어때?’는 내 생각을 부드럽게 말하는 표현이에요. 서아가 좋아하는 것을 떠올려요!','“~은/는 어때？”是委婉说出想法的表达。想想서아喜欢什么！','“~은/는 어때?” softly suggests an idea. Think about what Seoa likes!'),[
   c(2,"서아는 그림을 좋아해. 색연필은 어때?","서아喜欢画画。彩色铅笔怎么样？","Seoa likes drawing. How about colored pencils?"),
   c(1,"서아는 그림을 좋아해. 색연필 사.","서아喜欢画画。买彩色铅笔。","Seoa likes drawing. Buy colored pencils.","좋은 생각이에요! 하지만 ‘사’는 시키는 말처럼 들려요. ‘색연필은 어때?’로 부드럽게 말해요.","好主意！但“사”听起来像命令。用“색연필은 어때？”委婉地说。","Good idea! But “사” sounds like an order. Say “색연필은 어때?”."),
   c(0,"나는 축구를 좋아해. 축구공은 어때?","我喜欢足球。足球怎么样？","I like soccer. How about a soccer ball?","선물은 받는 사람이 좋아하는 것으로 골라요. 서아는 그림을 좋아해요.","礼物要选收礼人喜欢的。서아喜欢画画。","Pick what the receiver likes. Seoa likes drawing.")]),
  m('hajun','좋아! 학교 끝나고 문구점에 가자 🎁','好！放学后去文具店吧 🎁','Great! Let\'s go to the stationery store after school 🎁'),
  m('doyun','나는 케이크 보낼게 ㅋㅋ 🎂🎂🎂','我送蛋糕 哈哈 🎂🎂🎂','I\'ll send cake lol 🎂🎂🎂'),
- ask('doyun','도윤이 케이크 그림을 잔뜩 보냈어요.',tp('ㅋㅋ는 장난스러운 웃음이에요. 같이 신나게 반응해요.','ㅋㅋ是开玩笑的笑声。一起开心地回应吧。','ㅋㅋ is playful laughing. React with fun!'),[
+ ask('doyun','도윤이가 케이크 그림을 잔뜩 보냈어요.',tp('ㅋㅋ는 장난스러운 웃음이에요. 같이 신나게 반응해요.','ㅋㅋ是开玩笑的笑声。一起开心地回应吧。','ㅋㅋ is playful laughing. React with fun!'),[
   c(2,"ㅋㅋ 케이크 맛있겠다! 😋","哈哈，蛋糕看起来好好吃！😋","Haha, the cake looks yummy! 😋"),
   c(1,"와, 케이크가 세 개네. 😐","哇，有三个蛋糕。😐","Oh, there are three cakes. 😐","괜찮아요. ‘ㅋㅋ 맛있겠다!’처럼 신나게 반응하면 분위기가 더 좋아져요.","可以。像“ㅋㅋ 맛있겠다！”这样开心地回应，气氛会更好。","Okay. A fun “ㅋㅋ 맛있겠다!” makes it livelier."),
-  c(0,"그림은 먹을 수 없어. 😑","图片不能吃。😑","You can't eat a picture. 😑","도윤은 장난으로 보냈어요. 너무 진지하게 대답하면 분위기가 어색해져요.","도윤是开玩笑的。回答得太认真，气氛会变尴尬。","Doyun was joking. Too serious a reply is awkward.")]),
+  c(0,"그림은 먹을 수 없어. 😑","图片不能吃。😑","You can't eat a picture. 😑","도윤이는 장난으로 보냈어요. 너무 진지하게 대답하면 분위기가 어색해져요.","도윤是开玩笑的。回答得太认真，气氛会变尴尬。","Doyun was joking. Too serious a reply is awkward.")]),
  sys('저녁 7시 · 4학년 2반 단톡방','晚上7点 · 四年二班群聊','7 p.m. · Class 4-2 group chat'),
  m('seoa','선물 정말 고마워요! 색연필 너무 예뻐요 😊','真的谢谢你们的礼物！彩色铅笔太漂亮了 😊','Thank you so much for the present! The colored pencils are so pretty 😊'),
  ask('seoa','서아가 선물이 고맙다고 해요.',tp('고맙다는 말에는 ‘마음에 들어서 다행이야’처럼 따뜻하게 대답해요.','对方道谢时，可以温暖地回答“마음에 들어서 다행이야”。','When thanked, answer warmly like “마음에 들어서 다행이야”.'),[
@@ -779,7 +780,7 @@ const EPS=[
   c(1,"응, 알겠어. 내일 새 거 꼭 사 줄게.","嗯，知道了。明天一定买新的给你。","Okay. I'll definitely buy a new one tomorrow.","약속을 지키는 건 좋아요. ‘이해해 줘서 고마워’도 말하면 더 따뜻해요.","遵守约定很好。再说“이해해 줘서 고마워”会更温暖。","Keeping your word is good. Adding thanks is warmer."),
   c(0,"그럼 새 지우개는 안 사도 되지?","那我不用买新橡皮了吧？","So I don't have to buy a new one, right?","약속한 것은 지켜요. 서아가 괜찮다고 해도 새 지우개는 사 주는 게 좋아요.","说过的话要做到。即使서아说没关系，也最好买新的给她。","Keep your promise, even if Seoa says it's okay.")]),
  m('doyun','와, 사과 진짜 멋지다 👍 나도 어제 하준이 연필을 부러뜨렸는데… 어떻게 말하지?','哇，道歉得真好 👍 我昨天把하준的铅笔弄断了……该怎么说呢？','Wow, great apology 👍 I broke Hajun\'s pencil yesterday… what should I say?'),
- ask('doyun','도윤이 고민을 말해요. 조언해 줘요.',tp('친구에게 조언할 때는 ‘-는 게 어때?’를 써요.','给朋友建议时用“-는 게 어때？”。','Give advice with “-는 게 어때?”.'),[
+ ask('doyun','도윤이가 고민을 말해요. 조언해 줘요.',tp('친구에게 조언할 때는 ‘-는 게 어때?’를 써요.','给朋友建议时用“-는 게 어때？”。','Give advice with “-는 게 어때?”.'),[
   c(2,"솔직하게 미안하다고 말하는 게 어때? 하준이도 이해해 줄 거야.","诚实地说对不起怎么样？하준也会理解的。","How about honestly saying sorry? Hajun will understand."),
   c(1,"빨리 하준이한테 말해. 하준이도 이해해 줄 거야.","快去告诉하준。하준也会理解的。","Tell Hajun right away. He'll understand.","맞는 말이지만 시키는 것처럼 들려요. ‘말하는 게 어때?’라고 부드럽게 조언해요.","说得对，但听起来像命令。用“말하는 게 어때？”委婉地建议。","Right idea, but sounds like an order. Try “말하는 게 어때?”."),
   c(0,"그냥 비밀로 하는 게 어때? 하준이는 모를 거야.","干脆保密怎么样？하준不会知道的。","How about keeping it secret? Hajun won't know.","숨기면 문제가 더 커질 수 있어요. 솔직하게 사과하도록 도와줘요.","隐瞒可能让问题更大。要帮他诚实道歉。","Hiding it can make things worse. Help him apologize honestly.")]),
@@ -792,7 +793,7 @@ const EPS=[
  script:[
  sys('오늘 국어 시간에 모둠 발표가 있었어요.','今天语文课有小组发表。','There were group presentations in Korean class today.'),
  m('doyun','아… 나 발표할 때 너무 떨려서 다 까먹었어 😢 망했다.','唉……发表时太紧张，全忘了 😢 完蛋了。','Ugh… I was so nervous during my presentation, I forgot everything 😢 I blew it.'),
- ask('doyun','도윤이 속상해해요. 위로해요.',tp('속상한 친구에게는 먼저 마음을 알아주고(떨렸겠다), 좋은 점을 말해 줘요.','对难过的朋友，先体会他的心情（一定很紧张吧），再说优点。','First show you understand (“떨렸겠다”), then say something good.'),[
+ ask('doyun','도윤이가 속상해해요. 위로해요.',tp('속상한 친구에게는 먼저 마음을 알아주고(떨렸겠다), 좋은 점을 말해 줘요.','对难过的朋友，先体会他的心情（一定很紧张吧），再说优点。','First show you understand (“떨렸겠다”), then say something good.'),[
   c(2,"많이 떨렸겠다. 그래도 끝까지 해서 멋졌어!","一定很紧张吧。不过你坚持到最后，很棒！","You must have been nervous. But you finished, and that was great!"),
   c(1,"괜찮아, 다음에 잘하면 돼. 신경 쓰지 마!","没关系，下次做好就行。别在意！","It's okay, just do better next time. Don't worry!","위로하는 마음은 좋아요. 먼저 ‘떨렸겠다’처럼 마음을 알아주면 더 위로가 돼요.","安慰的心很好。先说“떨렸겠다”体会他的心情，会更安慰人。","Kind, but first saying “떨렸겠다” comforts more."),
   c(0,"ㅋㅋ 진짜 다 까먹었더라. 나도 봤어!","哈哈，真的全忘了。我也看到了！","LOL you really forgot everything. I saw it!","속상한 친구에게 장난치면 더 슬퍼질 수 있어요. 마음을 알아주는 말을 해요.","对难过的朋友开玩笑会让他更伤心。要说体贴的话。","Joking at a sad friend makes it worse. Say something caring.")]),
@@ -813,7 +814,7 @@ const EPS=[
   c(1,"감사해요! 오늘 발표 정말 재밌었어요.","谢谢！今天的发表很有意思。","Thanks! Today's presentations were fun.","좋아요! 앞으로의 다짐을 한마디 덧붙이면 더 멋져요.","不错！再加一句以后的决心会更好。","Good! Adding a promise makes it better."),
   c(0,"감사합니다! 근데 도윤이는 발표를 못했어요.","谢谢老师！不过도윤没发表好。","Thank you! But Doyun did badly.","친구를 깎아내리는 말은 하지 않아요. 고마움과 다짐을 말해요.","不要说贬低朋友的话。要表达感谢和决心。","Don't put a friend down. Share thanks and a promise.")]),
  m('doyun','{name} 덕분에 힘났어! 다음엔 진짜 잘할 거야 💪','多亏{name}，我有劲了！下次一定做好 💪','Thanks to {name}, I feel better! I\'ll really nail it next time 💪'),
- ask('doyun','도윤이 고맙다고 해요.',tp('친구가 고맙다고 하면 함께 기뻐하는 마음을 말로 표현해요.','朋友道谢时，用话语表达一起高兴的心情。','When a friend thanks you, share that you\'re happy too.'),[
+ ask('doyun','도윤이가 고맙다고 해요.',tp('친구가 고맙다고 하면 함께 기뻐하는 마음을 말로 표현해요.','朋友道谢时，用话语表达一起高兴的心情。','When a friend thanks you, share that you\'re happy too.'),[
   c(2,"힘이 났다니 다행이다! 우리 같이 힘내자.","你振作起来就好！我们一起加油吧。","Glad you feel better! Let's do our best together."),
   c(1,"ㅇㅇ 다행이다. 다음엔 잘해 봐.","嗯嗯，太好了。下次加油。","Yep, good. Do well next time.","‘ㅇㅇ’처럼 짧은 답은 무심하게 들릴 수 있어요. 함께 기뻐하는 마음을 말로 표현해요.","像“ㅇㅇ”这样太短的回答可能显得冷淡。要用话表达一起高兴的心情。","Short replies like “ㅇㅇ” can sound cold. Share your joy in words."),
   c(0,"내 덕분이지? 다음에 맛있는 거 사 줘.","是我的功劳吧？下次请我吃好吃的。","Thanks to me, right? Buy me a treat.","친구를 도운 것은 보상을 바라는 일이 아니에요. 함께 기뻐해 줘요.","帮助朋友不是为了回报。和他一起高兴吧。","Helping isn't for a reward. Just be happy together.")]),
@@ -865,7 +866,7 @@ const EPS=[
   c(0,"서아야, 아까 미안해. 근데 필통이 떨어지기 쉬운 자리에 있었어.","서아，刚才对不起。不过笔袋本来就放在容易掉的地方。","Seoa, sorry. But your pencil case was in a spot where it could fall.","사과 뒤에 ‘근데’를 붙여 남 탓을 하면 사과가 사라져요. 내 실수를 인정해요.","道歉后加上“근데”去怪别人，道歉就没意义了。要承认自己的错误。","Adding “but” and blaming her cancels the apology. Own your mistake.")]),
  m('seoa','ㅇㅋ','ok','ok'),
  m('doyun','헐 ㅋㅋ 서아 화났나 보다. 답이 ㅇㅋ 두 글자야 😱','天哪 哈哈，서아好像生气了。只回了“ok”两个字 😱','Whoa lol, Seoa must be mad. She only wrote “ㅇㅋ” 😱'),
- ask('doyun','도윤이 서아가 화났다고 해요. 어떻게 말할까요?',tp('짧은 답장만 보고 기분을 단정하면 오해가 생겨요. 직접 확인하는 게 좋아요.','只凭简短的回复判断心情，容易产生误会。最好直接确认。','Judging feelings from a short reply causes misunderstandings. Check directly.'),[
+ ask('doyun','도윤이가 서아가 화났다고 해요. 어떻게 말할까요?',tp('짧은 답장만 보고 기분을 단정하면 오해가 생겨요. 직접 확인하는 게 좋아요.','只凭简短的回复判断心情，容易产生误会。最好直接确认。','Judging feelings from a short reply causes misunderstandings. Check directly.'),[
   c(2,"짧게 답했다고 꼭 화난 건 아닐 거야. 내가 직접 물어볼게.","回得短不一定是生气了。我直接问问她。","A short reply doesn't mean she's mad. I'll ask her myself."),
   c(1,"그런가? 화났을지도 모르니까 오늘은 말 걸지 말아야겠다.","是吗？说不定生气了，今天还是别跟她说话了。","Really? She might be mad, so I won't talk to her today.","짐작만으로 피하면 오해가 더 커져요. 직접 확인해 보는 게 좋아요.","只凭猜测就躲开，误会会更大。最好直接确认。","Avoiding her on a guess makes it worse. Check directly."),
   c(0,"맞아, 서아는 원래 좀 차가워. 우리끼리 이야기하자.","对，서아本来就有点冷淡。我们自己聊吧。","Yeah, Seoa is kind of cold. Let's just talk among us.","친구를 단정하고 뒤에서 말하면 오해가 커지고 서아가 상처받아요.","对朋友下结论、在背后议论，误会会变大，서아也会受伤。","Labeling her behind her back hurts her and spreads misunderstanding.")]),
@@ -878,10 +879,10 @@ const EPS=[
   c(1,"아, 그렇구나. 나는 화난 줄 알고 깜짝 놀랐잖아.","啊，原来如此。我还以为你生气了，吓了一跳。","Oh, I see. I thought you were mad and got scared.","솔직한 마음은 좋아요. 다행이라는 마음과 ‘말해 줘서 고마워’를 덧붙이면 더 따뜻해요.","坦白的心情很好。再加上庆幸和“말해 줘서 고마워”会更温暖。","Honest, but adding relief and thanks is warmer."),
   c(0,"그럼 처음부터 길게 쓰지 그랬어. 다들 오해했잖아.","那你一开始写长一点嘛。大家都误会了。","Then you should've written more. Everyone misunderstood.","서아 탓을 하면 다시 서운해질 수 있어요. 오해가 풀린 것을 함께 기뻐해요.","怪서아会让她又难过。一起为误会解开而高兴吧。","Blaming Seoa may hurt her again. Be glad it's sorted.")]),
  m('doyun','헐 ㅋㅋ 내가 괜히 겁줬네. 미안!','天哪 哈哈，是我乱吓人了。对不起！','Lol, I scared you for nothing. Sorry!'),
- ask('doyun','도윤이 사과해요. 앞으로의 약속을 말해요.',tp('‘다음부터는 ~하자’로 함께 지킬 약속을 제안해요.','用“다음부터는 ~하자”提议一起遵守的约定。','Suggest a shared rule with “다음부터는 ~하자”.'),[
+ ask('doyun','도윤이가 사과해요. 앞으로의 약속을 말해요.',tp('‘다음부터는 ~하자’로 함께 지킬 약속을 제안해요.','用“다음부터는 ~하자”提议一起遵守的约定。','Suggest a shared rule with “다음부터는 ~하자”.'),[
   c(2,"괜찮아! 다음부터는 짧은 답만 보고 판단하지 말자.","没关系！以后别只看简短回复就下判断了。","It's okay! Let's not judge by short replies from now on."),
   c(1,"괜찮아! 다음부터는 서아한테 길게 쓰라고 하자.","没关系！以后让서아写长一点吧。","It's okay! Next time let's tell Seoa to write more.","서아에게만 바꾸라고 하면 안 돼요. 우리가 짐작하지 않는 것이 더 중요해요.","不能只让서아改变。我们不乱猜更重要。","It's not Seoa who needs to change. Not guessing is what matters."),
-  c(0,"너 때문에 진짜 걱정했잖아! 다음엔 조용히 해.","都怪你，我真的很担心！下次安静点。","You really worried me! Be quiet next time.","도윤이 이미 사과했어요. 너무 탓하면 분위기가 다시 나빠져요.","도윤已经道歉了。太责怪他气氛又会变差。","Doyun already apologized. Blaming him spoils the mood.")]),
+  c(0,"너 때문에 진짜 걱정했잖아! 다음엔 조용히 해.","都怪你，我真的很担心！下次安静点。","You really worried me! Be quiet next time.","도윤이가 이미 사과했어요. 너무 탓하면 분위기가 다시 나빠져요.","도윤已经道歉了。太责怪他气氛又会变差。","Doyun already apologized. Blaming him spoils the mood.")]),
  sys('오늘의 대화가 끝났어요.','今天的聊天结束了。','Today\'s chat is over.')]},
 
 {title:'엄마에게 알려 줘요',sub:'학부모 공지를 읽고 쉬운 말로 전해요',chat:'우리 가족 💛',members:3,t0:19*60,
@@ -923,14 +924,14 @@ const EPS=[
  sys('밤 10시 40분 · 4학년 2반 단톡방','晚上10点40分 · 四年二班群聊','10:40 p.m. · Class 4-2 group chat'),
  m('doyun','ㅋㅋㅋ 이거 봐! 오늘 급식 시간에 하준이 자는 거 찍었어 📷','哈哈哈 看这个！今天午饭时间拍到하준在睡觉 📷','LOL look! I took a pic of Hajun sleeping at lunch 📷'),
  sys('[사진] 하준이가 책상에 엎드려 자는 사진','[照片] 하준趴在桌上睡觉的照片','[Photo] Hajun asleep on his desk'),
- ask('doyun','도윤이 친구 사진을 허락 없이 올렸어요.',tp('친구 사진은 허락을 받고 올려야 해요. 기분 나쁘지 않게, 하지만 분명하게 말해요.','朋友的照片要征得同意才能上传。说得清楚，但不要让人难受。','Friends\' photos need permission. Say it clearly but kindly.'),[
+ ask('doyun','도윤이가 친구 사진을 허락 없이 올렸어요.',tp('친구 사진은 허락을 받고 올려야 해요. 기분 나쁘지 않게, 하지만 분명하게 말해요.','朋友的照片要征得同意才能上传。说得清楚，但不要让人难受。','Friends\' photos need permission. Say it clearly but kindly.'),[
   c(2,"도윤아, 하준이가 싫어할 수도 있어. 먼저 물어보고 올리는 게 어때?","도윤，하준可能会不喜欢。先问问他再上传怎么样？","Doyun, Hajun might not like it. How about asking him first?"),
   c(1,"도윤아, 그 사진 당장 지워. 하준이가 보면 화낼 거야.","도윤，马上删掉那张照片。하준看到会生气的。","Doyun, delete that photo now. Hajun will be mad if he sees it.","뜻은 맞지만 명령처럼 들려서 다툼이 될 수 있어요. 이유를 말하며 부드럽게 제안해요.","意思对，但听起来像命令，可能吵起来。说出理由，委婉地建议。","Right idea, but an order can start a fight. Suggest gently with a reason."),
   c(0,"ㅋㅋㅋ 완전 웃기다! 하준이 일어나기 전에 더 올려 줘.","哈哈哈 太好笑了！趁하준还没醒再多发几张。","LOL so funny! Post more before Hajun wakes up.","허락 없이 올린 사진을 같이 웃으면 친구가 상처받을 수 있어요.","跟着笑未经同意上传的照片，朋友可能会受伤。","Laughing at a photo posted without permission can hurt your friend.")]),
  m('doyun','아… 그냥 장난이었는데. 알았어, 지울게.','啊……只是开玩笑。知道了，我删掉。','Oh… it was just a joke. Okay, I\'ll delete it.'),
- sys('도윤이 사진을 지웠어요.','도윤删除了照片。','Doyun deleted the photo.'),
+ sys('도윤이가 사진을 지웠어요.','도윤删除了照片。','Doyun deleted the photo.'),
  m('hajun','헉 뭐야 ㅠㅠ 무슨 사진이었어?','天哪什么啊 ㅠㅠ 是什么照片？','Wait what ㅠㅠ what photo was it?'),
- ask('hajun','하준이 무슨 일인지 물어봐요.',tp('사실은 알려 주되, 이미 해결된 것도 함께 말해 안심시켜요.','告诉他事实，同时说已经解决了，让他安心。','Tell the truth, and say it\'s already handled so he feels safe.'),[
+ ask('hajun','하준이가 무슨 일인지 물어봐요.',tp('사실은 알려 주되, 이미 해결된 것도 함께 말해 안심시켜요.','告诉他事实，同时说已经解决了，让他安心。','Tell the truth, and say it\'s already handled so he feels safe.'),[
   c(2,"네가 자는 사진이 올라왔는데, 도윤이가 바로 지웠어. 걱정 마.","你睡觉的照片被发上来了，不过도윤马上删了。别担心。","A photo of you sleeping was posted, but Doyun deleted it. Don't worry."),
   c(1,"아무것도 아니야. 별일 없었으니까 신경 쓰지 마.","没什么。没出什么事，别在意。","It's nothing. Nothing happened, so don't worry.","배려하는 마음은 좋아요. 하지만 자기 사진 이야기니까 사실을 부드럽게 알려 주는 게 좋아요.","体贴的心很好。但这是他自己的照片，温和地告诉他事实更好。","Kind, but it's his photo, so gently tell the truth."),
   c(0,"네가 자는 사진이었는데, 진짜 웃겼어. 너도 봤어야 했는데.","是你睡觉的照片，真的超好笑。你也该看看。","It was you sleeping, so funny. You should've seen it.","하준이가 창피할 수 있어요. 놀리지 말고 이미 해결된 것을 알려 줘요.","하준可能会难为情。不要取笑，告诉他已经解决了。","Hajun may feel embarrassed. Don't tease; say it's handled.")]),
@@ -940,7 +941,7 @@ const EPS=[
   '선생님께 다짐할 때는 ‘-겠습니다’를 써요. ‘올려라’는 시키는 말이에요.','对老师表决心时用“-겠습니다”。“올려라”是命令的语气。','Use “-겠습니다” for promises to a teacher. “올려라” is a command.'),
  m('doyun','하준아, 미안해. 다음부터는 꼭 물어볼게.','하준，对不起。以后一定先问你。','Hajun, I\'m sorry. Next time I\'ll ask first.'),
  m('hajun','괜찮아… 근데 좀 창피했어 😳','没关系……不过有点难为情 😳','It\'s okay… but I was kind of embarrassed 😳'),
- ask('hajun','하준이 창피했다고 해요.',tp('친구의 감정을 그대로 인정하는 말(창피했겠다)을 먼저 해요.','先说承认朋友感受的话（一定很难为情吧）。','First acknowledge his feeling (“창피했겠다”).'),[
+ ask('hajun','하준이가 창피했다고 해요.',tp('친구의 감정을 그대로 인정하는 말(창피했겠다)을 먼저 해요.','先说承认朋友感受的话（一定很难为情吧）。','First acknowledge his feeling (“창피했겠다”).'),[
   c(2,"많이 창피했겠다. 그래도 솔직하게 말해 줘서 좋았어.","一定很难为情吧。不过你坦白说出来很好。","That must've been embarrassing. I'm glad you told us honestly."),
   c(1,"괜찮아, 금방 지웠으니까 다들 금방 잊을 거야.","没事，很快就删了，大家很快就会忘的。","It's fine, it was deleted fast, so everyone will forget soon.","위로하려는 마음은 좋아요. 먼저 ‘창피했겠다’처럼 마음을 알아주면 더 위로가 돼요.","想安慰他很好。先说“창피했겠다”体会他的心情，会更安慰人。","Kind, but first saying “창피했겠다” comforts more."),
   c(0,"그게 뭐가 창피해? 다들 장난으로 본 건데.","那有什么好难为情的？大家都只当玩笑。","What's embarrassing? Everyone saw it as a joke.","친구가 느낀 감정을 가볍게 여기면 서운해요. 마음을 인정해 줘요.","轻视朋友的感受会让他失落。要承认他的心情。","Brushing off his feeling hurts. Acknowledge it.")]),
@@ -965,7 +966,7 @@ const EPS=[
   c(1,"얘들아, 싸우지 마. 내일 회의에서 선생님이 정해 주실 거야.","大家别吵了。明天班会老师会帮我们决定的。","Guys, don't fight. The teacher will decide at tomorrow's meeting.","말리려는 마음은 좋아요. 하지만 두 사람의 의견을 모두 인정하면 우리끼리도 풀 수 있어요.","想劝架很好。但承认两人的意见，我们自己也能解决。","Good intent, but respecting both opinions lets you solve it yourselves."),
   c(0,"하준이 말이 맞아. 그림은 좀 지루하긴 해. 축구 하자.","하준说得对。画画是有点无聊。踢足球吧。","Hajun's right. Drawing is kind of boring. Let's play soccer.","한쪽 편을 들면 다른 친구가 서운하고 다툼이 커져요.","偏向一方，另一位朋友会难过，争吵会变大。","Taking a side hurts the other friend and makes it worse.")]),
  m('doyun','그냥 가위바위보로 정해 ㅋㅋ','直接石头剪刀布决定吧 哈哈','Just decide with rock-paper-scissors lol'),
- ask('doyun','도윤이 가위바위보를 제안해요.',tp('모두 만족할 방법을 생각해요. 친구 의견의 좋은 점을 말하고 ‘~하는 건 어때?’로 새 의견을 더해요.','想想让大家都满意的方法。先说朋友意见的优点，再用“~하는 건 어때？”补充新意见。','Find a way everyone likes. Praise the idea, then add yours with “~하는 건 어때?”.'),[
+ ask('doyun','도윤이가 가위바위보를 제안해요.',tp('모두 만족할 방법을 생각해요. 친구 의견의 좋은 점을 말하고 ‘~하는 건 어때?’로 새 의견을 더해요.','想想让大家都满意的方法。先说朋友意见的优点，再用“~하는 건 어때？”补充新意见。','Find a way everyone likes. Praise the idea, then add yours with “~하는 건 어때?”.'),[
   c(2,"좋은 생각인데, 시간을 반으로 나눠서 둘 다 하는 건 어때?","好主意，不过把时间分成两半，两个都玩怎么样？","Good idea, but how about splitting the time and doing both?"),
   c(1,"ㅋㅋ 좋다! 진 사람은 그냥 이긴 쪽을 따라오기로 하자.","哈哈好！输的人就跟着赢的一方吧。","LOL good! The loser just follows the winner.","빨리 정할 수는 있어요. 하지만 진 쪽이 서운할 수 있어서, 모두 만족할 방법을 찾으면 더 좋아요.","可以很快决定。但输的一方可能会难过，找让大家都满意的方法更好。","Quick, but the loser may feel bad. A win-win is better."),
   c(0,"도윤이는 빠져. 이건 하준이랑 서아 둘의 문제야.","도윤你别插嘴。这是하준和서아两个人的问题。","Doyun, stay out. This is between Hajun and Seoa.","친구 의견을 무시하면 상처가 돼요. 먼저 좋은 점을 말하고 내 의견을 더해요.","无视朋友的意见会伤人。先说优点，再加上自己的意见。","Dismissing a friend hurts. Praise first, then add your idea.")]),
@@ -981,7 +982,7 @@ const EPS=[
   c(1,"네, 제가 시간을 나누자고 했어요. 감사합니다!","是的，是我提议分时间的。谢谢老师！","Yes, I suggested splitting the time. Thank you!","사실이지만, 함께한 친구들 덕분이라고 말하면 더 멋져요.","这是事实，但说是多亏一起的朋友会更好。","True, but crediting your friends is even better."),
   c(0,"하준이가 고집을 부려서 정하기 힘들었어요.","하준太固执了，很难决定。","It was hard because Hajun was stubborn.","이미 화해한 친구를 탓하면 다시 다툼이 생길 수 있어요.","责怪已经和好的朋友，可能又会吵起来。","Blaming a friend who made up can restart the fight.")]),
  m('hajun','{name}, 고마워. 서아한테 미안했는데 덕분에 화해했어.','{name}，谢谢。我对서아很抱歉，多亏你我们和好了。','{name}, thanks. I felt bad about Seoa, and you helped us make up.'),
- ask('hajun','하준이 고맙다고 해요.',tp('먼저 사과한 친구의 용기를 칭찬해 줘요.','称赞朋友先道歉的勇气。','Praise your friend\'s courage for apologizing first.'),[
+ ask('hajun','하준이가 고맙다고 해요.',tp('먼저 사과한 친구의 용기를 칭찬해 줘요.','称赞朋友先道歉的勇气。','Praise your friend\'s courage for apologizing first.'),[
   c(2,"먼저 사과한 거 정말 멋졌어. 내일 같이 재밌게 놀자!","你先道歉真的很帅。明天一起好好玩吧！","Apologizing first was really cool. Let's have fun tomorrow!"),
   c(1,"다행이야. 서아도 이제 괜찮을 거야. 내일 보자!","太好了。서아现在也会没事的。明天见！","Glad. Seoa will be fine now. See you tomorrow!","좋아요. 먼저 사과한 하준이의 용기를 칭찬해 주면 더 기뻐해요.","不错。称赞하준先道歉的勇气，他会更高兴。","Good. Praising Hajun's courage would make him happier."),
   c(0,"처음부터 지루하다고 하지 말지. 그래도 다행이다.","一开始就别说无聊嘛。不过还好。","You shouldn't have called it boring. Glad anyway.","화해한 친구에게 지난 일을 탓하면 마음이 상해요.","对和好的朋友翻旧账会伤他的心。","Bringing up the past to a friend who made up hurts.")]),
@@ -1047,7 +1048,10 @@ function chips(box,opts,get,set){
   box.innerHTML='';
   opts.forEach(([v,l])=>{const b=el('button','chip',esc(l));b.type='button';b.setAttribute('role','radio');b.setAttribute('aria-checked',String(get()===v));b.onclick=()=>{set(v);save();chips(box,opts,get,set)};box.append(b)});
 }
-const LANGS=[['none','없음'],['zh','中文'],['en','English']];
+const LANGS=[['none','없음'],['zh','中文'],['en','English'],['vi','Tiếng Việt'],['ru','Русский']];
+/* 베트남어·러시아어는 영어 도움말을 바꿔 보여 줘요. 다시 열어야 바뀌어요 */
+const HL=()=>{try{const v=localStorage.getItem('madang.helpLang');return v==='vi'||v==='ru'?v:''}catch(e){return ''}},setHL=v=>{try{v?localStorage.setItem('madang.helpLang',v):localStorage.removeItem('madang.helpLang')}catch(e){}};
+const curL=()=>S.lang==='en'&&HL()||S.lang,pickL=v=>{const x=v==='vi'||v==='ru',re=x||!!HL();setHL(x?v:'');S.lang=x?'en':v;if(re)setTimeout(()=>location.reload(),60);return re};
 const LAYOUTS=[['auto','자동 (기기에 맞춤)'],['phone','휴대폰 모양'],['tablet','태블릿 모양']];
 function applyLayout(){const w=innerWidth,h=innerHeight;let l=S.layout||'auto';const land=h<520&&w>h;if(l==='auto')l=(w>=760&&h>=520)?'tablet':'phone';document.body.dataset.layout=l;document.body.dataset.land=(land&&l==='phone')?'1':'0'}
 addEventListener('resize',applyLayout);
@@ -1056,7 +1060,7 @@ function renderTitle(){
   $('#t-hero').insertAdjacentHTML('afterbegin',miri('happy',150));
   $('#in-name').value=S.name;
   chips($('#ch-country'),COUNTRIES.map((c,i)=>[i,c.ko+(i<9?'':'')]),()=>S.country,v=>S.country=v);
-  chips($('#ch-lang'),LANGS,()=>S.lang,v=>S.lang=v);
+  chips($('#ch-lang'),LANGS,curL,v=>pickL(v));
   chips($('#ch-speed'),SPEEDS,()=>S.speed,v=>S.speed=v);
   chips($('#ch-layout'),LAYOUTS,()=>S.layout||'auto',v=>{S.layout=v;applyLayout()});
 }
@@ -1091,7 +1095,7 @@ function fmtTime(mn){const h=Math.floor(mn/60)%24,mm=mn%60;const ap=h<12?'오전
 function scrollDown(){chat.scrollTo({top:chat.scrollHeight,behavior:reduce?'auto':'smooth'})}
 function setTr(node,o){const t=node.querySelector('.tr');if(!t)return;if(S.lang==='none'||!o||!o[S.lang]){t.hidden=true;t.textContent=''}else{t.hidden=false;t.textContent=T(o,S.lang)}}
 function refreshTr(){document.querySelectorAll('#s-game [data-o]').forEach(n=>setTr(n,n._o))}
-function langLabel(){return '🌐 '+({none:'도움말 끔',zh:'中文',en:'English'}[S.lang])}
+function langLabel(){return '🌐 '+({none:'도움말 끔',zh:'中文',en:HL()==='vi'?'Tiếng Việt':HL()==='ru'?'Русский':'English'}[S.lang])}
 $('#g-lang').onclick=()=>{const o=['none','zh','en'];S.lang=o[(o.indexOf(S.lang)+1)%3];save();$('#g-lang').textContent=langLabel();refreshTr()};
 $('#g-snd').onclick=()=>{S.sound=!S.sound;save();$('#g-snd').textContent=S.sound?'🔊':'🔇'};
 function leaveGame(){TIMER=null;runId++;curPick=null;FAST=false;try{speechSynthesis.cancel()}catch(e){}closeOverlay();renderMap();show('map')}
@@ -1312,7 +1316,7 @@ function finish(ei){
   const frs=Object.keys(r.max).map(w=>{const n=Math.round(r.likes[w]/r.max[w]*5);return `<div class="frow">${avatar(w,34)}<b>${esc(CH[w].n)}</b><div class="hh">${[0,1,2,3,4].map(i=>`<svg viewBox="0 0 24 24" class="${i<n?'on':''}"><path d="M12 21s-7.5-4.6-9.5-9.2C1 8 3.2 4.5 6.7 4.5c2 0 3.7 1.1 5.3 3 1.6-1.9 3.3-3 5.3-3 3.5 0 5.7 3.5 4.2 7.3C19.5 16.4 12 21 12 21z"/></svg>`).join('')}</div></div>`}).join('');
   const nextOpen=ei+1<EPS.length;
   const box=$('#r-box');
-  box.innerHTML=`<h2>${esc(ep.title)} 클리어!</h2><div style="margin:-4px 0">${miri(stars>=2?'happy':'ok',110)}</div><div class="bigstars" aria-label="별 ${stars}개">${[0,1,2].map(i=>`<i class="${i<stars?'on':''}" style="animation-delay:${i*.25}s">★</i>`).join('')}</div>
+  box.innerHTML=`<h2>${esc(ep.title)} 성공!</h2><div style="margin:-4px 0">${miri(stars>=2?'happy':'ok',110)}</div><div class="bigstars" aria-label="별 ${stars}개">${[0,1,2].map(i=>`<i class="${i<stars?'on':''}" style="animation-delay:${i*.25}s">★</i>`).join('')}</div>
   <div class="rcard"><b>${esc(T(ends,'ko'))}</b><span class="tr" ${S.lang==='none'?'hidden':''} style="display:block;font-size:13px;color:var(--mute);margin-top:5px">${S.lang==='none'?'':esc(T(ends,S.lang))}</span></div>
   <div class="rstat"><div><b>${r.correct}/${r.total}</b><span>딱 맞은 답</span></div><div><b>🔥${r.best}</b><span>최고 연속</span></div><div><b>🐾${r.hintsUsed}</b><span>쓴 힌트</span></div></div>${r.cont?'<div class="empty" style="padding:0">❤️ 이어 하기를 써서 별은 1개예요. 다시 도전해 봐요!</div>':''}
   <div class="rcard"><h4>📚 오늘 배운 말 · 소리 내어 따라 말해 봐요</h4>${keyList(ep)}</div>
@@ -1336,7 +1340,7 @@ function renderNotes(){
   $('#n-box').innerHTML=`<div class="top">${backBtn()}<h2>오답 노트</h2></div><div class="chips" id="n-lang" role="radiogroup" aria-label="도움말 언어"></div>`+
    (ks.length?ks.map(k=>{const n=S.notes[k];return `<div class="ncard"><span class="ep">${LVN[EPS[n.ep].lv]} ${epNo(n.ep)}. ${esc(EPS[n.ep].title)}</span><div class="q">${esc(n.q)}</div><div class="ans no"><span class="lbl">내가 고른 말</span>${esc(n.picked.ko)}${tr(n.picked)}</div><div class="ans yes"><span class="lbl">더 좋은 말</span>${esc(n.best.ko)}${tr(n.best)}</div><div class="why">🐾 ${esc(n.why.ko)}${tr(n.why)}</div></div>`}).join('')+'<div class="empty" style="padding:6px">같은 상황에서 다시 맞히면 이 노트에서 사라져요.</div>'
    :`<div class="empty"><div style="display:grid;place-items:center">${miri('happy',96)}</div><br>오답 노트가 비었어요!<br>눈치 만점이에요 👏</div>`);
-  chips($('#n-lang'),LANGS,()=>S.lang,v=>{S.lang=v;renderNotes()});
+  chips($('#n-lang'),LANGS,curL,v=>{if(!pickL(v))renderNotes()});
   if(ks.length){const rb=el('button','go jua','📝 오답 다시 풀기 ('+ks.length+')');rb.type='button';rb.onclick=()=>review(ks);$('#n-lang').after(rb)}
   $('#n-box [data-back]').onclick=()=>{renderMap();show('map')};
 }

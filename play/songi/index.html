@@ -6,6 +6,7 @@
 <title>송이의 문장 마법 숲</title>
 <meta name="claude:search" content="고슴도치 송이와 함께 숲속 칸 지도에서 나무 낱말 블록을 밀어 한국어 문장을 만들고, 켜진 문장이 그 판의 규칙이 되는 초급·중급·고급·도전 퍼즐 게임 시제품으로, 걸음 수와 시간 기록, 별 평가, 도움 끄기 모드, 내가 만든 문장을 모아 읽고 복사하는 문장 공책이 있습니다. 받침에 맞게 조사 이/가, 은/는, 을/를을 골라야 문장이 빛나고, 중급에서는 '안'으로 규칙을 뒤집고 열쇠로 문을 여는 문장을, 고급에서는 '-고', '-면', '-지만'으로 이어진 문장을 만들며, 깃발이나 상자를 보물로 바꿔 닿으면 판을 깹니다. 보물에 '보물' 표시, 빈자리 점선 칸, 판 위 규칙 띠가 있고, 풀밭과 이끼 낀 돌담, 떨어지는 나뭇잎, 반짝이는 효과음과 소리 내어 읽기, 중국어·영어 도움말이 있는 태블릿용 화면입니다. 규칙을 밀어서 바꾸는 퍼즐 장르의 한국어 학습판입니다.">
 <link href="../../fonts/fonts.css" rel="stylesheet">
+<link rel="stylesheet" href="../common.css?v=1">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#eef3e4,#0e1711);--ink:light-dark(#22301f,#eef3e4);--soft:light-dark(#5b6b52,#a9b9a0);--card:light-dark(#fffdf6,#18241b);--line:light-dark(#d9e3c8,#2b3b2e);--forest:#1f3b2a;--wood:#7a4a24;--acorn:#ffb627;--pink:#ff8fb1;--yel:#ffd84d;--sky:#86d9f7}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
@@ -15,6 +16,11 @@ h1,h2,h3{font-family:Jua,"Gowun Dodum",sans-serif;font-weight:400}
 button{font:inherit;cursor:pointer}
 button:focus-visible{outline:3px solid var(--acorn);outline-offset:2px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+<style>
+body.dock header{padding-top:8px}body.dock .hd{padding-bottom:20px;flex-wrap:nowrap}body.dock .brand svg{width:46px;height:46px}body.dock header h1{font-size:26px;white-space:nowrap}body.dock header p{display:none}body.dock .chips{gap:5px;justify-content:flex-end}body.dock .chip{min-width:36px;min-height:44px;padding:4px 6px}body.dock .chips{flex-wrap:nowrap}body.dock .tier{font-size:15px;margin-left:4px}
+body.dock main{padding-top:10px;gap:14px}body.dock .house{padding:10px}
+body.dock #ctl{background:linear-gradient(#8a5a2e,#6a4220);border-radius:20px;padding:12px;box-shadow:inset 0 0 0 3px #a8743f}body.dock #ctl .talk{margin-top:0}body.dock .tools button{font-size:16px;padding:5px 10px}
 </style>
 </head>
 <body>
@@ -135,11 +141,11 @@ main{max-width:1240px;margin:0 auto;padding:16px;display:grid;grid-template-colu
    <div class="hud"><span><span id="moves">걸음 0</span> · <span id="timer">0:00</span> <span class="rec" id="best"></span></span><span id="goalStars"></span></div>
    <div class="screen"><div id="board" role="application" aria-label="숲 퍼즐 판. 방향키나 아래 버튼으로 움직여요."><canvas id="ground"></canvas><div id="fx"></div><div id="leaves"></div></div></div>
    <p id="smallNote" hidden style="margin:6px 8px 0;font-size:13px;color:#fff;background:#0006;border-radius:10px;padding:6px 10px;text-align:center">화면이 작아 블록 글자가 작게 보여요. 태블릿이나 컴퓨터에서 하면 더 크게 보여요.</p>
-   <div class="talk"><svg viewBox="0 0 100 100" aria-hidden="true" id="faceSongi"></svg><div class="bubble" id="say" aria-live="polite"></div></div>
+   <div id="ctl"><div class="talk"><svg viewBox="0 0 100 100" aria-hidden="true" id="faceSongi"></svg><div class="bubble" id="say" aria-live="polite"></div></div>
    <div class="pad" aria-label="방향 버튼">
     <button class="u" data-d="0,-1" aria-label="위">▲</button><button class="l" data-d="-1,0" aria-label="왼쪽">◀</button><button class="d" data-d="0,1" aria-label="아래">▼</button><button class="r" data-d="1,0" aria-label="오른쪽">▶</button>
    </div>
-   <div class="tools"><button id="undo">↶ 되돌리기</button><button id="reset">↻ 다시 하기</button><button id="hintb">💡 힌트</button><button id="snd">🔊 소리 모두</button><button id="pro" aria-pressed="false">🧩 도움 켬</button><button id="nbBtn">📒 문장 공책</button><button id="helpBtn">❓ 처음 안내</button></div>
+   <div class="tools"><button id="undo">↶ 되돌리기</button><button id="reset">↻ 다시 하기</button><button id="hintb">💡 힌트</button><button id="snd">🔊 소리 모두</button><button id="pro" aria-pressed="false">🧩 도움 켬</button><button id="nbBtn">📒 문장 공책</button><button id="helpBtn">❓ 처음 안내</button></div></div>
    <p class="keys">방향키·WASD 이동 · Z 되돌리기 · R 다시 · H 힌트 · M 소리 · 버튼을 누르고 있으면 계속 움직여요</p>
   </div>
  </section>
@@ -165,7 +171,7 @@ aside{display:grid;gap:14px}
 </style>
 <aside>
  <div class="card"><h2 id="lvTitle"></h2><p class="goal" id="lvGoal"></p><p class="tr" id="lvGoalTr"></p><p id="hint" hidden></p></div>
- <div class="card"><h3>도움말 언어</h3><div class="lang" id="lang"><button data-l="">한국어만</button><button data-l="zh">中文</button><button data-l="en">English</button></div></div>
+ <div class="card"><h3>도움말 언어</h3><div class="lang" id="lang"><button data-l="">한국어만</button><button data-l="zh">中文</button><button data-l="en">English</button><button data-l="vi">Tiếng Việt</button><button data-l="ru">Русский</button></div></div>
  <div class="card"><h3>놀이 방법</h3>
   <ul class="key">
    <li><i style="background:var(--pink)"></i>누가·무엇 (송이, 돌, 벽, 깃발…)</li>
@@ -508,8 +514,10 @@ const proSet=()=>{document.body.classList.toggle('pro',pro);$('#pro').textConten
 $('#pro').onclick=()=>{pro=!pro;save.pro=pro;persist();proSet();say(pro?'도움 표시를 껐어요. 이제 빈칸 표시와 화살표 없이 스스로 풀어 보세요!':'도움 표시를 다시 켰어요.')};
 setInterval(()=>{if(st&&tStart&&!lock)$('#timer').textContent=fmt(Date.now()-tStart)},500);
 $('#chips').addEventListener('click',e=>{const b=e.target.closest('.chip');if(b)start(+b.dataset.i)});
-const langBtns=()=>document.querySelectorAll('#lang button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.l===lang)));langBtns();
-$('#lang').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;lang=b.dataset.l;save.lang=lang;persist();langBtns();$('#lvGoalTr').textContent=lang?LEVELS[lv][lang]:'';panel()});
+/* 베트남어·러시아어는 영어 도움말을 바꿔 보여 줘요. 다시 열어야 바뀌어요 */
+const HL=()=>{try{const v=localStorage.getItem('madang.helpLang');return v==='vi'||v==='ru'?v:''}catch(e){return ''}},setHL=v=>{try{v?localStorage.setItem('madang.helpLang',v):localStorage.removeItem('madang.helpLang')}catch(e){}};
+const langBtns=()=>document.querySelectorAll('#lang button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.l===(lang==='en'&&HL()||lang))));langBtns();
+$('#lang').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const v=b.dataset.l,x=v==='vi'||v==='ru',re=x||!!HL();setHL(x?v:'');lang=x?'en':v;save.lang=lang;persist();if(re)return location.reload();langBtns();$('#lvGoalTr').textContent=lang?LEVELS[lv][lang]:'';panel()});
 $('#again').onclick=()=>start(lv);
 function openNb(){const n=save.notes||{};let h='',cnt=0;LEVELS.forEach((L,i)=>{const a=n[i];if(!a||!a.length)return;cnt+=a.length;h+=`<h3>${L.tier} ${L.name} ${'★'.repeat(save.best[i]||0)}</h3><ul>${a.map(t=>`<li role="button" tabindex="0">${t}</li>`).join('')}</ul>`});
  const tot=LEVELS.reduce((a,L,i)=>a+(save.best[i]||0),0),cl=LEVELS.filter((L,i)=>save.clear[i]).length;
@@ -523,6 +531,9 @@ $('#nbClear').onclick=()=>{const b=$('#nbClear');if(b.dataset.k!=='1'){b.dataset
 $('#helpBtn').onclick=()=>{$('#intro').hidden=false;$('#enter').focus()};
 $('#next').onclick=()=>start(lv<LEVELS.length-1?lv+1:0);
 $('#enter').onclick=()=>{$('#intro').hidden=true;save.seen=1;persist();sfx('on');speak('안녕하세요! 나는 고슴도치 송이예요.')};
+/* 가로 태블릿: 방향 단추를 오른쪽으로 옮겨 판과 단추가 한 화면에 보이게 해요 */
+const dockQ=matchMedia('(min-width:901px) and (max-height:900px)'),ctl=$('#ctl'),ctlHome=document.createComment('ctl');ctl.before(ctlHome);
+const dock=()=>{if(dockQ.matches)document.querySelector('aside .card').after(ctl);else ctlHome.after(ctl);document.body.classList.toggle('dock',dockQ.matches);if(st)size()};dock();dockQ.addEventListener('change',dock);
 const ro=new ResizeObserver(()=>st&&size());ro.observe(board.parentElement);
 leaves();start(0);
 if(!save.seen){$('#intro').hidden=false;$('#enter').focus()}
