@@ -90,6 +90,7 @@ body.playing #bar .in{max-width:none;min-height:60px}
 @media(max-width:430px){.brand{flex:0 1 auto}.brand b{font-size:17px;overflow:hidden;text-overflow:ellipsis}.brand img,#bFind{display:none}body.playing .brand img{display:block}#bStu{max-width:92px}}
 footer{background:var(--side);padding:clamp(28px,4vw,44px) max(4vw,16px);margin-top:auto;font-size:15px;color:var(--soft)}
 footer .fi{max-width:1200px;margin:0 auto;display:flex;flex-wrap:wrap;gap:6px 28px;align-items:center}footer b{color:var(--ink);font-size:17px;flex:1 0 100%}footer a{color:var(--accent);display:inline-flex;align-items:center;min-height:44px}
+.cpy{max-width:1200px;margin:16px auto 0;padding-top:20px;border-top:1px solid var(--line);line-height:1.65}.cpy h2{font-size:17px;font-weight:800;color:var(--ink);margin:0 0 10px;letter-spacing:-.02em}.cpy .cg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px 32px}.cpy h3{font-size:15px;font-weight:700;color:var(--ink);margin:0 0 4px}.cpy p{margin:0}.cpy p a{display:inline;min-height:0;text-decoration:underline;text-underline-offset:3px}.cpy .cr{margin-top:18px;color:var(--ink);font-weight:700}@media(max-width:860px){.cpy .cg{grid-template-columns:1fr}}
 </style>
 <header id="bar"><div class="in">
   <a class="brand" href="#home" aria-label="찡쌤의 한국어 게임 처음 화면"><img src="img/box-icon.svg" alt=""><b>찡쌤의 한국어 게임</b></a>
@@ -173,7 +174,12 @@ body.playing{height:100vh;height:100dvh;min-height:0;overflow:hidden}body.playin
 @media(max-width:340px){.tiles{grid-template-columns:minmax(0,1fr)}}
 </style>
 <main id="view" tabindex="-1"></main>
-<footer><div class="fi"><b>찡쌤의 한국어 게임</b><span>만든이 · 서울영림초등학교 오증교</span><span>연락처 및 문의 · <a href="mailto:ohjk27@gmail.com">ohjk27@gmail.com</a></span><span>유튜브 · <a href="https://www.youtube.com/@jjingssaem" target="_blank" rel="noopener">youtube.com/@jjingssaem</a></span><span id="officialUrl" hidden>정식 주소 · <a href="https://ohjk27-ctrl.github.io/jjing-korean-games/" target="_blank" rel="noopener">ohjk27-ctrl.github.io/jjing-korean-games</a></span></div></footer>
+<footer><div class="fi"><b>찡쌤의 한국어 게임</b><span>만든이 · 서울영림초등학교 오증교</span><span>연락처 및 문의 · <a href="mailto:ohjk27@gmail.com">ohjk27@gmail.com</a></span><span>유튜브 · <a href="https://www.youtube.com/@jjingssaem" target="_blank" rel="noopener">youtube.com/@jjingssaem</a></span><span id="officialUrl" hidden>정식 주소 · <a href="https://ohjk27-ctrl.github.io/jjing-korean-games/" target="_blank" rel="noopener">ohjk27-ctrl.github.io/jjing-korean-games</a></span></div>
+<section class="cpy" id="copyright" aria-labelledby="cpyH"><h2 id="cpyH">저작권과 이용 안내</h2><div class="cg">
+<div><h3>이렇게 쓸 수 있어요</h3><p>수업, 연수, 가정 학습에 무료로 쓰고, 학교 안에서 복사해 나눠도 돼요. 보드게임 자료는 <a href="https://creativecommons.org/licenses/by-nc/4.0/deed.ko" target="_blank" rel="noopener">CC BY-NC 4.0</a>이라 고쳐 써도 괜찮아요.</p></div>
+<div><h3>이것은 지켜 주세요</h3><p>다시 나눌 때는 출처(서울영림초등학교 오증교, 찡쌤의 한국어 게임)를 밝혀 주세요. 팔거나 돈을 버는 데에는 쓸 수 없어요. 태블릿 게임을 고치거나 다른 사이트에 올리고 싶으면 먼저 메일로 물어봐 주세요.</p></div>
+<div><h3>함께 쓴 자료</h3><p>일부 게임의 낱말·물건 그림은 <a href="https://github.com/microsoft/fluentui-emoji" target="_blank" rel="noopener">Microsoft Fluent Emoji</a>(MIT 라이선스)이고, 글꼴은 SIL Open Font License 글꼴이에요. 이 자료는 원래 만든 곳의 조건을 따라요.</p></div>
+</div><p class="cr">© 2026 오증교. 찡쌤의 한국어 게임</p></section></footer>
 <div class="stage" id="stage"><div class="load">게임을 불러오는 중이에요…</div><div class="vwarn" id="vwarn" role="status" hidden><span>🔇 이 기기에서 <b>한국어 읽어 주기 목소리</b>를 찾지 못했어요. 듣기 문제가 소리 없이 나올 수 있어요.</span><button type="button" class="btn solid" id="vwSet">소리 점검·설치 방법</button><button type="button" class="btn" id="vwNo">닫기</button></div><iframe id="frame" title="게임" allow="fullscreen; autoplay; clipboard-write" allowfullscreen></iframe>
 <button type="button" class="spkfab" id="spkFab">🎤 따라 말하기</button>
 <section class="spk" id="spk" aria-label="따라 말하기" hidden><header><b>🎤 듣고 따라 말해요</b><button type="button" class="x2" id="spkX" aria-label="닫기">×</button></header>
